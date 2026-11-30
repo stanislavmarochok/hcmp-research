@@ -1,0 +1,13 @@
+project_id = "hcmp-research"
+
+[remotes.production]
+project_id = "dweaaryuldvvdylerssk"
+
+[remotes.production.auth]
+site_url = "https://stanislavmarochok.github.io/hcmp-research/"
+enable_signup = true
+minimum_password_length = 8
+
+[remotes.production.auth.email]
+enable_signup = true
+enable_confirmations = false
