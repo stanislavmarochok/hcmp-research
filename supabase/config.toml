@@ -10,3 +10,6 @@ enable_signup = true
 
 [remotes.production.auth.email]
 enable_signup = false
+
+[functions.review-images]
+verify_jwt = false
