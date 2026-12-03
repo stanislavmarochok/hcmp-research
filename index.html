@@ -15,10 +15,20 @@
         }
       } catch {}
     </script>
-    <script type="module" crossorigin src="./assets/index-C2OSHKcg.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-BzdKfQCa.css">
+    <style>
+      body { margin: 0; }
+      .site-start { display: grid; place-content: center; justify-items: center; gap: .75rem; min-height: 100vh; color: #35583c; background: #f5f4ed; font: 500 1rem system-ui; }
+      [data-theme=dark] .site-start { color: #d0e6bd; background: #101a16; }
+      .site-start i { width: 1.65rem; height: 1.65rem; border: 2px solid currentColor; border-right-color: transparent; border-radius: 50%; animation: hcmp-start .8s linear infinite; }
+      .site-start [lang=sk], html[lang=sk] .site-start [lang=en] { display: none; }
+      html[lang=sk] .site-start [lang=sk] { display: block; }
+      @keyframes hcmp-start { to { transform: rotate(360deg); } }
+      @media (prefers-reduced-motion: reduce) { .site-start i { animation: none; } }
+    </style>
+    <script type="module" crossorigin src="./assets/index-b9hZReV6.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BUX4iduZ.css">
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root"><div class="site-start" role="status"><i aria-hidden="true"></i><span lang="en">Loading HCMP…</span><span lang="sk">Načítava sa HCMP…</span></div></div>
   </body>
 </html>
