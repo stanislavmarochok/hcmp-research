@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#fdfcf7">
+    <meta name="hcmp-base" content="/hcmp-research/">
+    <meta data-hcmp-seo name="description" content="Generate historical-style cipher keys, encrypted documents, or linked pairs of both. Each scan has a digital record. Batch generation produces annotated datasets for object detection.">
+    <meta data-hcmp-seo name="robots" content="index,follow,max-image-preview:large">
+    <link data-hcmp-seo rel="canonical" href="https://stanislavmarochok.github.io/hcmp-research/docs/generator/">
+    <link data-hcmp-seo rel="alternate" href="https://stanislavmarochok.github.io/hcmp-research/docs/generator/" hreflang="en">
+    <link data-hcmp-seo rel="alternate" href="https://stanislavmarochok.github.io/hcmp-research/sk/docs/generator/" hreflang="sk">
+    <link data-hcmp-seo rel="alternate" href="https://stanislavmarochok.github.io/hcmp-research/docs/generator/" hreflang="x-default">
+    <meta data-hcmp-seo property="og:type" content="website">
+    <meta data-hcmp-seo property="og:site_name" content="HCMP">
+    <meta data-hcmp-seo property="og:title" content="Generator documentation — HCMP">
+    <meta data-hcmp-seo property="og:description" content="Generate historical-style cipher keys, encrypted documents, or linked pairs of both. Each scan has a digital record. Batch generation produces annotated datasets for object detection.">
+    <meta data-hcmp-seo property="og:url" content="https://stanislavmarochok.github.io/hcmp-research/docs/generator/">
+    <meta data-hcmp-seo property="og:image" content="https://stanislavmarochok.github.io/hcmp-research/research/synthesis.jpg">
+    <meta data-hcmp-seo property="og:image:alt" content="Generator documentation">
+    <meta data-hcmp-seo property="og:locale" content="en_GB">
+    <meta data-hcmp-seo name="twitter:card" content="summary_large_image">
+    <script type="application/ld+json" data-hcmp-seo>{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://stanislavmarochok.github.io/hcmp-research/#website","url":"https://stanislavmarochok.github.io/hcmp-research/","name":"Historical Cryptographic Materials Portal","alternateName":"HCMP","inLanguage":["en","sk"],"creator":{"@id":"https://stanislavmarochok.github.io/hcmp-research/#stanislav-marochok"}},{"@type":"Person","@id":"https://stanislavmarochok.github.io/hcmp-research/#stanislav-marochok","name":"Stanislav Marochok","url":"https://uim.fei.stuba.sk/pracovnici/marochok/","sameAs":["https://orcid.org/0009-0009-9446-1871","https://www.linkedin.com/in/stanislav-marochok-46a713aa/"]},{"@type":"WebPage","@id":"https://stanislavmarochok.github.io/hcmp-research/docs/generator/#page","url":"https://stanislavmarochok.github.io/hcmp-research/docs/generator/","name":"Generator documentation","description":"Generate historical-style cipher keys, encrypted documents, or linked pairs of both. Each scan has a digital record. Batch generation produces annotated datasets for object detection.","inLanguage":"en","isPartOf":{"@id":"https://stanislavmarochok.github.io/hcmp-research/#website"},"primaryImageOfPage":{"@type":"ImageObject","url":"https://stanislavmarochok.github.io/hcmp-research/research/synthesis.jpg"}}]}</script>
+    <title>Generator documentation — HCMP</title>
+    <script>
+      try {
+        const root = document.documentElement;
+        if (document.cookie.split('; ').includes('hcmp-preferences=accepted')) {
+          if (localStorage.getItem('hcmp-theme') === 'dark') root.dataset.theme = 'dark';
+        }
+      } catch {}
+    </script>
+    <style>
+      body { margin: 0; }
+      .site-start { display: grid; place-content: center; justify-items: center; gap: .75rem; min-height: 100vh; color: #35583c; background: #f5f4ed; font: 500 1rem system-ui; }
+      [data-theme=dark] .site-start { color: #d0e6bd; background: #101a16; }
+      .site-start i { width: 1.65rem; height: 1.65rem; border: 2px solid currentColor; border-right-color: transparent; border-radius: 50%; animation: hcmp-start .8s linear infinite; }
+      .site-start [lang=sk], html[lang=sk] .site-start [lang=en] { display: none; }
+      html[lang=sk] .site-start [lang=sk] { display: block; }
+      @keyframes hcmp-start { to { transform: rotate(360deg); } }
+      @media (prefers-reduced-motion: reduce) { .site-start i { animation: none; } }
+    </style>
+    <script type="module" crossorigin src="/hcmp-research/assets/index-D3VAuScH.js"></script>
+    <link rel="stylesheet" crossorigin href="/hcmp-research/assets/index-SrQa9G3o.css">
+  </head>
+  <body>
+    <div id="root"><div class="site-wrap seo-preview">
+    <header><nav aria-label="Main navigation"><a href="/hcmp-research/">HCMP home</a> · <a href="/hcmp-research/about/">About</a> · <a href="/hcmp-research/publications/">Publications</a> · <a href="/hcmp-research/library/documents/">Document library</a> · <a href="/hcmp-research/library/symbols/">Symbol library</a> · <a href="/hcmp-research/docs/digitizer/">Digitizer</a> · <a href="/hcmp-research/docs/generator/">Generator</a> · <a href="/hcmp-research/library/documents/compare/">Comparison</a></nav></header>
+    <main><h1>Generator documentation</h1><p>Generate historical-style cipher keys, encrypted documents, or linked pairs of both. Each scan has a digital record. Batch generation produces annotated datasets for object detection.</p><section><h2><a href="/hcmp-research/docs/generator/outputs/">Choose what to generate</a></h2>
+      <ul><li>Key only. Create a working nomenclator and export its scan and digital mappings.</li><li>Encrypted document only. Select a compatible key, supply plaintext, and export the encrypted document image and ciphertext record.</li><li>Key and encrypted document. Generate a working key and a message encrypted with that key, then export both scans and their linked digital records.</li></ul></section><section><h2><a href="/hcmp-research/docs/generator/keys/">Generate a working cipher key</a></h2><p>The starting point is the rule-based generator described in the synthetic-data augmentation paper. It models alphabetic substitutions, homophones, n-grams, nulls, and dictionary codes. The renderer varies layout, handwriting appearance, and paper or scan effects, and can produce bounding boxes for elements, pairs, and sections.</p>
+      <ul><li>The digitized key stores the actual plaintext-to-code mappings. HCMP can use those mappings to encrypt a message and use the same key to interpret the resulting codes.</li><li>The image and digitized version are derived from the same key. Dataset annotations (such as COCO or YOLO boxes) describe the image layout, while the digitized key records the cipher mappings.</li></ul><ul><li><a href="/hcmp-research/publications/paper/synthetic-data/">Synthetic Data Augmentation for Hierarchical Object Detection in Historical Handwritten Substitution Cipher Keys</a></li></ul></section><section><h2><a href="/hcmp-research/docs/generator/messages/">Encrypt and render a message</a></h2><ol><li>Generate or select a key previously created by the generator and provide plaintext for the message.</li><li>Apply the key’s digitized mappings to produce an ordered sequence of cipher codes before rendering. This sequence is the message’s digitized ciphertext.</li><li>Render the ciphertext as a historical-style document and save both the image and the digitized ciphertext. Record a link to the key actually used if it is in HCMP.</li></ol>
+      </section><section><h2><a href="/hcmp-research/docs/generator/datasets/">Build an object-detection dataset</a></h2><ol><li>Choose the document type or mix to generate in a batch, then set the number of samples and visual variations.</li><li>Export images with bounding boxes and class labels. Key labels cover sections, pairs, and elements. Encrypted-document labels cover lines and elements.</li><li>Use the exported image–annotation pairs to train or evaluate an object detector. COCO and YOLO are example annotation formats.</li></ol>
+      </section><section><h2><a href="/hcmp-research/docs/generator/matching/">Validate generated key and letter pairs</a></h2><p>A generated letter records which key encrypted it. That source link provides a known answer for evaluating historical key matching.</p><ol><li>Keep the source key, its digitized mappings, and the ordered ciphertext together as the reference record.</li><li>Search for the source key among other keys. Review whether the known source appears near the top and which ciphertext positions support the match.</li></ol>
+      <ul><li><a href="/hcmp-research/publications/paper/key-matching/">Background-Corrected Probabilistic Retrieval and Language-Based Reranking for Historical Nomenclator Key Matching</a></li></ul></section>
+      <nav aria-label="On this page"><ul><li><a href="/hcmp-research/docs/generator/outputs/">Choose what to generate</a></li><li><a href="/hcmp-research/docs/generator/keys/">Generate a working cipher key</a></li><li><a href="/hcmp-research/docs/generator/messages/">Encrypt and render a message</a></li><li><a href="/hcmp-research/docs/generator/datasets/">Build an object-detection dataset</a></li><li><a href="/hcmp-research/docs/generator/matching/">Validate generated key and letter pairs</a></li></ul></nav></main>
+    <footer><p><a href="https://orcid.org/0009-0009-9446-1871">ORCID</a> · <a href="/hcmp-research/sitemap.xml">Sitemap</a> ·
+    <a href="/hcmp-research/docs/generator/">English</a> · <a href="/hcmp-research/sk/docs/generator/">Slovenčina</a></p></footer>
+  </div></div>
+  </body>
+</html>

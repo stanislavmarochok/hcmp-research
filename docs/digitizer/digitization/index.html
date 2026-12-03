@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#fdfcf7">
+    <meta name="hcmp-base" content="/hcmp-research/">
+    <meta data-hcmp-seo name="description" content="Import single pages, multi-page scans, or existing transcriptions. Record the archive reference, date, language, condition, and rights where known.">
+    <meta data-hcmp-seo name="robots" content="index,follow,max-image-preview:large">
+    <link data-hcmp-seo rel="canonical" href="https://stanislavmarochok.github.io/hcmp-research/docs/digitizer/digitization/">
+    <link data-hcmp-seo rel="alternate" href="https://stanislavmarochok.github.io/hcmp-research/docs/digitizer/digitization/" hreflang="en">
+    <link data-hcmp-seo rel="alternate" href="https://stanislavmarochok.github.io/hcmp-research/sk/docs/digitizer/digitization/" hreflang="sk">
+    <link data-hcmp-seo rel="alternate" href="https://stanislavmarochok.github.io/hcmp-research/docs/digitizer/digitization/" hreflang="x-default">
+    <meta data-hcmp-seo property="og:type" content="website">
+    <meta data-hcmp-seo property="og:site_name" content="HCMP">
+    <meta data-hcmp-seo property="og:title" content="Digitization workflow — HCMP">
+    <meta data-hcmp-seo property="og:description" content="Import single pages, multi-page scans, or existing transcriptions. Record the archive reference, date, language, condition, and rights where known.">
+    <meta data-hcmp-seo property="og:url" content="https://stanislavmarochok.github.io/hcmp-research/docs/digitizer/digitization/">
+    <meta data-hcmp-seo property="og:image" content="https://stanislavmarochok.github.io/hcmp-research/research/archival-layout-0080.jpg">
+    <meta data-hcmp-seo property="og:image:alt" content="Digitization workflow">
+    <meta data-hcmp-seo property="og:locale" content="en_GB">
+    <meta data-hcmp-seo name="twitter:card" content="summary_large_image">
+    <script type="application/ld+json" data-hcmp-seo>{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://stanislavmarochok.github.io/hcmp-research/#website","url":"https://stanislavmarochok.github.io/hcmp-research/","name":"Historical Cryptographic Materials Portal","alternateName":"HCMP","inLanguage":["en","sk"],"creator":{"@id":"https://stanislavmarochok.github.io/hcmp-research/#stanislav-marochok"}},{"@type":"Person","@id":"https://stanislavmarochok.github.io/hcmp-research/#stanislav-marochok","name":"Stanislav Marochok","url":"https://uim.fei.stuba.sk/pracovnici/marochok/","sameAs":["https://orcid.org/0009-0009-9446-1871","https://www.linkedin.com/in/stanislav-marochok-46a713aa/"]},{"@type":"WebPage","@id":"https://stanislavmarochok.github.io/hcmp-research/docs/digitizer/digitization/#page","url":"https://stanislavmarochok.github.io/hcmp-research/docs/digitizer/digitization/","name":"Digitization workflow","description":"Import single pages, multi-page scans, or existing transcriptions. Record the archive reference, date, language, condition, and rights where known.","inLanguage":"en","isPartOf":{"@id":"https://stanislavmarochok.github.io/hcmp-research/#website"},"primaryImageOfPage":{"@type":"ImageObject","url":"https://stanislavmarochok.github.io/hcmp-research/research/archival-layout-0080.jpg"}}]}</script>
+    <title>Digitization workflow — HCMP</title>
+    <script>
+      try {
+        const root = document.documentElement;
+        if (document.cookie.split('; ').includes('hcmp-preferences=accepted')) {
+          if (localStorage.getItem('hcmp-theme') === 'dark') root.dataset.theme = 'dark';
+        }
+      } catch {}
+    </script>
+    <style>
+      body { margin: 0; }
+      .site-start { display: grid; place-content: center; justify-items: center; gap: .75rem; min-height: 100vh; color: #35583c; background: #f5f4ed; font: 500 1rem system-ui; }
+      [data-theme=dark] .site-start { color: #d0e6bd; background: #101a16; }
+      .site-start i { width: 1.65rem; height: 1.65rem; border: 2px solid currentColor; border-right-color: transparent; border-radius: 50%; animation: hcmp-start .8s linear infinite; }
+      .site-start [lang=sk], html[lang=sk] .site-start [lang=en] { display: none; }
+      html[lang=sk] .site-start [lang=sk] { display: block; }
+      @keyframes hcmp-start { to { transform: rotate(360deg); } }
+      @media (prefers-reduced-motion: reduce) { .site-start i { animation: none; } }
+    </style>
+    <script type="module" crossorigin src="/hcmp-research/assets/index-D3VAuScH.js"></script>
+    <link rel="stylesheet" crossorigin href="/hcmp-research/assets/index-SrQa9G3o.css">
+  </head>
+  <body>
+    <div id="root"><div class="site-wrap seo-preview">
+    <header><nav aria-label="Main navigation"><a href="/hcmp-research/">HCMP home</a> · <a href="/hcmp-research/about/">About</a> · <a href="/hcmp-research/publications/">Publications</a> · <a href="/hcmp-research/library/documents/">Document library</a> · <a href="/hcmp-research/library/symbols/">Symbol library</a> · <a href="/hcmp-research/docs/digitizer/">Digitizer</a> · <a href="/hcmp-research/docs/generator/">Generator</a> · <a href="/hcmp-research/library/documents/compare/">Comparison</a></nav></header>
+    <main><h1>Digitization workflow</h1><p><a href="/hcmp-research/docs/digitizer/">Digitizer documentation</a></p><ol><li>Import single pages, multi-page scans, or existing transcriptions. Record the archive reference, date, language, condition, and rights where known.</li><li>For a key, detect elements, pairs, and sections, rerun detection in regions with likely omissions, and reconstruct the layout. Classify elements by readability, then recognise handwriting or identify cipher symbols as appropriate.</li><li>For an encrypted letter, preprocess the scan, detect lines and individual elements, and recover their reading order. Use the same element-type classifier, HTR, and symbol-identification modules as for keys.</li><li>Review the result against the source scan. Correct annotation boxes, grouping, reading order, and recognised text, or link glyphs to the symbol library.</li></ol>
+      <ul><li><a href="/hcmp-research/publications/paper/hierarchical-detection/">Hierarchical Object Detection in Historical Handwritten Substitution Cipher Keys Using YOLOv11</a></li><li><a href="/hcmp-research/publications/paper/selective-recovery/">Visual–Structural Selective Recovery of Missed Handwritten Elements in Historical Nomenclator Keys under Simulated Detector Degradation</a></li><li><a href="/hcmp-research/publications/paper/reconstruction/">Geometric and Learned Spatial Relationships for Hierarchical Reconstruction of Historical Handwritten Nomenclator Keys</a></li></ul>
+      <nav aria-label="On this page"><ul><li><a href="/hcmp-research/docs/digitizer/collections/">Collections and records</a></li><li><a href="/hcmp-research/docs/digitizer/digitization/">Digitization workflow</a></li><li><a href="/hcmp-research/docs/digitizer/symbols/">Symbol identification</a></li><li><a href="/hcmp-research/docs/digitizer/review/">Uncertainty, versions, and access</a></li><li><a href="/hcmp-research/docs/digitizer/matching/">Match ciphertexts to keys</a></li></ul></nav></main>
+    <footer><p><a href="https://orcid.org/0009-0009-9446-1871">ORCID</a> · <a href="/hcmp-research/sitemap.xml">Sitemap</a> ·
+    <a href="/hcmp-research/docs/digitizer/digitization/">English</a> · <a href="/hcmp-research/sk/docs/digitizer/digitization/">Slovenčina</a></p></footer>
+  </div></div>
+  </body>
+</html>
