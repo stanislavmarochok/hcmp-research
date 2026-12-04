@@ -6,6 +6,8 @@
   <url><loc>https://stanislavmarochok.github.io/hcmp-research/library/documents/</loc></url>
   <url><loc>https://stanislavmarochok.github.io/hcmp-research/library/symbols/</loc></url>
   <url><loc>https://stanislavmarochok.github.io/hcmp-research/library/documents/compare/</loc></url>
+  <url><loc>https://stanislavmarochok.github.io/hcmp-research/datasets/</loc></url>
+  <url><loc>https://stanislavmarochok.github.io/hcmp-research/datasets/synthetic-nomenclator-matching/</loc></url>
   <url><loc>https://stanislavmarochok.github.io/hcmp-research/publications/paper/synthetic-data/</loc></url>
   <url><loc>https://stanislavmarochok.github.io/hcmp-research/publications/paper/hierarchical-detection/</loc></url>
   <url><loc>https://stanislavmarochok.github.io/hcmp-research/publications/paper/symbol-classification/</loc></url>
@@ -89,12 +91,33 @@
   <url><loc>https://stanislavmarochok.github.io/hcmp-research/library/symbols/loop-stem-with-subscript/</loc></url>
   <url><loc>https://stanislavmarochok.github.io/hcmp-research/library/symbols/letter-with-superscript/</loc></url>
   <url><loc>https://stanislavmarochok.github.io/hcmp-research/library/symbols/looped-stem-rightward-bar/</loc></url>
+  <url><loc>https://stanislavmarochok.github.io/hcmp-research/library/symbols/provisional-hcmp-s018/</loc></url>
+  <url><loc>https://stanislavmarochok.github.io/hcmp-research/library/symbols/provisional-hcmp-s019/</loc></url>
+  <url><loc>https://stanislavmarochok.github.io/hcmp-research/library/symbols/provisional-hcmp-s020/</loc></url>
+  <url><loc>https://stanislavmarochok.github.io/hcmp-research/library/symbols/provisional-hcmp-s021/</loc></url>
+  <url><loc>https://stanislavmarochok.github.io/hcmp-research/library/symbols/provisional-hcmp-s022/</loc></url>
+  <url><loc>https://stanislavmarochok.github.io/hcmp-research/library/symbols/provisional-hcmp-s023/</loc></url>
+  <url><loc>https://stanislavmarochok.github.io/hcmp-research/library/symbols/provisional-hcmp-s024/</loc></url>
+  <url><loc>https://stanislavmarochok.github.io/hcmp-research/library/symbols/provisional-hcmp-s025/</loc></url>
+  <url><loc>https://stanislavmarochok.github.io/hcmp-research/library/symbols/provisional-hcmp-s026/</loc></url>
+  <url><loc>https://stanislavmarochok.github.io/hcmp-research/library/symbols/provisional-hcmp-s027/</loc></url>
+  <url><loc>https://stanislavmarochok.github.io/hcmp-research/library/symbols/provisional-hcmp-s028/</loc></url>
+  <url><loc>https://stanislavmarochok.github.io/hcmp-research/library/symbols/provisional-hcmp-s029/</loc></url>
+  <url><loc>https://stanislavmarochok.github.io/hcmp-research/library/symbols/provisional-hcmp-s030/</loc></url>
+  <url><loc>https://stanislavmarochok.github.io/hcmp-research/library/symbols/provisional-hcmp-s031/</loc></url>
+  <url><loc>https://stanislavmarochok.github.io/hcmp-research/library/symbols/provisional-hcmp-s032/</loc></url>
+  <url><loc>https://stanislavmarochok.github.io/hcmp-research/library/symbols/provisional-hcmp-s033/</loc></url>
+  <url><loc>https://stanislavmarochok.github.io/hcmp-research/library/symbols/provisional-hcmp-s034/</loc></url>
+  <url><loc>https://stanislavmarochok.github.io/hcmp-research/library/symbols/provisional-hcmp-s035/</loc></url>
+  <url><loc>https://stanislavmarochok.github.io/hcmp-research/library/symbols/provisional-hcmp-s036/</loc></url>
   <url><loc>https://stanislavmarochok.github.io/hcmp-research/sk/</loc></url>
   <url><loc>https://stanislavmarochok.github.io/hcmp-research/sk/about/</loc></url>
   <url><loc>https://stanislavmarochok.github.io/hcmp-research/sk/publications/</loc></url>
   <url><loc>https://stanislavmarochok.github.io/hcmp-research/sk/library/documents/</loc></url>
   <url><loc>https://stanislavmarochok.github.io/hcmp-research/sk/library/symbols/</loc></url>
   <url><loc>https://stanislavmarochok.github.io/hcmp-research/sk/library/documents/compare/</loc></url>
+  <url><loc>https://stanislavmarochok.github.io/hcmp-research/sk/datasets/</loc></url>
+  <url><loc>https://stanislavmarochok.github.io/hcmp-research/sk/datasets/synthetic-nomenclator-matching/</loc></url>
   <url><loc>https://stanislavmarochok.github.io/hcmp-research/sk/publications/paper/synthetic-data/</loc></url>
   <url><loc>https://stanislavmarochok.github.io/hcmp-research/sk/publications/paper/hierarchical-detection/</loc></url>
   <url><loc>https://stanislavmarochok.github.io/hcmp-research/sk/publications/paper/symbol-classification/</loc></url>
@@ -178,4 +201,23 @@
   <url><loc>https://stanislavmarochok.github.io/hcmp-research/sk/library/symbols/loop-stem-with-subscript/</loc></url>
   <url><loc>https://stanislavmarochok.github.io/hcmp-research/sk/library/symbols/letter-with-superscript/</loc></url>
   <url><loc>https://stanislavmarochok.github.io/hcmp-research/sk/library/symbols/looped-stem-rightward-bar/</loc></url>
+  <url><loc>https://stanislavmarochok.github.io/hcmp-research/sk/library/symbols/provisional-hcmp-s018/</loc></url>
+  <url><loc>https://stanislavmarochok.github.io/hcmp-research/sk/library/symbols/provisional-hcmp-s019/</loc></url>
+  <url><loc>https://stanislavmarochok.github.io/hcmp-research/sk/library/symbols/provisional-hcmp-s020/</loc></url>
+  <url><loc>https://stanislavmarochok.github.io/hcmp-research/sk/library/symbols/provisional-hcmp-s021/</loc></url>
+  <url><loc>https://stanislavmarochok.github.io/hcmp-research/sk/library/symbols/provisional-hcmp-s022/</loc></url>
+  <url><loc>https://stanislavmarochok.github.io/hcmp-research/sk/library/symbols/provisional-hcmp-s023/</loc></url>
+  <url><loc>https://stanislavmarochok.github.io/hcmp-research/sk/library/symbols/provisional-hcmp-s024/</loc></url>
+  <url><loc>https://stanislavmarochok.github.io/hcmp-research/sk/library/symbols/provisional-hcmp-s025/</loc></url>
+  <url><loc>https://stanislavmarochok.github.io/hcmp-research/sk/library/symbols/provisional-hcmp-s026/</loc></url>
+  <url><loc>https://stanislavmarochok.github.io/hcmp-research/sk/library/symbols/provisional-hcmp-s027/</loc></url>
+  <url><loc>https://stanislavmarochok.github.io/hcmp-research/sk/library/symbols/provisional-hcmp-s028/</loc></url>
+  <url><loc>https://stanislavmarochok.github.io/hcmp-research/sk/library/symbols/provisional-hcmp-s029/</loc></url>
+  <url><loc>https://stanislavmarochok.github.io/hcmp-research/sk/library/symbols/provisional-hcmp-s030/</loc></url>
+  <url><loc>https://stanislavmarochok.github.io/hcmp-research/sk/library/symbols/provisional-hcmp-s031/</loc></url>
+  <url><loc>https://stanislavmarochok.github.io/hcmp-research/sk/library/symbols/provisional-hcmp-s032/</loc></url>
+  <url><loc>https://stanislavmarochok.github.io/hcmp-research/sk/library/symbols/provisional-hcmp-s033/</loc></url>
+  <url><loc>https://stanislavmarochok.github.io/hcmp-research/sk/library/symbols/provisional-hcmp-s034/</loc></url>
+  <url><loc>https://stanislavmarochok.github.io/hcmp-research/sk/library/symbols/provisional-hcmp-s035/</loc></url>
+  <url><loc>https://stanislavmarochok.github.io/hcmp-research/sk/library/symbols/provisional-hcmp-s036/</loc></url>
 </urlset>
