@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#fdfcf7">
     <meta name="hcmp-base" content="/hcmp-research/">
-    <meta data-hcmp-seo name="description" content="Vyhľadávanie podobných znakov metódou inšpirovanou porovnávaním odtlačkov prstov.">
+    <meta data-hcmp-seo name="description" content="Pomocou vektorových reprezentácií obrázkov porovnáva rukopisné šifrovacie znaky s rozširujúcou sa referenčnou knižnicou, navrhuje desať najpodobnejších kandidátov a označuje potenciálne neznáme znaky.">
     <meta data-hcmp-seo name="robots" content="index,follow,max-image-preview:large">
     <link data-hcmp-seo rel="canonical" href="https://stanislavmarochok.github.io/hcmp-research/sk/publications/paper/symbol-identification/">
     <link data-hcmp-seo rel="alternate" href="https://stanislavmarochok.github.io/hcmp-research/publications/paper/symbol-identification/" hreflang="en">
@@ -13,15 +13,15 @@
     <link data-hcmp-seo rel="alternate" href="https://stanislavmarochok.github.io/hcmp-research/publications/paper/symbol-identification/" hreflang="x-default">
     <meta data-hcmp-seo property="og:type" content="website">
     <meta data-hcmp-seo property="og:site_name" content="HCMP">
-    <meta data-hcmp-seo property="og:title" content="Identifikácia šifrovacích znakov podľa obrysu a lokálnych príznakov — HCMP">
-    <meta data-hcmp-seo property="og:description" content="Vyhľadávanie podobných znakov metódou inšpirovanou porovnávaním odtlačkov prstov.">
+    <meta data-hcmp-seo property="og:title" content="Identifikácia historických ručne písaných šifrovacích znakov v otvorenom svete pomocou rozširujúcich sa referenčných knižníc pre asistovanú digitalizáciu — HCMP">
+    <meta data-hcmp-seo property="og:description" content="Pomocou vektorových reprezentácií obrázkov porovnáva rukopisné šifrovacie znaky s rozširujúcou sa referenčnou knižnicou, navrhuje desať najpodobnejších kandidátov a označuje potenciálne neznáme znaky.">
     <meta data-hcmp-seo property="og:url" content="https://stanislavmarochok.github.io/hcmp-research/sk/publications/paper/symbol-identification/">
     <meta data-hcmp-seo property="og:image" content="https://stanislavmarochok.github.io/hcmp-research/research/synthesis.jpg">
-    <meta data-hcmp-seo property="og:image:alt" content="Identifikácia šifrovacích znakov podľa obrysu a lokálnych príznakov">
+    <meta data-hcmp-seo property="og:image:alt" content="Identifikácia historických ručne písaných šifrovacích znakov v otvorenom svete pomocou rozširujúcich sa referenčných knižníc pre asistovanú digitalizáciu">
     <meta data-hcmp-seo property="og:locale" content="sk_SK">
     <meta data-hcmp-seo name="twitter:card" content="summary_large_image">
-    <script type="application/ld+json" data-hcmp-seo>{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://stanislavmarochok.github.io/hcmp-research/#website","url":"https://stanislavmarochok.github.io/hcmp-research/","name":"Historical Cryptographic Materials Portal","alternateName":"HCMP","inLanguage":["en","sk"],"creator":{"@id":"https://stanislavmarochok.github.io/hcmp-research/#stanislav-marochok"}},{"@type":"Person","@id":"https://stanislavmarochok.github.io/hcmp-research/#stanislav-marochok","name":"Stanislav Marochok","url":"https://uim.fei.stuba.sk/pracovnici/marochok/","sameAs":["https://orcid.org/0009-0009-9446-1871","https://www.linkedin.com/in/stanislav-marochok-46a713aa/"]},{"@type":"WebPage","@id":"https://stanislavmarochok.github.io/hcmp-research/sk/publications/paper/symbol-identification/#page","url":"https://stanislavmarochok.github.io/hcmp-research/sk/publications/paper/symbol-identification/","name":"Identifikácia šifrovacích znakov podľa obrysu a lokálnych príznakov","description":"Vyhľadávanie podobných znakov metódou inšpirovanou porovnávaním odtlačkov prstov.","inLanguage":"sk","isPartOf":{"@id":"https://stanislavmarochok.github.io/hcmp-research/#website"},"primaryImageOfPage":{"@type":"ImageObject","url":"https://stanislavmarochok.github.io/hcmp-research/research/synthesis.jpg"},"mainEntity":{"@id":"https://stanislavmarochok.github.io/hcmp-research/sk/publications/paper/symbol-identification/#work"}},{"@type":"CreativeWork","@id":"https://stanislavmarochok.github.io/hcmp-research/sk/publications/paper/symbol-identification/#work","name":"Identifikácia šifrovacích znakov podľa obrysu a lokálnych príznakov","description":"Vyhľadávanie podobných znakov metódou inšpirovanou porovnávaním odtlačkov prstov.","url":"https://stanislavmarochok.github.io/hcmp-research/sk/publications/paper/symbol-identification/","mainEntityOfPage":{"@id":"https://stanislavmarochok.github.io/hcmp-research/sk/publications/paper/symbol-identification/#page"}}]}</script>
-    <title>Identifikácia šifrovacích znakov podľa obrysu a lokálnych príznakov — HCMP</title>
+    <script type="application/ld+json" data-hcmp-seo>{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://stanislavmarochok.github.io/hcmp-research/#website","url":"https://stanislavmarochok.github.io/hcmp-research/","name":"Historical Cryptographic Materials Portal","alternateName":"HCMP","inLanguage":["en","sk"],"creator":{"@id":"https://stanislavmarochok.github.io/hcmp-research/#stanislav-marochok"}},{"@type":"Person","@id":"https://stanislavmarochok.github.io/hcmp-research/#stanislav-marochok","name":"Stanislav Marochok","url":"https://uim.fei.stuba.sk/pracovnici/marochok/","sameAs":["https://orcid.org/0009-0009-9446-1871","https://www.linkedin.com/in/stanislav-marochok-46a713aa/"]},{"@type":"WebPage","@id":"https://stanislavmarochok.github.io/hcmp-research/sk/publications/paper/symbol-identification/#page","url":"https://stanislavmarochok.github.io/hcmp-research/sk/publications/paper/symbol-identification/","name":"Identifikácia historických ručne písaných šifrovacích znakov v otvorenom svete pomocou rozširujúcich sa referenčných knižníc pre asistovanú digitalizáciu","description":"Pomocou vektorových reprezentácií obrázkov porovnáva rukopisné šifrovacie znaky s rozširujúcou sa referenčnou knižnicou, navrhuje desať najpodobnejších kandidátov a označuje potenciálne neznáme znaky.","inLanguage":"sk","isPartOf":{"@id":"https://stanislavmarochok.github.io/hcmp-research/#website"},"primaryImageOfPage":{"@type":"ImageObject","url":"https://stanislavmarochok.github.io/hcmp-research/research/synthesis.jpg"},"mainEntity":{"@id":"https://stanislavmarochok.github.io/hcmp-research/sk/publications/paper/symbol-identification/#work"}},{"@type":"CreativeWork","@id":"https://stanislavmarochok.github.io/hcmp-research/sk/publications/paper/symbol-identification/#work","name":"Identifikácia historických ručne písaných šifrovacích znakov v otvorenom svete pomocou rozširujúcich sa referenčných knižníc pre asistovanú digitalizáciu","description":"Pomocou vektorových reprezentácií obrázkov porovnáva rukopisné šifrovacie znaky s rozširujúcou sa referenčnou knižnicou, navrhuje desať najpodobnejších kandidátov a označuje potenciálne neznáme znaky.","url":"https://stanislavmarochok.github.io/hcmp-research/sk/publications/paper/symbol-identification/","mainEntityOfPage":{"@id":"https://stanislavmarochok.github.io/hcmp-research/sk/publications/paper/symbol-identification/#page"},"author":[{"@id":"https://stanislavmarochok.github.io/hcmp-research/#stanislav-marochok"}]}]}</script>
+    <title>Identifikácia historických ručne písaných šifrovacích znakov v otvorenom svete pomocou rozširujúcich sa referenčných knižníc pre asistovanú digitalizáciu — HCMP</title>
     <script>
       try {
         const root = document.documentElement;
@@ -40,17 +40,17 @@
       @keyframes hcmp-start { to { transform: rotate(360deg); } }
       @media (prefers-reduced-motion: reduce) { .site-start i { animation: none; } }
     </style>
-    <script type="module" crossorigin src="/hcmp-research/assets/index-YMrHU0XX.js"></script>
+    <script type="module" crossorigin src="/hcmp-research/assets/index-FXp349kX.js"></script>
     <link rel="stylesheet" crossorigin href="/hcmp-research/assets/index-CmzeLUHf.css">
   </head>
   <body>
     <div id="root"><div class="site-wrap seo-preview">
     <header><nav aria-label="Hlavná navigácia"><a href="/hcmp-research/sk/">HCMP – úvodná stránka</a> · <a href="/hcmp-research/sk/about/">O projekte</a> · <a href="/hcmp-research/sk/publications/">Publikácie</a> · <a href="/hcmp-research/sk/library/documents/">Knižnica dokumentov</a> · <a href="/hcmp-research/sk/library/symbols/">Knižnica znakov</a> · <a href="/hcmp-research/sk/docs/digitizer/">Digitalizácia</a> · <a href="/hcmp-research/sk/docs/generator/">Generátor</a> · <a href="/hcmp-research/sk/library/documents/compare/">Porovnanie</a> · <a href="/hcmp-research/sk/datasets/">Dátové sady</a></nav></header>
-    <main><article><p><a href="/hcmp-research/sk/publications/">Všetky publikácie</a></p><h1>Identifikácia šifrovacích znakov podľa obrysu a lokálnych príznakov</h1>
-      <p>Plánovaný výskum</p>
+    <main><article><p><a href="/hcmp-research/sk/publications/">Všetky publikácie</a></p><h1>Identifikácia historických ručne písaných šifrovacích znakov v otvorenom svete pomocou rozširujúcich sa referenčných knižníc pre asistovanú digitalizáciu</h1>
+      <p>Stanislav Marochok · Journal of Computer Science and Technology</p><p>Odoslané rukopisy</p>
 
-      <p>Vyhľadávanie podobných znakov metódou inšpirovanou porovnávaním odtlačkov prstov.</p><p>Navrhovaný prístup porovnáva obrys a priesečníky hľadaného znaku s viacerými rukopisnými príkladmi v skupine. Zoradený zoznam umožní výskumníkovi skontrolovať nejednoznačné zhody.</p>
-
+      <p>Pomocou vektorových reprezentácií obrázkov porovnáva rukopisné šifrovacie znaky s rozširujúcou sa referenčnou knižnicou, navrhuje desať najpodobnejších kandidátov a označuje potenciálne neznáme znaky.</p><p>Štúdia hodnotí zoraďovanie kandidátov, rozpoznávanie neznámych znakov a pridávanie overených ukážok do referenčnej knižnice. Pred priradením kódu znaku môže výskumník skontrolovať zoznam kandidátov.</p>
+      <p><a href="https://journal.info.unlp.edu.ar/JCST/index">Web časopisu</a></p>
       </article></main>
     <footer><p><a href="https://orcid.org/0009-0009-9446-1871">ORCID</a> · <a href="/hcmp-research/sitemap.xml">Mapa stránok</a> ·
     <a href="/hcmp-research/publications/paper/symbol-identification/">English</a> · <a href="/hcmp-research/sk/publications/paper/symbol-identification/">Slovenčina</a></p></footer>
