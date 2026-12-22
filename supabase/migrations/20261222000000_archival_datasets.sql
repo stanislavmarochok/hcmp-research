@@ -1,4 +1,4 @@
-﻿-- Working manifests and frozen revisions share immutable, content-addressed file chunks.
+-- Working manifests and frozen revisions share immutable, content-addressed file chunks.
 create table public.hcmp_datasets (
  id uuid primary key default gen_random_uuid(),
  owner_id uuid not null default auth.uid() references auth.users,
