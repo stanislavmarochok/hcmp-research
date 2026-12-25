@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import {readFile} from "node:fs/promises";
 import {createHash} from "node:crypto";
 import {importV1,editorView,editorText,decode,validateReview,root} from "../assets/annotation-v1.js";
-import {readingIssue,readingRows} from "../assets/key-readings.js";
+import {readingIssue,readingRows,readingSections} from "../assets/key-readings.js";
 
 import {hierarchy} from "../assets/annotation-order.js";
 
@@ -24,6 +24,14 @@ for(const row of manifest.pages) {
   const png=await read(row.image);
   const page=decode(raw);
   const rows=readingRows(page);
+  const sections=readingSections(page);
+  assert.equal(sections.length,page.sections.length);
+  assert.equal(sections.flatMap(s=>s.entries).length,rows.length);
+  for (const section of sections) {
+    const original=page.sections.find(s=>s.id===section.id);
+    assert.deepEqual(section.entries.map(r=>r.id),original.child_ids);
+    assert(section.entries.every(r=>r.section===section.id));
+  }
   assert.equal(rows.length,page.entries.length);
   const readings=rows.flatMap(r=>r.single || [...r.plain,...r.alternatives.flat()]);
   assert.deepEqual(readings.map(e=>e.id).sort(),page.elements.map(e=>e.id).sort());

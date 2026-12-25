@@ -32,3 +32,29 @@ export function readingRows(page) {
   }));
   return [...pairs,...other];
 }
+
+const sectionLabels = {
+  heading:["Heading","Nadpis"], alphabet:["Alphabet","Abeceda"],
+  ngram_doubled_letters:["N-grams","N-gramy"], null_symbols:["Nulls","Nulové symboly"],
+  expressions:["Expressions","Výrazy"], nomenclator_column:["Codebook","Nomenklátor"],
+  cross_reference_note:["Cross-reference","Odkaz"], unassigned_standalone:["Other","Ostatné"]
+};
+
+export function readingSections(page,sk=false) {
+  const rows=new Map(readingRows(page).map(row=>[row.id,row]));
+  const ordered=[...page.sections].sort((a,b)=>a.reading_order-b.reading_order);
+  const groups=ordered.map(section=>{
+    const type=section.section_type;
+    const name=sectionLabels[type]?.[Number(sk)] || type.replaceAll("_"," ");
+    const same=ordered.filter(s=>s.section_type===type);
+    const title=same.length>1 ? name+" "+(same.indexOf(section)+1) : name;
+    const entries=[];
+    for (const id of section.child_ids) {
+      if (rows.has(id)) entries.push(rows.get(id));
+      rows.delete(id);
+    }
+    return {id:section.id,title,entries};
+  });
+  if (rows.size) groups.push({id:"other",title:sk?"Ostatné":"Other",entries:[...rows.values()]});
+  return groups;
+}

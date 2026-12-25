@@ -201,3 +201,53 @@
   .tr-record .contribution-actions {gap:.4rem;align-items:center}
   .tr-record .contribution-actions .button {padding:.5rem .7rem}
 }
+
+/* Linked manuscript and transcription */
+.ap-scan.kr-preview {height:var(--panel-height);grid-template-rows:auto minmax(0,1fr)}
+.kr-preview .scan-zoom {justify-content:center;gap:.35rem;margin:0}
+.kr-preview .scan-zoom .button {min-height:2rem;padding:.3rem .55rem}
+.kr-preview .scan-zoom output {font-size:.87rem}
+.kr-preview .scan-pan-hint {display:none}
+.kr-preview .scan-viewport {container-type:size;height:100%;max-height:none;overscroll-behavior:contain}
+.kr-preview .annotation-image {width:calc(min(100cqw,100cqh * var(--scan-ratio)) * var(--scan-zoom))}
+.kr-preview .annotation-image img {display:block;width:100%;height:auto}
+.kr-preview .scan-tooltip-anchor:after {pointer-events:none}
+.kr-preview .scan-box[data-issue=missing] {border-color:#c74b31}
+.kr-preview .scan-box[data-issue=review] {border-color:#d08a0b}
+.ap-key .ap-scan button[data-box-id][data-linked] {
+  border:2px solid #fff9b2;outline:2px solid #264d37;outline-offset:0;
+  background:#ffd545a6;box-shadow:0 0 0 3px #fff9;
+}
+.ap-key .ap-scan button:is(.scan-box-pair,.contribution-pair)[data-linked] {
+  border-color:#006d56;outline:1px solid #e1ffd9;background:#3cbd912e;
+}
+.kr-section-title {
+  display:flex;gap:.55rem;align-items:center;padding:.45rem .75rem;position:sticky;top:0;z-index:2;
+  background:var(--inset-surface);color:var(--ink);box-shadow:0 1px var(--line);font-size:.9rem;
+}
+.kr-section-title small {font-variant-numeric:tabular-nums}
+.kr-section .kr-labels {
+  position:static;grid-template-columns:calc(30% + 1.25rem) 1fr;gap:.3rem;
+  background:var(--surface);padding:.38rem .55rem .18rem;font-size:.75rem;
+}
+.kr-section .kr-row {grid-template-columns:30% 1.25rem minmax(0,1fr);gap:.12rem;padding:.2rem .4rem}
+.kr-search {display:flex;gap:.45rem}
+.kr-search select {flex:0 0 7rem}
+.kr-section .kr-row.kr-single {grid-template-columns:minmax(0,1fr) 1.25rem}
+.kr-single .kr-group .kr-token {grid-template-columns:30% 1fr;align-items:center;gap:.6rem}
+.kr-single .kr-value {justify-self:start;text-align:left}
+.kr-section .kr-token {justify-items:center;gap:.12rem;padding:.15rem .05rem}
+.kr-section .kr-token>svg {width:min(100%,4.5rem);height:1.55rem}
+.kr-section .kr-value {font-size:.81rem;line-height:1.2}
+.kr-section .kr-issue b {line-height:.95rem;width:.95rem;font-size:.72rem}
+.kr-pair-pick {padding:0;border:none;background:none;width:100%;color:var(--muted);cursor:pointer;height:100%;font-size:1.05rem}
+.kr-pair-pick:hover {color:var(--ink);font-weight:bold}
+.kr-row[data-linked] {box-shadow:inset 3px 0 #269783;background:var(--green-bg)}
+.kr-token[data-linked] {border-color:var(--focus);background:var(--surface);box-shadow:0 0 0 1px var(--focus)}
+@media(max-width:50rem) {
+  .kr-search select {flex-basis:6.5rem}
+  .kr-search :is(input,select) {font-size:.85rem;padding-inline:.4rem}
+  .kr-section .kr-token>svg {height:1.3rem}
+  .kr-section .kr-row {padding-inline:.2rem;grid-template-columns:26% 1.25rem minmax(0,1fr)}
+  .kr-preview .scan-zoom .button {min-height:1.8rem;padding:.2rem .4rem}
+}

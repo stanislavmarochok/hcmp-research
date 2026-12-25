@@ -4,6 +4,7 @@ import {Transcription,warning} from "./key-transcription.js";
 import {readingIssue} from "./key-readings.js";
 import {ObjectTree} from "./annotation-tree.js";
 import {hierarchy} from "./annotation-order.js";
+import {KeyPreview,useReadingHover} from "./key-preview.js";
 
 const el = React.createElement;
 const choices = {
@@ -30,13 +31,17 @@ export function AnnotationLayout({className,children}) {
   const [scan,panel]=children;
   const {data,language,selected,pick}=panel.props;
   const tree=React.useMemo(()=>hierarchy(data,language==="sk"),[data,language]);
+  const source=isV1(data);
+  const ref=useReadingHover(tree,source);
   const [open,setOpen]=React.useState(false);
-  return el("div",{className,"data-browsing":open},
+  return el("div",{ref,className,"data-browsing":open},
     el("button",{type:"button",className:"ot-switch","aria-expanded":open,onClick:()=>setOpen(!open)},
       open ? (language==="sk"?"← Snímka":"← Back to scan") :
         (language==="sk"?"Hierarchia objektov":"Object hierarchy")+" · "+tree.nodes.size),
     el(ObjectTree,{tree,language,selected,pick:id=>{pick(id);setOpen(false);}}),
-    scan,React.cloneElement(panel,{tree}));
+    source && !panel.props.editable && panel.props.image ?
+      el(KeyPreview,{...panel.props,tree}) : scan,
+    React.cloneElement(panel,{tree}));
 }
 
 export function AnnotationPanel({tree,data,selected,change,pick,editable,busy,children,language,image,width,height,save,dirty,error}) {
