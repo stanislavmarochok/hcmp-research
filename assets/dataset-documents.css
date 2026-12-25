@@ -49,3 +49,53 @@
 .tr-card:hover {background:var(--hover-surface);border-color:var(--focus)}
 .tr-card img {width:100%;height:14rem;object-fit:contain;background:var(--inset-surface);border-radius:.35rem}
 .tr-card small {color:var(--muted)}
+
+.dataset-page .library-feature:has(.ds-new) {align-items:center}
+.dataset-page .library-feature:has(.ds-new) .library-feature-icon {align-self:center}
+.dataset-page .library-feature:has(.ds-new) > div {flex:1 1 24rem}
+.dataset-page .library-feature:has(.ds-new) p {max-width:60ch}
+.dataset-page .ds-new {margin-left:auto;background:var(--lime);color:#142d26;border:1px solid transparent;gap:.45rem}
+.dataset-page .ds-new:hover {background:#e8f4c6;color:#142d26}
+.ds-new span {font:500 1.35rem/1 system-ui}
+.dataset-page .ds-catalog {gap:.9rem;margin:0;padding:0;list-style:none}
+.ds-catalog .dataset-card.dataset-row {
+  display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:1.15rem;
+  padding:clamp(1rem,2vw,1.55rem);text-decoration:none;color:var(--ink);
+}
+.ds-catalog .ds-mark {
+  display:grid;place-items:center;width:3.1rem;height:3.1rem;border-radius:.75rem;
+  color:var(--green-text);background:var(--green-bg);
+}
+.ds-catalog li:nth-child(2) .ds-mark {color:var(--gold-text);background:var(--gold-bg)}
+.ds-catalog li:nth-child(3) .ds-mark {color:var(--muted);background:var(--inset-surface)}
+.ds-catalog .dataset-row-copy {gap:.35rem}
+.ds-catalog .dataset-summary {margin:0;color:var(--muted);font-size:.87rem}
+.ds-catalog .text-link {white-space:nowrap}
+.ds-index {margin-top:2rem}
+.workspace.site-wrap:has(.ds-builder) {padding-top:1.15rem}
+.site-back+.workspace .ds-builder>a {display:none}
+.ds-builder {display:grid;gap:1rem;max-width:54rem;margin-inline:auto}
+.ds-builder .ds-panel {gap:1.15rem;padding:clamp(1rem,2.5vw,2rem)}
+.ds-builder h1 {font:600 clamp(2.1rem,4vw,3rem)/1.1 var(--serif);margin-bottom:.55rem}
+.ds-builder header p {max-width:65ch;color:var(--muted)}
+.ds-title {display:grid;gap:.4rem;font-weight:650}
+.ds-title input {min-width:0;width:100%;padding:.75rem .85rem;font:400 1rem system-ui;border-radius:.55rem;color:var(--ink);background:var(--surface);border:1px solid var(--control-border)}
+.ds-builder .ds-docs {border-top:1px solid var(--line);padding-top:1rem;gap:.75rem}
+.ds-builder .ds-panel .ds-docs h2 {font-size:1.3rem}
+.ds-builder .ds-scroll {max-height:clamp(14rem,100dvh - 38rem,26rem);border:1px solid var(--line);border-radius:.6rem;overscroll-behavior:auto}
+.ds-builder .ds-row img {width:2.55rem;height:3rem}
+.ds-builder .ds-row label {padding:.6rem .8rem}
+.ds-builder-actions {
+  display:flex;align-items:center;gap:1rem;flex-wrap:wrap;position:sticky;bottom:0;
+  background:var(--surface);padding-block:.8rem;margin-block:-.8rem;border-top:1px solid var(--line);
+}
+.ds-builder-actions strong {margin-right:auto;font-size:.95rem;color:var(--muted)}
+@media(max-width:42rem) {
+  .dataset-page .ds-new {margin:0}
+  .ds-catalog .dataset-card.dataset-row {grid-template-columns:minmax(0,1fr) auto;gap:.75rem}
+  .ds-catalog .dataset-row-copy {grid-column:1/-1;grid-row:2}
+  .ds-catalog .dataset-row-copy h2 {font-size:1.38rem}
+  .ds-catalog .ds-mark {width:2.4rem;height:2.4rem}
+  .ds-builder-actions {gap:.6rem;padding-bottom:max(.8rem,env(safe-area-inset-bottom))}
+  .ds-builder-actions .button {width:100%}
+}

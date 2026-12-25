@@ -6,28 +6,78 @@ const fold = value => value.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase(
 const button = (label, action, disabled, primary = false) =>
   el("button", { type: "button", className: "button button-" + (primary ? "primary" : "secondary"), onClick: action, disabled }, label);
 
-export function DatasetList({ language, items, href, user, busy, create }) {
-  const [name, rename] = useState("");
+const draftKey = "hcmp.dataset.guestDraft";
+function readDraft() {
+  try {
+    const draft = JSON.parse(sessionStorage.getItem(draftKey));
+    if (typeof draft?.title === "string" && Array.isArray(draft.documentIds) &&
+        draft.documentIds.every(id => typeof id === "string")) return draft;
+  } catch {}
+  return {title:"", documentIds:[]};
+}
+function discardDraft() {
+  try { sessionStorage.removeItem(draftKey); } catch {}
+}
+
+export function DatasetBuilder({language, catalog, account, busy, error, create}) {
   const sk = language === "sk";
-  const title = sk ? "Názov dátového súboru" : "Dataset title";
-  return el("div", { className: "ds-index" },
+  const t = (en,slovak) => sk ? slovak : en;
+  const [draft,setDraft] = useState(readDraft);
+  const [storageError,setStorageError] = useState(false);
+  const {user,google,loading,pending,failed,signIn} = account;
+  const blocked = busy || !!pending || loading;
+  const update = next => {
+    setDraft(next);
+    if (!user && !loading) {
+      try {
+        sessionStorage.setItem(draftKey, JSON.stringify(next));
+        setStorageError(false);
+      } catch { setStorageError(true); }
+    }
+  };
+  const cancel = el(Link,{className:"text-link",href:"#/datasets",onClick:discardDraft},t("Cancel","Zrušiť"));
+  const save = () => {
+    if (blocked || !draft.title.trim()) return;
+    if (user) create(draft.title.trim(),draft.documentIds,discardDraft);
+    else if (google && !storageError) signIn();
+  };
+  const action = user ? t("Create private dataset","Vytvoriť súkromný dátový súbor")
+    : t("Continue with Google","Pokračovať cez Google");
+  return el("div",{className:"ds-builder"},
+    el(Link,{className:"text-link",href:"#/datasets"},t("← All datasets","← Všetky dátové súbory")),
+    el("section",{className:"document-surface ds-panel"},
+      el("header",null,
+        el("h1",null,t("New dataset","Nový dátový súbor")),
+        el("p",null,user
+          ? t("Only you can see this dataset until you share it.","Dátový súbor uvidíte iba vy, kým ho nezdieľate.")
+          : t("Choose documents now. Your draft stays in this tab while you sign in to save it privately.",
+              "Vyberte dokumenty. Návrh zostane na tejto karte, kým sa prihlásite a uložíte ho ako súkromný."))),
+      el("label",{className:"ds-title"},t("Dataset title","Názov dátového súboru"),
+        el("input",{value:draft.title,disabled:blocked,required:true,placeholder:t("e.g. Milan correspondence, 1490","Napr. Milánska korešpondencia, 1490"),
+          onChange:event=>update({...draft,title:event.target.value})})),
+      el(Documents,{state:{pages:[]},catalog,language,user,busy:blocked,
+        selection:draft.documentIds,onSelect:documentIds=>update({...draft,documentIds})}),
+      storageError && el("p",{role:"alert"},t("Allow tab storage to keep this draft through sign-in.","Povoľte úložisko karty, aby sa návrh počas prihlásenia zachoval.")),
+      !user && google===false && el("p",{role:"alert"},t("Google sign-in is unavailable. Reload to try again.","Prihlásenie cez Google nie je dostupné. Obnovte stránku.")),
+      (failed || error) && el("p",{role:"alert"},error || t("Sign-in failed. Please try again.","Prihlásenie zlyhalo. Skúste to znova.")),
+      el("div",{className:"ds-builder-actions"},
+        el("strong",{"aria-live":"polite"},t("Selected","Vybrané")," · ",draft.documentIds.length),
+        cancel,button(blocked?t("Please wait…","Čakajte…"):action,save,
+          blocked || !draft.title.trim() || (!user && (!google || storageError)),true))));
+}
+
+export function DatasetList({ language, items, href }) {
+  if (!items.length) return null;
+  const sk = language === "sk";
+  return el("section", { className: "ds-index" },
     el("h2", null, sk ? "Zbierky dokumentov" : "Document collections"),
-    el("p", null, user
-      ? sk ? "Vytvorte súkromnú zbierku a vyberte dokumenty z knižnice." : "Create a private dataset, then select documents from the library."
-      : sk ? "Prihláste sa a vytvorte vlastnú zbierku dokumentov." : "Sign in to create your own document collection."),
-    user && el("form", { className: "ds-bar", onSubmit: event => {
-      event.preventDefault();
-      if (name.trim() && !busy) create(name.trim());
-    } },
-      el("input", { placeholder: title, "aria-label": title, value: name, onChange: e => rename(e.target.value) }),
-      el("button", { className: "button button-primary", disabled: busy || !name.trim() }, sk ? "Vytvoriť dátový súbor" : "Create dataset")),
-    items.length > 0 && el("div", { className: "ds-grid" }, items.map(item =>
+    el("div", { className: "ds-grid" }, items.map(item =>
       el(Link, { key: item.id, className: "ds-tile", href: href(item.id, item.version) },
         el("small", null, item.version ? (sk ? "Publikované" : "Published") : (sk ? "Moja zbierka" : "My collection")),
         el("strong", null, item.title), el("span", { "aria-hidden": true }, "→")))));
 }
 
-export function Documents({ state, catalog, language, user, editable, busy, save }) {
+export function Documents({ state, catalog, language, user, editable, busy, save, selection, onSelect }) {
   const sk = language === "sk";
   const t = (en, slovak) => sk ? slovak : en;
   const [draft, setDraft] = useState(null);
@@ -35,11 +85,11 @@ export function Documents({ state, catalog, language, user, editable, busy, save
   const [kind, filter] = useState("");
   const [selectedOnly, restrict] = useState(false);
   const [limit, expand] = useState(30);
-  const editing = draft !== null;
+  const editing = !!onSelect || draft !== null;
   // Older datasets can also contain archival pages with a document link.
   const archived = new Set(state.pages.map(p => p.documentId).filter(Boolean));
   const saved = new Set([...(state.documentIds || []), ...archived]);
-  const selected = draft ?? saved;
+  const selected = onSelect ? new Set(selection) : draft ?? saved;
   const records = new Map((catalog || []).map(doc => [doc.id, doc]));
   const needed = [...saved].filter(id => !records.has(id));
   const remote = useLibrary({
@@ -70,7 +120,8 @@ export function Documents({ state, catalog, language, user, editable, busy, save
   function toggle(id) {
     const next = new Set(selected);
     if (!next.delete(id)) next.add(id);
-    setDraft(next);
+    if (onSelect) onSelect([...next]);
+    else setDraft(next);
   }
   const changed = selected.size !== saved.size || [...selected].some(id => !saved.has(id));
   const controls = editing || saved.size > 6;
@@ -79,7 +130,7 @@ export function Documents({ state, catalog, language, user, editable, busy, save
       el("h2", null, editing ? t("Select documents", "Vyberte dokumenty") : t("Documents", "Dokumenty"),
         el("small", { "aria-live": "polite" }, selected.size)),
       editable && !editing && button(saved.size ? t("Manage documents", "Spravovať dokumenty") : t("Add documents", "Pridať dokumenty"), () => reset(saved), busy, true)),
-    editing && el("p", null, t("Select documents to include. Clear a selection to remove only the link. Document access stays unchanged.",
+    editing && !onSelect && el("p", null, t("Select documents to include. Clear a selection to remove only the link. Document access stays unchanged.",
       "Vyberte dokumenty do zbierky. Zrušením výberu odstránite iba odkaz. Prístup k dokumentom sa nezmení.")),
     !editing && !saved.size && el("p", { className: "ds-empty" }, t("No documents linked yet.", "Zatiaľ nie sú pripojené žiadne dokumenty.")),
     controls && el("div", { className: "ds-bar" },
@@ -106,7 +157,7 @@ export function Documents({ state, catalog, language, user, editable, busy, save
           !editing && el("span", { "aria-hidden": true }, "→")),
         editing && doc && el(Link, { ...link, target: "_blank", rel: "noopener", "aria-label": t("Preview ", "Náhľad ") + title }, "↗"));
     }), rows.length > limit && button(t("Show more", "Zobraziť viac"), () => expand(limit + 30))),
-    editing && el("div", { className: "ds-bar ds-save" },
+    editing && !onSelect && el("div", { className: "ds-bar ds-save" },
       button(t("Cancel", "Zrušiť"), () => reset(null), busy),
       button(t("Save selection", "Uložiť výber") + " (" + selected.size + ")", () => save([...selected].filter(id => !archived.has(id))), busy || !changed, true)));
 }
