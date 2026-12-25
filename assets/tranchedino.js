@@ -27,6 +27,7 @@ export function Tranchedino({record,catalog,language,tools}) {
   const [error,fail] = useState("");
   const [state,update] = useState(null);
   const [id,choose] = useState("");
+  const [editing,editCopy] = useState(false);
   const store = useMemo(() => previewStore(tools.hash),[record]);
   const selected = state?.pages.find(p => p.id === id);
   const docs = catalog?.filter(p => p.annotationV1) || [];
@@ -41,7 +42,7 @@ export function Tranchedino({record,catalog,language,tools}) {
     run(async () => {
       const row = decode(await fetchBytes("dataset.json")).pages.find(p => p.page_id === record.pageId);
       const [img,json] = await Promise.all([fetchBytes(row.image),fetchBytes(row.annotation)]);
-      const page = {pageId:record.pageId,namespace:"hcmp.annotation.v1",id:record.id,kind:"key",
+      const page = {pageId:record.pageId,publicRecord:true,namespace:"hcmp.annotation.v1",id:record.id,kind:"key",
         width:record.metadata.sourceSize[0],height:record.metadata.sourceSize[1],filename:row.image.split("/").pop(),
         image:await store.put(img),sourceStatus:record.transcription.status,
         layers:[{path:row.annotation,annotation:await store.put(json)}]};
@@ -73,16 +74,19 @@ export function Tranchedino({record,catalog,language,tools}) {
   }
   const header = record ?
     el("header",null,el(Link,{className:"text-link",href:route},"← Tranchedino 0.20"),
-      el("h1",null,record.title[language]),el("p",null,record.archiveReference)) :
+      el("h1",null,record.title[language]),el("p",null,
+        record.metadata.sourceSize.join(" × ")," px · ",record.split," · ",
+        t("AI-assisted · Awaiting review","S pomocou AI · Čaká na kontrolu"))) :
     el("header",null,el(Link,{className:"text-link",href:"#/datasets"},t("← All datasets","← Všetky dátové súbory")),
       el("h1",null,"Francesco Tranchedino Nomenclator Keys"),
       el("p",null,t("Version 0.20 · 14 pages · 23 provisional symbol classes · 44 samples",
         "Verzia 0.20 · 14 strán · 23 predbežných tried symbolov · 44 vzoriek")));
-  return el("article",{className:"tr-page"},header,
-    el("p",null,t("AI-assisted annotations awaiting human review. Physical key identities are unknown.",
+  return el("article",{className:record?"tr-page tr-record":"tr-page"},header,
+    !record && el("p",null,t("AI-assisted annotations awaiting human review. Physical key identities are unknown.",
       "Anotácie vytvorené s pomocou AI čakajú na kontrolu. Identita fyzických kľúčov nie je známa.")),
     record ? el("div",{className:"contribution-actions"},
-      fileLink("images/"+record.pageId+".png","PNG"),fileLink("annotations/"+record.pageId+".json","JSON")) :
+      fileLink("images/"+record.pageId+".png","PNG"),fileLink("annotations/"+record.pageId+".json","JSON"),
+      !editing && action(t("Edit a copy","Upraviť kópiu"),()=>editCopy(true),!selected)) :
       el(React.Fragment,null,
         el("div",{className:"contribution-actions"},action(t("Download dataset ZIP","Stiahnuť ZIP"),()=>run(download),!!busy),
           el(Link,{href:"#/library/symbols",className:"button button-secondary"},t("Symbol library","Knižnica symbolov")),
@@ -94,13 +98,14 @@ export function Tranchedino({record,catalog,language,tools}) {
           el("input",{type:"file",multiple:true,accept:".zip,.png,.json",disabled:!!busy,
             "aria-label":"HCMP v1",onChange:e=>{const files=[...e.target.files];e.target.value="";if(files.length)run(()=>upload(files));}}))),
     busy && el("p",{role:"status"},busy),error && el("p",{role:"alert"},error),
-    selected && !record && el("div",{className:"contribution-actions"},
-      el("select",{"aria-label":"Page",value:id,onChange:e=>choose(e.target.value)},state.pages.map(p=>el("option",{key:p.id,value:p.id},p.pageId))),
+    selected && (editing || !record) && el("div",{className:"contribution-actions"},
+      editing && el("p",null,t("Local copy · Save the page, then export before leaving.","Lokálna kópia · Pred odchodom uložte a exportujte stranu.")),
+      !record && el("select",{"aria-label":"Page",value:id,onChange:e=>choose(e.target.value)},state.pages.map(p=>el("option",{key:p.id,value:p.id},p.pageId))),
       action(t("Export saved JSON","Exportovať uložený JSON"),()=>run(async()=>tools.download(await store.get(selected.layers[0].annotation),selected.pageId+".json")),!!busy),
-      state.sources[0] && action(t("Export saved ZIP","Exportovať uložený ZIP"),()=>run(async()=>
+      state.sources?.[0] && action(t("Export saved ZIP","Exportovať uložený ZIP"),()=>run(async()=>
         tools.download(await tools.exportSource(state,state.sources[0],store),"tranchedino-review.zip")),!!busy),
-      action(t("Close preview","Zavrieť náhľad"),()=>update(null),!!busy)),
-    selected && el(tools.Editor,{key:selected.id,page:selected,language,store,editable:!record,busy:!!busy,symbols:[],
+      !record && action(t("Close preview","Zavrieť náhľad"),()=>update(null),!!busy)),
+    selected && el(tools.Editor,{key:selected.id,page:selected,language,store,editable:editing||!record,busy:!!busy,symbols:[],
       save:async page=>update({...state,pages:state.pages.map(p=>p.id===page.id?page:p)})}),
     !record && !selected && [true,false].map(primary=>el("section",{key:String(primary)},
       el("h2",null,primary?t("Primary pages","Hlavné strany"):t("Supplementary pages","Doplnkové strany")),

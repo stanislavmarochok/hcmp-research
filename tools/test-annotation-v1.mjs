@@ -2,6 +2,9 @@ import assert from "node:assert/strict";
 import {readFile} from "node:fs/promises";
 import {createHash} from "node:crypto";
 import {importV1,editorView,editorText,decode,validateReview,root} from "../assets/annotation-v1.js";
+import {readingIssue,readingRows} from "../assets/key-readings.js";
+
+import {hierarchy} from "../assets/annotation-order.js";
 
 const read = path => readFile(new URL(path,root));
 globalThis.fetch = async path => new Response(await readFile(new URL(path)));
@@ -20,6 +23,21 @@ for(const row of manifest.pages) {
   const raw=await read(row.annotation);
   const png=await read(row.image);
   const page=decode(raw);
+  const rows=readingRows(page);
+  assert.equal(rows.length,page.entries.length);
+  const readings=rows.flatMap(r=>r.single || [...r.plain,...r.alternatives.flat()]);
+  assert.deepEqual(readings.map(e=>e.id).sort(),page.elements.map(e=>e.id).sort());
+  for (const [i,mapping] of page.mappings.entries()) {
+    assert.deepEqual(rows[i].plain.map(e=>e.id),mapping.plaintext_element_ids);
+    assert.deepEqual(rows[i].alternatives.map(group=>group.map(e=>e.id)),mapping.ciphertext_alternatives);
+  }
+  for (const element of page.elements) {
+    const issue=readingIssue(element);
+    if (!element.transcription && !element.symbol_id) assert(["text","symbol","empty"].includes(issue));
+    if (element.symbol_id) assert(["uncertain","provisional"].includes(issue));
+    if (element.transcription && element.review_flags.every(flag=>flag==="foreground_near_roi_boundary"))
+      assert.equal(issue,"");
+  }
   const files=(image,annotation)=>[new File([image],"page.png"),new File([annotation],"page.json")];
   const result=await importV1(state,files(png,raw),store,tools);
   const [record]=result.pages;
@@ -27,6 +45,14 @@ for(const row of manifest.pages) {
   assert.equal(record.layers[0].annotation.checksum,index[row.annotation]);
   assert.deepEqual(await importV1(result,files(png,raw),store,tools),result);
   const editor=editorView(page);
+  const tree=hierarchy(editor,false);
+  assert.equal(tree.roots.length,page.sections.length);
+  assert.equal(new Set(tree.sequence.map(o=>o.id)).size,editor.objects.length);
+  for (const o of editor.objects) {
+    const node=tree.nodes.get(o.id);
+    assert.equal(node.parent?.obj.id,o.parent_id);
+    assert.deepEqual(node.children.map(child=>child.obj.id),o.child_ids||[]);
+  }
   assert.deepEqual(JSON.parse(editorText(editor)),page);
   const element = editor.objects.find(o=>o.kind==="element");
   element.transcription="Test ž";

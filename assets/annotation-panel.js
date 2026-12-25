@@ -1,0 +1,107 @@
+import {r as React, S as Link} from "./index-CWRCWwTA.js";
+import {isV1} from "./annotation-v1.js";
+import {Transcription,warning} from "./key-transcription.js";
+import {readingIssue} from "./key-readings.js";
+import {ObjectTree} from "./annotation-tree.js";
+import {hierarchy} from "./annotation-order.js";
+
+const el = React.createElement;
+const choices = {
+  entry_type:["mapping","single","unfilled_plaintext_label"],
+  element_type:["readable","symbol","unknown"],
+  semantic_role:["plaintext","ciphertext","null_symbol","metadata","section_heading","unknown"],
+  representation:["handwritten_text","special_symbol","unknown"]
+};
+const labels = {
+  transcription:["Transcription","Prepis"], symbol_id:["Symbol ID","ID symbolu"],
+  element_type:["Element type","Typ prvku"], semantic_role:["Role","Rola"],
+  representation:["Representation","Podoba"], entry_type:["Pair type","Typ dvojice"],
+  section_type:["Section type","Typ sekcie"], semantic_group:["Semantic group","Významová skupina"],
+  reading_order:["Reading order","Poradie čítania"], status:["Status","Stav"]
+};
+const fields = {
+  element:["transcription","element_type","symbol_id","semantic_role","representation"],
+  entry:["entry_type"], pair:["entry_type"],
+  section:["section_type","semantic_group","reading_order"]
+};
+const short = obj => obj.id.split("_refined_").pop().replace(/^(element|section|entry)_0*/, "#");
+
+export function AnnotationLayout({className,children}) {
+  const [scan,panel]=children;
+  const {data,language,selected,pick}=panel.props;
+  const tree=React.useMemo(()=>hierarchy(data,language==="sk"),[data,language]);
+  const [open,setOpen]=React.useState(false);
+  return el("div",{className,"data-browsing":open},
+    el("button",{type:"button",className:"ot-switch","aria-expanded":open,onClick:()=>setOpen(!open)},
+      open ? (language==="sk"?"← Snímka":"← Back to scan") :
+        (language==="sk"?"Hierarchia objektov":"Object hierarchy")+" · "+tree.nodes.size),
+    el(ObjectTree,{tree,language,selected,pick:id=>{pick(id);setOpen(false);}}),
+    scan,React.cloneElement(panel,{tree}));
+}
+
+export function AnnotationPanel({tree,data,selected,change,pick,editable,busy,children,language,image,width,height,save,dirty,error}) {
+  const sk = language === "sk";
+  const t = (en,slovak) => sk ? slovak : en;
+  const type = obj => ({section:t("Section","Sekcia"),entry:t("Pair","Dvojica"),pair:t("Pair","Dvojica"),
+    element:t("Element","Prvok")})[obj.kind] || obj.kind;
+  const list = tree.sequence;
+  const index = list.indexOf(selected);
+  const title = obj => type(obj)+" "+short(obj);
+  const panel = React.useRef(null);
+  const source = isV1(data);
+  const [reading,showReading] = React.useState(source && !editable);
+  React.useEffect(()=>{ if (editable) showReading(false); },[editable]);
+  React.useEffect(() => {
+    if (panel.current) panel.current.scrollTop = 0;
+  },[selected?.id]);
+  const button = (text,label,obj) => el("button",{type:"button",key:label,title:label,"aria-label":label,
+    disabled:!obj,onClick:()=>pick(obj.id)},text);
+  const related = selected && list.filter(o => o.id===selected.parent_id || selected.child_ids?.includes(o.id));
+  function field(key) {
+    const value = selected[key] ?? "";
+    const locked = source && key==="symbol_id";
+    const props = {value,readOnly:locked,placeholder:locked?t("Unassigned","Nepriradené"):"",
+      onChange:e=>change({[key]:key==="reading_order"?e.target.valueAsNumber:e.target.value || null})};
+    const options = choices[key];
+    return el("label",{key},labels[key][Number(sk)],
+      options ? el("select",props,
+        !options.includes(value) && el("option",{value},value || "—"),
+        options.map(v=>el("option",{key:v,value:v},v.replaceAll("_"," ")))) :
+        el("input",{...props,...(key==="reading_order"?{type:"number",min:0,step:1}:{})}),
+      locked && value && el(Link,{className:"text-link",target:"_blank",rel:"noopener",
+        href:"#/library/symbols/tranchedino-"+value.toLowerCase().replaceAll("_","-")},t("View symbol ↗","Zobraziť symbol ↗")),
+      locked && el("small",null,t("Original ID · read-only","Pôvodné ID · iba na čítanie")));
+  }
+  const box = selected?.bbox_xyxy;
+  return el("aside",{className:"ap-panel","aria-label":t("Annotation properties","Vlastnosti anotácie")},
+    source && el("div",{className:"kr-tabs"},
+      el("button",{type:"button","aria-pressed":reading,onClick:()=>showReading(true)},t("Transcription","Prepis")," · ",data.mappings.length),
+      el("button",{type:"button","aria-pressed":!reading,onClick:()=>showReading(false)},t("Properties","Vlastnosti"))),
+    source && reading && el(Transcription,{data,image,width,height,selected,pick,sk,
+      showProperties:id=>{pick(id);showReading(false);}}),
+    !reading && el("div",{className:"ap-head"},
+      el("strong",null,source?t("Annotation","Anotácia"):t("Properties","Vlastnosti")),
+      el("small",{"aria-live":"polite"},index>=0?(index+1)+" / "+list.length:list.length),
+      button("←",t("Previous annotation","Predchádzajúca anotácia"),list[index-1]),
+      button("→",t("Next annotation","Ďalšia anotácia"),list[index+1])),
+    !reading && el("div",{className:"ap-body",ref:panel},
+      selected && el("strong",{className:"ap-selection"},title(selected)," · ",tree.nodes.get(selected.id).name),
+      !selected ? el("p",null,t("Select an element, pair or section on the scan to see its properties.",
+        "Vyberte prvok, dvojicu alebo sekciu na snímke a zobrazia sa jej vlastnosti.")) :
+      el(React.Fragment,null,
+        warning(readingIssue(selected),sk,true),
+        box && image && el("svg",{className:"ap-crop",viewBox:[box[0]-4,box[1]-4,box[2]-box[0]+8,box[3]-box[1]+8].join(" "),
+          role:"img","aria-label":title(selected)},el("image",{href:image,width,height})),
+        el("fieldset",{disabled:!editable||busy,className:"ap-fields"},
+          (fields[selected.kind]||[]).filter(k=>k in selected || k==="entry_type" || k==="element_type").map(field)),
+        related.length>0 && el("div",{className:"ap-related"},
+          related.map(o=>button(title(o),o.id,o))),
+        el("details",null,el("summary",null,t("ID, coordinates & status","ID, súradnice a stav")),
+          el("code",null,selected.id),box && el("p",null,box.join(", ")+" px"),
+          el("p",null,selected.status),selected.review_flags?.length>0 && el("p",null,selected.review_flags.join(", "))),
+        el("details",null,el("summary",null,t("Predictions & review","Predikcie a kontrola")),children))),
+    editable && el("div",{className:"ap-footer"},
+      error && el("small",{role:"alert"},error),
+      el("button",{type:"button",className:"button button-primary",disabled:busy,onClick:save},
+        t("Save page and review","Uložiť stranu a kontrolu"),dirty?" •":"")));
+}
