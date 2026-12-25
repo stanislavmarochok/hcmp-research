@@ -1,5 +1,5 @@
-import {r as React, S as Link} from "./index-CWRCWwTA.js";
-import {fetchBytes, url, decode, importV1} from "./annotation-v1.js";
+import {r as React, S as Link} from "./index-CWRCWwTA.js?rev=46c1b8da3bef";
+import {fetchBytes, url, decode, importV1} from "./annotation-v1.js?rev=46c1b8da3bef";
 
 const el = React.createElement;
 const {useState,useMemo,useEffect} = React;

@@ -1,4 +1,4 @@
-import { r as React, S as Link, d as documentsPath, Z as useLibrary } from "./index-CWRCWwTA.js";
+import { r as React, S as Link, d as documentsPath, Z as useLibrary } from "./index-CWRCWwTA.js?rev=46c1b8da3bef";
 
 const el = React.createElement;
 const { useState } = React;

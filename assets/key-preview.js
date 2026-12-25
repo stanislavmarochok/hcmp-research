@@ -1,6 +1,6 @@
-import {r as React, z as useTooltip, ScanViewer, scanCopy} from "./index-CWRCWwTA.js";
-import {readingIssue} from "./key-readings.js";
-import {category,warning} from "./key-transcription.js";
+import {r as React, z as useTooltip, ScanViewer, scanCopy} from "./index-CWRCWwTA.js?rev=46c1b8da3bef";
+import {readingIssue} from "./key-readings.js?rev=46c1b8da3bef";
+import {category,warning} from "./key-transcription.js?rev=46c1b8da3bef";
 
 const el=React.createElement;
 const bounds=(obj,w,h)=>{
