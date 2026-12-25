@@ -1,0 +1,2 @@
+# Source bytes are checked against the import manifest, including JSON line endings.
+library/tranchedino/** -text

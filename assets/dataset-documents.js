@@ -102,7 +102,7 @@ export function Documents({ state, catalog, language, user, editable, busy, save
       return el("div", { key: id, className: "ds-row", "data-selected": editing && selected.has(id) },
         el(editing ? "label" : Link, editing ? {} : link,
           editing && el("input", { type: "checkbox", checked: selected.has(id), disabled: pinned || busy, onChange: () => toggle(id) }),
-          doc?.image && el("img", { loading: "lazy", src: doc.image, alt: "" }), content,
+          doc?.image && el("img", { loading: "lazy", src: doc.preview || doc.image, alt: "" }), content,
           !editing && el("span", { "aria-hidden": true }, "→")),
         editing && doc && el(Link, { ...link, target: "_blank", rel: "noopener", "aria-label": t("Preview ", "Náhľad ") + title }, "↗"));
     }), rows.length > limit && button(t("Show more", "Zobraziť viac"), () => expand(limit + 30))),

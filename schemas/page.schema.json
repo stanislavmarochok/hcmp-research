@@ -1,0 +1,523 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:hcmp:annotation:v1",
+  "title": "HCMP archival page annotation import v1",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "const": "hcmp.annotation.v1"
+    },
+    "dataset_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "dataset_version": {
+      "type": "string",
+      "minLength": 1
+    },
+    "document_type": {
+      "const": "cipher_key_page"
+    },
+    "page_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "image": {
+      "type": "object",
+      "properties": {
+        "path": {
+          "type": "string",
+          "minLength": 1
+        },
+        "width": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "height": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "coordinate_system": {
+          "const": "pixel_xyxy_half_open"
+        },
+        "rgb_pixel_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      },
+      "required": [
+        "path",
+        "width",
+        "height",
+        "coordinate_system",
+        "rgb_pixel_sha256"
+      ],
+      "additionalProperties": false
+    },
+    "metadata": {
+      "type": "object",
+      "properties": {
+        "physical_key_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "source_spread": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "split": {
+          "enum": [
+            "train",
+            "val",
+            "test",
+            "supplementary"
+          ]
+        },
+        "conservative_group_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "visual_page_role": {
+          "type": "string",
+          "minLength": 1
+        },
+        "primary": {
+          "type": "boolean"
+        },
+        "review_status": {
+          "enum": [
+            "ai_preliminary_not_human_verified",
+            "human_verified",
+            "unreviewed"
+          ]
+        },
+        "notes": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "acquisition_project": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "physical_key_id",
+        "source_spread",
+        "split",
+        "conservative_group_id",
+        "visual_page_role",
+        "primary",
+        "review_status",
+        "notes",
+        "acquisition_project"
+      ],
+      "additionalProperties": true
+    },
+    "sections": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "kind": {
+            "const": "section"
+          },
+          "bbox_xyxy": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "minItems": 4,
+            "maxItems": 4
+          },
+          "status": {
+            "type": "string",
+            "minLength": 1
+          },
+          "section_type": {
+            "type": "string",
+            "minLength": 1
+          },
+          "semantic_group": {
+            "type": "string",
+            "minLength": 1
+          },
+          "reading_order": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "child_ids": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "uniqueItems": true
+          }
+        },
+        "required": [
+          "id",
+          "kind",
+          "bbox_xyxy",
+          "status",
+          "section_type",
+          "semantic_group",
+          "reading_order",
+          "child_ids"
+        ],
+        "additionalProperties": true
+      }
+    },
+    "entries": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "kind": {
+            "const": "entry"
+          },
+          "bbox_xyxy": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "minItems": 4,
+            "maxItems": 4
+          },
+          "status": {
+            "type": "string",
+            "minLength": 1
+          },
+          "parent_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "entry_type": {
+            "enum": [
+              "mapping",
+              "single",
+              "unfilled_plaintext_label"
+            ]
+          },
+          "child_ids": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "uniqueItems": true
+          }
+        },
+        "required": [
+          "id",
+          "kind",
+          "bbox_xyxy",
+          "status",
+          "parent_id",
+          "entry_type",
+          "child_ids"
+        ],
+        "additionalProperties": true
+      }
+    },
+    "elements": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "kind": {
+            "const": "element"
+          },
+          "bbox_xyxy": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "minItems": 4,
+            "maxItems": 4
+          },
+          "status": {
+            "type": "string",
+            "minLength": 1
+          },
+          "parent_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "semantic_role": {
+            "enum": [
+              "plaintext",
+              "ciphertext",
+              "null_symbol",
+              "metadata",
+              "section_heading",
+              "unknown"
+            ]
+          },
+          "element_type": {
+            "enum": [
+              "readable",
+              "symbol",
+              "unknown"
+            ]
+          },
+          "representation": {
+            "enum": [
+              "handwritten_text",
+              "special_symbol",
+              "unknown"
+            ]
+          },
+          "transcription": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "symbol_id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "review_flags": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "semantic_annotation_status": {
+            "type": "string",
+            "minLength": 1
+          },
+          "semantic_verification_status": {
+            "type": "string",
+            "minLength": 1
+          },
+          "crop_ref": {
+            "type": "object",
+            "properties": {
+              "crop_archive": {
+                "type": "string",
+                "minLength": 1
+              },
+              "crop_member": {
+                "type": "string",
+                "minLength": 1
+              },
+              "pixel_sha256": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{64}$"
+              },
+              "width": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "height": {
+                "type": "integer",
+                "minimum": 1
+              }
+            },
+            "required": [
+              "crop_archive",
+              "crop_member",
+              "pixel_sha256",
+              "width",
+              "height"
+            ],
+            "additionalProperties": true
+          }
+        },
+        "required": [
+          "id",
+          "kind",
+          "bbox_xyxy",
+          "status",
+          "parent_id",
+          "semantic_role",
+          "element_type",
+          "representation",
+          "transcription",
+          "symbol_id",
+          "review_flags",
+          "semantic_annotation_status",
+          "semantic_verification_status",
+          "crop_ref"
+        ],
+        "additionalProperties": true
+      }
+    },
+    "mappings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "entry_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "plaintext_element_ids": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "minItems": 1
+          },
+          "ciphertext_alternatives": {
+            "type": "array",
+            "items": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              },
+              "minItems": 1
+            },
+            "minItems": 1
+          },
+          "mapping_type": {
+            "type": "string",
+            "minLength": 1
+          },
+          "status": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "id",
+          "entry_id",
+          "plaintext_element_ids",
+          "ciphertext_alternatives",
+          "mapping_type",
+          "status"
+        ],
+        "additionalProperties": true
+      }
+    },
+    "symbol_occurrences": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "element_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "bbox_xyxy": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "minItems": 4,
+            "maxItems": 4
+          },
+          "canonical_graphical_symbol_id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "status": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "id",
+          "element_id",
+          "bbox_xyxy",
+          "canonical_graphical_symbol_id",
+          "status"
+        ],
+        "additionalProperties": true
+      }
+    },
+    "local_key_groups": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "provenance": {
+      "type": "object",
+      "properties": {
+        "source_schema_version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "source_dataset_version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "source_annotation_metadata": {
+          "type": "object"
+        },
+        "source_object_order": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "source_schema_version",
+        "source_dataset_version",
+        "source_annotation_metadata",
+        "source_object_order"
+      ],
+      "additionalProperties": true
+    }
+  },
+  "required": [
+    "schema_version",
+    "dataset_id",
+    "dataset_version",
+    "document_type",
+    "page_id",
+    "image",
+    "metadata",
+    "sections",
+    "entries",
+    "elements",
+    "mappings",
+    "symbol_occurrences",
+    "local_key_groups",
+    "provenance"
+  ],
+  "additionalProperties": false
+}

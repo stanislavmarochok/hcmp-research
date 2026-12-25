@@ -1,0 +1,108 @@
+import {r as React, S as Link} from "./index-CWRCWwTA.js";
+import {fetchBytes, url, decode, importV1} from "./annotation-v1.js";
+
+const el = React.createElement;
+const {useState,useMemo,useEffect} = React;
+const action = (label, onClick, disabled=false) =>
+  el("button",{type:"button",className:"button button-secondary",onClick,disabled},label);
+const route = "#/datasets/tranchedino";
+const fileLink = (path, label) => el("a",{className:"button button-secondary",href:url(path),download:""},label);
+
+function previewStore(hash) {
+  const values = new Map();
+  return {
+    async put(data) {
+      const checksum = await hash(data);
+      values.set(checksum,data);
+      return {checksum,bytes:data.length};
+    },
+    get: async file => values.get(file.checksum)
+  };
+}
+
+export function Tranchedino({record,catalog,language,tools}) {
+  const sk = language === "sk";
+  const t = (en,slovak) => sk ? slovak : en;
+  const [busy,progress] = useState("");
+  const [error,fail] = useState("");
+  const [state,update] = useState(null);
+  const [id,choose] = useState("");
+  const store = useMemo(() => previewStore(tools.hash),[record]);
+  const selected = state?.pages.find(p => p.id === id);
+  const docs = catalog?.filter(p => p.annotationV1) || [];
+  async function run(task) {
+    fail("");
+    progress(t("Loading…","Načítava sa…"));
+    try { await task(); } catch (e) { fail(e.message); } finally { progress(""); }
+  }
+  useEffect(() => {
+    if (!record) return;
+    let active = true;
+    run(async () => {
+      const row = decode(await fetchBytes("dataset.json")).pages.find(p => p.page_id === record.pageId);
+      const [img,json] = await Promise.all([fetchBytes(row.image),fetchBytes(row.annotation)]);
+      const page = {pageId:record.pageId,namespace:"hcmp.annotation.v1",id:record.id,kind:"key",
+        width:record.metadata.sourceSize[0],height:record.metadata.sourceSize[1],filename:row.image.split("/").pop(),
+        image:await store.put(img),sourceStatus:record.transcription.status,
+        layers:[{path:row.annotation,annotation:await store.put(json)}]};
+      if (active) {update({pages:[page]});choose(page.id);}
+    });
+    return () => {active=false;};
+  },[record,store]);
+  async function upload(files) {
+    const next = await importV1({pages:[],sources:[]},files,store,tools,progress);
+    if (!next) throw Error(t("Select an HCMP v1 ZIP or PNG and JSON.","Vyberte ZIP alebo PNG a JSON vo formáte HCMP v1."));
+    update(next);
+    choose(next.pages[0].id);
+  }
+  async function download() {
+    const files = Object.create(null);
+    const index = decode(await fetchBytes("files.json"));
+    for (const [path,checksum] of Object.entries(index)) {
+      progress(path);
+      files[path] = await fetchBytes(path);
+      if (await tools.hash(files[path]) !== checksum) throw Error("Checksum mismatch · "+path);
+    }
+    tools.download(tools.zip(files),"tranchedino_hcmp_import_v1.zip");
+  }
+  function card(p) {
+    return el(Link,{className:"tr-card",key:p.id,href:"#/library/documents/"+p.id},
+      el("img",{src:p.preview,loading:"lazy",alt:""}),
+      el("strong",null,p.pageId," ↗"),
+      el("small",null,p.split," · ",p.metadata.annotations.elements,t(" elements"," prvkov")));
+  }
+  const header = record ?
+    el("header",null,el(Link,{className:"text-link",href:route},"← Tranchedino 0.20"),
+      el("h1",null,record.title[language]),el("p",null,record.archiveReference)) :
+    el("header",null,el(Link,{className:"text-link",href:"#/datasets"},t("← All datasets","← Všetky dátové súbory")),
+      el("h1",null,"Francesco Tranchedino Nomenclator Keys"),
+      el("p",null,t("Version 0.20 · 14 pages · 23 provisional symbol classes · 44 samples",
+        "Verzia 0.20 · 14 strán · 23 predbežných tried symbolov · 44 vzoriek")));
+  return el("article",{className:"tr-page"},header,
+    el("p",null,t("AI-assisted annotations awaiting human review. Physical key identities are unknown.",
+      "Anotácie vytvorené s pomocou AI čakajú na kontrolu. Identita fyzických kľúčov nie je známa.")),
+    record ? el("div",{className:"contribution-actions"},
+      fileLink("images/"+record.pageId+".png","PNG"),fileLink("annotations/"+record.pageId+".json","JSON")) :
+      el(React.Fragment,null,
+        el("div",{className:"contribution-actions"},action(t("Download dataset ZIP","Stiahnuť ZIP"),()=>run(download),!!busy),
+          el(Link,{href:"#/library/symbols",className:"button button-secondary"},t("Symbol library","Knižnica symbolov")),
+          fileLink("symbol_library.json","Symbol JSON")),
+        el("details",{className:"document-surface"},
+          el("summary",null,t("Import and review","Import a kontrola")),
+          el("p",null,t("Select an original PNG and its annotation JSON together, or the complete v0.20 ZIP. This preview stays in this tab. Export your edits before leaving. For saved work, import into your private dataset.",
+            "Vyberte pôvodný PNG a JSON spolu alebo celý ZIP v0.20. Pred zatvorením karty exportujte úpravy. Pre trvalé uloženie importujte do vlastného dátového súboru.")),
+          el("input",{type:"file",multiple:true,accept:".zip,.png,.json",disabled:!!busy,
+            "aria-label":"HCMP v1",onChange:e=>{const files=[...e.target.files];e.target.value="";if(files.length)run(()=>upload(files));}}))),
+    busy && el("p",{role:"status"},busy),error && el("p",{role:"alert"},error),
+    selected && !record && el("div",{className:"contribution-actions"},
+      el("select",{"aria-label":"Page",value:id,onChange:e=>choose(e.target.value)},state.pages.map(p=>el("option",{key:p.id,value:p.id},p.pageId))),
+      action(t("Export saved JSON","Exportovať uložený JSON"),()=>run(async()=>tools.download(await store.get(selected.layers[0].annotation),selected.pageId+".json")),!!busy),
+      state.sources[0] && action(t("Export saved ZIP","Exportovať uložený ZIP"),()=>run(async()=>
+        tools.download(await tools.exportSource(state,state.sources[0],store),"tranchedino-review.zip")),!!busy),
+      action(t("Close preview","Zavrieť náhľad"),()=>update(null),!!busy)),
+    selected && el(tools.Editor,{key:selected.id,page:selected,language,store,editable:!record,busy:!!busy,symbols:[],
+      save:async page=>update({...state,pages:state.pages.map(p=>p.id===page.id?page:p)})}),
+    !record && !selected && [true,false].map(primary=>el("section",{key:String(primary)},
+      el("h2",null,primary?t("Primary pages","Hlavné strany"):t("Supplementary pages","Doplnkové strany")),
+      el("div",{className:"tr-grid"},docs.filter(p=>p.primary===primary).map(card)))));
+}

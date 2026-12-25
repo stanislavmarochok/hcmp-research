@@ -1,0 +1,23 @@
+{
+  "status": "pass",
+  "pages": 14,
+  "schema_validation": "pass",
+  "original_annotations_reconstructed_losslessly": 14,
+  "page_rgb_hashes_verified": 14,
+  "element_crop_pixel_hashes_verified": 1708,
+  "hierarchy_mapping_and_occurrence_references": "pass",
+  "counts": {
+    "verified_element_crops": 1708,
+    "transcriptions": 1006,
+    "unresolved_symbol_occurrences": 236,
+    "assigned_symbol_occurrences": 44,
+    "sections": 74,
+    "entries": 776,
+    "elements": 1708,
+    "mappings": 655,
+    "symbol_occurrences": 280,
+    "symbol_classes": 23,
+    "pages": 14
+  },
+  "hcmp_import_roundtrip": "not_tested_in_live_HCMP"
+}

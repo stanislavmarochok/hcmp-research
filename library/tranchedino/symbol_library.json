@@ -1,0 +1,850 @@
+{
+  "schema_version": "hcmp.symbol-library.v1",
+  "dataset_id": "tranchedino",
+  "dataset_version": "0.20",
+  "status": "ai_preliminary_not_human_verified",
+  "classes": [
+    {
+      "symbol_id": "SYM_0004",
+      "status": "ai_preliminary_not_human_verified",
+      "samples": [
+        {
+          "sample_id": "s052_L_refined_element_0038_occ",
+          "page_id": "s052_L",
+          "element_id": "s052_L_refined_element_0038",
+          "image_path": "symbols/SYM_0004/s052_L_refined_element_0038.png",
+          "bbox_xyxy": [
+            888,
+            477,
+            963,
+            522
+          ],
+          "width": 75,
+          "height": 45,
+          "rgb_pixel_sha256": "cbfaae50742c7d7c12eb5aa88255baa059651c5e98a9b1a1bd44f7178124964c",
+          "status": "ai_visual_provisional_match_v017"
+        },
+        {
+          "sample_id": "s076_L_refined_element_0054_occ",
+          "page_id": "s076_L",
+          "element_id": "s076_L_refined_element_0054",
+          "image_path": "symbols/SYM_0004/s076_L_refined_element_0054.png",
+          "bbox_xyxy": [
+            1383,
+            449,
+            1439,
+            486
+          ],
+          "width": 56,
+          "height": 37,
+          "rgb_pixel_sha256": "90d92861941281149d7728831d2f6514213422774532615da3ff0092ff9d4bc1",
+          "status": "ai_visual_provisional_match_v015"
+        },
+        {
+          "sample_id": "s082_R_refined_element_0045_occ",
+          "page_id": "s082_R",
+          "element_id": "s082_R_refined_element_0045",
+          "image_path": "symbols/SYM_0004/s082_R_refined_element_0045.png",
+          "bbox_xyxy": [
+            1077,
+            421,
+            1129,
+            468
+          ],
+          "width": 52,
+          "height": 47,
+          "rgb_pixel_sha256": "c6a691ff1ca00013838d4ee67b9bf670ccba521f91d0b4dbd7d732ba675b0ad3",
+          "status": "ai_visual_provisional_match_v019"
+        },
+        {
+          "sample_id": "s085_R_refined_element_0100_occ",
+          "page_id": "s085_R",
+          "element_id": "s085_R_refined_element_0100",
+          "image_path": "symbols/SYM_0004/s085_R_refined_element_0100.png",
+          "bbox_xyxy": [
+            1752,
+            464,
+            1810,
+            513
+          ],
+          "width": 58,
+          "height": 49,
+          "rgb_pixel_sha256": "a28f92761d41b04bb7f97373e7ee364d0133e067c4b08d1663c62512655ad57d",
+          "status": "ai_visual_provisional_match_v018"
+        },
+        {
+          "sample_id": "s096_R_refined_element_0032_occ",
+          "page_id": "s096_R",
+          "element_id": "s096_R_refined_element_0032",
+          "image_path": "symbols/SYM_0004/s096_R_refined_element_0032.png",
+          "bbox_xyxy": [
+            902,
+            514,
+            961,
+            556
+          ],
+          "width": 59,
+          "height": 42,
+          "rgb_pixel_sha256": "0012fea32242ee48d5f091bad525d01ac1fb756eb69044200cbb6030268101a3",
+          "status": "ai_visual_provisional_match_v018"
+        },
+        {
+          "sample_id": "s101_L_refined_element_0103_occ",
+          "page_id": "s101_L",
+          "element_id": "s101_L_refined_element_0103",
+          "image_path": "symbols/SYM_0004/s101_L_refined_element_0103.png",
+          "bbox_xyxy": [
+            898,
+            842,
+            1018,
+            907
+          ],
+          "width": 120,
+          "height": 65,
+          "rgb_pixel_sha256": "712c65a7e08ddc82230e40874894c7f6d12f7b0a7adf65492fe9ed8eeafbf1ba",
+          "status": "ai_visual_provisional_match_v017"
+        },
+        {
+          "sample_id": "s101_L_refined_element_0162_occ",
+          "page_id": "s101_L",
+          "element_id": "s101_L_refined_element_0162",
+          "image_path": "symbols/SYM_0004/s101_L_refined_element_0162.png",
+          "bbox_xyxy": [
+            805,
+            2004,
+            923,
+            2069
+          ],
+          "width": 118,
+          "height": 65,
+          "rgb_pixel_sha256": "8f77acc41cb1ee9856336126063a6c9b848252ca3e5bad750a0be53a4a330aae",
+          "status": "ai_visual_provisional_match_v017"
+        }
+      ]
+    },
+    {
+      "symbol_id": "SYM_0007",
+      "status": "ai_preliminary_not_human_verified",
+      "samples": [
+        {
+          "sample_id": "s064_R_refined_element_0018_occ",
+          "page_id": "s064_R",
+          "element_id": "s064_R_refined_element_0018",
+          "image_path": "symbols/SYM_0007/s064_R_refined_element_0018.png",
+          "bbox_xyxy": [
+            500,
+            339,
+            569,
+            374
+          ],
+          "width": 69,
+          "height": 35,
+          "rgb_pixel_sha256": "e1a66507bfef2d211a2c3cfdc370c1060003aa5af1b99a24bb4857f0ab807d14",
+          "status": "ai_visual_provisional_match_v015"
+        },
+        {
+          "sample_id": "s076_L_refined_element_0009_occ",
+          "page_id": "s076_L",
+          "element_id": "s076_L_refined_element_0009",
+          "image_path": "symbols/SYM_0007/s076_L_refined_element_0009.png",
+          "bbox_xyxy": [
+            391,
+            369,
+            444,
+            402
+          ],
+          "width": 53,
+          "height": 33,
+          "rgb_pixel_sha256": "539eee9627e2e3bcc281549ddc991a79f4e90b63ad851ed20019efe1adbfaf0d",
+          "status": "ai_visual_provisional_match_v015"
+        },
+        {
+          "sample_id": "s082_R_refined_element_0018_occ",
+          "page_id": "s082_R",
+          "element_id": "s082_R_refined_element_0018",
+          "image_path": "symbols/SYM_0007/s082_R_refined_element_0018.png",
+          "bbox_xyxy": [
+            406,
+            499,
+            466,
+            530
+          ],
+          "width": 60,
+          "height": 31,
+          "rgb_pixel_sha256": "5d15bea4452e5430a6a54c24435abd72f5941552cad4c06ecd496f7c3167cb0d",
+          "status": "ai_visual_provisional_match_v019"
+        },
+        {
+          "sample_id": "s096_R_refined_element_0094_occ",
+          "page_id": "s096_R",
+          "element_id": "s096_R_refined_element_0094",
+          "image_path": "symbols/SYM_0007/s096_R_refined_element_0094.png",
+          "bbox_xyxy": [
+            287,
+            2007,
+            350,
+            2035
+          ],
+          "width": 63,
+          "height": 28,
+          "rgb_pixel_sha256": "83026f373200ce02e28b4db313f549b40a3148af80cae47dcec8dcf20039aea8",
+          "status": "ai_visual_provisional_match_v018"
+        }
+      ]
+    },
+    {
+      "symbol_id": "SYM_0008",
+      "status": "ai_preliminary_not_human_verified",
+      "samples": [
+        {
+          "sample_id": "s090_L_refined_element_0083_occ",
+          "page_id": "s090_L",
+          "element_id": "s090_L_refined_element_0083",
+          "image_path": "symbols/SYM_0008/s090_L_refined_element_0083.png",
+          "bbox_xyxy": [
+            607,
+            778,
+            677,
+            809
+          ],
+          "width": 70,
+          "height": 31,
+          "rgb_pixel_sha256": "e7f756a9e01a26ffbe1d6580cd76b75d75b98085a723fc9e5f4562845ef6b0a8",
+          "status": "ai_visual_provisional_match_v016"
+        }
+      ]
+    },
+    {
+      "symbol_id": "SYM_0010",
+      "status": "ai_preliminary_not_human_verified",
+      "samples": [
+        {
+          "sample_id": "s064_R_refined_element_0023_occ",
+          "page_id": "s064_R",
+          "element_id": "s064_R_refined_element_0023",
+          "image_path": "symbols/SYM_0010/s064_R_refined_element_0023.png",
+          "bbox_xyxy": [
+            616,
+            489,
+            673,
+            564
+          ],
+          "width": 57,
+          "height": 75,
+          "rgb_pixel_sha256": "38b3fd19e39152e78fd9dbaf27060688d565eb46da144d294ae1660dd3dcf9a5",
+          "status": "ai_visual_provisional_match_v015"
+        },
+        {
+          "sample_id": "s082_R_refined_element_0081_occ",
+          "page_id": "s082_R",
+          "element_id": "s082_R_refined_element_0081",
+          "image_path": "symbols/SYM_0010/s082_R_refined_element_0081.png",
+          "bbox_xyxy": [
+            1896,
+            412,
+            1947,
+            480
+          ],
+          "width": 51,
+          "height": 68,
+          "rgb_pixel_sha256": "74dd54829f6364bd19c042458a39f6a5c2d26d1a3dc10e21ac2e04ed5e01fb2e",
+          "status": "ai_visual_provisional_match_v019"
+        },
+        {
+          "sample_id": "s085_R_refined_element_0108_occ",
+          "page_id": "s085_R",
+          "element_id": "s085_R_refined_element_0108",
+          "image_path": "symbols/SYM_0010/s085_R_refined_element_0108.png",
+          "bbox_xyxy": [
+            1947,
+            329,
+            1998,
+            395
+          ],
+          "width": 51,
+          "height": 66,
+          "rgb_pixel_sha256": "2c823f6af5afd9a8a08c341ccbfb7890d2293facadc0fb06e5f693d5b080ee62",
+          "status": "ai_visual_provisional_match_v018"
+        },
+        {
+          "sample_id": "s096_R_refined_element_0117_occ",
+          "page_id": "s096_R",
+          "element_id": "s096_R_refined_element_0117",
+          "image_path": "symbols/SYM_0010/s096_R_refined_element_0117.png",
+          "bbox_xyxy": [
+            1058,
+            1991,
+            1125,
+            2067
+          ],
+          "width": 67,
+          "height": 76,
+          "rgb_pixel_sha256": "b39ca4675869b5162fea22aa4407387a143af1770bbe270ecfab83c60e5f149e",
+          "status": "ai_visual_provisional_match_v018"
+        }
+      ]
+    },
+    {
+      "symbol_id": "SYM_0024",
+      "status": "ai_preliminary_not_human_verified",
+      "samples": [
+        {
+          "sample_id": "s011_L_refined_element_0028_occ",
+          "page_id": "s011_L",
+          "element_id": "s011_L_refined_element_0028",
+          "image_path": "symbols/SYM_0024/s011_L_refined_element_0028.png",
+          "bbox_xyxy": [
+            739,
+            671,
+            806,
+            738
+          ],
+          "width": 67,
+          "height": 67,
+          "rgb_pixel_sha256": "888bc9b2e27185dfd5785767baf5f209d3927186863b96eec078bdd90e26edfd",
+          "status": "ai_visual_provisional_match_v015"
+        },
+        {
+          "sample_id": "s076_L_refined_element_0077_occ",
+          "page_id": "s076_L",
+          "element_id": "s076_L_refined_element_0077",
+          "image_path": "symbols/SYM_0024/s076_L_refined_element_0077.png",
+          "bbox_xyxy": [
+            1872,
+            368,
+            1926,
+            431
+          ],
+          "width": 54,
+          "height": 63,
+          "rgb_pixel_sha256": "9689707d777c0461564b1dd5e69af4cfdd7413a34fa173149411b319bf1bda00",
+          "status": "ai_visual_provisional_match_v015"
+        },
+        {
+          "sample_id": "s097_R_refined_element_0068_occ",
+          "page_id": "s097_R",
+          "element_id": "s097_R_refined_element_0068",
+          "image_path": "symbols/SYM_0024/s097_R_refined_element_0068.png",
+          "bbox_xyxy": [
+            1945,
+            472,
+            1990,
+            509
+          ],
+          "width": 45,
+          "height": 37,
+          "rgb_pixel_sha256": "f650b89b23a687dd8fd4ebc704d83b4661037b95118da4aeefb17296594b8545",
+          "status": "ai_visual_provisional_match_v016"
+        }
+      ]
+    },
+    {
+      "symbol_id": "SYM_0027",
+      "status": "ai_preliminary_not_human_verified",
+      "samples": [
+        {
+          "sample_id": "s039_R_refined_element_0027_occ",
+          "page_id": "s039_R",
+          "element_id": "s039_R_refined_element_0027",
+          "image_path": "symbols/SYM_0027/s039_R_refined_element_0027.png",
+          "bbox_xyxy": [
+            501,
+            478,
+            534,
+            528
+          ],
+          "width": 33,
+          "height": 50,
+          "rgb_pixel_sha256": "e39c4c7cfc7516a26db7db0ec6b15bea643159d111f8c464f2ed12d79fdd2d5d",
+          "status": "ai_visual_provisional_match_v019"
+        }
+      ]
+    },
+    {
+      "symbol_id": "SYM_0028",
+      "status": "ai_preliminary_not_human_verified",
+      "samples": [
+        {
+          "sample_id": "s064_R_refined_element_0022_occ",
+          "page_id": "s064_R",
+          "element_id": "s064_R_refined_element_0022",
+          "image_path": "symbols/SYM_0028/s064_R_refined_element_0022.png",
+          "bbox_xyxy": [
+            583,
+            415,
+            689,
+            448
+          ],
+          "width": 106,
+          "height": 33,
+          "rgb_pixel_sha256": "7ba3322d0505403c1809b5bd780cdfb9e87a7a7d0e3e11998fd29f7792a92edd",
+          "status": "ai_visual_provisional_match_v015"
+        },
+        {
+          "sample_id": "s096_R_refined_element_0109_occ",
+          "page_id": "s096_R",
+          "element_id": "s096_R_refined_element_0109",
+          "image_path": "symbols/SYM_0028/s096_R_refined_element_0109.png",
+          "bbox_xyxy": [
+            766,
+            1996,
+            855,
+            2027
+          ],
+          "width": 89,
+          "height": 31,
+          "rgb_pixel_sha256": "365b609f695a9d3b65de2094df0b66d0abfa4cd49c4dfb398b4f601941488729",
+          "status": "ai_visual_provisional_match_v018"
+        }
+      ]
+    },
+    {
+      "symbol_id": "SYM_0033",
+      "status": "ai_preliminary_not_human_verified",
+      "samples": [
+        {
+          "sample_id": "s097_R_refined_element_0129_occ",
+          "page_id": "s097_R",
+          "element_id": "s097_R_refined_element_0129",
+          "image_path": "symbols/SYM_0033/s097_R_refined_element_0129.png",
+          "bbox_xyxy": [
+            1024,
+            845,
+            1122,
+            918
+          ],
+          "width": 98,
+          "height": 73,
+          "rgb_pixel_sha256": "a3b00109f9a07286e85848d056508112c6b49f02546e31a2e2f3edc3cdc5f4cc",
+          "status": "ai_visual_provisional_match_v016"
+        }
+      ]
+    },
+    {
+      "symbol_id": "SYM_0039",
+      "status": "ai_preliminary_not_human_verified",
+      "samples": [
+        {
+          "sample_id": "s076_L_refined_element_0121_occ",
+          "page_id": "s076_L",
+          "element_id": "s076_L_refined_element_0121",
+          "image_path": "symbols/SYM_0039/s076_L_refined_element_0121.png",
+          "bbox_xyxy": [
+            941,
+            1527,
+            1014,
+            1578
+          ],
+          "width": 73,
+          "height": 51,
+          "rgb_pixel_sha256": "6fa5c996a21c0c9ad7bffa6979eac627420bdffde53b964349657b6a23c61cee",
+          "status": "ai_visual_provisional_match_v015"
+        }
+      ]
+    },
+    {
+      "symbol_id": "SYM_0041",
+      "status": "ai_preliminary_not_human_verified",
+      "samples": [
+        {
+          "sample_id": "s039_R_refined_element_0060_occ",
+          "page_id": "s039_R",
+          "element_id": "s039_R_refined_element_0060",
+          "image_path": "symbols/SYM_0041/s039_R_refined_element_0060.png",
+          "bbox_xyxy": [
+            1233,
+            388,
+            1284,
+            460
+          ],
+          "width": 51,
+          "height": 72,
+          "rgb_pixel_sha256": "b37aa897fd45d0deac389d8a0401050cf32044a4a5d4f146bf6122f047c40a16",
+          "status": "ai_visual_provisional_match_v019"
+        }
+      ]
+    },
+    {
+      "symbol_id": "SYM_0050",
+      "status": "ai_preliminary_not_human_verified",
+      "samples": [
+        {
+          "sample_id": "s076_L_refined_element_0098_occ",
+          "page_id": "s076_L",
+          "element_id": "s076_L_refined_element_0098",
+          "image_path": "symbols/SYM_0050/s076_L_refined_element_0098.png",
+          "bbox_xyxy": [
+            2296,
+            443,
+            2366,
+            501
+          ],
+          "width": 70,
+          "height": 58,
+          "rgb_pixel_sha256": "4575f4570da6bd9ce8725eb2d156cf88c9696f79363cc408ee9e040506c338cb",
+          "status": "ai_visual_provisional_match_v015"
+        }
+      ]
+    },
+    {
+      "symbol_id": "SYM_0060",
+      "status": "ai_preliminary_not_human_verified",
+      "samples": [
+        {
+          "sample_id": "s090_L_refined_element_0103_occ",
+          "page_id": "s090_L",
+          "element_id": "s090_L_refined_element_0103",
+          "image_path": "symbols/SYM_0060/s090_L_refined_element_0103.png",
+          "bbox_xyxy": [
+            862,
+            980,
+            951,
+            1047
+          ],
+          "width": 89,
+          "height": 67,
+          "rgb_pixel_sha256": "87830773fd34a487606b4358f2fc2b3e2ee65bd476fa14f17629ab5bffc58de0",
+          "status": "ai_visual_provisional_match_v016"
+        }
+      ]
+    },
+    {
+      "symbol_id": "SYM_0088",
+      "status": "ai_preliminary_not_human_verified",
+      "samples": [
+        {
+          "sample_id": "s097_R_refined_element_0127_occ",
+          "page_id": "s097_R",
+          "element_id": "s097_R_refined_element_0127",
+          "image_path": "symbols/SYM_0088/s097_R_refined_element_0127.png",
+          "bbox_xyxy": [
+            873,
+            846,
+            919,
+            889
+          ],
+          "width": 46,
+          "height": 43,
+          "rgb_pixel_sha256": "934f2f2d0eef3010c5eb6698516e7d04c03fad7aae2d69a32534fbd83c27c5fb",
+          "status": "ai_visual_provisional_match_v016"
+        }
+      ]
+    },
+    {
+      "symbol_id": "SYM_0126",
+      "status": "ai_preliminary_not_human_verified",
+      "samples": [
+        {
+          "sample_id": "s076_L_refined_element_0022_occ",
+          "page_id": "s076_L",
+          "element_id": "s076_L_refined_element_0022",
+          "image_path": "symbols/SYM_0126/s076_L_refined_element_0022.png",
+          "bbox_xyxy": [
+            687,
+            437,
+            754,
+            484
+          ],
+          "width": 67,
+          "height": 47,
+          "rgb_pixel_sha256": "6b8d517e7d9612a871be861ce7e87103eef6b5f2a38cb6a27dea6b73b4a74f49",
+          "status": "ai_visual_provisional_match_v015"
+        }
+      ]
+    },
+    {
+      "symbol_id": "SYM_0129",
+      "status": "ai_preliminary_not_human_verified",
+      "samples": [
+        {
+          "sample_id": "s039_R_refined_element_0043_occ",
+          "page_id": "s039_R",
+          "element_id": "s039_R_refined_element_0043",
+          "image_path": "symbols/SYM_0129/s039_R_refined_element_0043.png",
+          "bbox_xyxy": [
+            872,
+            400,
+            925,
+            466
+          ],
+          "width": 53,
+          "height": 66,
+          "rgb_pixel_sha256": "9bd1dffe5a8bc4931da8774a28ca8e398199207766ff7b94bb5bcbd762271f2d",
+          "status": "ai_visual_provisional_match_v019"
+        },
+        {
+          "sample_id": "s097_R_refined_element_0098_occ",
+          "page_id": "s097_R",
+          "element_id": "s097_R_refined_element_0098",
+          "image_path": "symbols/SYM_0129/s097_R_refined_element_0098.png",
+          "bbox_xyxy": [
+            1249,
+            674,
+            1317,
+            742
+          ],
+          "width": 68,
+          "height": 68,
+          "rgb_pixel_sha256": "a1bd68ee550b47e5bc4af5a86d419325df86fb3b58b40abfa9913a3cfefd8d1a",
+          "status": "ai_visual_provisional_match_v016"
+        },
+        {
+          "sample_id": "s097_R_refined_element_0141_occ",
+          "page_id": "s097_R",
+          "element_id": "s097_R_refined_element_0141",
+          "image_path": "symbols/SYM_0129/s097_R_refined_element_0141.png",
+          "bbox_xyxy": [
+            579,
+            1056,
+            650,
+            1125
+          ],
+          "width": 71,
+          "height": 69,
+          "rgb_pixel_sha256": "845ad94869348c85c00e69ab4fda51eed4526a2ba41f776c8bba6dcb4947da43",
+          "status": "ai_visual_provisional_match_v016"
+        }
+      ]
+    },
+    {
+      "symbol_id": "SYM_0153",
+      "status": "ai_preliminary_not_human_verified",
+      "samples": [
+        {
+          "sample_id": "s039_R_refined_element_0095_occ",
+          "page_id": "s039_R",
+          "element_id": "s039_R_refined_element_0095",
+          "image_path": "symbols/SYM_0153/s039_R_refined_element_0095.png",
+          "bbox_xyxy": [
+            1931,
+            473,
+            2002,
+            533
+          ],
+          "width": 71,
+          "height": 60,
+          "rgb_pixel_sha256": "67e61ae338a8295a53bfc56088fe883099038d9fd3aef543b8f86fbdbebf57e3",
+          "status": "ai_visual_provisional_match_v019"
+        }
+      ]
+    },
+    {
+      "symbol_id": "SYM_0170",
+      "status": "ai_preliminary_not_human_verified",
+      "samples": [
+        {
+          "sample_id": "s011_L_refined_element_0115_occ",
+          "page_id": "s011_L",
+          "element_id": "s011_L_refined_element_0115",
+          "image_path": "symbols/SYM_0170/s011_L_refined_element_0115.png",
+          "bbox_xyxy": [
+            1155,
+            975,
+            1226,
+            1048
+          ],
+          "width": 71,
+          "height": 73,
+          "rgb_pixel_sha256": "e9f8aa021a59c675c188c5bbc9fa7b37e5e5063f28f8359e42d4f5da4e3ad3d6",
+          "status": "ai_visual_provisional_match_v015"
+        }
+      ]
+    },
+    {
+      "symbol_id": "SYM_0174",
+      "status": "ai_preliminary_not_human_verified",
+      "samples": [
+        {
+          "sample_id": "s096_R_refined_element_0106_occ",
+          "page_id": "s096_R",
+          "element_id": "s096_R_refined_element_0106",
+          "image_path": "symbols/SYM_0174/s096_R_refined_element_0106.png",
+          "bbox_xyxy": [
+            684,
+            1993,
+            746,
+            2037
+          ],
+          "width": 62,
+          "height": 44,
+          "rgb_pixel_sha256": "ea7d6452c8d5e42e21c02b6aecce267fa3ab49320a1a24c28279f72b8ee78347",
+          "status": "ai_visual_provisional_match_v018"
+        }
+      ]
+    },
+    {
+      "symbol_id": "SYM_0221",
+      "status": "ai_preliminary_not_human_verified",
+      "samples": [
+        {
+          "sample_id": "s039_R_refined_element_0124_occ",
+          "page_id": "s039_R",
+          "element_id": "s039_R_refined_element_0124",
+          "image_path": "symbols/SYM_0221/s039_R_refined_element_0124.png",
+          "bbox_xyxy": [
+            1497,
+            847,
+            1595,
+            890
+          ],
+          "width": 98,
+          "height": 43,
+          "rgb_pixel_sha256": "f80165f17e52b0a0d6a869a66bb8cc749270ba447f28270f02aae5abaca59c00",
+          "status": "ai_visual_provisional_match_v019"
+        },
+        {
+          "sample_id": "s097_R_refined_element_0121_occ",
+          "page_id": "s097_R",
+          "element_id": "s097_R_refined_element_0121",
+          "image_path": "symbols/SYM_0221/s097_R_refined_element_0121.png",
+          "bbox_xyxy": [
+            479,
+            849,
+            572,
+            911
+          ],
+          "width": 93,
+          "height": 62,
+          "rgb_pixel_sha256": "41235395e61d992657c2c09ce521d698255f4e2c0a97a8a2a34fd395c681dd08",
+          "status": "ai_visual_provisional_match_v016"
+        }
+      ]
+    },
+    {
+      "symbol_id": "SYM_0228",
+      "status": "ai_preliminary_not_human_verified",
+      "samples": [
+        {
+          "sample_id": "s090_L_refined_element_0075_occ",
+          "page_id": "s090_L",
+          "element_id": "s090_L_refined_element_0075",
+          "image_path": "symbols/SYM_0228/s090_L_refined_element_0075.png",
+          "bbox_xyxy": [
+            1991,
+            421,
+            2046,
+            448
+          ],
+          "width": 55,
+          "height": 27,
+          "rgb_pixel_sha256": "4157add1e7bf010ae1b14571e6cc8ebfcb798d043ddfa8f16924ba69f6c635ac",
+          "status": "ai_visual_provisional_match_v016"
+        }
+      ]
+    },
+    {
+      "symbol_id": "SYM_0229",
+      "status": "ai_preliminary_not_human_verified",
+      "samples": [
+        {
+          "sample_id": "s064_R_refined_element_0118_occ",
+          "page_id": "s064_R",
+          "element_id": "s064_R_refined_element_0118",
+          "image_path": "symbols/SYM_0229/s064_R_refined_element_0118.png",
+          "bbox_xyxy": [
+            880,
+            1347,
+            939,
+            1411
+          ],
+          "width": 59,
+          "height": 64,
+          "rgb_pixel_sha256": "1f8511f313a83e7ea6cade8177dc49be17de0474f2d29829e2b30d6b705ba49f",
+          "status": "ai_visual_provisional_match_v015"
+        },
+        {
+          "sample_id": "s090_L_refined_element_0122_occ",
+          "page_id": "s090_L",
+          "element_id": "s090_L_refined_element_0122",
+          "image_path": "symbols/SYM_0229/s090_L_refined_element_0122.png",
+          "bbox_xyxy": [
+            961,
+            1220,
+            1002,
+            1268
+          ],
+          "width": 41,
+          "height": 48,
+          "rgb_pixel_sha256": "44a557bc40271658d44c6232404deec28d8128cb75cbb45dcc3874b4977759f8",
+          "status": "ai_visual_provisional_match_v016"
+        },
+        {
+          "sample_id": "s097_R_refined_element_0029_occ",
+          "page_id": "s097_R",
+          "element_id": "s097_R_refined_element_0029",
+          "image_path": "symbols/SYM_0229/s097_R_refined_element_0029.png",
+          "bbox_xyxy": [
+            925,
+            412,
+            962,
+            452
+          ],
+          "width": 37,
+          "height": 40,
+          "rgb_pixel_sha256": "e1fffeb25e2c7b48f0d1a9af1eb1e2b02bee9c9fff44e6a14641b8082581bbaa",
+          "status": "ai_visual_provisional_match_v016"
+        }
+      ]
+    },
+    {
+      "symbol_id": "SYM_0230",
+      "status": "ai_preliminary_not_human_verified",
+      "samples": [
+        {
+          "sample_id": "s090_L_refined_element_0146_occ",
+          "page_id": "s090_L",
+          "element_id": "s090_L_refined_element_0146",
+          "image_path": "symbols/SYM_0230/s090_L_refined_element_0146.png",
+          "bbox_xyxy": [
+            931,
+            1810,
+            1031,
+            1849
+          ],
+          "width": 100,
+          "height": 39,
+          "rgb_pixel_sha256": "bab4478d8d45cff85608f27f7766ecf690d43605122733ddaa84cb4610ad3ba0",
+          "status": "ai_visual_provisional_match_v016"
+        }
+      ]
+    },
+    {
+      "symbol_id": "SYM_0233",
+      "status": "ai_preliminary_not_human_verified",
+      "samples": [
+        {
+          "sample_id": "s052_L_refined_element_0133_occ",
+          "page_id": "s052_L",
+          "element_id": "s052_L_refined_element_0133",
+          "image_path": "symbols/SYM_0233/s052_L_refined_element_0133.png",
+          "bbox_xyxy": [
+            412,
+            905,
+            519,
+            974
+          ],
+          "width": 107,
+          "height": 69,
+          "rgb_pixel_sha256": "2a18380d3e42e039c7d9bae45010d7a0ba9dbd925e0083d042066a7ae917aa7b",
+          "status": "ai_visual_provisional_match_v017"
+        },
+        {
+          "sample_id": "s082_R_refined_element_0105_occ",
+          "page_id": "s082_R",
+          "element_id": "s082_R_refined_element_0105",
+          "image_path": "symbols/SYM_0233/s082_R_refined_element_0105.png",
+          "bbox_xyxy": [
+            609,
+            703,
+            682,
+            770
+          ],
+          "width": 73,
+          "height": 67,
+          "rgb_pixel_sha256": "a162023c24ca2baf49c9bfa6039fa6f183d9a56c60cf99018e89e87bf461ae34",
+          "status": "ai_visual_provisional_match_v019"
+        }
+      ]
+    }
+  ]
+}
