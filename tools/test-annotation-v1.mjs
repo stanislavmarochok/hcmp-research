@@ -16,8 +16,8 @@ const store = {async put(data) {
   return {checksum};
 }};
 const tools = {hash,thumbnail:()=>({bytes:Buffer.of(1)}),summary:()=>({})};
-const manifest=decode(await read("v021/dataset.json"));
-const index=decode(await read("v021/files.json"));
+const manifest=decode(await read("v022/dataset.json"));
+const index=decode(await read("v022/files.json"));
 const catalog=decode(await read("../catalog.json"));
 const shapes=new Map();
 const samples=new Map();
@@ -52,6 +52,10 @@ for(const row of manifest.pages) {
   const raw=await read(releasePath(row.annotation));
   const baseline=decode(await read(row.annotation));
   await validateReview(baseline);
+  const previous=decode(await read("v021/"+row.annotation));
+  await validateReview(previous);
+  assert.deepEqual(decode(raw).elements,previous.elements);
+  assert.deepEqual(decode(raw).mappings,previous.mappings);
   const oldElements=new Map(baseline.elements.map(e=>[e.id,e]));
   for (const e of decode(raw).elements) {
     const old=oldElements.get(e.id);
@@ -63,6 +67,10 @@ for(const row of manifest.pages) {
   const png=await read(row.image);
   const page=decode(raw);
   const document=catalog.documents.find(d=>d.pageId===page.page_id);
+  assert.equal(document.metadata.acquisition_project,"23-03-12-A");
+  assert.equal(page.metadata.acquisition_project,document.metadata.acquisition_project);
+  assert.equal(page.metadata.acknowledgements,document.metadata.acknowledgements);
+  assert.equal(page.metadata.research_attribution.author,"Stanislav Marochok");
   const view=editorView(page,shapes);
   for (const occurrence of page.symbol_occurrences) {
     const id=occurrence.element_id;

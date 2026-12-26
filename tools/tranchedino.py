@@ -17,6 +17,7 @@ sys.path.insert(0, str(PRIVATE / "packages"))
 from jsonschema import Draft202012Validator
 from PIL import Image
 from symbol_catalog import build_symbols
+from research_credits import COPY, PROJECT, SOURCE as PUBLICATION, attribution, credits_markdown, write_module
 
 LIB = ROOT / "library"
 SOURCE = LIB / "tranchedino"
@@ -169,7 +170,7 @@ def slug(value):
 
 def digitize(ds, pages, shapes):
     """Keep immutable scans, schemas and crop archives shared with the source release."""
-    version = "0.21"
+    version = "0.22"
     ds["dataset_version"] = version
     files = {path:(SOURCE / path).read_bytes() for path in json.loads(INDEX.read_bytes())
              if path.startswith(("images/", "schemas/", "refined_crops/", "symbols/"))}
@@ -184,6 +185,7 @@ def digitize(ds, pages, shapes):
     elements = {}
     for page, row in zip(pages, ds["pages"]):
         page["dataset_version"] = version
+        page["metadata"].update(attribution())
         row["counts"]["symbol_occurrences"] = len(page["symbol_occurrences"])
         for element in page["elements"]:
             eid = element["id"]
@@ -220,7 +222,7 @@ def digitize(ds, pages, shapes):
     delta[ds["symbol_library"]] = dump(library)
     delta["dataset.json"] = dump(ds)
     delta["conversion_audit.json"] = dump(dict(source_version="0.20", dataset_version=version,
-        status=ds["status"], added_transcriptions=added, counts=ds["counts"]))
+        status=ds["status"], added_transcriptions=added, counts=ds["counts"], **attribution()))
     report = io.StringIO(newline="")
     writer = csv.writer(report)
     writer.writerow(["dataset_version","page_id","split","element_id","role","element_type",
@@ -238,12 +240,12 @@ def digitize(ds, pages, shapes):
     delta["README.md"] = (f"# Tranchedino v{version}\n\nDerived from v0.20 with unchanged scans, page splits, "
         "crop pixels, geometry and mapping references. Visual IDs are provisional. "
         "The pages include continuations and metadata. Physical key identities are unknown. "
-        "Check the verification fields before using labels as ground truth.\n").encode()
+        "Check the verification fields before using labels as ground truth.\n" + credits_markdown()).encode()
     files.update(delta)
     validate(files, version)
     delta["files.json"] = dump({k:sha256(v).hexdigest() for k,v in files.items()})
     for name, data in delta.items():
-        target = SOURCE / "v021" / name
+        target = SOURCE / "v022" / name
         target.parent.mkdir(parents=True, exist_ok=True)
         target.write_bytes(data)
 
@@ -274,11 +276,11 @@ def build_catalog(old, ds, pages):
         pid = p["page_id"]
         img = p["image"]
         keys.append(dict(id=slug(pid), kind="key", pageId=pid, title=dict(en=f"Tranchedino · {pid}", sk=f"Tranchedino · {pid}"),
-                         archiveReference=f"Tranchedino 0.21 · {row['split']}", image=prefix + row["image"],
-                         annotationV1=prefix + "v021/" + row["annotation"], primary=row["primary"], split=row["split"],
+                         archiveReference=f"Tranchedino {ds['dataset_version']} · {row['split']}", image=prefix + row["image"],
+                         annotationV1=prefix + "v022/" + row["annotation"], primary=row["primary"], split=row["split"],
                          transcription=dict(status=p["metadata"]["review_status"], mappings=[]),
                          metadata=dict(archive="Tranchedino", collection=ds["name"], scan=pid,
-                                       sourceSize=[img["width"], img["height"]], annotations=row["counts"])))
+                                       sourceSize=[img["width"], img["height"]], annotations=row["counts"], **attribution())))
     check(not (old_keys | old_symbols) & {r["id"] for r in keys + classes}, "Legacy ID collision")
     if not reference_file.exists():
         reference_file.write_bytes(dump(legacy))
@@ -305,14 +307,18 @@ def static_pages(catalog, ds):
 <html lang="{lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#fdfcf7"><meta name="hcmp-base" content="/hcmp-research/"><title>{title} — HCMP</title>
 <link data-hcmp-seo rel="canonical" href="{url}">
-<link rel="stylesheet" href="/hcmp-research/assets/index-D90Pf1XW.css?rev=404b8703fa26">
-<script type="module" src="/hcmp-research/assets/index-CWRCWwTA.js?rev=404b8703fa26"></script></head>
+<link rel="stylesheet" href="/hcmp-research/assets/index-D90Pf1XW.css?rev=00d7f0f3b206">
+<script type="module" src="/hcmp-research/assets/index-CWRCWwTA.js?rev=00d7f0f3b206"></script></head>
 <body><div id="root"><main class="site-wrap"><h1>{title}</h1>{body}</main></div></body></html>
 """, encoding="utf8")
 
         dataset = "datasets/tranchedino"
         title = html.escape(ds["name"])
         link = f'<a href="{base}{dataset}/">{title}</a>'
+        copy = COPY[lang]
+        credits = (f'<p>{copy["projectLabel"]} · <strong>{PROJECT}</strong></p>'
+                   f'<h2>{copy["ackTitle"]}</h2><p><em>{copy["ack"]}</em></p>'
+                   f'<p><a href="{base}about/#research-attribution">{copy["footer"]}</a></p>')
         for kind in ("documents", "symbols"):
             links = []
             for item in catalog[kind]:
@@ -320,13 +326,14 @@ def static_pages(catalog, ds):
                 name = html.escape(item["title"][lang])
                 links.append(f'<li><a href="{base}{route}/">{name}</a></li>')
                 if item.get("kind") != "ciphertext":
-                    page(route, name, link)
+                    page(route, name, link + (credits if kind == "documents" else ""))
             path = ROOT / prefix / "library" / kind / "index.html"
             page_html = path.read_text(encoding="utf8")
             start = page_html.index("<ul>", page_html.index("<main>")) + 4
             path.write_text(page_html[:start] + "".join(links) + page_html[page_html.index("</ul>", start):], encoding="utf8")
             if kind == "documents":
-                page(dataset, title, "<ul>" + "".join(links[:len(ds["pages"])]) + "</ul>")
+                page(dataset, title, credits + f'<p>{html.escape(PUBLICATION)}</p><p>{copy["independence"]} {copy["contributions"]}</p>'
+                     + "<ul>" + "".join(links[:len(ds["pages"])]) + "</ul>")
         path = ROOT / prefix / "datasets/index.html"
         content = path.read_text(encoding="utf8")
         if link not in content:
@@ -362,6 +369,7 @@ def install(files):
 
 def rebuild(old, ds, pages):
     catalog = build_catalog(old, ds, pages)
+    write_module(ROOT)
     static_pages(catalog, ds)
     temp = PRIVATE / "catalog.next"
     temp.write_bytes(dump(catalog))

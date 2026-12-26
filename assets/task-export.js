@@ -1,5 +1,6 @@
-import {objectsOf} from "./document-data.js?rev=404b8703fa26";
-import {decode,fetchBytes,releasePath} from "./annotation-v1.js?rev=404b8703fa26";
+import {creditFields,unpackDocument} from "./document-credits.js?rev=00d7f0f3b206";
+import {objectsOf} from "./document-data.js?rev=00d7f0f3b206";
+import {decode,fetchBytes,releasePath} from "./annotation-v1.js?rev=00d7f0f3b206";
 
 const encode=value=>new TextEncoder().encode(typeof value==="string"?value:JSON.stringify(value,null,2));
 const categories=["element","entry","section","line"];
@@ -34,7 +35,7 @@ export async function collectionSource({state,revision,id,catalog,store,getDocum
     if (!page.documentId || page.image) continue;
     const key=page.documentId;
     progress(key);
-    const record=catalog?.find(d=>d.id===key) || await getDocument(key);
+    const record=catalog?.find(d=>d.id===key) || unpackDocument(await getDocument(key));
     if (!record?.image) throw Error("Document unavailable · "+key);
     const image=await bytes(record.image);
     const {width,height}=await tools.thumbnail(image);
@@ -46,11 +47,11 @@ export async function collectionSource({state,revision,id,catalog,store,getDocum
     } else {
       const annotations=record.annotations || record.scanAnnotations ||
         (record.annotationFile ? decode(await bytes(record.annotationFile)) : []);
-      json=encode({version:1,kind:record.kind,annotations,plaintext:record.plaintext,transcription:record.transcription});
+      json=encode({version:1,kind:record.kind,annotations,metadata:creditFields(record),plaintext:record.plaintext,transcription:record.transcription});
     }
     const doc=decode(json);
     const ext=image[0]===137?"png":image[0]===255?"jpg":"webp";
-    Object.assign(page,{width,height,filename:page.id+"."+ext,kind:record.kind,sourceTitle:record.title,
+    Object.assign(page,{...creditFields(record),width,height,filename:page.id+"."+ext,kind:record.kind,sourceTitle:record.title,
       sourceUpdatedAt:record.updated_at,split:page.split || record.split || doc.metadata?.split || null,
       keyId:page.keyId ?? doc.metadata?.physical_key_id ?? null,image:await put(image),
       layers:[{path:page.pageId+".json",annotation:await put(json)}]});
@@ -59,7 +60,7 @@ export async function collectionSource({state,revision,id,catalog,store,getDocum
   const files=await tools.archive(snapshot,read,true);
   const saved=decode(files["dataset.json"]);
   return {files,id,version:revision,title:state.title,pages:saved.pages.map(page=>({
-    id:page.id,pageId:page.pageId,split:page.split,source:page.documentId,
+    id:page.id,pageId:page.pageId,split:page.split,source:page.documentId,...creditFields(page),
     image:page.image?.path,annotation:active(page)?.annotation.path,width:page.width,height:page.height
   }))};
 }
@@ -137,7 +138,8 @@ export async function taskFiles(source,tasks,symbols=[],progress=()=>{},open=ope
     const raw=files[p.annotation], image=files[p.image];
     const doc=raw?decode(raw):{};
     const split=folder(p.split || doc.metadata?.split);
-    const item={id:p.id,page_id:p.pageId,document_id:p.source,split,image:p.image,
+    const item={id:p.id,page_id:p.pageId,document_id:p.source,split,image:p.image,...creditFields(p),...creditFields(doc),
+      research_attribution:doc.metadata?.research_attribution,
       annotation:has("complete")?p.annotation:undefined,source_version:doc.dataset_version};
     manifest.pages.push(item);
     if (!image || !raw) {
@@ -175,7 +177,7 @@ export async function taskFiles(source,tasks,symbols=[],progress=()=>{},open=ope
           elementType:["readable","symbol"].includes(obj.element_type)?obj.element_type:undefined,
           transcription:obj.transcription ?? undefined,variants:obj.variants?.length?obj.variants:undefined});
         if (obj.kind!=="element" || !Object.keys(crops).length) continue;
-        const group=doc.dataset_id==="tranchedino" && doc.dataset_version==="0.21" ?
+        const group=doc.dataset_id==="tranchedino" && ["0.21","0.22"].includes(doc.dataset_version) ?
           groups.get("tranchedino-"+doc.page_id.toLowerCase().replaceAll("_","-")+"/"+obj.id):null;
         const symbol=group?.status==="provisional"?group.code:obj.symbol_id;
         const labels={};

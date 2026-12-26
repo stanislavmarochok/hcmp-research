@@ -1,6 +1,7 @@
-import {r as React, S as Link} from "./index-CWRCWwTA.js?rev=404b8703fa26";
-import {fetchBytes, url, decode, importV1} from "./annotation-v1.js?rev=404b8703fa26";
-import {DatasetExport} from "./dataset-export.js?rev=404b8703fa26";
+import {DocumentCredits} from "./research-credits.js?rev=00d7f0f3b206";
+import {r as React, S as Link} from "./index-CWRCWwTA.js?rev=00d7f0f3b206";
+import {fetchBytes, url, decode, importV1} from "./annotation-v1.js?rev=00d7f0f3b206";
+import {DatasetExport} from "./dataset-export.js?rev=00d7f0f3b206";
 
 const el = React.createElement;
 const {useState,useMemo,useEffect} = React;
@@ -52,7 +53,7 @@ export function Tranchedino({record,catalog,language,tools,symbols,elementId,Mat
       const scan=new Image();
       scan.decoding="async";
       scan.src=record.image;
-      const [json]=await Promise.all([fetchBytes("v021/"+row.annotation),scan.decode()]);
+      const [json]=await Promise.all([fetchBytes("v022/"+row.annotation),scan.decode()]);
       if (!active) return;
       const page = {pageId:record.pageId,publicRecord:true,namespace:"hcmp.annotation.v1",id:record.id,kind:"key",
         width:record.metadata.sourceSize[0],height:record.metadata.sourceSize[1],filename:row.image.split("/").pop(),
@@ -88,21 +89,22 @@ export function Tranchedino({record,catalog,language,tools,symbols,elementId,Mat
     el("header",{className:"library-detail-header library-feature tr-banner"},
       el("div",null,
         el("nav",null,el(Link,{className:"text-link",href:"#/library/documents"},t("← Documents","← Dokumenty")),
-          el(Link,{className:"text-link",href:route},"Tranchedino 0.21"),
+          el(Link,{className:"text-link",href:route},"Tranchedino 0.22"),
           el("span",{className:"library-type-chip"},t("Cipher key","Šifrovací kľúč"))),
         el("h1",null,record.title[language]),el("p",null,
           record.metadata.sourceSize.join(" × ")," px · ",record.split," · ",
           t("AI-assisted · Awaiting review","S pomocou AI · Čaká na kontrolu"))),
       el("div",{className:"contribution-actions"},
-        fileLink("images/"+record.pageId+".png","PNG"),fileLink("v021/annotations/"+record.pageId+".json","JSON"),
+        fileLink("images/"+record.pageId+".png","PNG"),fileLink("v022/annotations/"+record.pageId+".json","JSON"),
         !editing && action(t("Edit a copy","Upraviť kópiu"),()=>editCopy(true),!selected),
         el("button",{type:"button",className:"button button-lime","aria-expanded":matching,
           onClick:()=>showMatches(!matching)},matching?copy.closeMatchSearch:copy.runLetterSearch))) :
     el("header",null,el(Link,{className:"text-link",href:"#/datasets"},t("← All datasets","← Všetky dátové súbory")),
       el("h1",null,"Francesco Tranchedino Nomenclator Keys"),
-      el("p",null,t("Version 0.21 · 14 pages · 567 annotated symbol samples",
-        "Verzia 0.21 · 14 strán · 567 anotovaných vzoriek symbolov")));
+      el("p",null,t("Version 0.22 · 14 pages · 567 annotated symbol samples",
+        "Verzia 0.22 · 14 strán · 567 anotovaných vzoriek symbolov")));
   return el("article",{className:record?"tr-page tr-record":"tr-page"},header,
+    record && el(DocumentCredits,{record,language}),
     !record && el("p",null,t("1,046 transcriptions · 567 samples in 432 provisional shapes · 95 elements without a reading. The 14 pages include continuations and metadata. Labels await human review.",
       "1 046 prepisov · 567 vzoriek v 432 predbežných tvaroch · 95 prvkov bez čítania. Medzi 14 stranami sú aj pokračovania a metadáta. Anotácie čakajú na ľudskú kontrolu.")),
     record ? matching && el(React.Suspense,{fallback:el("p",null,copy.loading)},
@@ -113,15 +115,16 @@ export function Tranchedino({record,catalog,language,tools,symbols,elementId,Mat
       el(React.Fragment,null,
         el("div",{className:"contribution-actions"},action(t("Original ZIP · v0.20","Pôvodný ZIP · v0.20"),()=>run(download),!!busy),
           el(Link,{href:"#/library/symbols",className:"button button-secondary"},t("Symbol library","Knižnica symbolov")),
-          fileLink("v021/symbol_library.json",t("Symbol JSON · v0.21","JSON symbolov · v0.21")),
-          fileLink("v021/missing-readings.csv",t("Missing readings · CSV","Chýbajúce čítania · CSV"))),
+          fileLink("v022/symbol_library.json",t("Symbol JSON · v0.22","JSON symbolov · v0.22")),
+          fileLink("v022/missing-readings.csv",t("Missing readings · CSV","Chýbajúce čítania · CSV"))),
         el("details",{className:"document-surface"},
           el("summary",null,t("Import and review","Import a kontrola")),
-          el("p",null,t("Select an original PNG and its annotation JSON together, or the complete v0.20 or v0.21 ZIP. This preview stays in this tab. Export your edits before leaving. For saved work, import into your private dataset.",
-            "Vyberte pôvodný PNG a JSON spolu alebo celý ZIP v0.20 alebo v0.21. Pred zatvorením karty exportujte úpravy. Pre trvalé uloženie importujte do vlastného dátového súboru.")),
+          el("p",null,t("Select an original PNG and its annotation JSON together, or the complete v0.20, v0.21 or v0.22 ZIP. This preview stays in this tab. Export your edits before leaving. For saved work, import into your private dataset.",
+            "Vyberte pôvodný PNG a JSON spolu alebo celý ZIP v0.20, v0.21 alebo v0.22. Pred zatvorením karty exportujte úpravy. Pre trvalé uloženie importujte do vlastného dátového súboru.")),
           el("input",{type:"file",multiple:true,accept:".zip,.png,.json",disabled:!!busy,
             "aria-label":"HCMP v1",onChange:e=>{const files=[...e.target.files];e.target.value="";if(files.length)run(()=>upload(files));}}))),
     !record && !selected && el(DatasetExport,{language,tools,symbols,disabled:!!busy}),
+    !record && !selected && el(DocumentCredits,{record:docs[0],language,dataset:true}),
     busy && el("div",{className:"load-track",role:"status"},el("progress",{"aria-label":busy}),busy),error && el("p",{role:"alert"},error),
     selected && (editing || !record) && el("div",{className:"contribution-actions"},
       editing && el("p",null,t("Local copy · Save the page, then export before leaving.","Lokálna kópia · Pred odchodom uložte a exportujte stranu.")),

@@ -1,6 +1,6 @@
-import {r as React} from "./index-CWRCWwTA.js?rev=404b8703fa26";
-import {attachPad,size} from "./drawing-pad.js?rev=404b8703fa26";
-import {drawingCounts,drawings,saveDrawing,removeDrawing,subscribe,downloadDrawings,restoreDrawings} from "./drawing-store.js?rev=404b8703fa26";
+import {r as React} from "./index-CWRCWwTA.js?rev=00d7f0f3b206";
+import {attachPad,size} from "./drawing-pad.js?rev=00d7f0f3b206";
+import {drawingCounts,drawings,saveDrawing,removeDrawing,subscribe,downloadDrawings,restoreDrawings} from "./drawing-store.js?rev=00d7f0f3b206";
 
 const el=(...args)=>React.createElement(...args);
 const translate=language=>(en,sk)=>language==="sk"?sk:en;

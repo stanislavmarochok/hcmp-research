@@ -150,6 +150,32 @@
 @media(max-width:56rem){.task-options {grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:36rem){.task-options {grid-template-columns:1fr}.contribution .editor-save-bar {position:static}}
 .editor-symbol-link{display:inline-block;margin:.6rem .8rem;overflow-wrap:anywhere}
+.doc-credits {
+  border:1px solid var(--line);border-inline-start:3px solid var(--hover-border);
+  border-radius:.6rem;background:var(--surface);padding:.75rem 1rem;margin:.75rem 0;
+  line-height:1.55;font-size:.92rem;overflow-wrap:anywhere;
+}
+.doc-credits>div:first-child{display:flex;align-items:center;gap:.45rem 1rem;flex-wrap:wrap}
+.doc-credits .doc-project{font-size:.83rem;color:var(--muted)}
+.doc-credits .doc-project b{color:var(--ink);font-weight:600}
+.doc-credits p{margin:.32rem 0;white-space:pre-wrap}
+.doc-credits .text-link{font-size:.86rem}
+.doc-credits .credit-detail{border-top:1px solid var(--line);margin:.7rem 0;padding-top:.45rem}
+.credit-fields{display:grid;grid-template-columns:minmax(0,1fr);gap:.65rem;min-width:0}
+.credit-fields label{display:grid;gap:.3rem;font-weight:600;font-size:.9rem}
+.credit-fields input,.credit-fields textarea{width:100%;min-width:0;border:1px solid var(--control-border);border-radius:.5rem;padding:.65rem;font:inherit;font-weight:400;background:var(--surface);color:var(--ink)}
+.credit-fields textarea{resize:vertical;min-height:5rem}
+.credit-fields small{font-size:.8rem;color:var(--muted)}
+.credit-fields [role=alert]{color:var(--ink);font-weight:700}
+.footer-origin{display:block;font-size:.86rem;color:var(--muted);text-decoration:underline;text-underline-offset:.2rem;margin:.25rem 0}
+.footer-origin:hover{color:var(--ink)}
+@media(min-width:70rem){
+ .tr-record>.doc-credits{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:1.3rem;align-items:center}
+ .tr-record>.doc-credits>div:first-child{display:grid;gap:0}
+ .tr-record>.doc-credits p{margin:0;font-size:.88rem}
+ .tr-record>.doc-credits a{max-width:14rem}
+ .ap-document>.credit-fields{grid-template-columns:minmax(12rem,1fr) minmax(0,3fr)}
+}
 
 /* CSS also covers the interval before the entry module mounts. */
 body:has(#root:empty,.loading-status,.loading-skeleton,[aria-busy="true"],.load-track,.scan-pending)::after{

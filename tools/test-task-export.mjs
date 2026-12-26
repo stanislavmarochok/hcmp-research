@@ -18,8 +18,13 @@ const open=async image=>{
 const run=(tasks,src=source)=>taskFiles(src,tasks,catalog.symbols,()=>{},open);
 const files=await run(["types","symbols","htr","yolo","coco"]);
 const manifest=decode(files["manifest.json"]);
-assert.equal(manifest.dataset_version,"0.21");
+assert.equal(manifest.dataset_version,"0.22");
 assert.equal(closed,14);
+for (const page of manifest.pages) {
+  assert.equal(page.acquisition_project,"23-03-12-A");
+  assert.match(page.acknowledgements,/Early Stage Grant.*23-03-12-A/);
+  assert.equal(page.research_attribution.concept_project,"VEGA 2/0054/24");
+}
 assert.deepEqual(manifest.skipped,[]);
 assert(!files["dataset.json"]);
 let count=0;

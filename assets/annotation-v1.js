@@ -1,9 +1,9 @@
 // The immutable release index is generated only after full schema and pixel validation.
 export const root = new URL("../library/tranchedino/", import.meta.url);
 export const url = path => new URL(path, root).href;
-export const releasePath = (path,version="0.21") => {
-  if (version!=="0.21" || /^(images|schemas|symbols|refined_crops)\//.test(path)) return path;
-  return path.startsWith("symbol-crops/")?"../"+path:"v021/"+path;
+export const releasePath = (path,version="0.22") => {
+  if (!["0.21","0.22"].includes(version) || /^(images|schemas|symbols|refined_crops)\//.test(path)) return path;
+  return path.startsWith("symbol-crops/")?"../"+path:"v"+version.replace(".","")+"/"+path;
 };
 export const decode = bytes => JSON.parse(new TextDecoder().decode(bytes));
 export async function fetchBytes(path) {
@@ -46,7 +46,7 @@ export function editorText(page) {
 // Resolve samples and crops against the original release, including on loose pair upload.
 async function release(version) {
   const [index, manifest, schema] = await Promise.all(
-    ["files.json","dataset.json","schemas/page.schema.json"].map(async path => decode(await fetchBytes(releasePath(path,version==="0.21"?version:"0.20")))));
+    ["files.json","dataset.json","schemas/page.schema.json"].map(async path => decode(await fetchBytes(releasePath(path,version??"0.20")))));
   return {index,manifest,schema};
 }
 
