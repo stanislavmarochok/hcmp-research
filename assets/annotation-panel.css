@@ -135,11 +135,16 @@
 .site-wrap:has(.ap-document) {width:min(96%,99rem)}
 .ds-panel:has(.ap-document) {max-width:none}
 .workspace.site-wrap:has(.tr-record) {padding-block-start:1rem}
-.tr-page.tr-record {grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:.8rem}
-.tr-record>header {gap:.3rem}
+.tr-page.tr-record {grid-template-columns:minmax(0,1fr);align-items:center;gap:.8rem}
+.tr-record .tr-banner.library-feature {display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.7rem;margin:0;padding:1rem clamp(1rem,2vw,2rem)}
+.tr-banner nav {display:flex;align-items:center;gap:.85rem;flex-wrap:wrap;font-size:.86rem}
+.tr-banner .contribution-actions {margin:0;gap:.55rem;align-items:center}
+.tr-banner .button-secondary {color:#fff;border-color:#ffffff60;background:#ffffff0b}
+.tr-banner .button-secondary:hover {background:#ffffff20}
 .tr-record>header h1 {font-size:clamp(1.7rem,2.4vw,2.2rem)}
-.tr-record>header p {font-size:.9rem;color:var(--muted)}
-.tr-record>:not(header):not(:nth-child(2)) {grid-column:1/-1}
+.tr-record>header p {font-size:.9rem;color:#d9e7dc;margin:.25rem 0 0}
+.ap-panel .ap-symbol-link {flex:none;width:100%;font-size:.87rem;font-weight:650;padding:.55rem .85rem;background:var(--green-bg);color:var(--green-text);border-bottom:1px solid var(--line)}
+.kr-focus {gap:.5rem;flex-wrap:wrap}
 .tr-record .ap-document {padding:0;background:transparent;box-shadow:none;border:0}
 .ap-document {min-width:0;container:editor / inline-size;grid-template-columns:minmax(0,1fr)}
 .ap-document .ap-layout {grid-template-columns:clamp(15.75rem,22%,20rem) minmax(0,1fr) clamp(21rem,32%,29rem);gap:.75rem}
@@ -208,10 +213,20 @@
 .kr-preview .scan-zoom .button {min-height:2rem;padding:.3rem .55rem}
 .kr-preview .scan-zoom output {font-size:.87rem}
 .kr-preview .scan-pan-hint {display:none}
-.kr-preview .scan-viewport {container-type:size;height:100%;max-height:none;overscroll-behavior:contain}
-.kr-preview .annotation-image {width:calc(min(100cqw,100cqh * var(--scan-ratio)) * var(--scan-zoom))}
+.kr-preview .scan-viewport {container-type:size;height:100%;max-height:none;overscroll-behavior:contain;overflow-anchor:none}
+.kr-preview .annotation-image {width:calc(min(100cqw,100cqh * var(--scan-ratio)) * var(--scan-zoom));transform-origin:top left}
+/* Leave room to center marks near the four edges of the manuscript. */
+.kr-preview .scan-zoomed .annotation-image {margin:50cqh 50cqw}
+.kr-preview .scan-zoomed .annotation-image:after {content:"";position:absolute;inset:0 -50cqw -50cqh 0;pointer-events:none}
 .kr-preview .annotation-image img {display:block;width:100%;height:auto}
-.kr-preview .scan-tooltip-anchor:after {pointer-events:none}
+.kr-preview .scan-viewport[data-focusing]~.scan-tooltip-anchor {visibility:hidden}
+.kr-preview .scan-tooltip-anchor:has(.kr-symbol-popover):after {height:4px;pointer-events:auto}
+.kr-preview .kr-symbol-popover {display:flex;align-items:center;padding:0;gap:0;border-radius:.55rem}
+.kr-symbol-popover a {display:grid;gap:.22rem;padding:.6rem .8rem;text-decoration:none;color:#fff;font-size:.92rem}
+.kr-symbol-popover a span {text-decoration:underline;text-underline-offset:.18rem}
+.kr-symbol-popover a:hover span {color:#fff}
+.kr-symbol-popover button {align-self:stretch;padding:0 .65rem;background:none;color:white;border:0;border-left:1px solid #fff3;cursor:pointer;font-size:1.15rem}
+.kr-preview .annotation-image .scan-box.active {border:2px solid #fcffdf;outline:2px solid #005943;background:#ffdd5066;box-shadow:0 0 0 5px #f4c559b0}
 .kr-preview .scan-box[data-issue=missing] {border-color:#c74b31}
 .kr-preview .scan-box[data-issue=review] {border-color:#d08a0b}
 .ap-key .ap-scan button[data-box-id][data-linked] {
@@ -222,10 +237,13 @@
   border-color:#006d56;outline:1px solid #e1ffd9;background:#3cbd912e;
 }
 .kr-section-title {
+  width:100%;border:none;font-family:inherit;cursor:pointer;text-align:left;
   display:flex;gap:.55rem;align-items:center;padding:.45rem .75rem;position:sticky;top:0;z-index:2;
   background:var(--inset-surface);color:var(--ink);box-shadow:0 1px var(--line);font-size:.9rem;
 }
 .kr-section-title small {font-variant-numeric:tabular-nums}
+.kr-section-title:is(:hover,[aria-pressed=true]) {background:var(--green-bg);color:var(--green-text)}
+.kr-section .kr-row {cursor:pointer}
 .kr-section .kr-labels {
   position:static;grid-template-columns:calc(30% + 1.25rem) 1fr;gap:.3rem;
   background:var(--surface);padding:.38rem .55rem .18rem;font-size:.75rem;

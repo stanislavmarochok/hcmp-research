@@ -12,13 +12,24 @@ const arrays = ["sections", "entries", "elements"];
 export const isV1 = page => page?.schema_version === "hcmp.annotation.v1";
 
 // Present the existing editor with its flat object view. Never persist that projection.
-export function editorView(page) {
+export function editorView(page, libraryShapes) {
+  // Only public, read-only views receive this overlay. Saving uses the source layer.
+  if (libraryShapes && isV1(page)) {
+    page = {...page, elements:page.elements.map(e=>{
+      const shape = libraryShapes.get(e.id);
+      return shape?.status==="provisional" ? {...e,symbol_id:shape.code,libraryMatch:{original:e.symbol_id}} : e;
+    })};
+  }
   return isV1(page) ? { ...page, objects: arrays.flatMap(name => page[name]) } : page;
 }
 export function editorText(page) {
   if (!isV1(page)) return JSON.stringify(page, null, 2);
   const {objects, ...source} = page;
-  const byId = new Map(objects.map(o => [o.id, o]));
+  const byId = new Map(objects.map(o => {
+    if (!o.libraryMatch) return [o.id,o];
+    const {libraryMatch,...original}=o;
+    return [o.id,{...original,symbol_id:libraryMatch.original}];
+  }));
   for (const name of arrays) source[name] = page[name].map(o => byId.get(o.id));
   source.symbol_occurrences = page.symbol_occurrences.map(o => {
     const element = byId.get(o.element_id);

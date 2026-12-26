@@ -1,5 +1,5 @@
-import {r as React} from "./index-CWRCWwTA.js?rev=46c1b8da3bef";
-import {readingSections,readingIssue} from "./key-readings.js?rev=46c1b8da3bef";
+import {r as React} from "./index-CWRCWwTA.js?rev=107acfcfb04a";
+import {readingSections,readingIssue} from "./key-readings.js?rev=107acfcfb04a";
 
 const el = React.createElement;
 const labels = {
@@ -60,7 +60,8 @@ export function Transcription({data,image,width,height,selected,pick,sk,showProp
         el("span",{className:"kr-symbol-id"},e.symbol_id) : value || "—",warning(issue,sk)));
   }
   function row(r) {
-    return el("div",{key:r.id,className:r.single?"kr-row kr-single":"kr-row","data-pair":r.id,"data-current":active===r.id || active===r.section},
+    return el("div",{key:r.id,className:r.single?"kr-row kr-single":"kr-row","data-pair":r.id,"data-current":active===r.id || active===r.section,
+      onClick:e=>{if(!e.target.closest("button"))pick(r.id);}},
       el("div",{className:"kr-group"},(r.single || r.plain).map(token)),
       el("button",{type:"button",className:"kr-pair-pick",onClick:()=>pick(r.id),
         "aria-label":t("Select entry ","Vybrať položku ")+r.id},r.single?"›":"→"),
@@ -82,7 +83,8 @@ export function Transcription({data,image,width,height,selected,pick,sk,showProp
         tab("missing",t("Missing","Chýba"),count("missing")),tab("review",t("Review","Overiť"),count("review")))),
     el("div",{className:"kr-list",ref:scroll},
       visible.map(group=>el("div",{className:"kr-section",key:group.id,"data-section":group.id},
-        el("div",{className:"kr-section-title"},el("strong",null,group.title),
+        el("button",{type:"button",className:"kr-section-title","aria-pressed":active===group.id,
+          onClick:()=>pick(group.id)},el("strong",null,group.title),
           el("small",null,group.entries.length)),
         group.entries.some(entry=>!entry.single) && el("div",{className:"kr-labels"},
           el("span",null,t("Plaintext","Otvorený text")),el("span",null,t("Ciphertext","Šifrový text"))),

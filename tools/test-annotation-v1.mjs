@@ -18,11 +18,56 @@ const store = {async put(data) {
 const tools = {hash,thumbnail:()=>({bytes:Buffer.of(1)}),summary:()=>({})};
 const manifest=decode(await read("dataset.json"));
 const index=decode(await read("files.json"));
+const catalog=decode(await read("../catalog.json"));
+const shapes=new Map();
+const samples=new Map();
+const codes=new Set();
+const descriptions=new Set();
+for (const shape of catalog.symbols) {
+  assert(!codes.has(shape.code));
+  codes.add(shape.code);
+  assert(shape.samples.length);
+  if (shape.status==="unidentified") {
+    assert.equal(shape.samples.length,1);
+    assert(!shape.code.startsWith("SYM_"));
+  } else {
+    assert.equal(shape.status,"provisional");
+    assert.match(shape.code,/^SYM_\d+$/);
+    for (const language of ["en","sk"]) {
+      assert(shape.title[language] && shape.description[language]);
+      assert(!descriptions.has(shape.description[language]),shape.code);
+      descriptions.add(shape.description[language]);
+    }
+  }
+  for (const sample of shape.samples) {
+    assert(!shapes.has(sample.elementId),sample.elementId);
+    shapes.set(sample.elementId,shape);
+    samples.set(sample.elementId,sample);
+  }
+}
+assert.equal(samples.size,manifest.counts.symbol_occurrences);
+assert(catalog.symbols.some(s=>new Set(s.samples.map(x=>x.sourceKey)).size>1));
 const state={pages:[],sources:[]};
 for(const row of manifest.pages) {
   const raw=await read(row.annotation);
   const png=await read(row.image);
   const page=decode(raw);
+  const document=catalog.documents.find(d=>d.pageId===page.page_id);
+  const view=editorView(page,shapes);
+  for (const occurrence of page.symbol_occurrences) {
+    const id=occurrence.element_id;
+    const sample=samples.get(id);
+    assert.equal(sample.id,occurrence.id);
+    assert.equal(sample.sourceKey,document.id);
+    assert.equal(sample.sourceSymbolId,occurrence.canonical_graphical_symbol_id);
+    assert.deepEqual(sample.bbox,occurrence.bbox_xyxy);
+    const shape=shapes.get(id);
+    const element=view.elements.find(e=>e.id===id);
+    assert.equal(element.symbol_id,shape.status==="unidentified"?null:shape.code);
+    if (element.symbol_id) assert(["provisional","uncertain"].includes(readingIssue(element)));
+    samples.delete(id);
+  }
+  assert.deepEqual(JSON.parse(editorText(view)),decode(raw));
   const rows=readingRows(page);
   const sections=readingSections(page);
   assert.equal(sections.length,page.sections.length);
@@ -74,4 +119,5 @@ for(const row of manifest.pages) {
   assert.equal(state.pages.length,0);
   saved.clear();
 }
-console.log("Passed all",manifest.pages.length,"pair, editor, duplicate and conflict tests");
+assert.equal(samples.size,0);
+console.log("Passed all",manifest.pages.length,"pair, editor, duplicate and conflict tests and",shapes.size,"symbol links");

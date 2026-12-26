@@ -10,7 +10,7 @@ ASSETS = ROOT / "assets"
 # Match module imports, stylesheet imports and Vite preload paths, including cycles.
 REF = re.compile(rb'((?:\./|assets/)([\w-]+\.(?:js|css)))(?:\?rev=[a-f0-9]+)?(?=["\'])')
 ENTRY = b'assets/index-CWRCWwTA.js'
-html = subprocess.check_output(["git","ls-files","-z","*.html"],cwd=ROOT).decode().split("\0")
+html = subprocess.check_output(["git","ls-files","-z","--cached","--others","--exclude-standard","*.html"],cwd=ROOT).decode().split("\0")
 pages = [ROOT / f for f in html if f] + [ROOT / "tools/tranchedino.py"]
 pending = ["index-CWRCWwTA.js","index-D90Pf1XW.css"]
 content = {}

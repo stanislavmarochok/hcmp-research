@@ -12,7 +12,7 @@ export function readingIssue(element) {
       element.review_flags?.some(flag => /review|uncertain|requires_reference|possible_|no_visible_ciphertext/.test(flag))) {
     return "uncertain";
   }
-  if (symbol && Object.entries(element).some(([field,review]) =>
+  if (element.libraryMatch || symbol && Object.entries(element).some(([field,review]) =>
     field.startsWith("visual_symbol_review_") && review?.decision === "provisional_match")) return "provisional";
   return "";
 }

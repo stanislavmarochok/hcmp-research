@@ -1,10 +1,10 @@
-import {r as React, S as Link} from "./index-CWRCWwTA.js?rev=46c1b8da3bef";
-import {isV1} from "./annotation-v1.js?rev=46c1b8da3bef";
-import {Transcription,warning} from "./key-transcription.js?rev=46c1b8da3bef";
-import {readingIssue} from "./key-readings.js?rev=46c1b8da3bef";
-import {ObjectTree} from "./annotation-tree.js?rev=46c1b8da3bef";
-import {hierarchy} from "./annotation-order.js?rev=46c1b8da3bef";
-import {KeyPreview,useReadingHover} from "./key-preview.js?rev=46c1b8da3bef";
+import {r as React, S as Link} from "./index-CWRCWwTA.js?rev=107acfcfb04a";
+import {isV1} from "./annotation-v1.js?rev=107acfcfb04a";
+import {Transcription,warning} from "./key-transcription.js?rev=107acfcfb04a";
+import {readingIssue} from "./key-readings.js?rev=107acfcfb04a";
+import {ObjectTree} from "./annotation-tree.js?rev=107acfcfb04a";
+import {hierarchy} from "./annotation-order.js?rev=107acfcfb04a";
+import {KeyPreview,useReadingHover} from "./key-preview.js?rev=107acfcfb04a";
 
 const el = React.createElement;
 const choices = {
@@ -44,7 +44,7 @@ export function AnnotationLayout({className,children}) {
     React.cloneElement(panel,{tree}));
 }
 
-export function AnnotationPanel({tree,data,selected,change,pick,editable,busy,children,language,image,width,height,save,dirty,error}) {
+export function AnnotationPanel({tree,data,selected,libraryShapes,change,pick,editable,busy,children,language,image,width,height,save,dirty,error}) {
   const sk = language === "sk";
   const t = (en,slovak) => sk ? slovak : en;
   const type = obj => ({section:t("Section","Sekcia"),entry:t("Pair","Dvojica"),pair:t("Pair","Dvojica"),
@@ -73,15 +73,20 @@ export function AnnotationPanel({tree,data,selected,change,pick,editable,busy,ch
         !options.includes(value) && el("option",{value},value || "—"),
         options.map(v=>el("option",{key:v,value:v},v.replaceAll("_"," ")))) :
         el("input",{...props,...(key==="reading_order"?{type:"number",min:0,step:1}:{})}),
-      locked && value && el(Link,{className:"text-link",target:"_blank",rel:"noopener",
-        href:"#/library/symbols/tranchedino-"+value.toLowerCase().replaceAll("_","-")},t("View symbol ↗","Zobraziť symbol ↗")),
-      locked && el("small",null,t("Original ID · read-only","Pôvodné ID · iba na čítanie")));
+      locked && el("small",null,selected.libraryMatch ? t("Provisional library ID","Predbežné ID v knižnici") :
+        t("Original ID · read-only","Pôvodné ID · iba na čítanie")));
   }
   const box = selected?.bbox_xyxy;
+  const shape = source && libraryShapes?.get(selected?.id);
+  const symbolId = shape?.id || (source && selected?.symbol_id && "tranchedino-"+selected.symbol_id.toLowerCase().replaceAll("_","-"));
+  const symbolLink = symbolId && el(Link,{className:"ap-symbol-link text-link",target:"_blank",rel:"noopener",
+    href:"#/library/symbols/"+symbolId},shape?.status==="unidentified"?t("Unidentified sample","Neurčená vzorka"):
+      (shape?.code || selected.symbol_id)+" · "+t("Symbol library","Knižnica symbolov")," ↗");
   return el("aside",{className:"ap-panel","aria-label":t("Annotation properties","Vlastnosti anotácie")},
     source && el("div",{className:"kr-tabs"},
       el("button",{type:"button","aria-pressed":reading,onClick:()=>showReading(true)},t("Transcription","Prepis")," · ",data.mappings.length),
       el("button",{type:"button","aria-pressed":!reading,onClick:()=>showReading(false)},t("Properties","Vlastnosti"))),
+    symbolLink,
     source && reading && el(Transcription,{data,image,width,height,selected,pick,sk,
       showProperties:id=>{pick(id);showReading(false);}}),
     !reading && el("div",{className:"ap-head"},
@@ -95,8 +100,10 @@ export function AnnotationPanel({tree,data,selected,change,pick,editable,busy,ch
         "Vyberte prvok, dvojicu alebo sekciu na snímke a zobrazia sa jej vlastnosti.")) :
       el(React.Fragment,null,
         warning(readingIssue(selected),sk,true),
-        box && image && el("svg",{className:"ap-crop",viewBox:[box[0]-4,box[1]-4,box[2]-box[0]+8,box[3]-box[1]+8].join(" "),
-          role:"img","aria-label":title(selected)},el("image",{href:image,width,height})),
+        box && image && el("svg",{className:"ap-crop",viewBox:[0,0,box[2]-box[0],box[3]-box[1]].join(" "),
+          role:"img","aria-label":title(selected)},
+          el("svg",{width:box[2]-box[0],height:box[3]-box[1],overflow:"hidden"},
+            el("image",{href:image,x:-box[0],y:-box[1],width,height}))),
         el("fieldset",{disabled:!editable||busy,className:"ap-fields"},
           (fields[selected.kind]||[]).filter(k=>k in selected || k==="entry_type" || k==="element_type").map(field)),
         related.length>0 && el("div",{className:"ap-related"},

@@ -15,6 +15,7 @@ PRIVATE = ROOT / ".hcmp-private"
 sys.path.insert(0, str(PRIVATE / "packages"))
 from jsonschema import Draft202012Validator
 from PIL import Image
+from symbol_catalog import build_symbols
 
 LIB = ROOT / "library"
 SOURCE = LIB / "tranchedino"
@@ -165,7 +166,7 @@ def slug(value):
     return "tranchedino-" + value.lower().replace("_", "-")
 
 
-def build_catalog(old, ds, pages, symbols):
+def build_catalog(old, ds, pages):
     letters = [x for x in old["documents"] if x["kind"] == "ciphertext"]
     reference_file = LIB / "legacy-references.json"
     if reference_file.exists():
@@ -194,17 +195,7 @@ def build_catalog(old, ds, pages, symbols):
                          transcription=dict(status=p["metadata"]["review_status"], mappings=[]),
                          metadata=dict(archive="Tranchedino", collection=ds["name"], scan=pid,
                                        sourceSize=[img["width"], img["height"]], annotations=row["counts"])))
-    classes = []
-    for symbol in symbols["classes"]:
-        sid = symbol["symbol_id"]
-        check(re.fullmatch(r"SYM_\d+", sid), sid)
-        samples = []
-        for sample in symbol["samples"]:
-            samples.append(dict(id=sample["sample_id"], image=prefix + sample["image_path"],
-                                sourceKey=slug(sample["page_id"]), elementId=sample["element_id"]))
-        classes.append(dict(id=slug(sid), code=sid, title=dict(en=sid, sk=sid), status="provisional",
-                            description=dict(en="Provisional Tranchedino symbol", sk="Predbežný symbol zo zbierky Tranchedino"),
-                            samples=samples))
+    classes = build_symbols(pages, SOURCE, check, png, slug)
     check(not (old_keys | old_symbols) & {r["id"] for r in keys + classes}, "Legacy ID collision")
     if not reference_file.exists():
         reference_file.write_bytes(dump(legacy))
@@ -231,8 +222,8 @@ def static_pages(catalog, ds):
 <html lang="{lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#fdfcf7"><meta name="hcmp-base" content="/hcmp-research/"><title>{title} — HCMP</title>
 <link data-hcmp-seo rel="canonical" href="{url}">
-<link rel="stylesheet" href="/hcmp-research/assets/index-D90Pf1XW.css?rev=46c1b8da3bef">
-<script type="module" src="/hcmp-research/assets/index-CWRCWwTA.js?rev=46c1b8da3bef"></script></head>
+<link rel="stylesheet" href="/hcmp-research/assets/index-D90Pf1XW.css?rev=107acfcfb04a">
+<script type="module" src="/hcmp-research/assets/index-CWRCWwTA.js?rev=107acfcfb04a"></script></head>
 <body><div id="root"><main class="site-wrap"><h1>{title}</h1>{body}</main></div></body></html>
 """, encoding="utf8")
 
@@ -274,7 +265,6 @@ def install(files):
     backup = PRIVATE / ("catalog-" + sha256(CATALOG.read_bytes()).hexdigest() + ".json")
     if not backup.exists():
         backup.write_bytes(CATALOG.read_bytes())
-    catalog = build_catalog(json.loads(backup.read_bytes()), ds, pages, symbols)
     for name, data in files.items():
         dest = SOURCE / name
         dest.parent.mkdir(parents=True, exist_ok=True)
@@ -284,6 +274,11 @@ def install(files):
             image.thumbnail((400, 540))
             image.save(LIB / (slug(row["page_id"]) + ".webp"), quality=82)
     INDEX.write_bytes(dump(hashes))
+    rebuild(json.loads(backup.read_bytes()), ds, pages)
+
+
+def rebuild(old, ds, pages):
+    catalog = build_catalog(old, ds, pages)
     static_pages(catalog, ds)
     temp = PRIVATE / "catalog.next"
     temp.write_bytes(dump(catalog))
@@ -292,10 +287,22 @@ def install(files):
 
 if __name__ == "__main__":
     cli = argparse.ArgumentParser()
-    cli.add_argument("action", choices=["validate", "install-public", "export"])
-    cli.add_argument("archive", type=Path)
+    cli.add_argument("action", choices=["validate", "install-public", "export", "rebuild-symbols"])
+    cli.add_argument("archive", type=Path, nargs="?")
     args = cli.parse_args()
-    if args.action == "export":
+    if args.action == "rebuild-symbols":
+        files = {}
+        for name, digest in json.loads(INDEX.read_bytes()).items():
+            files[name] = (SOURCE / name).read_bytes()
+            check(sha256(files[name]).hexdigest() == digest, name)
+        ds, pages, _ = validate(files)
+        PRIVATE.mkdir(exist_ok=True)
+        old = CATALOG.read_bytes()
+        (PRIVATE / ("catalog-" + sha256(old).hexdigest() + ".json")).write_bytes(old)
+        rebuild(json.loads(old), ds, pages)
+    elif not args.archive:
+        cli.error("archive required")
+    elif args.action == "export":
         export(args.archive)
     else:
         (install if args.action == "install-public" else validate)(read_zip(args.archive))

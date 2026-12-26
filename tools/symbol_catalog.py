@@ -1,0 +1,70 @@
+"""Build the public visual index without modifying the v0.20 annotations."""
+import csv
+import re
+import zipfile
+from pathlib import Path
+
+
+def build_symbols(pages, source, check, png, slug):
+    shapes = {}
+    assignments = {}
+    with Path(__file__).with_name("tranchedino-shapes.tsv").open(encoding="utf8") as file:
+        for row in csv.DictReader(file, delimiter="\t"):
+            code = row["code"]
+            check(re.fullmatch(r"SYM_\d{4}", code) and code not in shapes, code)
+            description = {lang: row["description_" + lang].strip() for lang in ("en", "sk")}
+            check(all(description.values()), f"Missing description for {code}")
+            shapes[code] = dict(id=slug(code), code=code, status="provisional",
+                                title=dict(en=row["en"], sk=row["sk"]), samples=[],
+                                description=description)
+            for ref in row["samples"].split():
+                element = ref.replace(":", "_refined_element_")
+                check(element not in assignments, f"Duplicate assignment {ref}")
+                assignments[element] = code
+
+    unidentified = []
+    seen = set()
+    directory = source.parent / "symbol-crops"
+    directory.mkdir(exist_ok=True)
+    for page in pages:
+        pid = page["page_id"]
+        elements = {e["id"]: e for e in page["elements"] if e["element_type"] == "symbol"}
+        occurrences = page["symbol_occurrences"]
+        check(set(elements) == {o["element_id"] for o in occurrences}, pid)
+        if not occurrences:
+            continue
+        archive = f"refined_crops/{pid}_refined_crops.zip"
+        with zipfile.ZipFile(source / archive) as crops:
+            for occurrence in occurrences:
+                eid = occurrence["element_id"]
+                element = elements[eid]
+                check(eid not in seen and eid.startswith(pid + "_refined_element_"), eid)
+                seen.add(eid)
+                ref = element["crop_ref"]
+                check(ref["crop_archive"] == archive and ref["crop_member"] == eid + ".png", eid)
+                data = crops.read(ref["crop_member"])
+                png(data, ref, "pixel_sha256")
+                code = assignments.pop(eid, None)
+                original = element["symbol_id"]
+                check(not original or original == code, f"Conflicting source label {eid}")
+                if original:
+                    image = f"/library/tranchedino/symbols/{code}/{eid}.png"
+                    png((source.parent.parent / image.lstrip("/")).read_bytes(), ref, "pixel_sha256")
+                else:
+                    image = f"/library/symbol-crops/{eid}.png"
+                    (directory / (eid + ".png")).write_bytes(data)
+                sample = dict(id=occurrence["id"], image=image, sourceKey=slug(pid),
+                              elementId=eid, bbox=occurrence["bbox_xyxy"], sourceSymbolId=original)
+                if code:
+                    shapes[code]["samples"].append(sample)
+                else:
+                    # Individual records have a page reference, never a new class ID.
+                    number = int(eid.rsplit("_", 1)[1])
+                    unidentified.append(dict(id=slug(f"{pid}-element-{number}"), code=f"{pid} #{number}",
+                                             status="unidentified", samples=[sample],
+                                             title=dict(en="Unidentified", sk="Neurčený znak"),
+                                             description=dict(
+                                                 en=f"Element {number} on page {pid}. No reliable visual match yet.",
+                                                 sk=f"Prvok {number} na strane {pid}. Zatiaľ bez spoľahlivej vizuálnej zhody.")))
+    check(not assignments and all(s["samples"] for s in shapes.values()), str(assignments))
+    return sorted(shapes.values(), key=lambda s: -len(s["samples"])) + unidentified

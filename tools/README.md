@@ -1,5 +1,15 @@
 # Tranchedino v0.20
 
+## Public symbol index
+
+Run `python tools/tranchedino.py rebuild-symbols` to rebuild the public catalog from the installed release. Run `python tools/version-assets.py` after site changes, then `node tools/test-annotation-v1.mjs`. The rebuild backs up the previous catalog in .hcmp-private and checks the release, source labels, crop hashes and page links.
+
+The public index covers every annotated symbol occurrence. The bilingual visual identifications live in `tools/tranchedino-shapes.tsv`. Each sample reference gives the source page and element number, e.g. `s052_L:0097`. Review the original ink, including orientation, loops, dots and crossings, before adding a sample to a group. Keep existing group codes stable. A distinctive shape may have one sample. Omitted occurrences appear individually as unidentified with a page reference. All groups are provisional and describe handwriting only.
+
+The public catalog records the source document, element, box and original ID for each crop. The source ZIP, JSON and review exports retain the original v0.20 assignments. The derived labels are visible in the public viewer and available in `library/catalog.json`.
+
+## Source release
+
 The public release is the supplied HCMP v1 package. Its manifest retains the source visibility value for compatibility. The public catalog is separate from signed-in workspace records. Never use the public installer for a private package.
 
 Install Python 3.12 with Pillow and jsonschema 4.x. Run these commands at the repository root.
