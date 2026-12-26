@@ -1,8 +1,8 @@
-import {r as React} from "./index-CWRCWwTA.js?rev=4f7e6ffa9089";
-import {readingIssue} from "./key-readings.js?rev=4f7e6ffa9089";
-import {warning} from "./key-transcription.js?rev=4f7e6ffa9089";
+import {r as React} from "./index-CWRCWwTA.js?rev=cb38b38846ac";
+import {readingIssue} from "./key-readings.js?rev=cb38b38846ac";
+import {warning} from "./key-transcription.js?rev=cb38b38846ac";
 
-import {fold} from "./annotation-order.js?rev=4f7e6ffa9089";
+import {fold} from "./annotation-order.js?rev=cb38b38846ac";
 
 const el=React.createElement;
 const paths = {

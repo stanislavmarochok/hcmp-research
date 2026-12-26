@@ -1,0 +1,51 @@
+803|Tall hook with a long right arm|Vysoký hák s dlhým pravým ramenom
+804|Tall hook with a downturned right arm|Vysoký hák s pravým ramenom ohnutým nadol
+805|Hook with one hanging stroke and a right ring|Hák s jedným ťahom nadol a pravým krúžkom
+806|Hook with one rising stroke and a right ring|Hák s jedným ťahom nahor a pravým krúžkom
+807|Hook with two hanging strokes and a right ring|Hák s dvoma ťahmi nadol a pravým krúžkom
+808|Hook with two rising strokes and a right ring|Hák s dvoma ťahmi nahor a pravým krúžkom
+809|Long hook with a double tick above the arm|Dlhý hák s dvoma čiarkami nad ramenom
+810|Long hook with a short tick above the arm|Dlhý hák s čiarkou nad ramenom
+811|Long hook with a dot below the arm|Dlhý hák s bodkou pod ramenom
+812|Hook with a slashed arm and a right ring|Hák s prečiarknutým ramenom a pravým krúžkom
+813|Hook with a twice slashed arm and a right ring|Hák s dvakrát prečiarknutým ramenom a pravým krúžkom
+814|Tall hook with two slashes across its arm|Vysoký hák s dvoma šikmými ťahmi cez rameno
+815|Looped stem with one stroke below its arm|Stonka so slučkou a jedným ťahom pod ramenom
+816|Looped stem with two strokes above its arm|Stonka so slučkou a dvoma ťahmi nad ramenom
+817|Looped stem with two strokes below its arm|Stonka so slučkou a dvoma ťahmi pod ramenom
+818|Tall hook with one hanging stroke|Vysoký hák s jedným ťahom nadol
+819|Tall hook with two rising strokes|Vysoký hák s dvoma ťahmi nahor
+820|Tall hook with two hanging strokes|Vysoký hák s dvoma ťahmi nadol
+821|Hook and right ring with a point above|Hák a pravý krúžok s hrotom hore
+822|Hook and right ring with a point below|Hák a pravý krúžok s hrotom dole
+823|Hook and right ring with a curl above|Hák a pravý krúžok so slučkou hore
+824|Hook and right ring with a curl below|Hák a pravý krúžok so slučkou dole
+825|Hook and right ring with two ticks above|Hák a pravý krúžok s dvoma čiarkami hore
+826|Hook and right ring with two ticks below|Hák a pravý krúžok s dvoma čiarkami dole
+827|Hook and right ring with a small oval above|Hák a pravý krúžok s oválom hore
+828|Two bars joined by a stem between two dots|Dve čiary spojené zvislicou medzi dvoma bodkami
+829|Open cup with a dot inside|Otvorená miska s bodkou vo vnútri
+830|Long bar with a small central loop below|Dlhá čiara s malou slučkou uprostred dole
+831|Cross with a dot in each quadrant|Kríž s bodkou v každom kvadrante
+832|Central ring with four straight arms|Stredový krúžok so štyrmi rovnými ramenami
+833|Ring on a stem linked to a loop with a curved tail|Krúžok na stonke spojený so slučkou so zahnutým chvostom
+834|Ring with a right arm crossed three times|Krúžok s trikrát prečiarknutým pravým ramenom
+835|Left curl joined to an angular step|Ľavá slučka spojená s hranatým schodom
+836|Diagonal cross beneath a bar with dots at the sides|Šikmý kríž pod čiarou s bodkami po stranách
+837|Small left loop joined to a descending right loop|Malá ľavá slučka spojená s klesajúcou pravou slučkou
+838|Hooked bar with a dotted stem and a looped right end|Zahnutá čiara so zvislicou s bodkou a pravou slučkou
+839|Left ring and looped right tail with a crossed bar|Ľavý krúžok a pravá slučka spojené prečiarknutou čiarou
+840|Left ring on a bar crossing a wide fork|Ľavý krúžok na čiare cez širokú vidlicu
+841|Hourglass with a horizontal bar through the centre|Presýpacie hodiny s vodorovnou čiarou cez stred
+842|Cross with a ring at each of its four ends|Kríž s krúžkom na každom zo štyroch koncov
+843|Left ring with a diagonal cross on a long arm|Ľavý krúžok so šikmým krížom na dlhom ramene
+844|Slanted upright across a bar ending in a right ring|Šikmá zvislica cez čiaru s pravým krúžkom
+845|Right loop with three stems across a bar|Pravá slučka s troma zvislicami cez čiaru
+846|S-shaped stroke across a bar with a right ring|Ťah v tvare S cez čiaru s pravým krúžkom
+847|Loop with a falling tail and a point above|Slučka s klesajúcim chvostom a hrotom hore
+848|Loop with a falling tail and a curl above|Slučka s klesajúcim chvostom a kučierkou hore
+849|Loop with a falling tail and a tick above|Slučka s klesajúcim chvostom a čiarkou hore
+850|Loop with a falling tail and an oval above|Slučka s klesajúcim chvostom a oválom hore
+851|Loop with a falling tail and two ticks above|Slučka s klesajúcim chvostom a dvoma čiarkami hore
+852|Loop with a falling tail between two dots|Slučka s klesajúcim chvostom medzi dvoma bodkami
+853|Loop with a long diagonally crossed tail|Slučka s dlhým šikmo prečiarknutým chvostom

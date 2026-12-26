@@ -1,10 +1,10 @@
-import {r as React, S as Link} from "./index-CWRCWwTA.js?rev=4f7e6ffa9089";
-import {isV1} from "./annotation-v1.js?rev=4f7e6ffa9089";
-import {Transcription,warning} from "./key-transcription.js?rev=4f7e6ffa9089";
-import {readingIssue} from "./key-readings.js?rev=4f7e6ffa9089";
-import {ObjectTree} from "./annotation-tree.js?rev=4f7e6ffa9089";
-import {hierarchy} from "./annotation-order.js?rev=4f7e6ffa9089";
-import {KeyPreview,useReadingHover} from "./key-preview.js?rev=4f7e6ffa9089";
+import {r as React, S as Link} from "./index-CWRCWwTA.js?rev=cb38b38846ac";
+import {isV1} from "./annotation-v1.js?rev=cb38b38846ac";
+import {Transcription,warning} from "./key-transcription.js?rev=cb38b38846ac";
+import {readingIssue} from "./key-readings.js?rev=cb38b38846ac";
+import {ObjectTree} from "./annotation-tree.js?rev=cb38b38846ac";
+import {hierarchy} from "./annotation-order.js?rev=cb38b38846ac";
+import {KeyPreview,useReadingHover} from "./key-preview.js?rev=cb38b38846ac";
 
 const el = React.createElement;
 const choices = {

@@ -3,6 +3,7 @@ import csv
 import re
 import zipfile
 from pathlib import Path
+from tranchedino_batch import NEW_PAGES, PAGES, batch_lines
 
 
 def build_symbols(pages, source, check, png, slug, batch):
@@ -22,7 +23,7 @@ def build_symbols(pages, source, check, png, slug, batch):
                 check(element not in assignments, f"Duplicate assignment {ref}")
                 assignments[element] = code
 
-    for line in Path(__file__).with_name('tranchedino-023-shapes.txt').read_text(encoding='utf8').splitlines():
+    for line in batch_lines('-shapes'):
         number, en, sk = line.split('|')
         code = f'SYM_{int(number):04d}'
         check(code not in shapes, code)
@@ -47,7 +48,10 @@ def build_symbols(pages, source, check, png, slug, batch):
         check(set(elements) == {o["element_id"] for o in occurrences}, pid)
         if not occurrences:
             continue
-        archive = f"refined_crops/{pid}_refined_crops.zip"
+        subdir = 'v024/' if pid in PAGES else ''
+        archive = f"refined_crops/{subdir}{pid}_refined_crops.zip"
+        (directory / subdir).mkdir(exist_ok=True)
+        version = 'v024' if pid in NEW_PAGES else 'v023' if pid in PAGES else 'v021'
         with zipfile.ZipFile(source / archive) as crops:
             for occurrence in occurrences:
                 eid = occurrence["element_id"]
@@ -65,18 +69,17 @@ def build_symbols(pages, source, check, png, slug, batch):
                     image = f"/library/tranchedino/symbols/{code}/{eid}.png"
                     png((source.parent.parent / image.lstrip("/")).read_bytes(), ref, "pixel_sha256")
                 else:
-                    image = f"/library/symbol-crops/{eid}.png"
-                    (directory / (eid + ".png")).write_bytes(data)
+                    image = f"/library/symbol-crops/{subdir}{eid}.png"
+                    (directory / subdir / (eid + ".png")).write_bytes(data)
                 sample = dict(id=occurrence["id"], image=image, sourceKey=slug(pid),
                               elementId=eid, bbox=occurrence["bbox_xyxy"], sourceSymbolId=original)
                 if code:
                     shapes[code]["samples"].append(sample)
-                    version = 'v023' if eid in batch else 'v021'
                     element['symbol_id'] = code
                     element['visual_symbol_review_'+version] = {"decision":"provisional_match"}
                     occurrence.update(canonical_graphical_symbol_id=code, status="ai_visual_provisional_match_"+version)
                 else:
-                    occurrence.update(canonical_graphical_symbol_id=None, status="ai_preliminary_unresolved_v023")
+                    occurrence.update(canonical_graphical_symbol_id=None, status="ai_preliminary_unresolved_"+version)
                     # Individual records have a page reference, never a new class ID.
                     number = int(eid.rsplit("_", 1)[1])
                     unidentified.append(dict(id=slug(f"{pid}-element-{number}"), code=f"{pid} #{number}",

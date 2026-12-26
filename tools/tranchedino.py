@@ -17,7 +17,7 @@ sys.path.insert(0, str(PRIVATE / "packages"))
 from jsonschema import Draft202012Validator
 from PIL import Image
 from symbol_catalog import build_symbols
-from tranchedino_batch import PAGES, append_batch
+from tranchedino_batch import NEW_PAGES, PAGES, append_batch
 from visual_families import visual_index
 from research_credits import COPY, PROJECT, SOURCE as PUBLICATION, attribution, credits_markdown, write_module
 
@@ -172,7 +172,7 @@ def slug(value):
 
 def digitize(ds, pages, shapes):
     """Keep immutable scans, schemas and crop archives shared with the source release."""
-    version = "0.23"
+    version = "0.24"
     ds["dataset_version"] = version
     files = {path:(SOURCE / path).read_bytes() for path in json.loads(INDEX.read_bytes())
              if path.startswith(("images/", "schemas/", "refined_crops/", "symbols/"))}
@@ -223,7 +223,7 @@ def digitize(ds, pages, shapes):
             samples.append(dict(sample_id=s["id"], page_id=eid.split("_refined_")[0], element_id=eid,
                                 image_path=path, bbox_xyxy=s["bbox"], width=ref["width"], height=ref["height"],
                                 rgb_pixel_sha256=ref["pixel_sha256"], status="ai_visual_provisional_match_" +
-                                ("v023" if eid.split("_refined_")[0] in PAGES else "v021")))
+                                ("v024" if eid.split("_refined_")[0] in NEW_PAGES else "v023" if eid.split("_refined_")[0] in PAGES else "v021")))
         library["classes"].append(dict(symbol_id=code, status="provisional", samples=samples))
     count = sum(len(s["samples"]) for s in library["classes"])
     ds["counts"].update({field:sum(len(page[field]) for page in pages) for field in ARRAYS})
@@ -232,16 +232,17 @@ def digitize(ds, pages, shapes):
                         transcriptions=sum(bool(e["transcription"]) for e in elements.values()))
     splits = json.loads((SOURCE / ds["split_manifest"]).read_bytes())
     splits["version"] = version
-    splits['split_policy'] += ' Full leaves added in v0.23 are supplementary pending review.'
+    splits['split_policy'] += ' Full leaves added in v0.23 and v0.24 are supplementary pending review.'
     for pid,(number,*_) in PAGES.items():
         splits['splits']['supplementary'].append(pid)
         splits['page_group'][pid] = f'spread_{number}'
     delta[ds["split_manifest"]] = dump(splits)
     delta[ds["symbol_library"]] = dump(library)
     delta["dataset.json"] = dump(ds)
-    delta["conversion_audit.json"] = dump(dict(source_version="0.22", dataset_version=version,
-        status=ds["status"], added_pages=list(PAGES), counts=ds["counts"],
-        added_transcriptions=sum(e['transcription'] is not None for p in pages if p['page_id'] in PAGES
+    delta["conversion_audit.json"] = dump(dict(source_version="0.23", dataset_version=version,
+        status=ds["status"], added_pages=list(NEW_PAGES),
+        retightened_pages=[pid for pid in PAGES if pid not in NEW_PAGES], counts=ds["counts"],
+        added_transcriptions=sum(e['transcription'] is not None for p in pages if p['page_id'] in NEW_PAGES
                                  for e in p['elements']), **attribution()))
     report = io.StringIO(newline="")
     writer = csv.writer(report)
@@ -258,7 +259,10 @@ def digitize(ds, pages, shapes):
                              f"https://stanislavmarochok.github.io/hcmp-research/library/documents/{slug(pid)}/?element={element['id']}"])
     delta["missing-readings.csv"] = report.getvalue().encode()
     delta["README.md"] = (f"# Tranchedino v{version}\n\nAll 14 v0.22 scans, annotations and splits are preserved. "
-        "Three full facsimile leaves (83v, 84r, 86v) from merged_ordered.pdf are supplementary. "
+        "Eight full facsimile leaves from merged_ordered.pdf are supplementary. Five were added in v0.24 "
+        "(79v, 80v, 81v, 82r, 83r). The three v0.23 leaves (83v, 84r, 86v) keep their labels and IDs. "
+        "On these eight leaves, boxes follow connected ink inside hand-marked regions without added padding. "
+        "Coordinates are half-open. Faint or overlapping strokes may need review. "
         "For these new pages, letters and digits are readable text, ambiguous types are unknown, "
         "and unresolved glyphs have null IDs. Inspect the crop and review flags for modified letters. "
         "The original archive field identifies the pilot source. Each new annotation records the PDF digest, "
@@ -270,7 +274,7 @@ def digitize(ds, pages, shapes):
     validate(files, version)
     delta["files.json"] = dump({k:sha256(v).hexdigest() for k,v in files.items()})
     for name, data in delta.items():
-        target = SOURCE / "v023" / name
+        target = SOURCE / "v024" / name
         target.parent.mkdir(parents=True, exist_ok=True)
         target.write_bytes(data)
 
@@ -303,14 +307,14 @@ def build_catalog(old, ds, pages):
         img = p["image"]
         keys.append(dict(id=slug(pid), kind="key", pageId=pid, title=dict(en=f"Tranchedino · {pid}", sk=f"Tranchedino · {pid}"),
                          archiveReference=f"Tranchedino {ds['dataset_version']} · {row['split']}", image=prefix + row["image"],
-                         annotationV1=prefix + "v023/" + row["annotation"], primary=row["primary"], split=row["split"],
+                         annotationV1=prefix + "v024/" + row["annotation"], primary=row["primary"], split=row["split"],
                          transcription=dict(status=p["metadata"]["review_status"], mappings=[]),
                          metadata=dict(archive="Tranchedino", collection=ds["name"], scan=pid, folio=p["metadata"].get("folio"),
                                        sourceSize=[img["width"], img["height"]], annotations=row["counts"], **attribution())))
     check(not (old_keys | old_symbols) & {r["id"] for r in keys + classes}, "Legacy ID collision")
     if not reference_file.exists():
         reference_file.write_bytes(dump(legacy))
-    families = json.loads((SOURCE / 'v023/visual_families.json').read_bytes())['families']
+    families = json.loads((SOURCE / 'v024/visual_families.json').read_bytes())['families']
     return dict(schemaVersion=old["schemaVersion"], documents=keys + letters, symbols=classes, families=families,
                 featuredKeys=[keys[0]["id"]], references="/library/legacy-references.json")
 
@@ -334,8 +338,8 @@ def static_pages(catalog, ds):
 <html lang="{lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#fdfcf7"><meta name="hcmp-base" content="/hcmp-research/"><title>{title} — HCMP</title>
 <link data-hcmp-seo rel="canonical" href="{url}">
-<link rel="stylesheet" href="/hcmp-research/assets/index-D90Pf1XW.css?rev=4f7e6ffa9089">
-<script type="module" src="/hcmp-research/assets/index-CWRCWwTA.js?rev=4f7e6ffa9089"></script></head>
+<link rel="stylesheet" href="/hcmp-research/assets/index-D90Pf1XW.css?rev=cb38b38846ac">
+<script type="module" src="/hcmp-research/assets/index-CWRCWwTA.js?rev=cb38b38846ac"></script></head>
 <body><div id="root"><main class="site-wrap"><h1>{title}</h1>{body}</main></div></body></html>
 """, encoding="utf8")
 

@@ -1,0 +1,43 @@
+{
+  "source_version": "0.23",
+  "dataset_version": "0.24",
+  "status": "ai_preliminary_not_human_verified",
+  "added_pages": [
+    "s084_L",
+    "s085_L",
+    "s086_L",
+    "s086_R",
+    "s087_R"
+  ],
+  "retightened_pages": [
+    "s088_L",
+    "s088_R",
+    "s091_L"
+  ],
+  "counts": {
+    "verified_element_crops": 2787,
+    "transcriptions": 1701,
+    "unresolved_symbol_occurrences": 110,
+    "assigned_symbol_occurrences": 774,
+    "sections": 115,
+    "entries": 1268,
+    "elements": 2787,
+    "mappings": 1032,
+    "symbol_occurrences": 884,
+    "symbol_classes": 535,
+    "pages": 22
+  },
+  "added_transcriptions": 428,
+  "acquisition_project": "23-03-12-A",
+  "acknowledgements": "This research was supported by the Early Stage Grant of the Faculty of Electrical Engineering and Information Technology, Slovak University of Technology in Bratislava, under project No. 23-03-12-A.",
+  "source_publication": "Francesco Tranchedino, Diplomatische Geheimschriften (Codex Vindobonensis 2398, Graz, 1970)",
+  "research_attribution": {
+    "author": "Stanislav Marochok",
+    "institution": "UIM FEI STU",
+    "concept_project": "VEGA 2/0054/24",
+    "concept": "The original idea of storing and managing historical cipher keys in a common system arose within VEGA 2/0054/24, “Digitalizácia, analýza, spracovanie a lúštenie historických šifrovaných dokumentov”.",
+    "doctoral_research": "Stanislav Marochok created HCMP for his doctoral research at UIM FEI STU in Bratislava as part of his work on VEGA 2/0054/24.",
+    "authorship": "Marochok independently designed and implemented the website and every step of its digitization process. He used his own software and resources to build HCMP and create the Tranchedino dataset. He used no VEGA project materials for either.",
+    "project_listing": "https://uim.fei.stuba.sk/vyskum/"
+  }
+}

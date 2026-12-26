@@ -1,22 +1,29 @@
-# Tranchedino v0.23
+# Tranchedino v0.24
 
-The active dataset uses HCMP v1. The 14 earlier pages and their split assignments are unchanged. The three new full facsimile leaves are supplementary pending human review. See `library/tranchedino/v023/` for the release index, annotations, split manifest and review list. Select **Complete dataset** for v0.23. The original CLI export and original ZIP button still provide v0.20.
+The active dataset uses HCMP v1. The 14 earlier pages and their split assignments are unchanged. The five new full facsimile leaves and the three from v0.23 are supplementary pending human review. The v0.23 annotations and crop archives remain available at their original paths. See `library/tranchedino/v024/` for the release index, annotations, split manifest and review list. Select **Complete dataset** for v0.24. The original CLI export and original ZIP button still provide v0.20.
 
 | Page | Folio | Elements | Readings | Assigned glyphs | Unassigned glyphs |
 |---|---|---:|---:|---:|---:|
+| s084_L | 79v | 109 | 56 | 28 | 13 |
+| s085_L | 80v | 146 | 94 | 25 | 15 |
+| s086_L | 81v | 148 | 84 | 30 | 18 |
+| s086_R | 82r | 115 | 71 | 14 | 21 |
+| s087_R | 83r | 175 | 123 | 27 | 18 |
 | s088_L | 83v | 173 | 106 | 36 | 10 |
 | s088_R | 84r | 107 | 58 | 26 | 8 |
 | s091_L | 86v | 106 | 63 | 21 | 7 |
 
-For this batch, readable letters and digits remain text wherever they appear. There are also 33 text crops without a confident reading and 18 marks of uncertain type. The entire release contains 1,273 readings and 650 assigned samples in 484 provisional visual classes. Inspect the flags and source scans before using these as training labels. Some tightly spaced entries have overlapping strokes.
+On these eight leaves, readable letters and digits remain text wherever they appear. The five added in v0.24 have 45 text crops without a confident reading and 11 marks of uncertain type. The entire release contains 1,701 readings and 774 assigned samples in 535 provisional visual classes. Inspect the flags and source scans before using these as training labels. Some tightly spaced entries have overlapping strokes.
 
 ## Reproducing the new leaves
 
 `tools/tranchedino_batch.py` records the SHA-256 digest of the supplied PDF, orientation, full-resolution bounds and SHA-256 digests of the cropped RGB pixel arrays. The repository includes the resulting PNGs. To reproduce them from the byte-identical PDF in an empty directory containing an `images` subdirectory, use `tools.tranchedino_batch.extract(pdf_path, directory)` with pathlib paths. This extraction uses the original JPEG streams and a quarter turn with no resampling. Only the WebP thumbnails are reduced.
 
-`tools/tranchedino-023.txt` contains manual regions and labels. The page and section markers are ! and #. A row is an entry. Each item gives the text and half-open rectangle in the half-size reference view specified by PAGES. Underscores indicate spaces, + marks a section heading, and * flags an embellished reading. ? is unread text, ~ an unresolved type, @? an unresolved glyph and @ followed by a number a visually assigned glyph ID. The bilingual names of new classes are in `tools/tranchedino-023-shapes.txt`.
+`tools/tranchedino-023.txt` and `tools/tranchedino-024.txt` contain manual regions and labels. The page and section markers are ! and #. A row is an entry. Each item gives the text and half-open rectangle in the half-size reference view specified by PAGES. Underscores indicate spaces, + marks a section heading, and * flags an embellished reading. ? is unread text, ~ an unresolved type, @? an unresolved glyph and @ followed by a number a visually assigned glyph ID. The bilingual names of new classes are in `tools/tranchedino-023-shapes.txt` and `tools/tranchedino-024-shapes.txt`.
 
-Run `python tools/tranchedino.py rebuild-symbols` with Python 3.12, NumPy, Pillow and jsonschema. Then run `python tools/version-assets.py`, `node tools/test-annotation-v1.mjs`, `node tools/test-task-export.mjs` and `node tools/test-document-credits.mjs`. The builder verifies the original v0.22 annotations before writing the new release.
+For the eight full leaves, `tools/ink_bounds.py` measures connected ink in the native grayscale scan inside each reference region. Local paper and stroke intensities set the thresholds. For crowded lines, `tools/tranchedino_guides.py` selects which strokes determine the extent. Each coordinate uses the first or last detected ink pixel with no extra margin. The right and bottom coordinates are exclusive. Parents use the union of their children. Every rectangular crop retains all original RGB pixels, including any overlapping handwriting. The method is an estimate on faint, textured paper. Review flagged cases before using them as ground truth.
+
+Run `python tools/tranchedino.py rebuild-symbols` with Python 3.12, NumPy, Pillow, opencv-python and jsonschema. Then run `python tools/test_ink_bounds.py`, `python tools/version-assets.py`, `node tools/test-annotation-v1.mjs`, `node tools/test-task-export.mjs` and `node tools/test-document-credits.mjs`. The builder verifies the original v0.22 annotations before writing the new release.
 
 ## Visual families
 
@@ -54,7 +61,7 @@ Run `python tools/tranchedino.py rebuild-symbols` to rebuild the public catalog 
 
 The public index covers every annotated symbol occurrence. The bilingual visual identifications live in `tools/tranchedino-shapes.tsv`. Each sample reference gives the source page and element number, e.g. `s052_L:0097`. Review the original ink, including orientation, loops, dots and crossings, before adding a sample to a group. Keep existing group codes stable. A distinctive shape may have one sample. Omitted occurrences appear individually as unidentified with a page reference. All groups are provisional and describe handwriting only.
 
-The public catalog records the source document, element, box and original ID for each crop. The v0.23 annotations, viewer, task exports and `library/catalog.json` share the same codes. Existing links to formerly unidentified symbols resolve to the corresponding shape.
+The public catalog records the source document, element, box and original ID for each crop. The v0.24 annotations, viewer, task exports and `library/catalog.json` share the same codes. Existing links to formerly unidentified symbols resolve to the corresponding shape.
 
 ## Source release
 

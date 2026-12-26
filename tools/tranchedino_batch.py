@@ -6,6 +6,13 @@ import zipfile
 from hashlib import sha256
 from pathlib import Path
 from PIL import Image
+import numpy as np
+if __package__:
+    from .ink_bounds import ink_bounds
+    from .tranchedino_guides import GUIDES
+else:
+    from ink_bounds import ink_bounds
+    from tranchedino_guides import GUIDES
 
 PDF_SHA = "b8c4d906f8834bd4e204c8588ef911651490fe4526ea887e7054ced391775152"
 # PDF page (one-based), leaf, folio, half-open full-resolution bounds after lossless CCW turn,
@@ -15,12 +22,30 @@ PAGES = {
     's088_R': (88,'84r',(3456,272,6096,4056),(80,0)),
     's091_L': (91,'86v',(712,300,3308,4072),(0,0)),
 }
+NEW_PAGES = {
+    's084_L': (84, '79v', (720,284,3292,4068), (0,0)),
+    's085_L': (85, '80v', (704,292,3292,4076), (0,0)),
+    's086_L': (86, '81v', (644,292,3260,4076), (0,0)),
+    's086_R': (86, '82r', (3492,292,6120,4076), (0,0)),
+    's087_R': (87, '83r', (3440,268,6096,4068), (0,0)),
+}
+PAGES.update(NEW_PAGES)
 PIXELS = {
+    's084_L': '281912a3c3c50daa23d4ca521347dbd49e1196ebf605f1834dc1ec6b4f836e45',
+    's085_L': '98a44e63c8323da2909acae587d4b4e61a0ab4a8dbe4e53c7d9a378755fb8b18',
+    's086_L': '5ab41aabf89c2ad4f346eea352539169f0593cb091d845d79c60cf5807ec3621',
+    's086_R': '08fb0e34aefd33436632c0a223c738fb3b3c27ace9f485924cf6330f66f0545a',
+    's087_R': '29b640727c4fdf6f298b601e5f3bf34ee98e2f6ef98c34858f1f97fa19de3626',
     's088_L': '56c4d1dc18c9aeefae1260162baec033dfead8936c4d12f3866564261853b92b',
     's088_R': '09321d8f22caff88967e5ac74b4d4224efd2d9244542be2e11f6c226288ee0ed',
     's091_L': 'bc18f88cecbead383956e79edf97a744928d79c367ece768d2c5d5931be03994',
 }
-STATUS = 'ai_preliminary_visual_v023'
+
+
+def batch_lines(suffix=''):
+    for version in ('023', '024'):
+        path = Path(__file__).with_name(f'tranchedino-{version}{suffix}.txt')
+        yield from path.read_text(encoding='utf8').splitlines()
 
 
 def extract(pdf, source):
@@ -50,15 +75,19 @@ def page_data(pid, lines, source, check, assignments):
     image_path = 'images/' + pid + '.png'
     image = Image.open(source / image_path)
     check(image.mode == 'RGB' and sha256(image.tobytes()).hexdigest() == PIXELS[pid], pid)
+    gray = np.asarray(image.convert('L'))
+    version = '0.24' if pid in NEW_PAGES else '0.23'
+    status = 'ai_preliminary_visual_v' + version.replace('.', '')
+    guides = GUIDES.get(pid, {}).copy()
     order = []
     sections, entries, elements, mappings = [], [], [], []
-    archive = f'refined_crops/{pid}_refined_crops.zip'
+    archive = f'refined_crops/v024/{pid}_refined_crops.zip'
     buffer = io.BytesIO()
 
     def obj(kind, **kwargs):
         key = f'{pid}_refined_{kind}_{len(order)+1:04d}'
         order.append(key)
-        return dict(id=key, kind=kind, status=STATUS, **kwargs)
+        return dict(id=key, kind=kind, status=status, **kwargs)
 
     with zipfile.ZipFile(buffer, 'w') as crops:
         for line in lines:
@@ -69,23 +98,29 @@ def page_data(pid, lines, source, check, assignments):
                 sections.append(section)
                 continue
             tokens = line.split()
-            paired = name in ('alphabet', 'ngram_doubled_letters', 'nomenclator_column') and not line.startswith('+')
+            paired = name in ('alphabet', 'ngram_doubled_letters', 'nomenclator_column', 'expressions') and not line.startswith('+')
+            unfilled = paired and len(tokens) == 1
+            if unfilled:
+                check(pid == 's086_R' and tokens[0].split(':')[0] in ('k', 'x'), line)
+                paired = False
             check(len(tokens) > 1 if paired else len(tokens) == 1, line)
-            entry = obj('entry', parent_id=section['id'], child_ids=[], entry_type='mapping' if paired else 'single')
+            entry_type = 'unfilled_plaintext_label' if unfilled else 'mapping' if paired else 'single'
+            entry = obj('entry', parent_id=section['id'], child_ids=[], entry_type=entry_type)
             section['child_ids'].append(entry['id'])
             entries.append(entry)
             for i, token in enumerate(tokens):
                 label, coords = token.split(':')
                 roi = [int(v)+shift for v, shift in zip(coords.split(','), (dx,dy,dx,dy), strict=True)]
-                bbox = [2*v for v in roi]
+                guide = guides.pop(len(order)+1, None)
+                bbox = ink_bounds(gray, [2*v for v in roi], guide)
                 crop = image.crop(bbox)
-                if paired:
+                if paired or unfilled:
                     role = 'ciphertext' if i else 'plaintext'
                 elif label.startswith('+'):
                     role = 'section_heading'
                     label = label[1:]
                 else:
-                    role = 'null_symbol' if name == 'null_symbols' else 'metadata'
+                    role = 'null_symbol' if name == 'null_symbols' and (pid not in NEW_PAGES or label.startswith('@')) else 'metadata'
                 glyph = label.startswith('@')
                 kind = 'symbol' if glyph else 'unknown' if label == '~' else 'readable'
                 text = label.rstrip('*').replace('_', ' ') if kind == 'readable' and label != '?' else None
@@ -97,8 +132,8 @@ def page_data(pid, lines, source, check, assignments):
                 element = obj('element', parent_id=entry['id'], semantic_role=role, element_type=kind,
                     representation={'symbol':'special_symbol','readable':'handwritten_text','unknown':'unknown'}[kind],
                     transcription=text, symbol_id=None, review_flags=flags, bbox_xyxy=bbox,
-                    semantic_annotation_status=STATUS, semantic_verification_status='not_human_verified',
-                    geometry_method='visual_roi', reference_roi_xyxy=roi, reference_view_width=image.width//2)
+                    semantic_annotation_status=status, semantic_verification_status='not_human_verified',
+                    geometry_method='visual_roi_ink_extrema_v024', reference_roi_xyxy=roi, reference_view_width=image.width//2)
                 eid = element['id']
                 if glyph and label != '@?':
                     assignments[eid] = f'SYM_{int(label[1:]):04d}'
@@ -114,10 +149,12 @@ def page_data(pid, lines, source, check, assignments):
             section['bbox_xyxy'] = union([section.get('bbox_xyxy',entry['bbox_xyxy']),entry['bbox_xyxy']])
             if paired:
                 ids = entry['child_ids']
-                mappings.append(dict(id=entry['id']+'_mapping', entry_id=entry['id'], status=STATUS,
+                mappings.append(dict(id=entry['id']+'_mapping', entry_id=entry['id'], status=status,
                     plaintext_element_ids=ids[:1], ciphertext_alternatives=[[key] for key in ids[1:]],
                     mapping_type='one_to_many' if len(ids)>2 else 'one_to_one'))
 
+    check(not guides, f'Unused separation guides for {pid}: {list(guides)}')
+    (source / archive).parent.mkdir(parents=True, exist_ok=True)
     (source / archive).write_bytes(buffer.getvalue())
     metadata = dict(physical_key_id=None, source_spread=number, folio=folio, primary=False, split='supplementary',
         conservative_group_id=f'spread_{number}', visual_page_role='single_page_key_candidate',
@@ -129,16 +166,16 @@ def page_data(pid, lines, source, check, assignments):
         symbol_occurrences=[], mappings=mappings, local_key_groups=[],
         image=dict(path=image_path, width=image.width, height=image.height,
                    coordinate_system='pixel_xyxy_half_open', rgb_pixel_sha256=PIXELS[pid]),
-        provenance=dict(source_schema_version='hcmp.annotation.v1', source_dataset_version='0.23',
+        provenance=dict(source_schema_version='hcmp.annotation.v1', source_dataset_version=version,
             source_annotation_metadata=dict(source='merged_ordered.pdf', pdf_sha256=PDF_SHA, pdf_page=number,
                 orientation='90 degrees counterclockwise', spread_size=[6800,4400],
-                crop_xyxy=list(box), status=STATUS, folio=folio), source_object_order=order))
+                crop_xyxy=list(box), status=status, folio=folio), source_object_order=order))
 
 
 def append_batch(ds, pages, source, check, slug):
     assignments = {}
     groups = {}
-    for line in Path(__file__).with_name('tranchedino-023.txt').read_text(encoding='utf8').splitlines():
+    for line in batch_lines():
         if line.startswith('!'):
             pid = line[1:]
             check(pid not in groups, pid)

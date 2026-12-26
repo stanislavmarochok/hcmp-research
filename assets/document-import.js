@@ -1,5 +1,5 @@
-import {r as React, c as crop, s as rank, p as readImage} from "./index-CWRCWwTA.js?rev=4f7e6ffa9089";
-import {importedBoxes} from "./document-data.js?rev=4f7e6ffa9089";
+import {r as React, c as crop, s as rank, p as readImage} from "./index-CWRCWwTA.js?rev=cb38b38846ac";
+import {importedBoxes} from "./document-data.js?rev=cb38b38846ac";
 const el=React.createElement;
 
 export function ImportGuide({language,kind,archive=false}) {

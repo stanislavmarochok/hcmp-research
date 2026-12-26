@@ -16,8 +16,8 @@ const store = {async put(data) {
   return {checksum};
 }};
 const tools = {hash,thumbnail:()=>({bytes:Buffer.of(1)}),summary:()=>({})};
-const manifest=decode(await read("v023/dataset.json"));
-const index=decode(await read("v023/files.json"));
+const manifest=decode(await read("v024/dataset.json"));
+const index=decode(await read("v024/files.json"));
 const catalog=decode(await read("../catalog.json"));
 const tags=decode(await read(releasePath("visual_families.json")));
 assert.deepEqual(tags.families,catalog.families);
@@ -37,7 +37,7 @@ for (const s of catalog.symbols) {
 }
 const original=decode(await read("v022/symbol_library.json"));
 const revised=decode(await read(releasePath("symbol_library.json")));
-assert.equal(revised.classes.length,484);
+assert.equal(revised.classes.length,535);
 for(const shape of original.classes) {
   const updated=revised.classes.find(s=>s.symbol_id===shape.symbol_id);
   assert.deepEqual(updated.samples.slice(0,shape.samples.length),shape.samples);
@@ -73,11 +73,33 @@ assert(catalog.symbols.some(s=>new Set(s.samples.map(x=>x.sourceKey)).size>1));
 const state={pages:[],sources:[]};
 for(const row of manifest.pages) {
   const raw=await read(releasePath(row.annotation));
-  const newLeaf=["s088_L","s088_R","s091_L"].includes(row.page_id);
+  const retightened=["s088_L","s088_R","s091_L"].includes(row.page_id);
+  const newLeaf=retightened || ["s084_L","s085_L","s086_L","s086_R","s087_R"].includes(row.page_id);
   const oldElements=new Map();
   if (newLeaf) {
     assert.equal(row.split,"supplementary");
-    for (const e of decode(raw).elements) {
+    const sheet=decode(raw);
+    const all=new Map([...sheet.sections,...sheet.entries,...sheet.elements].map(o=>[o.id,o]));
+    for (const parent of [...sheet.sections,...sheet.entries]) {
+      const boxes=parent.child_ids.map(id=>all.get(id).bbox_xyxy);
+      const bounds=[Math.min,Math.min,Math.max,Math.max].map((fn,i)=>fn(...boxes.map(b=>b[i])));
+      assert.deepEqual(parent.bbox_xyxy,bounds,parent.id);
+    }
+    if(retightened) {
+      const prior=decode(await read("v023/"+row.annotation));
+      assert.deepEqual(sheet.image,prior.image);
+      assert.deepEqual(sheet.mappings,prior.mappings);
+      const labels=({bbox_xyxy,crop_ref,geometry_method,...rest})=>rest;
+      assert.deepEqual(sheet.elements.map(labels),prior.elements.map(labels));
+    }
+    for (const e of sheet.elements) {
+      const [x,y,r,b]=e.bbox_xyxy;
+      const [l,t,right,bottom]=e.reference_roi_xyxy.map(v=>v*2);
+      assert(x>=l && y>=t && r<=right && b<=bottom && x<r && y<b,e.id);
+      if(retightened) assert((r-x)*(b-y)<(right-l)*(bottom-t),e.id);
+      assert.equal(e.crop_ref.width,r-x);
+      assert.equal(e.crop_ref.height,b-y);
+      assert.match(e.crop_ref.crop_archive,/^refined_crops\/v024\//);
       assert.equal(e.semantic_verification_status,"not_human_verified");
       assert(!e.symbol_id || e.element_type==="symbol");
       if(e.transcription) assert.equal(e.element_type,"readable");
@@ -92,7 +114,7 @@ for(const row of manifest.pages) {
     assert.deepEqual(decode(raw).mappings,previous.mappings);
     const prior=decode(await read("v022/"+row.annotation));
     await validateReview(prior);
-    assert.deepEqual(decode(raw),{...prior,dataset_version:"0.23"});
+    assert.deepEqual(decode(raw),{...prior,dataset_version:"0.24"});
     for(const e of baseline.elements) oldElements.set(e.id,e);
     for (const e of decode(raw).elements) {
       const old=oldElements.get(e.id);

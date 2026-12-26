@@ -1,4 +1,4 @@
-@import "./symbol-drawings.css?rev=4f7e6ffa9089";
+@import "./symbol-drawings.css?rev=cb38b38846ac";
 .family-select,.family-options,.family-options label{display:flex;align-items:center;gap:.45rem;flex-wrap:wrap;font-size:.88rem}
 .family-select{margin-inline-start:auto;font-weight:600}
 .family-select select{background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:.5rem;padding:.45rem;font:inherit;max-width:100%}
