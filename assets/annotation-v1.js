@@ -1,8 +1,8 @@
 // The immutable release index is generated only after full schema and pixel validation.
 export const root = new URL("../library/tranchedino/", import.meta.url);
 export const url = path => new URL(path, root).href;
-export const releasePath = (path,version="0.22") => {
-  if (!["0.21","0.22"].includes(version) || /^(images|schemas|symbols|refined_crops)\//.test(path)) return path;
+export const releasePath = (path,version="0.23") => {
+  if (!["0.21","0.22","0.23"].includes(version) || /^(images|schemas|symbols|refined_crops)\//.test(path)) return path;
   return path.startsWith("symbol-crops/")?"../"+path:"v"+version.replace(".","")+"/"+path;
 };
 export const decode = bytes => JSON.parse(new TextDecoder().decode(bytes));

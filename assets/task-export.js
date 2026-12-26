@@ -1,6 +1,6 @@
-import {creditFields,unpackDocument} from "./document-credits.js?rev=00d7f0f3b206";
-import {objectsOf} from "./document-data.js?rev=00d7f0f3b206";
-import {decode,fetchBytes,releasePath} from "./annotation-v1.js?rev=00d7f0f3b206";
+import {creditFields,unpackDocument} from "./document-credits.js?rev=4f7e6ffa9089";
+import {objectsOf} from "./document-data.js?rev=4f7e6ffa9089";
+import {decode,fetchBytes,releasePath} from "./annotation-v1.js?rev=4f7e6ffa9089";
 
 const encode=value=>new TextEncoder().encode(typeof value==="string"?value:JSON.stringify(value,null,2));
 const categories=["element","entry","section","line"];
@@ -177,7 +177,7 @@ export async function taskFiles(source,tasks,symbols=[],progress=()=>{},open=ope
           elementType:["readable","symbol"].includes(obj.element_type)?obj.element_type:undefined,
           transcription:obj.transcription ?? undefined,variants:obj.variants?.length?obj.variants:undefined});
         if (obj.kind!=="element" || !Object.keys(crops).length) continue;
-        const group=doc.dataset_id==="tranchedino" && ["0.21","0.22"].includes(doc.dataset_version) ?
+        const group=doc.dataset_id==="tranchedino" && ["0.21","0.22","0.23"].includes(doc.dataset_version) ?
           groups.get("tranchedino-"+doc.page_id.toLowerCase().replaceAll("_","-")+"/"+obj.id):null;
         const symbol=group?.status==="provisional"?group.code:obj.symbol_id;
         const labels={};

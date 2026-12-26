@@ -17,6 +17,8 @@ sys.path.insert(0, str(PRIVATE / "packages"))
 from jsonschema import Draft202012Validator
 from PIL import Image
 from symbol_catalog import build_symbols
+from tranchedino_batch import PAGES, append_batch
+from visual_families import visual_index
 from research_credits import COPY, PROJECT, SOURCE as PUBLICATION, attribution, credits_markdown, write_module
 
 LIB = ROOT / "library"
@@ -170,35 +172,45 @@ def slug(value):
 
 def digitize(ds, pages, shapes):
     """Keep immutable scans, schemas and crop archives shared with the source release."""
-    version = "0.22"
+    version = "0.23"
     ds["dataset_version"] = version
     files = {path:(SOURCE / path).read_bytes() for path in json.loads(INDEX.read_bytes())
              if path.startswith(("images/", "schemas/", "refined_crops/", "symbols/"))}
-    delta = {}
+    delta = {"visual_families.json":dump(visual_index(shapes, ROOT))}
     readings = {}
     for line in Path(__file__).with_name("tranchedino-readings.tsv").read_text(encoding="utf8").splitlines():
         ref, text = line.split("\t")
         eid = ref.replace(":", "_refined_element_")
         check(text.strip() and eid not in readings, ref)
         readings[eid] = text
-    added = len(readings)
     elements = {}
     for page, row in zip(pages, ds["pages"]):
         page["dataset_version"] = version
         page["metadata"].update(attribution())
+        if page['page_id'] in PAGES:
+            for path in (row['image'], page['elements'][0]['crop_ref']['crop_archive']):
+                files[path] = (SOURCE / path).read_bytes()
         row["counts"]["symbol_occurrences"] = len(page["symbol_occurrences"])
         for element in page["elements"]:
             eid = element["id"]
+            if page['page_id'] in PAGES:
+                check(element['element_type']=='symbol' or element['symbol_id'] is None, eid)
+                check(not element['transcription'] or element['element_type']=='readable', eid)
             if eid in readings:
                 check(not element["transcription"] and not element["symbol_id"], eid)
                 element.update(transcription=readings.pop(eid), element_type="readable",
                                representation="handwritten_text", semantic_annotation_status="ai_visual_v021")
             elements[eid] = element
+        if page['page_id'] not in PAGES:
+            previous = json.loads((SOURCE / 'v022' / row['annotation']).read_bytes())
+            check(previous | dict(dataset_version=version) == page, 'Changed baseline: '+page['page_id'])
         delta[row["annotation"]] = dump(page)
     check(not readings, str(readings))
     library = json.loads((SOURCE / "symbol_library.json").read_bytes())
     library.update(dataset_version=version, classes=[])
     for shape in shapes:
+        if shape["status"] == "unidentified":
+            continue
         check(shape["status"] == "provisional", shape["id"])
         samples = []
         code = shape["code"]
@@ -210,19 +222,27 @@ def digitize(ds, pages, shapes):
                 files[path] = (LIB / path).read_bytes()
             samples.append(dict(sample_id=s["id"], page_id=eid.split("_refined_")[0], element_id=eid,
                                 image_path=path, bbox_xyxy=s["bbox"], width=ref["width"], height=ref["height"],
-                                rgb_pixel_sha256=ref["pixel_sha256"], status="ai_visual_provisional_match_v021"))
+                                rgb_pixel_sha256=ref["pixel_sha256"], status="ai_visual_provisional_match_" +
+                                ("v023" if eid.split("_refined_")[0] in PAGES else "v021")))
         library["classes"].append(dict(symbol_id=code, status="provisional", samples=samples))
-    count = sum(len(s["samples"]) for s in shapes)
-    ds["counts"].update(symbol_classes=len(shapes), symbol_occurrences=count,
-                        assigned_symbol_occurrences=count, unresolved_symbol_occurrences=0,
+    count = sum(len(s["samples"]) for s in library["classes"])
+    ds["counts"].update({field:sum(len(page[field]) for page in pages) for field in ARRAYS})
+    ds["counts"].update(pages=len(pages), verified_element_crops=len(elements), symbol_classes=len(library['classes']),
+                        assigned_symbol_occurrences=count, unresolved_symbol_occurrences=ds['counts']['symbol_occurrences']-count,
                         transcriptions=sum(bool(e["transcription"]) for e in elements.values()))
     splits = json.loads((SOURCE / ds["split_manifest"]).read_bytes())
     splits["version"] = version
+    splits['split_policy'] += ' Full leaves added in v0.23 are supplementary pending review.'
+    for pid,(number,*_) in PAGES.items():
+        splits['splits']['supplementary'].append(pid)
+        splits['page_group'][pid] = f'spread_{number}'
     delta[ds["split_manifest"]] = dump(splits)
     delta[ds["symbol_library"]] = dump(library)
     delta["dataset.json"] = dump(ds)
-    delta["conversion_audit.json"] = dump(dict(source_version="0.20", dataset_version=version,
-        status=ds["status"], added_transcriptions=added, counts=ds["counts"], **attribution()))
+    delta["conversion_audit.json"] = dump(dict(source_version="0.22", dataset_version=version,
+        status=ds["status"], added_pages=list(PAGES), counts=ds["counts"],
+        added_transcriptions=sum(e['transcription'] is not None for p in pages if p['page_id'] in PAGES
+                                 for e in p['elements']), **attribution()))
     report = io.StringIO(newline="")
     writer = csv.writer(report)
     writer.writerow(["dataset_version","page_id","split","element_id","role","element_type",
@@ -237,15 +257,20 @@ def digitize(ds, pages, shapes):
                              element["element_type"],*element["bbox_xyxy"],ref["crop_archive"],ref["crop_member"],
                              f"https://stanislavmarochok.github.io/hcmp-research/library/documents/{slug(pid)}/?element={element['id']}"])
     delta["missing-readings.csv"] = report.getvalue().encode()
-    delta["README.md"] = (f"# Tranchedino v{version}\n\nDerived from v0.20 with unchanged scans, page splits, "
-        "crop pixels, geometry and mapping references. Visual IDs are provisional. "
+    delta["README.md"] = (f"# Tranchedino v{version}\n\nAll 14 v0.22 scans, annotations and splits are preserved. "
+        "Three full facsimile leaves (83v, 84r, 86v) from merged_ordered.pdf are supplementary. "
+        "For these new pages, letters and digits are readable text, ambiguous types are unknown, "
+        "and unresolved glyphs have null IDs. Inspect the crop and review flags for modified letters. "
+        "The original archive field identifies the pilot source. Each new annotation records the PDF digest, "
+        "spread number and exact crop in the rotated spread. Visual IDs are provisional. "
+        "Optional tags in visual_families.json describe appearance only. "
         "The pages include continuations and metadata. Physical key identities are unknown. "
         "Check the verification fields before using labels as ground truth.\n" + credits_markdown()).encode()
     files.update(delta)
     validate(files, version)
     delta["files.json"] = dump({k:sha256(v).hexdigest() for k,v in files.items()})
     for name, data in delta.items():
-        target = SOURCE / "v022" / name
+        target = SOURCE / "v023" / name
         target.parent.mkdir(parents=True, exist_ok=True)
         target.write_bytes(data)
 
@@ -269,7 +294,8 @@ def build_catalog(old, ds, pages):
         refs[letter["id"]] = dict(keys=sorted(keys), symbols=sorted(syms))
     (PRIVATE / "references.json").write_bytes(dump(refs))
     prefix = "/library/tranchedino/"
-    classes = build_symbols(pages, SOURCE, check, png, slug)
+    batch = append_batch(ds, pages, SOURCE, check, slug)
+    classes = build_symbols(pages, SOURCE, check, png, slug, batch)
     digitize(ds, pages, classes)
     keys = []
     for p, row in zip(pages, ds["pages"]):
@@ -277,14 +303,15 @@ def build_catalog(old, ds, pages):
         img = p["image"]
         keys.append(dict(id=slug(pid), kind="key", pageId=pid, title=dict(en=f"Tranchedino · {pid}", sk=f"Tranchedino · {pid}"),
                          archiveReference=f"Tranchedino {ds['dataset_version']} · {row['split']}", image=prefix + row["image"],
-                         annotationV1=prefix + "v022/" + row["annotation"], primary=row["primary"], split=row["split"],
+                         annotationV1=prefix + "v023/" + row["annotation"], primary=row["primary"], split=row["split"],
                          transcription=dict(status=p["metadata"]["review_status"], mappings=[]),
-                         metadata=dict(archive="Tranchedino", collection=ds["name"], scan=pid,
+                         metadata=dict(archive="Tranchedino", collection=ds["name"], scan=pid, folio=p["metadata"].get("folio"),
                                        sourceSize=[img["width"], img["height"]], annotations=row["counts"], **attribution())))
     check(not (old_keys | old_symbols) & {r["id"] for r in keys + classes}, "Legacy ID collision")
     if not reference_file.exists():
         reference_file.write_bytes(dump(legacy))
-    return dict(schemaVersion=old["schemaVersion"], documents=keys + letters, symbols=classes,
+    families = json.loads((SOURCE / 'v023/visual_families.json').read_bytes())['families']
+    return dict(schemaVersion=old["schemaVersion"], documents=keys + letters, symbols=classes, families=families,
                 featuredKeys=[keys[0]["id"]], references="/library/legacy-references.json")
 
 
@@ -307,8 +334,8 @@ def static_pages(catalog, ds):
 <html lang="{lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#fdfcf7"><meta name="hcmp-base" content="/hcmp-research/"><title>{title} — HCMP</title>
 <link data-hcmp-seo rel="canonical" href="{url}">
-<link rel="stylesheet" href="/hcmp-research/assets/index-D90Pf1XW.css?rev=00d7f0f3b206">
-<script type="module" src="/hcmp-research/assets/index-CWRCWwTA.js?rev=00d7f0f3b206"></script></head>
+<link rel="stylesheet" href="/hcmp-research/assets/index-D90Pf1XW.css?rev=4f7e6ffa9089">
+<script type="module" src="/hcmp-research/assets/index-CWRCWwTA.js?rev=4f7e6ffa9089"></script></head>
 <body><div id="root"><main class="site-wrap"><h1>{title}</h1>{body}</main></div></body></html>
 """, encoding="utf8")
 

@@ -1,0 +1,137 @@
+{
+  "version": "0.23",
+  "label_status": "ai_preliminary_not_human_verified",
+  "split_policy": "Fixed pilot page/spread grouping; groups 96 and 97 kept together as a conservative precaution. Historical cross-page key memberships remain unresolved; this is not a document-independent benchmark. Supplementary continuation and metadata-only page excluded from primary experiments. Full leaves added in v0.23 are supplementary pending review.",
+  "splits": {
+    "train": [
+      "s011_L",
+      "s052_L",
+      "s076_L",
+      "s085_R",
+      "s096_R",
+      "s097_R",
+      "s101_L",
+      "s108_L"
+    ],
+    "val": [
+      "s064_R",
+      "s090_L"
+    ],
+    "test": [
+      "s039_R",
+      "s082_R"
+    ],
+    "supplementary": [
+      "s121_R",
+      "s159_R",
+      "s088_L",
+      "s088_R",
+      "s091_L"
+    ]
+  },
+  "page_group": {
+    "s011_L": "spread_11",
+    "s076_L": "spread_76",
+    "s064_R": "spread_64",
+    "s090_L": "spread_90",
+    "s097_R": "nearby_spreads_096_097",
+    "s108_L": "spread_108",
+    "s052_L": "spread_52",
+    "s101_L": "spread_101",
+    "s085_R": "spread_85",
+    "s096_R": "nearby_spreads_096_097",
+    "s121_R": "spread_121",
+    "s159_R": "spread_159",
+    "s039_R": "spread_39",
+    "s082_R": "spread_82",
+    "s088_L": "spread_88",
+    "s088_R": "spread_88",
+    "s091_L": "spread_91"
+  },
+  "optional_cross_validation_folds": [
+    {
+      "fold": 0,
+      "test": [
+        "s011_L",
+        "s096_R",
+        "s097_R"
+      ],
+      "val": [
+        "s039_R",
+        "s076_L",
+        "s101_L"
+      ],
+      "train": [
+        "s052_L",
+        "s085_R",
+        "s108_L",
+        "s064_R",
+        "s082_R",
+        "s090_L"
+      ]
+    },
+    {
+      "fold": 1,
+      "test": [
+        "s039_R",
+        "s076_L",
+        "s101_L"
+      ],
+      "val": [
+        "s052_L",
+        "s085_R",
+        "s108_L"
+      ],
+      "train": [
+        "s011_L",
+        "s096_R",
+        "s097_R",
+        "s064_R",
+        "s082_R",
+        "s090_L"
+      ]
+    },
+    {
+      "fold": 2,
+      "test": [
+        "s052_L",
+        "s085_R",
+        "s108_L"
+      ],
+      "val": [
+        "s064_R",
+        "s082_R",
+        "s090_L"
+      ],
+      "train": [
+        "s011_L",
+        "s096_R",
+        "s097_R",
+        "s039_R",
+        "s076_L",
+        "s101_L"
+      ]
+    },
+    {
+      "fold": 3,
+      "test": [
+        "s064_R",
+        "s082_R",
+        "s090_L"
+      ],
+      "val": [
+        "s011_L",
+        "s096_R",
+        "s097_R"
+      ],
+      "train": [
+        "s039_R",
+        "s076_L",
+        "s101_L",
+        "s052_L",
+        "s085_R",
+        "s108_L"
+      ]
+    }
+  ]
+}

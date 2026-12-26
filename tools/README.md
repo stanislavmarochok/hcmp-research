@@ -1,16 +1,32 @@
-# Tranchedino v0.22
+# Tranchedino v0.23
 
-The active dataset uses HCMP v1. The v0.20 and v0.21 files are retained unchanged. Run `python tools/tranchedino.py rebuild-symbols` to validate the original, apply the visual labels and readings, check every crop and build the derived release. Only changed release files are stored under `library/tranchedino/v022/`. The exporter assembles the ZIP using the versioned file index, shared scans and crop archives. All 14 pages retain their original train, validation, test and supplementary assignments.
+The active dataset uses HCMP v1. The 14 earlier pages and their split assignments are unchanged. The three new full facsimile leaves are supplementary pending human review. See `library/tranchedino/v023/` for the release index, annotations, split manifest and review list. Select **Complete dataset** for v0.23. The original CLI export and original ZIP button still provide v0.20.
 
-This release contains 567 symbol samples in 432 provisional shapes. The visual pass covers all 280 original symbol occurrences plus 287 other elements. The 1,046 transcriptions include 40 new readings from `tools/tranchedino-readings.tsv`. Superscripts and overlines indicate visible abbreviation marks. `missing-readings.csv` lists the 95 remaining blanks with crop paths, coordinates and document links. These labels await human verification. Some crops touch adjacent strokes or clip a mark. Use review flags and inspect the source before treating a sample as a reference. Many shapes have only one sample, so check training coverage before evaluating a classifier.
+| Page | Folio | Elements | Readings | Assigned glyphs | Unassigned glyphs |
+|---|---|---:|---:|---:|---:|
+| s088_L | 83v | 173 | 106 | 36 | 10 |
+| s088_R | 84r | 107 | 58 | 26 | 8 |
+| s091_L | 86v | 106 | 63 | 21 | 7 |
 
-Run `node tools/test-task-export.mjs` and `node tools/test-annotation-v1.mjs` after rebuilding. The original CLI export and original ZIP button continue to export v0.20. Select Complete dataset for v0.22.
+For this batch, readable letters and digits remain text wherever they appear. There are also 33 text crops without a confident reading and 18 marks of uncertain type. The entire release contains 1,273 readings and 650 assigned samples in 484 provisional visual classes. Inspect the flags and source scans before using these as training labels. Some tightly spaced entries have overlapping strokes.
+
+## Reproducing the new leaves
+
+`tools/tranchedino_batch.py` records the SHA-256 digest of the supplied PDF, orientation, full-resolution bounds and SHA-256 digests of the cropped RGB pixel arrays. The repository includes the resulting PNGs. To reproduce them from the byte-identical PDF in an empty directory containing an `images` subdirectory, use `tools.tranchedino_batch.extract(pdf_path, directory)` with pathlib paths. This extraction uses the original JPEG streams and a quarter turn with no resampling. Only the WebP thumbnails are reduced.
+
+`tools/tranchedino-023.txt` contains manual regions and labels. The page and section markers are ! and #. A row is an entry. Each item gives the text and half-open rectangle in the half-size reference view specified by PAGES. Underscores indicate spaces, + marks a section heading, and * flags an embellished reading. ? is unread text, ~ an unresolved type, @? an unresolved glyph and @ followed by a number a visually assigned glyph ID. The bilingual names of new classes are in `tools/tranchedino-023-shapes.txt`.
+
+Run `python tools/tranchedino.py rebuild-symbols` with Python 3.12, NumPy, Pillow and jsonschema. Then run `python tools/version-assets.py`, `node tools/test-annotation-v1.mjs`, `node tools/test-task-export.mjs` and `node tools/test-document-credits.mjs`. The builder verifies the original v0.22 annotations before writing the new release.
+
+## Visual families
+
+`tools/visual_families.py` contains optional, overlapping tags. The release includes the default memberships in `visual_families.json`. The browser stores personal changes locally, keyed by catalogue ID. Reset restores the defaults for that symbol. Suggestions compare the first reference crop to other samples by ink position at two scales and shared visual attributes. Orientation is preserved. The comparison never assigns an ID or merges classes.
 
 ## Attribution and document metadata
 
 The idea of storing historical cipher keys in a common management system originated in [VEGA 2/0054/24](https://uim.fei.stuba.sk/vyskum/). Stanislav Marochok built HCMP for his doctoral research at UIM FEI STU. He independently designed and implemented every step of digitization and used his own software and resources to build HCMP and the Tranchedino dataset. He used no VEGA project materials for either.
 
-The acquisition project for all 14 Tranchedino pages is 23-03-12-A. The public copy and export metadata are defined in `tools/research_credits.py`. The current release adds project metadata and acknowledgements to v0.21 without changing its annotations or splits. The complete package includes the credit in its README. Every task ZIP includes page credits in the manifest.
+The acquisition project for all 17 Tranchedino pages is 23-03-12-A. The public copy and export metadata are defined in `tools/research_credits.py`. Release v0.22 added project metadata and acknowledgements to v0.21 without changing its annotations or splits. The complete package includes the credit in its README. Every task ZIP includes page credits in the manifest.
 
 Account documents use the existing moderated notes field to persist optional credits. The editor separates it into notes, acquisition project and acknowledgements and displays the remaining character budget. Archival and editor JSON use `metadata.acquisition_project` and `metadata.acknowledgements`.
 
@@ -38,7 +54,7 @@ Run `python tools/tranchedino.py rebuild-symbols` to rebuild the public catalog 
 
 The public index covers every annotated symbol occurrence. The bilingual visual identifications live in `tools/tranchedino-shapes.tsv`. Each sample reference gives the source page and element number, e.g. `s052_L:0097`. Review the original ink, including orientation, loops, dots and crossings, before adding a sample to a group. Keep existing group codes stable. A distinctive shape may have one sample. Omitted occurrences appear individually as unidentified with a page reference. All groups are provisional and describe handwriting only.
 
-The public catalog records the source document, element, box and original ID for each crop. The v0.22 annotations, viewer, task exports and `library/catalog.json` share the same codes. Existing links to formerly unidentified symbols resolve to the corresponding shape.
+The public catalog records the source document, element, box and original ID for each crop. The v0.23 annotations, viewer, task exports and `library/catalog.json` share the same codes. Existing links to formerly unidentified symbols resolve to the corresponding shape.
 
 ## Source release
 

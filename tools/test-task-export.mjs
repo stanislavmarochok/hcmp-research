@@ -18,8 +18,8 @@ const open=async image=>{
 const run=(tasks,src=source)=>taskFiles(src,tasks,catalog.symbols,()=>{},open);
 const files=await run(["types","symbols","htr","yolo","coco"]);
 const manifest=decode(files["manifest.json"]);
-assert.equal(manifest.dataset_version,"0.22");
-assert.equal(closed,14);
+assert.equal(manifest.dataset_version,"0.23");
+assert.equal(closed,17);
 for (const page of manifest.pages) {
   assert.equal(page.acquisition_project,"23-03-12-A");
   assert.match(page.acknowledgements,/Early Stage Grant.*23-03-12-A/);
@@ -52,8 +52,8 @@ for (const p of source.pages) {
   }
   count+=labels.length;
 }
-assert.equal(count,2558);
-for (const [task,expected] of [["symbols",567],["types",1708],["htr",1046]]) {
+assert.equal(count,3134);
+for (const [task,expected] of [["symbols",675],["types",2094],["htr",1273]]) {
   const {items}=decode(files[task+"/labels.json"]);
   assert.equal(items.length,expected);
   for (const row of items) {
@@ -61,7 +61,7 @@ for (const [task,expected] of [["symbols",567],["types",1708],["htr",1046]]) {
     assert.deepEqual(files[row.path],[x,y,a-x,b-y]);
     assert(row.path.startsWith("crops/"+row.split+"/"));
   }
-  if (task==="symbols") assert.equal(items.filter(x=>x.label===null).length,0);
+  if (task==="symbols") assert.equal(items.filter(x=>x.label===null).length,25);
 }
 const single=await run(["htr"],{...source,pages:source.pages.slice(0,1)});
 assert(single["htr/labels.json"] && !single["data.yaml"] && !single["symbols/labels.json"]);

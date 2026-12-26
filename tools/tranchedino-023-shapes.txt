@@ -1,0 +1,52 @@
+751|Left ring joined to a tall loop|Ľavý krúžok spojený s vysokou slučkou
+752|Cross between upper and lower dots|Kríž medzi hornou a dolnou bodkou
+753|Hanging loop on a double cross|Visiaca slučka na dvojitom kríži
+754|Bar flanked vertically by two dots|Čiarka s bodkou nad aj pod ňou
+755|Upright between side dots|Zvislica medzi bočnými bodkami
+756|Oval with a twice-crossed right arm|Ovál s dvakrát preškrtnutým pravým ramenom
+757|Three-pronged cup on a stem|Trojzubý kalich na stopke
+758|Small hanging oval with a rising tail|Malý visiaci ovál so stúpajúcim chvostom
+759|Ring joined to a slanted looped stem|Krúžok spojený so šikmou slučkou na stopke
+760|Two looped stems facing outward|Dve slučky na stopkách smerujúce von
+761|Diagonal cross with four dots|Šikmý kríž so štyrmi bodkami
+762|Looped diagonal through two waves|Šikmá slučka cez dve vlnovky
+763|Slanted cross with dotted arms|Šikmý kríž s bodkovanými ramenami
+764|Fork with a crossed lower loop|Vidlica s preškrtnutou spodnou slučkou
+765|Two curved branches on a crossed upright|Dve zakrivené vetvy na preškrtnutej zvislici
+766|Double cup under a slanted bar|Dvojitá miska pod šikmou čiarou
+767|Spiral with a crossed upper arm|Špirála s preškrtnutým horným ramenom
+768|Inverted T with two side dots|Obrátené T s dvoma bočnými bodkami
+769|T with side dots and a top dot|T s bočnými bodkami a bodkou hore
+770|Curved diagonal cross with a lower dot|Zakrivený šikmý kríž s dolnou bodkou
+771|Double lobe pierced by a central stem with dots|Dva laloky na strednej zvislici s bodkami
+772|Double cup hanging from a bar between dots|Dvojitá miska pod čiarou medzi bodkami
+773|Hanging loop with a dotted right arm|Visiaca slučka s bodkovaným pravým ramenom
+774|Low arch and wave with descending slash|Nízky oblúk a vlna so šikmou čiarou
+775|Bent upper branch across a long upright|Zahnutá horná vetva cez dlhú zvislicu
+776|A diagonal across two curled branches|Šikmá čiara cez dve zakrútené vetvy
+777|Crossed swash with a small lower loop|Prekrížený ťah s malou dolnou slučkou
+778|Wide fork with a loop at its base|Široká vidlica so slučkou pri základni
+779|Unequal loops with a short connecting bar|Nerovnaké slučky s krátkou spojnicou
+780|Lower loop below a diagonal crossing|Dolná slučka pod šikmým krížením
+781|Cross with a curved descending right arm|Kríž so zahnutým pravým ramenom nadol
+782|Stacked loops with a projecting middle stroke|Slučky nad sebou s vyčnievajúcou strednou čiarou
+783|Shallow wave crossed by a long stem|Plytká vlna preškrtnutá dlhou zvislicou
+784|Two bars with a central stem and side dots|Dve čiary so strednou zvislicou a bočnými bodkami
+785|Two left spurs on a short upright|Dva ľavé výbežky na krátkej zvislici
+786|Low oval beneath a rising fork|Nízky ovál pod stúpajúcou vidlicou
+787|Two hooked legs joined by a bar|Dve zahnuté nožičky spojené priečkou
+788|Opposite loops on a stepped bar|Protiľahlé slučky na stupňovitej čiare
+789|Two loops joined by a bar with a left stem|Dve slučky spojené čiarou s ľavou stopkou
+790|Tall narrow loop with a slashed arm|Vysoká úzka slučka s preškrtnutým ramenom
+791|Sloping stem with a top cross and bottom ring|Šikmá stopka s krížom hore a krúžkom dole
+792|Curled hanging loop joined to a small cross|Zvinutá visiaca slučka spojená s malým krížom
+793|Left foot loop below two high bars|Ľavá dolná slučka pod dvoma hornými čiarami
+794|Hanging loop at each end of a T|Visiaca slučka na oboch koncoch T
+795|Low crossed arm with a right loop|Nízke preškrtnuté rameno s pravou slučkou
+796|Round loop with two upper dots|Okrúhla slučka s dvoma hornými bodkami
+797|Right-pointing triangle with a short spur|Trojuholník doprava s krátkym výbežkom
+798|Tall lower arch with a dotted arm|Vysoký dolný oblúk s bodkovaným ramenom
+799|Double left arc with a crossed arm|Dvojitý ľavý oblúk s preškrtnutým ramenom
+800|Oval between left and right dots|Ovál medzi ľavou a pravou bodkou
+801|Oval under a bar and dot|Ovál pod čiarou a bodkou
+802|Oval between two vertically aligned dots|Ovál medzi dvoma zvisle radenými bodkami

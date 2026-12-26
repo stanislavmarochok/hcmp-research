@@ -1,5 +1,5 @@
-import {r as React} from "./index-CWRCWwTA.js?rev=00d7f0f3b206";
-import {collectionSource,releaseSource,taskFiles} from "./task-export.js?rev=00d7f0f3b206";
+import {r as React} from "./index-CWRCWwTA.js?rev=4f7e6ffa9089";
+import {collectionSource,releaseSource,taskFiles} from "./task-export.js?rev=4f7e6ffa9089";
 
 const el=React.createElement;
 export function DatasetExport({language,tools,symbols,collection,disabled}) {
@@ -47,7 +47,7 @@ export function DatasetExport({language,tools,symbols,collection,disabled}) {
     el("div",{className:"ds-bar"},
       el("button",{type:"button",className:"button button-primary",disabled:busy||!selected.length,onClick:download},
         t("Download ZIP","Stiahnuť ZIP")," · ",selected.length),
-      el("small",{role:"status"},status||result||("v"+(collection?.revision??"0.22")))),
+      el("small",{role:"status"},status||result||("v"+(collection?.revision??"0.23")))),
     status && el("progress",{className:"task-progress","aria-label":status}),
     error && el("p",{role:"alert"},error));
 }

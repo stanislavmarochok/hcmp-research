@@ -5,7 +5,7 @@ import zipfile
 from pathlib import Path
 
 
-def build_symbols(pages, source, check, png, slug):
+def build_symbols(pages, source, check, png, slug, batch):
     shapes = {}
     assignments = {}
     with Path(__file__).with_name("tranchedino-shapes.tsv").open(encoding="utf8") as file:
@@ -22,6 +22,14 @@ def build_symbols(pages, source, check, png, slug):
                 check(element not in assignments, f"Duplicate assignment {ref}")
                 assignments[element] = code
 
+    for line in Path(__file__).with_name('tranchedino-023-shapes.txt').read_text(encoding='utf8').splitlines():
+        number, en, sk = line.split('|')
+        code = f'SYM_{int(number):04d}'
+        check(code not in shapes, code)
+        shapes[code] = dict(id=slug(code), code=code, status='provisional', samples=[],
+                            title=dict(en=en, sk=sk), description=dict(en=en+'.', sk=sk+'.'))
+    check(not assignments.keys() & batch.keys(), 'Existing ID reassignment')
+    assignments.update(batch)
     unidentified = []
     seen = set()
     directory = source.parent / "symbol-crops"
@@ -63,9 +71,12 @@ def build_symbols(pages, source, check, png, slug):
                               elementId=eid, bbox=occurrence["bbox_xyxy"], sourceSymbolId=original)
                 if code:
                     shapes[code]["samples"].append(sample)
-                    element.update(symbol_id=code, visual_symbol_review_v021={"decision":"provisional_match"})
-                    occurrence.update(canonical_graphical_symbol_id=code, status="ai_visual_provisional_match_v021")
+                    version = 'v023' if eid in batch else 'v021'
+                    element['symbol_id'] = code
+                    element['visual_symbol_review_'+version] = {"decision":"provisional_match"}
+                    occurrence.update(canonical_graphical_symbol_id=code, status="ai_visual_provisional_match_"+version)
                 else:
+                    occurrence.update(canonical_graphical_symbol_id=None, status="ai_preliminary_unresolved_v023")
                     # Individual records have a page reference, never a new class ID.
                     number = int(eid.rsplit("_", 1)[1])
                     unidentified.append(dict(id=slug(f"{pid}-element-{number}"), code=f"{pid} #{number}",

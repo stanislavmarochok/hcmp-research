@@ -16,9 +16,32 @@ const store = {async put(data) {
   return {checksum};
 }};
 const tools = {hash,thumbnail:()=>({bytes:Buffer.of(1)}),summary:()=>({})};
-const manifest=decode(await read("v022/dataset.json"));
-const index=decode(await read("v022/files.json"));
+const manifest=decode(await read("v023/dataset.json"));
+const index=decode(await read("v023/files.json"));
 const catalog=decode(await read("../catalog.json"));
+const tags=decode(await read(releasePath("visual_families.json")));
+assert.deepEqual(tags.families,catalog.families);
+const byId=new Map(catalog.symbols.map(s=>[s.id,s]));
+assert(catalog.symbols.some(s=>s.families.length>1));
+assert(catalog.symbols.some(s=>!s.families.length));
+for (const s of catalog.symbols) {
+  assert.deepEqual(s.families,tags.symbols[s.code]??[]);
+  assert(s.families.every(key=>Object.hasOwn(tags.families,key)));
+  assert.equal(new Set(s.similar).size,10);
+  assert(!s.similar.includes(s.id));
+  s.similar.forEach((id,i)=>{
+    const candidate=byId.get(id);
+    assert.equal(candidate.status,"provisional");
+    assert(candidate.samples[s.similarSamples[i]]);
+  });
+}
+const original=decode(await read("v022/symbol_library.json"));
+const revised=decode(await read(releasePath("symbol_library.json")));
+assert.equal(revised.classes.length,484);
+for(const shape of original.classes) {
+  const updated=revised.classes.find(s=>s.symbol_id===shape.symbol_id);
+  assert.deepEqual(updated.samples.slice(0,shape.samples.length),shape.samples);
+}
 const shapes=new Map();
 const samples=new Map();
 const codes=new Set();
@@ -50,19 +73,34 @@ assert(catalog.symbols.some(s=>new Set(s.samples.map(x=>x.sourceKey)).size>1));
 const state={pages:[],sources:[]};
 for(const row of manifest.pages) {
   const raw=await read(releasePath(row.annotation));
-  const baseline=decode(await read(row.annotation));
-  await validateReview(baseline);
-  const previous=decode(await read("v021/"+row.annotation));
-  await validateReview(previous);
-  assert.deepEqual(decode(raw).elements,previous.elements);
-  assert.deepEqual(decode(raw).mappings,previous.mappings);
-  const oldElements=new Map(baseline.elements.map(e=>[e.id,e]));
-  for (const e of decode(raw).elements) {
-    const old=oldElements.get(e.id);
-    assert.deepEqual(e.bbox_xyxy,old.bbox_xyxy);
-    if(old.transcription) assert.equal(e.transcription,old.transcription);
-    if(old.symbol_id) assert.equal(e.symbol_id,old.symbol_id);
-    if(old.element_type==="symbol") assert(e.symbol_id);
+  const newLeaf=["s088_L","s088_R","s091_L"].includes(row.page_id);
+  const oldElements=new Map();
+  if (newLeaf) {
+    assert.equal(row.split,"supplementary");
+    for (const e of decode(raw).elements) {
+      assert.equal(e.semantic_verification_status,"not_human_verified");
+      assert(!e.symbol_id || e.element_type==="symbol");
+      if(e.transcription) assert.equal(e.element_type,"readable");
+      if(e.element_type!=="symbol") assert(!shapes.has(e.id));
+    }
+  } else {
+    const baseline=decode(await read(row.annotation));
+    await validateReview(baseline);
+    const previous=decode(await read("v021/"+row.annotation));
+    await validateReview(previous);
+    assert.deepEqual(decode(raw).elements,previous.elements);
+    assert.deepEqual(decode(raw).mappings,previous.mappings);
+    const prior=decode(await read("v022/"+row.annotation));
+    await validateReview(prior);
+    assert.deepEqual(decode(raw),{...prior,dataset_version:"0.23"});
+    for(const e of baseline.elements) oldElements.set(e.id,e);
+    for (const e of decode(raw).elements) {
+      const old=oldElements.get(e.id);
+      assert.deepEqual(e.bbox_xyxy,old.bbox_xyxy);
+      if(old.transcription) assert.equal(e.transcription,old.transcription);
+      if(old.symbol_id) assert.equal(e.symbol_id,old.symbol_id);
+      if(old.element_type==="symbol") assert(e.symbol_id);
+    }
   }
   const png=await read(row.image);
   const page=decode(raw);
@@ -77,8 +115,8 @@ for(const row of manifest.pages) {
     const sample=samples.get(id);
     assert.equal(sample.id,occurrence.id);
     assert.equal(sample.sourceKey,document.id);
-    assert.equal(sample.sourceSymbolId,oldElements.get(id).symbol_id);
-    assert.equal(shapes.get(id).code,occurrence.canonical_graphical_symbol_id);
+    assert.equal(sample.sourceSymbolId,oldElements.get(id)?.symbol_id??null);
+    assert.equal(shapes.get(id).status==="unidentified"?null:shapes.get(id).code,occurrence.canonical_graphical_symbol_id);
     assert.deepEqual(sample.bbox,occurrence.bbox_xyxy);
     const shape=shapes.get(id);
     const element=view.elements.find(e=>e.id===id);
