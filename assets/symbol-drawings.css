@@ -1,0 +1,82 @@
+.ink-collection,.ink-studio {
+  color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:1rem;
+  padding:1.1rem;min-width:0;
+}
+.ink-collection {margin:1rem 0;background:var(--highlight-surface)}
+.ink-collection.ink-compact {display:flex;flex-wrap:wrap;gap:.45rem 1rem;align-items:center;padding:.5rem .85rem;margin:.75rem 0}
+.ink-collection small,.ink-studio small {color:var(--muted);font-size:.82rem;line-height:1.35}
+.ink-collection small {display:block;margin-top:.4rem}
+.ink-compact small {margin-top:0}
+.ink-collection .ink-bar,.ink-studio .ink-bar,.ink-backup,.ink-pages,.ink-foot,.ink-step,.ink-tools,.ink-refs,.ink-brush {
+  display:flex;align-items:center;gap:.6rem;flex-wrap:wrap;
+}
+.ink-bar>strong {font-size:.94rem}
+.ink-backup {margin-left:auto;gap:.8rem}
+.ink-backup .text-link {font-size:.86rem}
+.ink-collection .ink-open:before {content:"";width:1rem;height:1rem;display:block;background:currentColor;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='none' stroke='black' stroke-width='2' stroke-linejoin='round' d='M4 16 17 3Q19 1 21 3T21 7L8 20 3 21ZM14 6 18 10M13 21H22'/%3E%3C/svg%3E") center/contain no-repeat}
+.ink-collection .ink-open {gap:.55rem;min-height:2.55rem}
+.ink-studio {box-sizing:border-box;margin:auto;width:min(54rem,96vw);max-width:96vw;max-height:96dvh;overflow:auto;overscroll-behavior:contain;box-shadow:0 1.5rem 5rem #081c1666;padding:1.2rem}
+.ink-studio::backdrop {background:#081f19a6}
+body:has(.ink-studio[open]) {overflow:hidden}
+.ink-studio .ink-bar,.ink-foot {justify-content:space-between}
+.ink-studio .ink-bar {border-bottom:1px solid var(--line);padding-bottom:.8rem;margin-bottom:1rem}
+.ink-studio .ink-bar h2,.ink-studio .ink-reference h3 {margin:0;font:600 1.55rem/1.12 var(--serif);letter-spacing:-.02em;color:var(--ink)}
+.ink-studio .ink-reference h3 {font-size:1.35rem;margin-top:.3rem;overflow-wrap:anywhere}
+.ink-close,.ink-remove,.ink-brush button,.ink-refs button {font:inherit;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:.5rem;cursor:pointer;display:grid;place-items:center;padding:0}
+.ink-close,.ink-remove {font-size:1.45rem;line-height:1;width:2.2rem;height:2.2rem}
+.ink-close:hover,.ink-remove:hover {background:var(--highlight-surface);border-color:var(--focus)}
+.ink-layout {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.55fr);gap:1.3rem;align-items:start}
+.ink-source,.ink-work,.ink-reference,.ink-recent {display:grid;gap:.7rem;align-content:start;min-width:0;grid-template-columns:minmax(0,1fr)}
+.ink-source {padding:1rem;background:var(--highlight-surface);border-radius:.75rem}
+.ink-step,.ink-tools,.ink-brush {gap:.28rem;flex-wrap:nowrap}
+.ink-step select {flex:1;min-width:0;max-width:100%;background:var(--surface);color:var(--ink);border:1px solid var(--control-border);border-radius:.4rem;padding:.38rem;font-family:inherit;font-weight:600;font-size:.85rem;height:2.3rem}
+.ink-studio .ink-step button,.ink-studio .ink-tools>.button,.ink-pages .button {padding:.3rem .6rem;min-height:2.3rem;font-size:.84rem;min-width:0}
+.ink-reference>img {width:100%;height:clamp(7.5rem,21vh,13rem);object-fit:contain;background:#f7f8f2;border-radius:.65rem}
+.ink-reference strong {font:600 .9rem ui-monospace,monospace}
+.ink-refs {margin-top:.65rem;gap:.35rem}
+.ink-refs button {overflow:hidden;border:2px solid transparent}
+.ink-refs img {width:2.3rem;height:2.3rem;object-fit:contain;background:white}
+.ink-brush button[aria-pressed=true],.ink-refs button[aria-pressed=true] {border-color:var(--focus);box-shadow:0 0 0 1px var(--focus);background:var(--highlight-surface)}
+.ink-recent {border-top:1px solid var(--line);padding-top:.8rem;margin-top:.35rem;font-size:.9rem}
+.ink-mini,.shape-preview>.ink-mini {display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:.3rem}
+.ink-mini img,.shape-preview>.ink-mini img {width:100%;height:auto;aspect-ratio:1;object-fit:contain;background:white;border-radius:.32rem}
+.ink-mini:empty {display:none}
+.ink-brush {margin-right:auto;gap:.45rem;padding:.15rem}
+.ink-brush button {width:2.2rem;height:2.2rem}
+.ink-brush i {display:block;background:var(--ink);border-radius:50%}
+.ink-sheet {width:min(100%,max(14rem,calc(96dvh - 19rem)));justify-self:center;aspect-ratio:1;border-radius:.65rem;background:white;outline:1px solid var(--control-border);overflow:hidden}
+.ink-sheet:focus-within {outline:2px solid var(--focus);outline-offset:2px}
+.ink-sheet[data-guides=true] {background-color:white;background-image:linear-gradient(to right,#dce5de 1px,transparent 1px),linear-gradient(to bottom,#dce5de 1px,transparent 1px);background-size:25% 25%}
+.ink-sheet canvas {outline:none;display:block;width:100%;height:100%;touch-action:none;user-select:none;cursor:crosshair}
+.ink-foot label {display:flex;gap:.45rem;align-items:center;font-size:.9rem;cursor:pointer}
+.ink-work .ink-save {width:100%;min-height:2.8rem}
+.ink-work small {text-align:center}
+.ink-gallery {display:grid;grid-template-columns:repeat(auto-fill,minmax(7rem,1fr));gap:.6rem;margin-top:.85rem}
+.ink-gallery figure {margin:0;max-width:11rem;padding:.4rem;border:1px solid var(--line);border-radius:.6rem;background:var(--surface)}
+.ink-gallery img {object-fit:contain;display:block;background:white;width:100%;height:5.5rem;border-radius:.3rem}
+.ink-gallery figcaption {display:flex;align-items:center;justify-content:space-between;gap:.25rem;padding-top:.32rem}
+.ink-gallery figcaption small {font-size:.7rem;margin:0}
+.ink-remove {height:1.7rem;width:1.7rem;font-size:1.2rem}
+.ink-pages {justify-content:center;margin-top:.7rem}
+.ink-tally {color:var(--ink)}
+@media(max-width:44rem) {
+  .ink-studio {padding:.75rem}
+  .ink-studio .ink-bar {padding-bottom:.4rem;margin-bottom:.5rem}
+  .ink-studio .ink-bar h2 {font-size:1.25rem}
+  .ink-layout {grid-template-columns:minmax(0,1fr);gap:.6rem}
+  .ink-source,.ink-work {gap:.45rem}
+  .ink-source {padding:.55rem}
+  .ink-reference {grid-template-columns:4.7rem minmax(0,1fr);align-items:center;gap:.7rem}
+  .ink-reference>img {height:4.7rem}
+  .ink-studio .ink-reference h3 {font-size:1rem;margin-top:.18rem}
+  .ink-refs {flex-wrap:nowrap;overflow-x:auto;padding:.1rem;margin-top:.25rem}
+  .ink-refs button {flex-shrink:0}
+  .ink-refs img {width:1.6rem;height:1.6rem}
+  .ink-recent {display:none}
+  .ink-sheet {width:min(100%,max(13rem,calc(96dvh - 24rem)))}
+  .ink-tools {flex-wrap:wrap}
+  .ink-studio .ink-tools>.button {font-size:.8rem;padding:.2rem .42rem}
+  .ink-brush button {width:1.9rem;height:2rem}
+  .ink-backup {margin:0}
+  .ink-collection {padding:.75rem}
+}

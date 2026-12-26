@@ -1,4 +1,5 @@
-import {r as React, S as Link, y as DOM, z as useTooltip} from "./index-CWRCWwTA.js?rev=a7d47843475f";
+import {DrawingPreview,useDrawingCounts} from "./symbol-drawings.js?rev=404b8703fa26";
+import {r as React, S as Link, y as DOM, z as useTooltip} from "./index-CWRCWwTA.js?rev=404b8703fa26";
 
 export function sampleRoute(sample) {
   return "#/library/documents/"+sample.sourceKey+
@@ -58,11 +59,13 @@ function Preview({symbol,anchor,language,hover}) {
     el("p",null,symbol.description[language]),
     el("small",null,sk?"Vzorky":"Samples"," · ",symbol.samples.length,"　",sk?"Strany":"Pages"," · ",documents(symbol)),
     el("div",null,symbol.samples.map(s=>el(Link,{key:s.id,href:sampleRoute(s)},
-      el("img",{src:s.image,alt:""}),sampleLabel(s))))),document.body);
+      el("img",{src:s.image,alt:""}),sampleLabel(s)))),
+    el(DrawingPreview,{symbol,language})),document.body);
 }
 
 export function SymbolGrid({rows,language,contribution}) {
   const el=React.createElement, hover=useTooltip();
+  const counts=useDrawingCounts();
   const active=hover.preview;
   return el("div",{className:"library-grid shape-grid"},
     rows.map(({entry:s,contributed})=>{
@@ -74,7 +77,8 @@ export function SymbolGrid({rows,language,contribution}) {
       return el(Link,{className:"library-card symbol-card shape",key:s.id,href:"#/library/symbols/"+s.id,
         "data-status":s.status,onMouseEnter:show,onMouseLeave:hover.release,onFocus:show,onBlur:hover.release},
         el("span",{className:"shape-ref"},s.code,
-          el("span",{"aria-label":(language==="sk"?"Vzorky ":"Samples ")+s.samples.length},"×",s.samples.length)),
+          el("span",{"aria-label":(language==="sk"?"Vzorky ":"Samples ")+s.samples.length},"×",s.samples.length,
+            counts?.get(s.id)>0 && el("b",{className:"ink-tally",title:language==="sk"?"Moje kresby":"My drawings"}," +",counts.get(s.id)))),
         el("img",{src:s.samples[0].image,alt:"",loading:"lazy"}),
         el("span",{className:"shape-name"},s.title[language]));
     }),

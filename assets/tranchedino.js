@@ -1,6 +1,6 @@
-import {r as React, S as Link} from "./index-CWRCWwTA.js?rev=a7d47843475f";
-import {fetchBytes, url, decode, importV1} from "./annotation-v1.js?rev=a7d47843475f";
-import {DatasetExport} from "./dataset-export.js?rev=a7d47843475f";
+import {r as React, S as Link} from "./index-CWRCWwTA.js?rev=404b8703fa26";
+import {fetchBytes, url, decode, importV1} from "./annotation-v1.js?rev=404b8703fa26";
+import {DatasetExport} from "./dataset-export.js?rev=404b8703fa26";
 
 const el = React.createElement;
 const {useState,useMemo,useEffect} = React;

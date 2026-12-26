@@ -6,6 +6,12 @@ This release contains 567 symbol samples in 432 provisional shapes. The visual p
 
 Run `node tools/test-task-export.mjs` and `node tools/test-annotation-v1.mjs` after rebuilding. The original CLI export and original ZIP button continue to export v0.20. Select Complete dataset for v0.21.
 
+## Independent symbol drawings
+
+Use **Draw samples** on a symbol or in the library. Press Enter on the pad to save a sample and start the next one. Numbers in the symbol picker show personal counts. The sample belongs to the selected symbol even when it has no source document. The original scan thumbnails are references.
+
+The browser stores these images in IndexedDB for the site, shared across sessions in that browser profile. Use **Export all drawings** for a backup and **Restore ZIP** on another device. A symbol detail page also offers a ZIP of that symbol alone. Restoration skips previously imported IDs. The ZIP contains cropped PNG files under `drawings/<code>/` and an `hcmp.drawings.v1` manifest at `symbols/labels.json`. Each item has a unique ID, symbol ID, code in `label`, name, path, pixel dimensions, creation time, `source: "hand_drawn"` and `document_id: null`. These drawings are separate from the published dataset and its evaluation splits.
+
 ## Import and task exports
 
 The document library accepts a scan followed by editor JSON, COCO, or a single HCMP v1 key page. Download the editor schema and examples from the upload form. Editor coordinates are normalized XYWH. The importer converts HCMP pixel boxes and sends only the workspace representation to the document editor. Imported symbol codes are discarded and the scan crops are compared with library samples. Check the linked symbols and any unresolved boxes before saving.

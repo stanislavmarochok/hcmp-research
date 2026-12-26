@@ -1,5 +1,5 @@
-import {objectsOf} from "./document-data.js?rev=a7d47843475f";
-import {decode,fetchBytes,releasePath} from "./annotation-v1.js?rev=a7d47843475f";
+import {objectsOf} from "./document-data.js?rev=404b8703fa26";
+import {decode,fetchBytes,releasePath} from "./annotation-v1.js?rev=404b8703fa26";
 
 const encode=value=>new TextEncoder().encode(typeof value==="string"?value:JSON.stringify(value,null,2));
 const categories=["element","entry","section","line"];
