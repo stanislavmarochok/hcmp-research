@@ -1,5 +1,6 @@
-import {r as React, S as Link} from "./index-CWRCWwTA.js?rev=107acfcfb04a";
-import {fetchBytes, url, decode, importV1} from "./annotation-v1.js?rev=107acfcfb04a";
+import {r as React, S as Link} from "./index-CWRCWwTA.js?rev=f20fa71c059e";
+import {fetchBytes, url, decode, importV1} from "./annotation-v1.js?rev=f20fa71c059e";
+import {DatasetExport} from "./dataset-export.js?rev=f20fa71c059e";
 
 const el = React.createElement;
 const {useState,useMemo,useEffect} = React;
@@ -115,6 +116,7 @@ export function Tranchedino({record,catalog,language,tools,symbols,elementId,Mat
             "Vyberte pôvodný PNG a JSON spolu alebo celý ZIP v0.20. Pred zatvorením karty exportujte úpravy. Pre trvalé uloženie importujte do vlastného dátového súboru.")),
           el("input",{type:"file",multiple:true,accept:".zip,.png,.json",disabled:!!busy,
             "aria-label":"HCMP v1",onChange:e=>{const files=[...e.target.files];e.target.value="";if(files.length)run(()=>upload(files));}}))),
+    !record && !selected && el(DatasetExport,{language,tools,symbols,disabled:!!busy}),
     busy && el("p",{role:"status"},busy),error && el("p",{role:"alert"},error),
     selected && (editing || !record) && el("div",{className:"contribution-actions"},
       editing && el("p",null,t("Local copy · Save the page, then export before leaving.","Lokálna kópia · Pred odchodom uložte a exportujte stranu.")),

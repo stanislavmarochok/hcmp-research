@@ -222,8 +222,8 @@ def static_pages(catalog, ds):
 <html lang="{lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#fdfcf7"><meta name="hcmp-base" content="/hcmp-research/"><title>{title} — HCMP</title>
 <link data-hcmp-seo rel="canonical" href="{url}">
-<link rel="stylesheet" href="/hcmp-research/assets/index-D90Pf1XW.css?rev=107acfcfb04a">
-<script type="module" src="/hcmp-research/assets/index-CWRCWwTA.js?rev=107acfcfb04a"></script></head>
+<link rel="stylesheet" href="/hcmp-research/assets/index-D90Pf1XW.css?rev=f20fa71c059e">
+<script type="module" src="/hcmp-research/assets/index-CWRCWwTA.js?rev=f20fa71c059e"></script></head>
 <body><div id="root"><main class="site-wrap"><h1>{title}</h1>{body}</main></div></body></html>
 """, encoding="utf8")
 

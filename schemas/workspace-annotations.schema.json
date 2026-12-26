@@ -1,0 +1,40 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "HCMP document editor annotations v1",
+  "description": "IDs are unique within the image. Coordinates are fractions from the top left. x+w and y+h must each be at most 1.",
+  "type": "object",
+  "required": ["version","kind","annotations"],
+  "properties": {
+    "version": {"const": 1},
+    "kind": {"enum": ["key","message"]},
+    "annotations": {
+      "type":"array", "minItems":1, "maxItems":1500,
+      "items": {
+        "type":"object", "required":["id","type","x","y","w","h"],
+        "properties":{
+          "id":{"type":"string","pattern":"^[a-zA-Z0-9_-]{1,64}$"},
+          "parent":{"type":"string","description":"ID of the enclosing section, pair or line."},
+          "type":{"enum":["section","pair","element","line"]},
+          "x":{"type":"number","minimum":0,"exclusiveMaximum":1},
+          "y":{"type":"number","minimum":0,"exclusiveMaximum":1},
+          "w":{"type":"number","exclusiveMinimum":0,"maximum":1},
+          "h":{"type":"number","exclusiveMinimum":0,"maximum":1},
+          "caption":{"type":"string","maxLength":80},
+          "locked":{"type":"boolean"},
+          "orientation":{"enum":["horizontal","vertical"]},
+          "elementType":{"enum":["readable","symbol"]},
+          "variants":{"type":"array","maxItems":12,"items":{"type":"string","maxLength":200}},
+          "transcription":{"type":"string","maxLength":200,"description":"Single reading when variants is absent."},
+          "tokenKind":{"enum":["literal","space","null","untranscribed"]},
+          "weights":{"type":"array","items":{"type":"number","minimum":0,"maximum":1}},
+          "symbol":{"type":"string","description":"Optional source code. The library rechecks symbol crops on import."}
+        },
+        "if":{"properties":{"type":{"const":"pair"}}},
+        "then":{"required":["orientation"]}
+      }
+    }
+  },
+  "if":{"properties":{"kind":{"const":"key"}}},
+  "then":{"properties":{"annotations":{"items":{"properties":{"type":{"enum":["section","pair","element"]}}}}}},
+  "else":{"properties":{"annotations":{"items":{"properties":{"type":{"enum":["line","element"]}}}}}}
+}

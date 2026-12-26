@@ -1,4 +1,4 @@
-import { r as React, S as Link, d as documentsPath, Z as useLibrary } from "./index-CWRCWwTA.js?rev=107acfcfb04a";
+import { r as React, S as Link, d as documentsPath, Z as useLibrary } from "./index-CWRCWwTA.js?rev=f20fa71c059e";
 
 const el = React.createElement;
 const { useState } = React;
@@ -70,7 +70,7 @@ export function DatasetList({ language, items, href }) {
   if (!items.length) return null;
   const sk = language === "sk";
   return el("section", { className: "ds-index" },
-    el("h2", null, sk ? "Zbierky dokumentov" : "Document collections"),
+    el("h3", null, sk ? "Ďalšie zbierky" : "More collections"),
     el("div", { className: "ds-grid" }, items.map(item =>
       el(Link, { key: item.id, className: "ds-tile", href: href(item.id, item.version) },
         el("small", null, item.version ? (sk ? "Publikované" : "Published") : (sk ? "Moja zbierka" : "My collection")),
@@ -124,14 +124,21 @@ export function Documents({ state, catalog, language, user, editable, busy, save
     else setDraft(next);
   }
   const changed = selected.size !== saved.size || [...selected].some(id => !saved.has(id));
+  const removed=[...archived].filter(id=>!selected.has(id));
+  function applySelection() {
+    if (removed.length && !confirm(t(
+      "Remove the linked archival pages and their annotations from this collection? The original documents stay in the library.",
+      "Odstrániť prepojené archívne strany aj ich anotácie zo zbierky? Pôvodné dokumenty zostanú v knižnici."))) return;
+    save([...selected].filter(id=>!archived.has(id)),removed);
+  }
   const controls = editing || saved.size > 6;
   return el("section", { className: "ds-docs" },
     el("div", { className: "ds-bar" },
       el("h2", null, editing ? t("Select documents", "Vyberte dokumenty") : t("Documents", "Dokumenty"),
         el("small", { "aria-live": "polite" }, selected.size)),
-      editable && !editing && button(saved.size ? t("Manage documents", "Spravovať dokumenty") : t("Add documents", "Pridať dokumenty"), () => reset(saved), busy, true)),
-    editing && !onSelect && el("p", null, t("Select documents to include. Clear a selection to remove only the link. Document access stays unchanged.",
-      "Vyberte dokumenty do zbierky. Zrušením výberu odstránite iba odkaz. Prístup k dokumentom sa nezmení.")),
+      editable && !editing && button(saved.size ? t("Add or remove documents", "Pridať alebo odstrániť dokumenty") : t("Add documents", "Pridať dokumenty"), () => reset(saved), busy, true)),
+    editing && !onSelect && el("p", null, t("Select documents to include. Deselect to remove from this dataset. Originals remain in the library.",
+      "Vyberte dokumenty do zbierky. Zrušením výberu ich odstránite zo zbierky. Originály zostanú v knižnici.")),
     !editing && !saved.size && el("p", { className: "ds-empty" }, t("No documents linked yet.", "Zatiaľ nie sú pripojené žiadne dokumenty.")),
     controls && el("div", { className: "ds-bar" },
       el("input", { type: "search", placeholder: t("Search by title, archive or ID", "Hľadať podľa názvu, archívu alebo ID"),
@@ -152,12 +159,18 @@ export function Documents({ state, catalog, language, user, editable, busy, save
       const link = { href: documentsPath + "/" + encodeURIComponent(id) };
       return el("div", { key: id, className: "ds-row", "data-selected": editing && selected.has(id) },
         el(editing ? "label" : Link, editing ? {} : link,
-          editing && el("input", { type: "checkbox", checked: selected.has(id), disabled: pinned || busy, onChange: () => toggle(id) }),
+          editing && el("input", { type: "checkbox", checked: selected.has(id), disabled: busy, onChange: () => toggle(id) }),
           doc?.image && el("img", { loading: "lazy", src: doc.preview || doc.image, alt: "" }), content,
           !editing && el("span", { "aria-hidden": true }, "→")),
+        editable && !editing && button(t("Remove","Odstrániť"),()=>{
+          const next=new Set(saved);
+          next.delete(id);
+          reset(next);
+          restrict(true);
+        },busy),
         editing && doc && el(Link, { ...link, target: "_blank", rel: "noopener", "aria-label": t("Preview ", "Náhľad ") + title }, "↗"));
     }), rows.length > limit && button(t("Show more", "Zobraziť viac"), () => expand(limit + 30))),
     editing && !onSelect && el("div", { className: "ds-bar ds-save" },
       button(t("Cancel", "Zrušiť"), () => reset(null), busy),
-      button(t("Save selection", "Uložiť výber") + " (" + selected.size + ")", () => save([...selected].filter(id => !archived.has(id))), busy || !changed, true)));
+      button(t("Save selection", "Uložiť výber") + " (" + selected.size + ")", applySelection, busy || !changed, true)));
 }

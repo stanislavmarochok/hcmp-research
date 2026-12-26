@@ -99,3 +99,54 @@
   .ds-builder-actions {gap:.6rem;padding-bottom:max(.8rem,env(safe-area-inset-bottom))}
   .ds-builder-actions .button {width:100%}
 }
+.ds-category {display:grid;min-width:0;gap:.8rem;margin:1.75rem 0}
+.ds-category>h2,.task-export .ds-bar h2 {margin:0;font:600 clamp(1.45rem,2vw,1.9rem)/1.1 var(--serif)}
+.ds-category>p,.task-export>p,.task-export small,.import-guide p {color:var(--muted);margin:0;line-height:1.5}
+.ds-file-group {padding-top:1.65rem;border-top:2px solid var(--line);margin-top:2rem}
+.ds-file-group .dataset-card.dataset-row {box-shadow:none;background:var(--inset-surface);padding:1rem}
+.ds-category .ds-index {margin:.3rem 0}
+.ds-category .ds-index h3 {font-size:1.05rem}
+.task-export {min-width:0;display:grid;gap:.85rem;padding:clamp(.8rem,2vw,1.3rem)}
+.task-export .ds-bar {justify-content:space-between}
+.task-export .ds-bar button {cursor:pointer}
+.task-options {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.6rem}
+.task-export .task-options label {display:flex;align-items:flex-start;gap:.6rem;padding:.85rem;font-size:.95rem;background:var(--surface);border:1px solid var(--line);border-radius:.65rem;cursor:pointer}
+.task-options label span {display:grid;gap:.24rem}
+.task-options label:has(input:checked) {background:var(--green-bg);border-color:var(--focus)}
+.task-export .task-options input {flex:none;margin:.13rem 0;padding:0;width:1.1rem;height:1.1rem;accent-color:var(--focus)}
+.task-export small {overflow-wrap:anywhere;font-weight:400;font-size:.83rem}
+.task-export .ds-bar small {flex:1;text-align:right}
+.import-guide {display:grid;gap:.5rem;padding:1rem;border-radius:.65rem;background:var(--highlight-surface);border:1px solid var(--line);font-size:.92rem;margin:.75rem 0}
+.import-guide>div {display:flex;flex-wrap:wrap;gap:.5rem 1.25rem}
+.import-guide summary {cursor:pointer;font-weight:600}
+.import-guide details p {margin-top:.55rem}
+.document-optional-annotations>.import-guide {margin:.5rem .85rem}
+.site-wrap.contribution:has(.document-image-section) {max-width:96rem;width:95%}
+.site-wrap.contribution:has(.document-image-section) .workspace-heading h1 {font-size:clamp(2rem,3vw,2.7rem)}
+.site-wrap.contribution:has(.document-image-section) {padding-top:1.75rem}
+.document-image-section .document-kind-heading h2 {font-size:1.55rem}
+.contribution .document-optional-annotations .annotation-editor-layout .annotation-viewport .contribution-box:not([aria-pressed=true]):not(:hover) {background:transparent}
+.contribution .document-optional-annotations .annotation-editor-layout .contribution-section {border:1.5px dashed #9f2446}
+.contribution .document-optional-annotations .annotation-editor-layout .contribution-pair {border:1.5px solid #9a4f07}
+.contribution .document-optional-annotations .annotation-editor-layout .contribution-element {border:1.5px solid #07594f}
+.contribution .editor-save-bar {position:sticky;bottom:.5rem;z-index:42;border:1px solid var(--line);background:var(--surface);border-radius:.75rem;padding:.75rem;box-shadow:0 6px 24px #172e231a}
+.editor-save-bar>span {margin-right:auto;font-size:.88rem;color:var(--muted)}
+.document-optional-annotations .annotation-toolbar {padding:.6rem;background:var(--inset-surface);border-radius:.5rem}
+.document-optional-annotations .annotation-tree,.document-optional-annotations .ap-workspace {border-radius:.65rem}
+.document-optional-annotations .annotation-tree {display:flex;flex-direction:column;max-height:var(--panel-height)}
+.document-optional-annotations .annotation-tree-list {min-height:0}
+.document-optional-annotations .annotation-editor-layout {--panel-height:min(70dvh,46rem)}
+.pair-board .ap-scan.kr-preview {height:auto;border:0;padding:0;background:transparent;gap:.85rem}
+.pair-board .kr-preview .scan-zoom {justify-content:flex-start;margin-bottom:.35rem}
+.pair-board .kr-preview .scan-viewport {height:min(69vh,44rem,130cqw)}
+@media(min-width:65rem){
+  .contribution-form>.contribution-fields:has(.document-image-section) {grid-template-columns:1fr 1fr}
+  .contribution-form>.contribution-fields:has(.document-image-section)>* {grid-column:1/-1}
+  .contribution-form>.contribution-fields>.document-image-section,
+  .contribution-form>.contribution-fields>.document-image-section+.document-surface {grid-column:auto}
+  .document-image-section .document-image-upload[data-has-image=true] {grid-template-columns:minmax(0,1fr) min(32%,15rem)}
+  .document-optional-annotations .annotation-editor-layout {grid-template-columns:clamp(14rem,21%,20rem) minmax(0,1fr) clamp(18rem,28%,25rem)}
+}
+@media(max-width:56rem){.task-options {grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:36rem){.task-options {grid-template-columns:1fr}.contribution .editor-save-bar {position:static}}
+.editor-symbol-link{display:inline-block;margin:.6rem .8rem;overflow-wrap:anywhere}

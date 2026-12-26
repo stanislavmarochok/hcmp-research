@@ -1,0 +1,8 @@
+{
+  "version":1, "kind":"message",
+  "annotations":[
+    {"id":"l1","type":"line","x":0.1,"y":0.1,"w":0.8,"h":0.14},
+    {"id":"e1","type":"element","parent":"l1","elementType":"readable","variants":["12","17"],"x":0.11,"y":0.11,"w":0.12,"h":0.1},
+    {"id":"e2","type":"element","parent":"l1","elementType":"symbol","x":0.25,"y":0.11,"w":0.09,"h":0.1}
+  ]
+}

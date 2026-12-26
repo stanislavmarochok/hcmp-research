@@ -1,0 +1,9 @@
+{
+  "version":1, "kind":"key",
+  "annotations":[
+    {"id":"s1","type":"section","caption":"Alphabet","x":0.1,"y":0.1,"w":0.8,"h":0.4},
+    {"id":"p1","type":"pair","parent":"s1","orientation":"vertical","x":0.12,"y":0.12,"w":0.1,"h":0.32},
+    {"id":"e1","type":"element","parent":"p1","elementType":"readable","transcription":"a","x":0.13,"y":0.13,"w":0.08,"h":0.12},
+    {"id":"e2","type":"element","parent":"p1","elementType":"symbol","x":0.13,"y":0.28,"w":0.08,"h":0.14}
+  ]
+}

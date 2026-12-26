@@ -71,8 +71,38 @@ function validate(value, schema, path) {
   }
 }
 
-export async function validateReview(page, info, row) {
+export async function validateReview(page, info, row, custom=false) {
   info ||= await release();
+  if (custom) {
+    validate(page, info.schema, page.page_id);
+    check(/^[\w-]{1,100}$/.test(page.page_id), "page_id");
+    const all=new Map();
+    for (const key of [...arrays,"symbol_occurrences"]) for (const item of page[key]) {
+      check(!all.has(item.id),item.id);
+      all.set(item.id,item);
+      const [x,y,right,bottom]=item.bbox_xyxy;
+      check(x>=0 && y>=0 && x<right && y<bottom && right<=page.image.width && bottom<=page.image.height,item.id);
+    }
+    for (const [parents,children] of [["sections","entries"],["entries","elements"]]) {
+      const remaining=new Map(page[children].map(e=>[e.id,e.parent_id]));
+      for (const p of page[parents]) for (const id of p.child_ids) {
+        check(remaining.get(id)===p.id,id);
+        remaining.delete(id);
+      }
+      check(!remaining.size,children);
+    }
+    for (const m of page.mappings) {
+      const entry=all.get(m.entry_id);
+      check(entry?.kind==="entry" && [...m.plaintext_element_ids,...m.ciphertext_alternatives.flat()]
+        .every(id=>entry.child_ids.includes(id)),m.id);
+    }
+    for (const occ of page.symbol_occurrences) {
+      const element=all.get(occ.element_id);
+      check(element?.kind==="element" && occ.canonical_graphical_symbol_id===element.symbol_id &&
+        JSON.stringify(occ.bbox_xyxy)===JSON.stringify(element.bbox_xyxy),occ.id);
+    }
+    return;
+  }
   row ||= info.manifest.pages.find(r => r.page_id === page.page_id);
   check(row,page.page_id);
   validate(page, info.schema, row.annotation);
@@ -118,11 +148,56 @@ export async function importV1(state, inputs, store, tools, progress = () => {})
   const info = await release();
   let rows = info.manifest.pages;
   if (pair) {
-    const id = decode(pair).page_id;
+    const page=decode(pair), id=page.page_id;
     rows = rows.filter(row => row.page_id === id);
+    if (!rows.length && tools.allowNewPages) {
+      await validateReview(page,info,null,true);
+      const file=inputs.find(f=>/\.png$/i.test(f.name));
+      const data=await read(file);
+      check(data[0]===137 && data[1]===80 && data[2]===78 && data[3]===71,file.name);
+      const thumb=await thumbnail(data);
+      check(thumb.width===page.image.width && thumb.height===page.image.height,file.name);
+      const bitmap=await createImageBitmap(file,{colorSpaceConversion:"none"});
+      const canvas=document.createElement("canvas");
+      canvas.width=bitmap.width;canvas.height=bitmap.height;
+      const ctx=canvas.getContext("2d");
+      ctx.drawImage(bitmap,0,0);
+      bitmap.close();
+      const rgba=ctx.getImageData(0,0,canvas.width,canvas.height).data;
+      const rgb=new Uint8Array(canvas.width*canvas.height*3);
+      for (let i=0,j=0;i<rgba.length;i+=4) {
+        rgb[j++]=rgba[i];rgb[j++]=rgba[i+1];rgb[j++]=rgba[i+2];
+      }
+      check(await hash(rgb)===page.image.rgb_pixel_sha256,"PNG pixels · "+file.name);
+      const old=state.pages.find(p=>p.pageId===id);
+      if (old) {
+        check(old.image?.checksum===await hash(data) && old.layers[0]?.annotation.checksum===await hash(pair),id);
+        return state;
+      }
+      const layer={path:file.name.replace(/\.png$/i,".json"),annotation:await store.put(pair)};
+      const record={id:crypto.randomUUID(),namespace:"hcmp.annotation.v1",custom:true,pageId:id,
+        kind:"key",filename:file.name,sourceStatus:page.metadata.review_status,split:page.metadata.split,
+        keyId:page.metadata.physical_key_id,review:{},width:thumb.width,height:thumb.height,
+        thumbnail:await store.put(thumb.bytes),image:await store.put(data),layers:[layer],
+        activeLayer:layer.path,summary:summary(editorView(page))};
+      return {...state,pages:[...state.pages,record]};
+    }
     check(rows.length === 1, id);
     files = {[rows[0].annotation]:pair,[rows[0].image]:await read(inputs.find(f => /\.png$/i.test(f.name)))};
   } else {
+    // Task ZIPs may carry a complete release plus derivative labels and crops.
+    // Only the verified original members belong in an archival source.
+    if (files["manifest.json"]) {
+      const report=decode(files["manifest.json"]);
+      check(report.dataset_id===info.manifest.dataset_id &&
+        report.dataset_version===info.manifest.dataset_version &&
+        Array.isArray(report.tasks) && report.tasks.includes("complete"),"task manifest");
+      for (const name of Object.keys(files)) if (!Object.hasOwn(info.index,name)) {
+        check(/^(?:manifest\.json|data\.yaml|(?:train|val|test|supplementary|unassigned)\.txt|(?:htr|types|symbols)\/labels\.json|coco\/instances_\w+\.json|labels\/[\w-]+\.txt|crops\/\w+\/[\w-]+\/\d+\.png)$/.test(name),name);
+        delete files[name];
+      }
+      archive=tools.zip(files);
+    }
     check(Object.keys(files).length === Object.keys(info.index).length,"ZIP members");
     for (const [name,digest] of Object.entries(info.index)) {
       check(files[name],name);
