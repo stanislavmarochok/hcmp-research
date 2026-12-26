@@ -1,0 +1,19 @@
+{
+  "source_version": "0.20",
+  "dataset_version": "0.21",
+  "status": "ai_preliminary_not_human_verified",
+  "added_transcriptions": 40,
+  "counts": {
+    "verified_element_crops": 1708,
+    "transcriptions": 1046,
+    "unresolved_symbol_occurrences": 0,
+    "assigned_symbol_occurrences": 567,
+    "sections": 74,
+    "entries": 776,
+    "elements": 1708,
+    "mappings": 655,
+    "symbol_occurrences": 567,
+    "symbol_classes": 432,
+    "pages": 14
+  }
+}

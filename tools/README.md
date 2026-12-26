@@ -1,4 +1,10 @@
-# Tranchedino v0.20
+# Tranchedino v0.21
+
+The active dataset uses HCMP v1. The source v0.20 is retained unchanged. Run `python tools/tranchedino.py rebuild-symbols` to validate the original, apply the visual labels and readings, check every crop and build the derived release. Only changed release files are stored under `library/tranchedino/v021/`. The exporter assembles the ZIP using the versioned file index, shared scans and crop archives. All 14 pages retain their original train, validation, test and supplementary assignments.
+
+This release contains 567 symbol samples in 432 provisional shapes. The visual pass covers all 280 original symbol occurrences plus 287 other elements. The 1,046 transcriptions include 40 new readings from `tools/tranchedino-readings.tsv`. Superscripts and overlines indicate visible abbreviation marks. `missing-readings.csv` lists the 95 remaining blanks with crop paths, coordinates and document links. These labels await human verification. Some crops touch adjacent strokes or clip a mark. Use review flags and inspect the source before treating a sample as a reference. Many shapes have only one sample, so check training coverage before evaluating a classifier.
+
+Run `node tools/test-task-export.mjs` and `node tools/test-annotation-v1.mjs` after rebuilding. The original CLI export and original ZIP button continue to export v0.20. Select Complete dataset for v0.21.
 
 ## Import and task exports
 
@@ -14,7 +20,7 @@ Run `python tools/tranchedino.py rebuild-symbols` to rebuild the public catalog 
 
 The public index covers every annotated symbol occurrence. The bilingual visual identifications live in `tools/tranchedino-shapes.tsv`. Each sample reference gives the source page and element number, e.g. `s052_L:0097`. Review the original ink, including orientation, loops, dots and crossings, before adding a sample to a group. Keep existing group codes stable. A distinctive shape may have one sample. Omitted occurrences appear individually as unidentified with a page reference. All groups are provisional and describe handwriting only.
 
-The public catalog records the source document, element, box and original ID for each crop. The source ZIP, JSON and review exports retain the original v0.20 assignments. The derived labels are visible in the public viewer and available in `library/catalog.json`.
+The public catalog records the source document, element, box and original ID for each crop. The v0.21 annotations, viewer, task exports and `library/catalog.json` share the same codes. Existing links to formerly unidentified symbols resolve to the corresponding shape.
 
 ## Source release
 

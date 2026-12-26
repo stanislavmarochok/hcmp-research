@@ -106,7 +106,7 @@
 .kr-alternatives {gap:.2rem;align-items:stretch}
 .kr-alternatives .kr-group {flex:1}
 .kr-token {display:grid;grid-template-columns:minmax(0,1fr);gap:.25rem;padding:.2rem;color:var(--ink);width:100%}
-.kr-token>svg {display:block;width:100%;height:2.55rem;background:#fffef9;border-radius:.25rem;overflow:hidden}
+.kr-token>svg {display:block;width:100%;height:2.55rem;background:#fffef9;border-radius:.25rem;overflow:hidden;content-visibility:auto}
 .kr-token[aria-pressed=true] {border-color:var(--focus);background:var(--green-bg)}
 .kr-value {justify-content:center;gap:.25rem;font-weight:600;line-height:1.2;font-size:.88rem;overflow-wrap:anywhere;flex-wrap:wrap}
 .kr-token {container-type:inline-size}

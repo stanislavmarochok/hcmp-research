@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import {readFile} from "node:fs/promises";
 import {createHash} from "node:crypto";
-import {importV1,editorView,editorText,decode,validateReview,root} from "../assets/annotation-v1.js";
+import {importV1,editorView,editorText,decode,validateReview,root,releasePath} from "../assets/annotation-v1.js";
 import {readingIssue,readingRows,readingSections} from "../assets/key-readings.js";
 
 import {hierarchy} from "../assets/annotation-order.js";
@@ -16,8 +16,8 @@ const store = {async put(data) {
   return {checksum};
 }};
 const tools = {hash,thumbnail:()=>({bytes:Buffer.of(1)}),summary:()=>({})};
-const manifest=decode(await read("dataset.json"));
-const index=decode(await read("files.json"));
+const manifest=decode(await read("v021/dataset.json"));
+const index=decode(await read("v021/files.json"));
 const catalog=decode(await read("../catalog.json"));
 const shapes=new Map();
 const samples=new Map();
@@ -49,7 +49,17 @@ assert.equal(samples.size,manifest.counts.symbol_occurrences);
 assert(catalog.symbols.some(s=>new Set(s.samples.map(x=>x.sourceKey)).size>1));
 const state={pages:[],sources:[]};
 for(const row of manifest.pages) {
-  const raw=await read(row.annotation);
+  const raw=await read(releasePath(row.annotation));
+  const baseline=decode(await read(row.annotation));
+  await validateReview(baseline);
+  const oldElements=new Map(baseline.elements.map(e=>[e.id,e]));
+  for (const e of decode(raw).elements) {
+    const old=oldElements.get(e.id);
+    assert.deepEqual(e.bbox_xyxy,old.bbox_xyxy);
+    if(old.transcription) assert.equal(e.transcription,old.transcription);
+    if(old.symbol_id) assert.equal(e.symbol_id,old.symbol_id);
+    if(old.element_type==="symbol") assert(e.symbol_id);
+  }
   const png=await read(row.image);
   const page=decode(raw);
   const document=catalog.documents.find(d=>d.pageId===page.page_id);
@@ -59,7 +69,8 @@ for(const row of manifest.pages) {
     const sample=samples.get(id);
     assert.equal(sample.id,occurrence.id);
     assert.equal(sample.sourceKey,document.id);
-    assert.equal(sample.sourceSymbolId,occurrence.canonical_graphical_symbol_id);
+    assert.equal(sample.sourceSymbolId,oldElements.get(id).symbol_id);
+    assert.equal(shapes.get(id).code,occurrence.canonical_graphical_symbol_id);
     assert.deepEqual(sample.bbox,occurrence.bbox_xyxy);
     const shape=shapes.get(id);
     const element=view.elements.find(e=>e.id===id);

@@ -1,5 +1,5 @@
-import {r as React} from "./index-CWRCWwTA.js?rev=f20fa71c059e";
-import {readingSections,readingIssue} from "./key-readings.js?rev=f20fa71c059e";
+import {r as React} from "./index-CWRCWwTA.js?rev=a7d47843475f";
+import {readingSections,readingIssue} from "./key-readings.js?rev=a7d47843475f";
 
 const el = React.createElement;
 const labels = {
@@ -23,7 +23,14 @@ export function Transcription({data,image,width,height,selected,pick,sk,showProp
   const [query,search] = React.useState("");
   const scroll = React.useRef(null);
   const groups = React.useMemo(()=>readingSections(data,sk),[data,sk]);
-  const issues = new Map(data.elements.map(e=>[e.id,readingIssue(e)]));
+  const issues = React.useMemo(()=>new Map(data.elements.map(e=>[e.id,readingIssue(e)])),[data]);
+  // A page can have hundreds of crops. Reuse their SVGs while selection moves.
+  const previews=React.useMemo(()=>new Map(data.elements.map(e=>{
+    const [x,y,x2,y2]=e.bbox_xyxy;
+    return [e.id,el("svg",{"aria-hidden":true,viewBox:[0,0,x2-x,y2-y].join(" ")},
+      el("svg",{width:x2-x,height:y2-y,overflow:"hidden"},
+        el("image",{href:image,x:-x,y:-y,width,height})))];
+  })),[data,image,width,height]);
   const count = level => data.elements.filter(e=>category(issues.get(e.id))===level).length;
   const find = query.trim().toLowerCase();
   const matches = e => (!filter || category(issues.get(e.id))===filter) &&
@@ -45,7 +52,6 @@ export function Transcription({data,image,width,height,selected,pick,sk,showProp
       list.scrollTop += box.top-view.top-(view.height-box.height)/2;
   },[active,filter,query]);
   function token(e) {
-    const [x,y,x2,y2] = e.bbox_xyxy;
     const issue=issues.get(e.id);
     const value=[e.transcription,e.symbol_id].filter(v=>v?.trim()).join(" · ");
     const label=issue && labels[issue][Number(sk)];
@@ -53,9 +59,7 @@ export function Transcription({data,image,width,height,selected,pick,sk,showProp
       "aria-pressed":active===e.id,title:[e.id,value,label].filter(Boolean).join(" · "),
       "aria-label":[e.id,value,label].filter(Boolean).join(" · "),onClick:()=>pick(e.id),
       onDoubleClick:()=>showProperties(e.id)},
-      el("svg",{"aria-hidden":true,viewBox:[0,0,x2-x,y2-y].join(" ")},
-        el("svg",{width:x2-x,height:y2-y,overflow:"hidden"},
-          el("image",{href:image,x:-x,y:-y,width,height}))),
+      previews.get(e.id),
       el("span",{className:"kr-value"},e.symbol_id && !e.transcription ?
         el("span",{className:"kr-symbol-id"},e.symbol_id) : value || "—",warning(issue,sk)));
   }

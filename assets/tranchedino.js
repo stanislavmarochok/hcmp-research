@@ -1,6 +1,6 @@
-import {r as React, S as Link} from "./index-CWRCWwTA.js?rev=f20fa71c059e";
-import {fetchBytes, url, decode, importV1} from "./annotation-v1.js?rev=f20fa71c059e";
-import {DatasetExport} from "./dataset-export.js?rev=f20fa71c059e";
+import {r as React, S as Link} from "./index-CWRCWwTA.js?rev=a7d47843475f";
+import {fetchBytes, url, decode, importV1} from "./annotation-v1.js?rev=a7d47843475f";
+import {DatasetExport} from "./dataset-export.js?rev=a7d47843475f";
 
 const el = React.createElement;
 const {useState,useMemo,useEffect} = React;
@@ -48,11 +48,15 @@ export function Tranchedino({record,catalog,language,tools,symbols,elementId,Mat
     if (!record) return;
     let active = true;
     run(async () => {
-      const row = decode(await fetchBytes("dataset.json")).pages.find(p => p.page_id === record.pageId);
-      const [img,json] = await Promise.all([fetchBytes(row.image),fetchBytes(row.annotation)]);
+      const row={annotation:"annotations/"+record.pageId+".json",image:"images/"+record.pageId+".png"};
+      const scan=new Image();
+      scan.decoding="async";
+      scan.src=record.image;
+      const [json]=await Promise.all([fetchBytes("v021/"+row.annotation),scan.decode()]);
+      if (!active) return;
       const page = {pageId:record.pageId,publicRecord:true,namespace:"hcmp.annotation.v1",id:record.id,kind:"key",
         width:record.metadata.sourceSize[0],height:record.metadata.sourceSize[1],filename:row.image.split("/").pop(),
-        image:await store.put(img),sourceStatus:record.transcription.status,
+        scanUrl:record.image,sourceStatus:record.transcription.status,
         layers:[{path:row.annotation,annotation:await store.put(json)}]};
       if (active) {update({pages:[page]});choose(page.id);}
     });
@@ -84,40 +88,41 @@ export function Tranchedino({record,catalog,language,tools,symbols,elementId,Mat
     el("header",{className:"library-detail-header library-feature tr-banner"},
       el("div",null,
         el("nav",null,el(Link,{className:"text-link",href:"#/library/documents"},t("← Documents","← Dokumenty")),
-          el(Link,{className:"text-link",href:route},"Tranchedino 0.20"),
+          el(Link,{className:"text-link",href:route},"Tranchedino 0.21"),
           el("span",{className:"library-type-chip"},t("Cipher key","Šifrovací kľúč"))),
         el("h1",null,record.title[language]),el("p",null,
           record.metadata.sourceSize.join(" × ")," px · ",record.split," · ",
           t("AI-assisted · Awaiting review","S pomocou AI · Čaká na kontrolu"))),
       el("div",{className:"contribution-actions"},
-        fileLink("images/"+record.pageId+".png","PNG"),fileLink("annotations/"+record.pageId+".json","JSON"),
+        fileLink("images/"+record.pageId+".png","PNG"),fileLink("v021/annotations/"+record.pageId+".json","JSON"),
         !editing && action(t("Edit a copy","Upraviť kópiu"),()=>editCopy(true),!selected),
         el("button",{type:"button",className:"button button-lime","aria-expanded":matching,
           onClick:()=>showMatches(!matching)},matching?copy.closeMatchSearch:copy.runLetterSearch))) :
     el("header",null,el(Link,{className:"text-link",href:"#/datasets"},t("← All datasets","← Všetky dátové súbory")),
       el("h1",null,"Francesco Tranchedino Nomenclator Keys"),
-      el("p",null,t("Version 0.20 · 14 pages · 280 annotated symbol samples",
-        "Verzia 0.20 · 14 strán · 280 anotovaných vzoriek symbolov")));
+      el("p",null,t("Version 0.21 · 14 pages · 567 annotated symbol samples",
+        "Verzia 0.21 · 14 strán · 567 anotovaných vzoriek symbolov")));
   return el("article",{className:record?"tr-page tr-record":"tr-page"},header,
-    !record && el("p",null,t("AI-assisted annotations awaiting human review. Physical key identities are unknown.",
-      "Anotácie vytvorené s pomocou AI čakajú na kontrolu. Identita fyzických kľúčov nie je známa.")),
+    !record && el("p",null,t("1,046 transcriptions · 567 samples in 432 provisional shapes · 95 elements without a reading. The 14 pages include continuations and metadata. Labels await human review.",
+      "1 046 prepisov · 567 vzoriek v 432 predbežných tvaroch · 95 prvkov bez čítania. Medzi 14 stranami sú aj pokračovania a metadáta. Anotácie čakajú na ľudskú kontrolu.")),
     record ? matching && el(React.Suspense,{fallback:el("p",null,copy.loading)},
       el(MatchPanel,{copy:record.transcription.mappings.length ? copy : {...copy,exampleMatching:t(
         "The example letters use earlier keys. This page has no comparison codes in the letter catalog.",
         "Ukážkové listy používajú staršie kľúče. Táto strana nemá v katalógu listov kódy na porovnanie.")},
         language,document:record,exampleRecords:catalog,symbols,runOnOpen:true})) :
       el(React.Fragment,null,
-        el("div",{className:"contribution-actions"},action(t("Download dataset ZIP","Stiahnuť ZIP"),()=>run(download),!!busy),
+        el("div",{className:"contribution-actions"},action(t("Original ZIP · v0.20","Pôvodný ZIP · v0.20"),()=>run(download),!!busy),
           el(Link,{href:"#/library/symbols",className:"button button-secondary"},t("Symbol library","Knižnica symbolov")),
-          fileLink("symbol_library.json",t("Original symbol JSON","Pôvodný JSON symbolov"))),
+          fileLink("v021/symbol_library.json",t("Symbol JSON · v0.21","JSON symbolov · v0.21")),
+          fileLink("v021/missing-readings.csv",t("Missing readings · CSV","Chýbajúce čítania · CSV"))),
         el("details",{className:"document-surface"},
           el("summary",null,t("Import and review","Import a kontrola")),
-          el("p",null,t("Select an original PNG and its annotation JSON together, or the complete v0.20 ZIP. This preview stays in this tab. Export your edits before leaving. For saved work, import into your private dataset.",
-            "Vyberte pôvodný PNG a JSON spolu alebo celý ZIP v0.20. Pred zatvorením karty exportujte úpravy. Pre trvalé uloženie importujte do vlastného dátového súboru.")),
+          el("p",null,t("Select an original PNG and its annotation JSON together, or the complete v0.20 or v0.21 ZIP. This preview stays in this tab. Export your edits before leaving. For saved work, import into your private dataset.",
+            "Vyberte pôvodný PNG a JSON spolu alebo celý ZIP v0.20 alebo v0.21. Pred zatvorením karty exportujte úpravy. Pre trvalé uloženie importujte do vlastného dátového súboru.")),
           el("input",{type:"file",multiple:true,accept:".zip,.png,.json",disabled:!!busy,
             "aria-label":"HCMP v1",onChange:e=>{const files=[...e.target.files];e.target.value="";if(files.length)run(()=>upload(files));}}))),
     !record && !selected && el(DatasetExport,{language,tools,symbols,disabled:!!busy}),
-    busy && el("p",{role:"status"},busy),error && el("p",{role:"alert"},error),
+    busy && el("div",{className:"load-track",role:"status"},el("progress",{"aria-label":busy}),busy),error && el("p",{role:"alert"},error),
     selected && (editing || !record) && el("div",{className:"contribution-actions"},
       editing && el("p",null,t("Local copy · Save the page, then export before leaving.","Lokálna kópia · Pred odchodom uložte a exportujte stranu.")),
       !record && el("select",{"aria-label":"Page",value:id,onChange:e=>choose(e.target.value)},state.pages.map(p=>el("option",{key:p.id,value:p.id},p.pageId))),
@@ -126,7 +131,7 @@ export function Tranchedino({record,catalog,language,tools,symbols,elementId,Mat
         tools.download(await tools.exportSource(state,state.sources[0],store),"tranchedino-review.zip")),!!busy),
       !record && action(t("Close preview","Zavrieť náhľad"),()=>update(null),!!busy)),
     selected && el(tools.Editor,{key:selected.id,page:record?{...selected,libraryShapes,
-      initialElement:libraryShapes.has(elementId)?elementId:null}:selected,language,store,editable:editing||!record,busy:!!busy,symbols:[],
+      initialElement:elementId?.startsWith(record.pageId+"_refined_element_")?elementId:null}:selected,language,store,editable:editing||!record,busy:!!busy,symbols:[],
       save:async page=>update({...state,pages:state.pages.map(p=>p.id===page.id?page:p)})}),
     !record && !selected && [true,false].map(primary=>el("section",{key:String(primary)},
       el("h2",null,primary?t("Primary pages","Hlavné strany"):t("Supplementary pages","Doplnkové strany")),

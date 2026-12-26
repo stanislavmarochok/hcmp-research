@@ -1,6 +1,6 @@
-import {r as React, S as Link, z as useTooltip, ScanViewer, scanCopy} from "./index-CWRCWwTA.js?rev=f20fa71c059e";
-import {readingIssue} from "./key-readings.js?rev=f20fa71c059e";
-import {category,warning} from "./key-transcription.js?rev=f20fa71c059e";
+import {r as React, S as Link, z as useTooltip, ScanViewer, scanCopy} from "./index-CWRCWwTA.js?rev=a7d47843475f";
+import {readingIssue} from "./key-readings.js?rev=a7d47843475f";
+import {category,warning} from "./key-transcription.js?rev=a7d47843475f";
 
 const el=React.createElement;
 const bounds=(obj,w,h)=>{
@@ -11,6 +11,13 @@ const bounds=(obj,w,h)=>{
 // Use the home slider's viewer in browse mode. The editor keeps its geometry tools.
 export function KeyPreview({tree,image,width,height,language,selected,locate,pick,title,libraryShapes}) {
   const hover=useTooltip();
+  const [loaded,setLoaded]=React.useState(null);
+  React.useEffect(()=>{
+    const scan=new Image();
+    scan.onload=scan.onerror=()=>setLoaded(image);
+    scan.src=image;
+    return ()=>{scan.onload=scan.onerror=null;};
+  },[image]);
   const sk=language==="sk";
   const record={image,kind:"key",title:{[language]:title},metadata:{sourceSize:[width,height]}};
   const target=tree.nodes.get(locate?.id)?.obj;
@@ -34,7 +41,7 @@ export function KeyPreview({tree,image,width,height,language,selected,locate,pic
       onClick:()=>{hover.close();pick(obj.id);},onMouseEnter:()=>{if(!pinned)hover.show(index);},onMouseLeave:hover.release,
       onFocus:()=>hover.show(index),onBlur:hover.release});
   }),[tree,width,height,selected,pick,pinned]);
-  return el("div",{className:"ap-scan kr-preview",onKeyDown:e=>{if(e.key==="Escape")close();}},
+  return el("div",{className:"ap-scan kr-preview"+(loaded===image?"":" scan-pending"),onKeyDown:e=>{if(e.key==="Escape")close();}},
     el(ScanViewer,{record,language,copy:scanCopy[language],ctrlZoom:true,focusBox:focus,autoZoom:true,
       tooltipIndex:index,tooltipHover:hover,
       tooltip:info && (shape ? el("div",{className:"scan-tooltip scan-tooltip-interactive kr-symbol-popover"},

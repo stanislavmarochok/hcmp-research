@@ -1,8 +1,8 @@
-import {r as React} from "./index-CWRCWwTA.js?rev=f20fa71c059e";
-import {editorView,fetchBytes,decode} from "./annotation-v1.js?rev=f20fa71c059e";
-import {KeyPreview} from "./key-preview.js?rev=f20fa71c059e";
-import {hierarchy} from "./annotation-order.js?rev=f20fa71c059e";
-import {objectsOf} from "./document-data.js?rev=f20fa71c059e";
+import {r as React} from "./index-CWRCWwTA.js?rev=a7d47843475f";
+import {editorView,fetchBytes,decode} from "./annotation-v1.js?rev=a7d47843475f";
+import {KeyPreview} from "./key-preview.js?rev=a7d47843475f";
+import {hierarchy} from "./annotation-order.js?rev=a7d47843475f";
+import {objectsOf} from "./document-data.js?rev=a7d47843475f";
 
 const el=React.createElement;
 export function ComparisonKey({record,symbols,language}) {
@@ -15,7 +15,7 @@ export function ComparisonKey({record,symbols,language}) {
     if (!record.annotationV1) return;
     let active=true;
     setPage(null);
-    fetchBytes("annotations/"+record.pageId+".json").then(decode).then(data=>{
+    fetchBytes("v021/annotations/"+record.pageId+".json").then(decode).then(data=>{
       if (data.page_id!==record.pageId) throw Error("Wrong page");
       if (active) setPage(data);
     }).catch(()=>{if(active)setPage(false);});
@@ -37,7 +37,8 @@ export function ComparisonKey({record,symbols,language}) {
   },[record.id,record.annotations,page,sk,symbols,width,height]);
   if (page===false) return el("button",{type:"button",className:"button button-secondary",onClick:()=>refresh(retry+1)},
     sk?"Znova načítať anotácie":"Retry loading annotations");
-  if (!tree) return el("p",{role:"status"},sk?"Načítavajú sa anotácie…":"Loading annotations…");
+  if (!tree) return el("div",{className:"load-track",role:"status"},
+    el("progress",{"aria-label":sk?"Anotácie":"Annotations"}),sk?"Načítavajú sa anotácie…":"Loading annotations…");
   return el(KeyPreview,{tree,libraryShapes,image:record.image,width,height,language,title:record.title[language],
     selected:tree.nodes.get(locate?.id)?.obj,locate,pick:id=>pick({id})});
 }

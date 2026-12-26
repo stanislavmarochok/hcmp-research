@@ -1,6 +1,10 @@
 // The immutable release index is generated only after full schema and pixel validation.
 export const root = new URL("../library/tranchedino/", import.meta.url);
 export const url = path => new URL(path, root).href;
+export const releasePath = (path,version="0.21") => {
+  if (version!=="0.21" || /^(images|schemas|symbols|refined_crops)\//.test(path)) return path;
+  return path.startsWith("symbol-crops/")?"../"+path:"v021/"+path;
+};
 export const decode = bytes => JSON.parse(new TextDecoder().decode(bytes));
 export async function fetchBytes(path) {
   const response = await fetch(url(path));
@@ -38,11 +42,11 @@ export function editorText(page) {
   return JSON.stringify(source, null, 2);
 }
 
-// Only the validated v0.20 release and reviews of its existing records are imported.
+// Validate edits against the correct baseline for each installed release.
 // Resolve samples and crops against the original release, including on loose pair upload.
-async function release() {
+async function release(version) {
   const [index, manifest, schema] = await Promise.all(
-    ["files.json","dataset.json","schemas/page.schema.json"].map(async path => decode(await fetchBytes(path))));
+    ["files.json","dataset.json","schemas/page.schema.json"].map(async path => decode(await fetchBytes(releasePath(path,version==="0.21"?version:"0.20")))));
   return {index,manifest,schema};
 }
 
@@ -72,7 +76,7 @@ function validate(value, schema, path) {
 }
 
 export async function validateReview(page, info, row, custom=false) {
-  info ||= await release();
+  info ||= await release(page.dataset_version);
   if (custom) {
     validate(page, info.schema, page.page_id);
     check(/^[\w-]{1,100}$/.test(page.page_id), "page_id");
@@ -106,7 +110,7 @@ export async function validateReview(page, info, row, custom=false) {
   row ||= info.manifest.pages.find(r => r.page_id === page.page_id);
   check(row,page.page_id);
   validate(page, info.schema, row.annotation);
-  const original = decode(await fetchBytes(row.annotation));
+  const original = decode(await fetchBytes(releasePath(row.annotation,info.manifest.dataset_version)));
   const same = (a,b,where) => check(JSON.stringify(a) === JSON.stringify(b),where);
   for (const key of ["page_id","dataset_id","dataset_version","image","provenance","local_key_groups","mappings"])
     same(page[key],original[key],key);
@@ -145,7 +149,7 @@ export async function importV1(state, inputs, store, tools, progress = () => {})
     if (!pair) return null;
     check(inputs.length === 2 && inputs.some(f => /\.png$/i.test(f.name)),"choose a PNG and its JSON together");
   }
-  const info = await release();
+  const info = await release(decode(pair || files["dataset.json"]).dataset_version);
   let rows = info.manifest.pages;
   if (pair) {
     const page=decode(pair), id=page.page_id;

@@ -1,5 +1,6 @@
 """Validate, install and re-export the public Tranchedino v1 release."""
 import argparse
+import csv
 import html
 import io
 import json
@@ -57,13 +58,13 @@ def read_zip(path):
         return dict(files.values())
 
 
-def validate(files):
+def validate(files, version="0.20"):
     ds = json.loads(files["dataset.json"])
     SCHEMAS["dataset"].validate(ds)
     symbols = json.loads(files[ds["symbol_library"]])
     SCHEMAS["symbol_library"].validate(symbols)
     splits = json.loads(files[ds["split_manifest"]])
-    check((ds["dataset_id"], ds["dataset_version"]) == ("tranchedino", "0.20"), "Unexpected release")
+    check((ds["dataset_id"], ds["dataset_version"]) == ("tranchedino", version), "Unexpected release")
     ids = set()
 
     def unique(key):
@@ -86,7 +87,7 @@ def validate(files):
             check(key not in samples, key)
             png(files[sample["image_path"]], sample)
             samples[key] = (sid, sample)
-    counts = Counter(pages=len(ds["pages"]), symbol_classes=len(classes))
+    counts = Counter(pages=len(ds["pages"]), symbol_classes=len(classes), unresolved_symbol_occurrences=0)
     pages = []
     for row in ds["pages"]:
         p = json.loads(files[row["annotation"]])
@@ -166,6 +167,87 @@ def slug(value):
     return "tranchedino-" + value.lower().replace("_", "-")
 
 
+def digitize(ds, pages, shapes):
+    """Keep immutable scans, schemas and crop archives shared with the source release."""
+    version = "0.21"
+    ds["dataset_version"] = version
+    files = {path:(SOURCE / path).read_bytes() for path in json.loads(INDEX.read_bytes())
+             if path.startswith(("images/", "schemas/", "refined_crops/", "symbols/"))}
+    delta = {}
+    readings = {}
+    for line in Path(__file__).with_name("tranchedino-readings.tsv").read_text(encoding="utf8").splitlines():
+        ref, text = line.split("\t")
+        eid = ref.replace(":", "_refined_element_")
+        check(text.strip() and eid not in readings, ref)
+        readings[eid] = text
+    added = len(readings)
+    elements = {}
+    for page, row in zip(pages, ds["pages"]):
+        page["dataset_version"] = version
+        row["counts"]["symbol_occurrences"] = len(page["symbol_occurrences"])
+        for element in page["elements"]:
+            eid = element["id"]
+            if eid in readings:
+                check(not element["transcription"] and not element["symbol_id"], eid)
+                element.update(transcription=readings.pop(eid), element_type="readable",
+                               representation="handwritten_text", semantic_annotation_status="ai_visual_v021")
+            elements[eid] = element
+        delta[row["annotation"]] = dump(page)
+    check(not readings, str(readings))
+    library = json.loads((SOURCE / "symbol_library.json").read_bytes())
+    library.update(dataset_version=version, classes=[])
+    for shape in shapes:
+        check(shape["status"] == "provisional", shape["id"])
+        samples = []
+        code = shape["code"]
+        for s in shape["samples"]:
+            eid = s["elementId"]
+            ref = elements[eid]["crop_ref"]
+            path = s["image"].removeprefix("/library/").removeprefix("tranchedino/")
+            if path.startswith("symbol-crops/"):
+                files[path] = (LIB / path).read_bytes()
+            samples.append(dict(sample_id=s["id"], page_id=eid.split("_refined_")[0], element_id=eid,
+                                image_path=path, bbox_xyxy=s["bbox"], width=ref["width"], height=ref["height"],
+                                rgb_pixel_sha256=ref["pixel_sha256"], status="ai_visual_provisional_match_v021"))
+        library["classes"].append(dict(symbol_id=code, status="provisional", samples=samples))
+    count = sum(len(s["samples"]) for s in shapes)
+    ds["counts"].update(symbol_classes=len(shapes), symbol_occurrences=count,
+                        assigned_symbol_occurrences=count, unresolved_symbol_occurrences=0,
+                        transcriptions=sum(bool(e["transcription"]) for e in elements.values()))
+    splits = json.loads((SOURCE / ds["split_manifest"]).read_bytes())
+    splits["version"] = version
+    delta[ds["split_manifest"]] = dump(splits)
+    delta[ds["symbol_library"]] = dump(library)
+    delta["dataset.json"] = dump(ds)
+    delta["conversion_audit.json"] = dump(dict(source_version="0.20", dataset_version=version,
+        status=ds["status"], added_transcriptions=added, counts=ds["counts"]))
+    report = io.StringIO(newline="")
+    writer = csv.writer(report)
+    writer.writerow(["dataset_version","page_id","split","element_id","role","element_type",
+                     "left","top","right","bottom","crop_archive","crop_member","document_link"])
+    for page in pages:
+        pid = page["page_id"]
+        for element in page["elements"]:
+            if element["transcription"] or element["symbol_id"]:
+                continue
+            ref = element["crop_ref"]
+            writer.writerow([version,pid,page["metadata"]["split"],element["id"],element["semantic_role"],
+                             element["element_type"],*element["bbox_xyxy"],ref["crop_archive"],ref["crop_member"],
+                             f"https://stanislavmarochok.github.io/hcmp-research/library/documents/{slug(pid)}/?element={element['id']}"])
+    delta["missing-readings.csv"] = report.getvalue().encode()
+    delta["README.md"] = (f"# Tranchedino v{version}\n\nDerived from v0.20 with unchanged scans, page splits, "
+        "crop pixels, geometry and mapping references. Visual IDs are provisional. "
+        "The pages include continuations and metadata. Physical key identities are unknown. "
+        "Check the verification fields before using labels as ground truth.\n").encode()
+    files.update(delta)
+    validate(files, version)
+    delta["files.json"] = dump({k:sha256(v).hexdigest() for k,v in files.items()})
+    for name, data in delta.items():
+        target = SOURCE / "v021" / name
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_bytes(data)
+
+
 def build_catalog(old, ds, pages):
     letters = [x for x in old["documents"] if x["kind"] == "ciphertext"]
     reference_file = LIB / "legacy-references.json"
@@ -185,17 +267,18 @@ def build_catalog(old, ds, pages):
         refs[letter["id"]] = dict(keys=sorted(keys), symbols=sorted(syms))
     (PRIVATE / "references.json").write_bytes(dump(refs))
     prefix = "/library/tranchedino/"
+    classes = build_symbols(pages, SOURCE, check, png, slug)
+    digitize(ds, pages, classes)
     keys = []
     for p, row in zip(pages, ds["pages"]):
         pid = p["page_id"]
         img = p["image"]
         keys.append(dict(id=slug(pid), kind="key", pageId=pid, title=dict(en=f"Tranchedino · {pid}", sk=f"Tranchedino · {pid}"),
-                         archiveReference=f"Tranchedino 0.20 · {row['split']}", image=prefix + row["image"],
-                         annotationV1=prefix + row["annotation"], primary=row["primary"], split=row["split"],
+                         archiveReference=f"Tranchedino 0.21 · {row['split']}", image=prefix + row["image"],
+                         annotationV1=prefix + "v021/" + row["annotation"], primary=row["primary"], split=row["split"],
                          transcription=dict(status=p["metadata"]["review_status"], mappings=[]),
                          metadata=dict(archive="Tranchedino", collection=ds["name"], scan=pid,
                                        sourceSize=[img["width"], img["height"]], annotations=row["counts"])))
-    classes = build_symbols(pages, SOURCE, check, png, slug)
     check(not (old_keys | old_symbols) & {r["id"] for r in keys + classes}, "Legacy ID collision")
     if not reference_file.exists():
         reference_file.write_bytes(dump(legacy))
@@ -222,8 +305,8 @@ def static_pages(catalog, ds):
 <html lang="{lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#fdfcf7"><meta name="hcmp-base" content="/hcmp-research/"><title>{title} — HCMP</title>
 <link data-hcmp-seo rel="canonical" href="{url}">
-<link rel="stylesheet" href="/hcmp-research/assets/index-D90Pf1XW.css?rev=f20fa71c059e">
-<script type="module" src="/hcmp-research/assets/index-CWRCWwTA.js?rev=f20fa71c059e"></script></head>
+<link rel="stylesheet" href="/hcmp-research/assets/index-D90Pf1XW.css?rev=a7d47843475f">
+<script type="module" src="/hcmp-research/assets/index-CWRCWwTA.js?rev=a7d47843475f"></script></head>
 <body><div id="root"><main class="site-wrap"><h1>{title}</h1>{body}</main></div></body></html>
 """, encoding="utf8")
 

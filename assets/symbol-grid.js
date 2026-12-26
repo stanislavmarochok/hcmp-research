@@ -1,4 +1,4 @@
-import {r as React, S as Link, y as DOM, z as useTooltip} from "./index-CWRCWwTA.js?rev=f20fa71c059e";
+import {r as React, S as Link, y as DOM, z as useTooltip} from "./index-CWRCWwTA.js?rev=a7d47843475f";
 
 export function sampleRoute(sample) {
   return "#/library/documents/"+sample.sourceKey+

@@ -1,5 +1,5 @@
-import {objectsOf} from "./document-data.js?rev=f20fa71c059e";
-import {decode,fetchBytes} from "./annotation-v1.js?rev=f20fa71c059e";
+import {objectsOf} from "./document-data.js?rev=a7d47843475f";
+import {decode,fetchBytes,releasePath} from "./annotation-v1.js?rev=a7d47843475f";
 
 const encode=value=>new TextEncoder().encode(typeof value==="string"?value:JSON.stringify(value,null,2));
 const categories=["element","entry","section","line"];
@@ -40,7 +40,7 @@ export async function collectionSource({state,revision,id,catalog,store,getDocum
     const {width,height}=await tools.thumbnail(image);
     let json;
     if (record.annotationV1) {
-      json=await fetchBytes("annotations/"+record.pageId+".json");
+      json=await fetchBytes(releasePath("annotations/"+record.pageId+".json"));
       page.namespace="hcmp.annotation.v1";
       page.pageId=record.pageId;
     } else {
@@ -66,16 +66,38 @@ export async function collectionSource({state,revision,id,catalog,store,getDocum
 
 export async function releaseSource(complete,tools,progress) {
   const files=Object.create(null);
-  const hashes=decode(await fetchBytes("files.json"));
-  const ds=decode(await fetchBytes("dataset.json"));
+  const hashes=decode(await fetchBytes(releasePath("files.json")));
+  const ds=decode(await fetchBytes(releasePath("dataset.json")));
   const needed=new Set(ds.pages.flatMap(p=>[p.image,p.annotation]));
-  for (const [name,hash] of Object.entries(hashes)) {
-    if (!complete && !needed.has(name)) continue;
-    progress(name);
-    const data=await fetchBytes(name);
-    if (await tools.hash(data)!==hash) throw Error("Checksum mismatch · "+name);
-    files[name]=data;
+  // Every symbol sample is already present in its page's verified crop archive.
+  const samples=new Map();
+  const queue=Object.entries(hashes).filter(([name])=>{
+    if (!complete) return needed.has(name);
+    if (!tools.unzip || !/^(?:symbols|symbol-crops)\//.test(name)) return true;
+    samples.set(name.split("/").pop(),name);
+    return false;
+  });
+  let next=0, finished=0;
+  async function worker() {
+    while (next<queue.length) {
+      const [name,hash]=queue[next++];
+      const data=await fetchBytes(releasePath(name));
+      if (await tools.hash(data)!==hash) throw Error("Checksum mismatch · "+name);
+      files[name]=data;
+      if (samples.size && name.startsWith("refined_crops/")) {
+        const crops=tools.unzip(data,member=>samples.has(member));
+        for (const [member,crop] of Object.entries(crops)) {
+          const path=samples.get(member);
+          if (await tools.hash(crop)!==hashes[path]) throw Error("Checksum mismatch · "+path);
+          files[path]=crop;
+          samples.delete(member);
+        }
+      }
+      if (++finished%5===0 || finished===queue.length) progress(finished+" / "+queue.length+" · "+name);
+    }
   }
+  await Promise.all(Array.from({length:5},worker));
+  if (samples.size) throw Error("Missing sample · "+samples.keys().next().value);
   return {files,id:ds.dataset_id,title:ds.name,version:ds.dataset_version,
     pages:ds.pages.map(p=>({...p,id:p.page_id,pageId:p.page_id,source:"tranchedino-"+p.page_id.toLowerCase().replaceAll("_","-")}))};
 }
@@ -153,7 +175,7 @@ export async function taskFiles(source,tasks,symbols=[],progress=()=>{},open=ope
           elementType:["readable","symbol"].includes(obj.element_type)?obj.element_type:undefined,
           transcription:obj.transcription ?? undefined,variants:obj.variants?.length?obj.variants:undefined});
         if (obj.kind!=="element" || !Object.keys(crops).length) continue;
-        const group=doc.dataset_id==="tranchedino" && doc.dataset_version==="0.20" ?
+        const group=doc.dataset_id==="tranchedino" && doc.dataset_version==="0.21" ?
           groups.get("tranchedino-"+doc.page_id.toLowerCase().replaceAll("_","-")+"/"+obj.id):null;
         const symbol=group?.status==="provisional"?group.code:obj.symbol_id;
         const labels={};

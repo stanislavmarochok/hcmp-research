@@ -150,3 +150,19 @@
 @media(max-width:56rem){.task-options {grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:36rem){.task-options {grid-template-columns:1fr}.contribution .editor-save-bar {position:static}}
 .editor-symbol-link{display:inline-block;margin:.6rem .8rem;overflow-wrap:anywhere}
+
+/* CSS also covers the interval before the entry module mounts. */
+body:has(#root:empty,.loading-status,.loading-skeleton,[aria-busy="true"],.load-track,.scan-pending)::after{
+ content:"";position:fixed;inset:0 0 auto;height:4px;pointer-events:none;z-index:10000;
+ background:linear-gradient(90deg,transparent 0%,#83a846 22%,#b4d65c 36%,transparent 53%) 100% 0 / 220% 100% no-repeat;
+ animation:hcmp-progress 1.4s ease-in-out infinite;
+}
+@keyframes hcmp-progress{to{background-position:-100% 0}}
+.task-progress,.load-track progress,.loading-status progress{accent-color:#779740;height:7px;display:block;width:100%;border:0;border-radius:8px;overflow:hidden}
+.loading-status progress{width:clamp(3rem,12vw,8rem);flex-shrink:1}
+.load-track{display:grid;gap:.7rem;align-content:center;min-height:6rem;color:var(--muted);overflow-wrap:anywhere}
+.tr-record>.load-track{min-height:38vh;max-width:32rem;margin:auto;text-align:center}
+.task-progress{margin-top:.7rem}
+@media(prefers-reduced-motion:reduce){
+ body:has(#root:empty,.loading-status,.loading-skeleton,[aria-busy="true"],.load-track,.scan-pending)::after{animation:none;background:#91ad48}
+}

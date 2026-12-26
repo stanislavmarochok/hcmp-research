@@ -1,6 +1,6 @@
 code	en	sk	samples	description_en	description_sk
 SYM_0004	Double vertical cross	Dvojitý zvislý kríž	s052_L:0038 s052_L:0097 s064_R:0070 s076_L:0054 s082_R:0045 s085_R:0100 s096_R:0032 s101_L:0103 s101_L:0162	A single horizontal stroke crosses two short, parallel uprights.	Vodorovná čiara pretína dve krátke rovnobežné zvislice.
-SYM_0007	Circle with right arm	Kruh s pravým ramenom	s064_R:0018 s076_L:0009 s082_R:0018 s096_R:0094	A straight line extends from the right edge of a closed loop.	Z pravého okraja uzavretej slučky vychádza rovná čiara.
+SYM_0007	Circle with right arm	Kruh s pravým ramenom	s064_R:0018 s076_L:0009 s082_R:0018 s096_R:0094 s090_L:0023	A straight line extends from the right edge of a closed loop.	Z pravého okraja uzavretej slučky vychádza rovná čiara.
 SYM_0008	Circle with left arm	Kruh s ľavým ramenom	s090_L:0083	A short line runs left from the side of a small oval.	Z boku malého oválu vedie čiara doľava.
 SYM_0010	Ring above a cross	Krúžok nad krížom	s064_R:0023 s082_R:0081 s085_R:0108 s096_R:0008 s096_R:0117	A small loop tops a long descending stroke with one crossbar.	Zo slučky klesá dlhá čiara s jedným priečnikom.
 SYM_0024	Double horizontal cross	Dvojramenný kríž	s011_L:0028 s076_L:0077 s097_R:0068	Two horizontal strokes cross a single vertical stem at different heights.	Zvislú stopku pretínajú dve čiary v rôznej výške.
@@ -8,7 +8,7 @@ SYM_0027	Circle on a hanging stem	Kruh na visiacej stopke	s039_R:0027	The lower 
 SYM_0028	Ring between two arms	Krúžok medzi ramenami	s064_R:0022 s096_R:0035 s096_R:0109	A small open center separates the left and right arms of a horizontal line.	Ľavé a pravé rameno vodorovnej čiary oddeľuje dutý krúžok.
 SYM_0033	Looped ends on a sloping bar	Slučky na koncoch šikmej čiary	s097_R:0129	A short upright loop on the left connects to a longer loop on the right.	Krátku zvislú slučku vľavo spája šikmá čiara s dlhšou slučkou vpravo.
 SYM_0039	Square with central dot	Štvorec s bodkou v strede	s076_L:0121	Four straight sides enclose a single dark dot.	Štyri rovné strany ohraničujú jednu tmavú bodku.
-SYM_0041	Lower loop with slanted crossbar	Dolná slučka so šikmým priečnikom	s039_R:0060 s039_R:0091	A rising bar cuts the sloping stem just above its bottom loop.	Stúpajúca čiara pretína šikmú stopku hneď nad spodnou slučkou.
+SYM_0041	Lower loop with slanted crossbar	Dolná slučka so šikmým priečnikom	s039_R:0060 s039_R:0091 s052_L:0017	A rising bar cuts the sloping stem just above its bottom loop.	Stúpajúca čiara pretína šikmú stopku hneď nad spodnou slučkou.
 SYM_0050	Vertical figure eight with crossbar	Zvislá osmička s priečnikom	s076_L:0098 s085_R:0079	Two loops sit one above the other with a long stroke through their waist.	Dve slučky ležia nad sebou a cez ich spoj prechádza dlhá čiara.
 SYM_0060	Cross with lower left loop	Kríž s ľavou dolnou slučkou	s090_L:0103 s076_L:0074	Below the crossbar the stem curls back to form a loop on the left.	Stopka sa pod priečnikom stáča späť do ľavej slučky.
 SYM_0088	Hollow square	Prázdny štvorec	s097_R:0127	Four thick strokes form a small empty frame with rounded corners.	Štyri hrubé ťahy tvoria prázdny rámik so zaoblenými rohmi.
@@ -21,7 +21,7 @@ SYM_0221	Two rings joined by a crossed bar	Dva krúžky spojené preškrtnutou �
 SYM_0228	Horizontal figure eight	Vodorovná osmička	s052_L:0047 s064_R:0148 s076_L:0026 s085_R:0081 s090_L:0075 s096_R:0013	Two adjacent loops meet at a narrow waist, like an eight on its side.	Dve susedné slučky sa spájajú v úzkom strede ako ležatá osmička.
 SYM_0229	Circle with central dot	Kruh s bodkou v strede	s064_R:0118 s090_L:0122 s097_R:0029	A single dot sits inside a round or slightly angular outline.	V okrúhlom alebo mierne hranatom obryse je jedna bodka.
 SYM_0230	Two loops hanging from a bar	Dve slučky visiace na čiare	s090_L:0146	Two rounded lobes hang side by side from a shared top stroke.	Z jednej hornej čiary visia vedľa seba dve zaoblené slučky.
-SYM_0233	Grid with four crossings	Mriežka so štyrmi priesečníkmi	s011_L:0187 s052_L:0133 s082_R:0105	Two uprights cross two parallel bars, leaving a small central opening.	Dve zvislice pretínajú dva priečniky a v strede zostáva malý otvor.
+SYM_0233	Grid with four crossings	Mriežka so štyrmi priesečníkmi	s011_L:0187 s052_L:0133 s082_R:0105 s097_R:0125	Two uprights cross two parallel bars, leaving a small central opening.	Dve zvislice pretínajú dva priečniky a v strede zostáva malý otvor.
 SYM_0301	Simple cross	Jednoduchý kríž	s011_L:0045 s039_R:0053 s064_R:0066 s076_L:0078 s082_R:0009 s085_R:0099 s096_R:0031 s096_R:0114 s097_R:0026	One upright and one transverse stroke meet at a single crossing.	Jedna zvislica a jeden priečny ťah sa pretínajú v jedinom bode.
 SYM_0302	Two horizontal bars	Dve vodorovné čiary	s011_L:0011 s064_R:0009	Two separate, nearly level strokes run side by side with a narrow gap.	Dva takmer vodorovné ťahy oddeľuje úzka medzera.
 SYM_0303	Two diagonal strokes	Dve šikmé čiary	s052_L:0008 s082_R:0103	Two separate strokes climb to the right at a similar angle.	Dva samostatné ťahy stúpajú doprava pod podobným uhlom.
@@ -30,13 +30,13 @@ SYM_0305	Three teeth below a bar	Tri zuby pod čiarou	s011_L:0195 s090_L:0149	Th
 SYM_0306	Two legs under a bar	Dve nožičky pod čiarou	s011_L:0062 s052_L:0068 s064_R:0108 s082_R:0107 s090_L:0014	Two downstrokes hang from a shared top line, leaving the bottom open.	Z hornej čiary klesajú dva ťahy a spodok zostáva otvorený.
 SYM_0307	Stem below two bars	Stopka pod dvoma čiarami	s052_L:0018 s064_R:0054 s011_L:0018	The lower of two parallel bars carries a single downward stroke.	Z dolnej z dvoch rovnobežných čiar vychádza jeden ťah nadol.
 SYM_0308	Double cross with hooked top	Dvojramenný kríž s háčikom hore	s039_R:0098 s052_L:0029 s090_L:0097	The stem passes through two close bars and bends right at the top.	Stopka prechádza cez dva blízke priečniky a hore sa ohýba doprava.
-SYM_0309	Two rings joined by a bar	Dva krúžky spojené čiarou	s064_R:0040 s082_R:0030	A straight horizontal line connects two separate loops at their sides.	Rovná vodorovná čiara spája boky dvoch oddelených slučiek.
+SYM_0309	Two rings joined by a bar	Dva krúžky spojené čiarou	s064_R:0040 s082_R:0030 s076_L:0151	A straight horizontal line connects two separate loops at their sides.	Rovná vodorovná čiara spája boky dvoch oddelených slučiek.
 SYM_0310	Pair of loops above a stem	Dvojica slučiek nad stopkou	s052_L:0037 s085_R:0109	Two small lobes share the top of a long downward stroke.	Na vrchole dlhej stopky sú vedľa seba dve malé slučky.
-SYM_0311	Ring above a stem	Krúžok nad stopkou	s064_R:0008 s076_L:0010 s090_L:0143	One unbroken stem descends from the base of a round loop.	Zo spodku okrúhlej slučky klesá jediná neprerušená stopka.
+SYM_0311	Ring above a stem	Krúžok nad stopkou	s064_R:0008 s076_L:0010 s090_L:0143 s052_L:0013	One unbroken stem descends from the base of a round loop.	Zo spodku okrúhlej slučky klesá jediná neprerušená stopka.
 SYM_0312	Split curved fork	Vidlicový oblúk	s076_L:0066 s096_R:0103	A short stem splits upwards into two curved, outward-facing arms.	Krátka stopka sa hore rozdeľuje na dve zahnuté ramená.
-SYM_0313	Triangle on a baseline	Trojuholník na základni	s052_L:0189 s064_R:0057 s076_L:0124	Two sloping strokes meet at a pointed top above a flat base.	Nad rovnou základňou sa dva šikmé ťahy stretávajú v špici.
+SYM_0313	Triangle on a baseline	Trojuholník na základni	s052_L:0189 s064_R:0057 s076_L:0124 s082_R:0113 s097_R:0052	Two sloping strokes meet at a pointed top above a flat base.	Nad rovnou základňou sa dva šikmé ťahy stretávajú v špici.
 SYM_0314	Open arc with middle arm	Otvorený oblúk so stredným ramenom	s064_R:0114 s101_L:0180	A C-shaped curve opens to the right with a short bar inside.	Oblúk v tvare C sa otvára doprava a vnútri má krátku čiaru.
-SYM_0315	Cross with lower right loop	Kríž s pravou dolnou slučkou	s090_L:0115	The stem extends below the bar and turns into a small loop to the right.	Pod priečnikom sa stopka stáča do malej pravej slučky.
+SYM_0315	Cross with lower right loop	Kríž s pravou dolnou slučkou	s090_L:0115 s085_R:0010	The stem extends below the bar and turns into a small loop to the right.	Pod priečnikom sa stopka stáča do malej pravej slučky.
 SYM_0316	Left ring and cross	Ľavý krúžok a kríž	s082_R:0021 s082_R:0029	A line leaves the right side of a loop and crosses an upright near its end.	Z pravej strany slučky vedie čiara, ktorá pri konci pretína zvislicu.
 SYM_0317	Loop on a diagonal with falling branch	Šikmá slučka s klesajúcou vetvou	s052_L:0012 s076_L:0062	A sloping line runs into a loop with a branch extending down and left.	Šikmý ťah ústi do slučky s vetvou smerujúcou doľava nadol.
 SYM_0318	Upper loop with right arm	Horná slučka s pravým ramenom	s064_R:0176 s076_L:0069 s097_R:0172	A P-shaped stem carries a horizontal extension from the upper loop.	Z hornej slučky znaku v tvare P vedie vodorovná čiara doprava.
@@ -47,11 +47,11 @@ SYM_0322	Arch with central stem and two bars	Oblúk so stopkou a dvoma čiarami	
 SYM_0323	Two bars between dots	Dve čiary medzi bodkami	s082_R:0136 s101_L:0099	A dot above and a dot below flank a pair of horizontal lines.	Nad a pod dvojicou vodorovných čiar je po jednej bodke.
 SYM_0324	Winged double loop on a stem	Dvojitá slučka so stopkou	s076_L:0013 s090_L:0028 s097_R:0116	A vertical stroke passes through the center of two side-by-side lobes.	Zvislý ťah prechádza stredom dvoch susedných slučiek.
 SYM_0325	Two rising teeth	Dva zuby smerujúce nahor	s052_L:0098	Two short strokes point upwards from a shared base line.	Zo spoločnej základne smerujú nahor dva krátke ťahy.
-SYM_0326	Zigzag line	Lomená čiara	s011_L:0234 s011_L:0237 s011_L:0240	A continuous angular stroke alternates between small peaks and valleys.	Súvislý lomený ťah strieda malé vrcholy a priehlbiny.
-SYM_0327	Double stem and right foot	Dvojitá stopka s pravou pätkou	s101_L:0220	Two adjacent vertical strokes turn right along the bottom edge.	Dva susedné zvislé ťahy sa pri spodnom okraji stáčajú doprava.
+SYM_0326	Zigzag line	Lomená čiara	s011_L:0234 s011_L:0237 s011_L:0240 s011_L:0209 s064_R:0021	A continuous angular stroke alternates between small peaks and valleys.	Súvislý lomený ťah strieda malé vrcholy a priehlbiny.
+SYM_0327	Double stem and right foot	Dvojitá stopka s pravou pätkou	s101_L:0220 s076_L:0102	Two adjacent vertical strokes turn right along the bottom edge.	Dva susedné zvislé ťahy sa pri spodnom okraji stáčajú doprava.
 SYM_0328	Mirrored arcs meeting at center	Zrkadlové oblúky spojené v strede	s064_R:0105	Two opposing curves touch in the middle and open outwards.	Dva protiľahlé oblúky sa v strede dotýkajú a otvárajú sa von.
 SYM_0329	Triangle hanging from a bar	Trojuholník visiaci na čiare	s064_R:0185	Two sides descend from a long top edge to a single lower point.	Z dlhej hornej hrany klesajú dve strany do jedného spodného vrcholu.
-SYM_0330	Two loops below a stem	Dve slučky pod stopkou	s064_R:0043	A single upright rises from the junction of two low, rounded loops.	Zo spoja dvoch dolných oblých slučiek vystupuje jedna zvislica.
+SYM_0330	Two loops below a stem	Dve slučky pod stopkou	s064_R:0043 s052_L:0062	A single upright rises from the junction of two low, rounded loops.	Zo spoja dvoch dolných oblých slučiek vystupuje jedna zvislica.
 SYM_0331	Diagonal through an S	Šikmá čiara cez S	s101_L:0171 s101_L:0174	A straight diagonal runs up through the middle of an S-shaped curve.	Rovná diagonála stúpa stredom krivky v tvare S.
 SYM_0332	Right arc with left arm	Pravý oblúk s ľavým ramenom	s101_L:0183	The arc opens left and a short stroke points into the opening.	Oblúk sa otvára doľava a do otvoru smeruje krátka čiara.
 SYM_0333	Dotted angle	Uhol s bodkou	s076_L:0142	Two strokes form a sharp corner with a single dot inside the angle.	Dva ťahy tvoria ostrý roh s jedinou bodkou vnútri uhla.
@@ -64,7 +64,7 @@ SYM_0339	Three bars with upper stem	Tri čiary s hornou stopkou	s011_L:0036	A sh
 SYM_0340	Ring above a zigzag	Krúžok nad lomenou čiarou	s011_L:0225	A detached ring sits above a row of shallow angular waves.	Nad radom plytkých lomených vĺn leží samostatný krúžok.
 SYM_0341	Bar above a zigzag	Čiara nad lomenou čiarou	s064_R:0069	A straight stroke runs across the space above a wavy line.	Nad vlnovkou vedie rovný ťah.
 SYM_0342	Zigzag above a bar	Lomená čiara nad čiarou	s011_L:0221	A short straight stroke sits beneath the middle of a wavy line.	Pod stredom vlnovky je krátky rovný ťah.
-SYM_0343	Zigzag with rising diagonal	Lomená čiara so stúpajúcou diagonálou	s011_L:0212	A long stroke climbs to the right from a valley in the zigzag.	Z priehlbiny lomenej čiary stúpa doprava dlhý ťah.
+SYM_0343	Zigzag with rising diagonal	Lomená čiara so stúpajúcou diagonálou	s011_L:0212 s011_L:0203	A long stroke climbs to the right from a valley in the zigzag.	Z priehlbiny lomenej čiary stúpa doprava dlhý ťah.
 SYM_0344	Cross with a dot	Kríž s bodkou	s052_L:0019	A dot sits in the lower right space between two crossing strokes.	V pravom dolnom poli medzi prekríženými ťahmi leží bodka.
 SYM_0345	Ring on a diagonal	Krúžok na diagonále	s052_L:0033	A closed oval interrupts a stroke rising from left to right.	Uzavretý ovál prerušuje ťah stúpajúci zľava doprava.
 SYM_0346	Three joined loops	Tri spojené slučky	s039_R:0090	Two stacked loops touch a third rounded loop on the right.	Dve slučky nad sebou sa vpravo dotýkajú tretej slučky.
@@ -85,18 +85,18 @@ SYM_0360	Single cross on curved arm	Kríž na ohnutom ramene	s101_L:0187	A line 
 SYM_0361	Two loops joined by a stem and crossbar	Dve slučky spojené stopkou s priečnikom	s096_R:0047	A crossbar cuts the vertical line connecting a top loop and a bottom loop.	Priečnik pretína zvislú spojnicu hornej a dolnej slučky.
 SYM_0362	Right arm with two dots	Pravé rameno s dvoma bodkami	s090_L:0161	A bar projects right from a stem with one dot above and one below.	Zo stopky smeruje doprava rameno s bodkou nad aj pod ním.
 SYM_0363	Left arm with two dots	Ľavé rameno s dvoma bodkami	s082_R:0046	A bar projects left from a stem with one dot above and one below.	Zo stopky smeruje doľava rameno s bodkou nad aj pod ním.
-SYM_0364	Bar with left stem	Čiara s ľavou stopkou	s011_L:0026	A single horizontal arm extends right from the middle of an upright.	Zo stredu zvislice vychádza doprava jedno vodorovné rameno.
+SYM_0364	Bar with left stem	Čiara s ľavou stopkou	s011_L:0026 s011_L:0139 s064_R:0012 s101_L:0008	A single horizontal arm extends right from the middle of an upright.	Zo stredu zvislice vychádza doprava jedno vodorovné rameno.
 SYM_0365	Bar with right stem	Čiara s pravou stopkou	s082_R:0017	A single horizontal arm extends left from the middle of an upright.	Zo stredu zvislice vychádza doľava jedno vodorovné rameno.
 SYM_0366	Circle resting on a bar	Kruh na čiare	s039_R:0019	A closed oval touches a horizontal stroke along its lower edge.	Uzavretý ovál sa dolným okrajom dotýka vodorovnej čiary.
 SYM_0367	Right-facing semicircle with arm	Polkruh s pravým ramenom	s064_R:0179	A curved stroke bulges right where it meets a straight extension.	Oblúk sa vydúva doprava v mieste styku s rovným ramenom.
 SYM_0368	Bar between two stems with center tooth	Čiara medzi stopkami so stredným zubom	s064_R:0133	A short downstroke hangs halfway between two tall end strokes.	Uprostred medzi vysokými krajnými ťahmi visí krátka zvislica.
-SYM_0369	Two uprights with a right arm	Dve zvislice s pravým ramenom	s064_R:0026	Two upright strokes stand together with a bar extending from the second.	Vedľa seba stoja dve zvislice a z druhej vychádza priečnik.
+SYM_0369	Two uprights with a right arm	Dve zvislice s pravým ramenom	s064_R:0026 s052_L:0052	Two upright strokes stand together with a bar extending from the second.	Vedľa seba stoja dve zvislice a z druhej vychádza priečnik.
 SYM_0370	Horizontal bar with end strokes and central cross	Čiara s koncovými ťahmi a stredným krížom	s052_L:0022	A long bar has short ticks at both tips and a taller crossing at its center.	Dlhá čiara má na koncoch krátke značky a v strede vyššiu zvislicu.
 SYM_0371	Ring bisected by a bar	Krúžok preťatý čiarou	s076_L:0014 s090_L:0009 s097_R:0074	A horizontal line passes through the center of a ring and extends on both sides.	Vodorovná čiara prechádza stredom krúžku a pokračuje na obe strany.
 SYM_0372	Arc bisected by a bar	Oblúk preťatý čiarou	s108_L:0220	A short bar cuts through the middle of a left-facing arc.	Krátky priečnik pretína stred oblúka otvoreného doľava.
 SYM_0373	Stem on two bars	Stopka na dvoch čiarach	s011_L:0022	A vertical stub rises from the upper of two widely spaced lines.	Z hornej z dvoch vzdialenejších čiar vystupuje krátka zvislica.
 SYM_0374	V on a bar	V na čiare	s011_L:0019	Two rising arms meet at a point on a longer base stroke.	Dve stúpajúce ramená sa stretávajú v jednom bode na dlhšej základni.
-SYM_0375	Two upright strokes	Dve zvislé čiary	s011_L:0014	Two slightly curved, near-vertical strokes stand apart.	Dva mierne zahnuté, takmer zvislé ťahy stoja samostatne.
+SYM_0375	Two upright strokes	Dve zvislé čiary	s011_L:0014 s052_L:0023	Two slightly curved, near-vertical strokes stand apart.	Dva mierne zahnuté, takmer zvislé ťahy stoja samostatne.
 SYM_0376	Ring between a stem and a bar	Krúžok medzi stopkou a čiarou	s039_R:0251	A loop interrupts an upright with a short line projecting to the right.	Zvislicu prerušuje slučka s krátkym ramenom doprava.
 SYM_0377	Loop on a hanging stem below a bar	Slučka na stopke pod čiarou	s064_R:0046	A line drops from a top bar and curls back at the bottom.	Z hornej čiary klesá stopka a dole sa stáča späť.
 SYM_0378	T with a ring on the right	T s krúžkom vpravo	s064_R:0111	A small circle caps the right end of the horizontal stroke of a T.	Pravý koniec vodorovnej čiary v tvare T uzatvára malý krúžok.
@@ -120,3 +120,314 @@ SYM_0395	Fork on a bar	Vidlica na čiare	s096_R:0036	An upright and a diagonal r
 SYM_0396	Right angle crossed once	Raz preškrtnutý pravý uhol	s101_L:0208	One slanted stroke crosses the horizontal foot of an L-shaped line.	Vodorovnú časť čiary v tvare L pretína jeden šikmý ťah.
 SYM_0397	Right angle crossed twice	Dvakrát preškrtnutý pravý uhol	s101_L:0211	Two slanted strokes cross the horizontal foot of an L-shaped line.	Vodorovnú časť čiary v tvare L pretínajú dva šikmé ťahy.
 SYM_0398	Double right angle crossed once	Preškrtnutý dvojitý pravý uhol	s101_L:0226	Two close uprights share a base crossed by a third, slanted stroke.	Dve blízke zvislice majú spoločnú základňu, ktorú pretína tretí šikmý ťah.
+SYM_0400	Lambda with a bent right leg	Lambda s ohnutým pravým ramenom	s011_L:0009 s096_R:0100 s039_R:0106 s052_L:0067	Lambda with a bent right leg.	Lambda s ohnutým pravým ramenom.
+SYM_0401	Two splayed legs beneath a top stroke	Dve roztvorené nohy pod hornou čiarou	s011_L:0010	Two splayed legs beneath a top stroke.	Dve roztvorené nohy pod hornou čiarou.
+SYM_0402	Left upright joined to a descending diagonal	Ľavá zvislica spojená s klesajúcou uhlopriečkou	s011_L:0065	Left upright joined to a descending diagonal.	Ľavá zvislica spojená s klesajúcou uhlopriečkou.
+SYM_0403	Two parallel slashes under a top bar	Dve rovnobežné šikmé čiary pod hornou priečkou	s011_L:0070	Two parallel slashes under a top bar.	Dve rovnobežné šikmé čiary pod hornou priečkou.
+SYM_0404	Open loop crossed by a rising slash	Otvorená slučka preťatá stúpajúcou čiarou	s011_L:0087 s039_R:0144	Open loop crossed by a rising slash.	Otvorená slučka preťatá stúpajúcou čiarou.
+SYM_0405	Tall stem with two rounded lobes on the right	Vysoká zvislica s dvoma pravými oblúkmi	s011_L:0109	Tall stem with two rounded lobes on the right.	Vysoká zvislica s dvoma pravými oblúkmi.
+SYM_0406	Hooked upright with a left arm at mid-height	Zahnutá zvislica s ľavým ramenom v strede	s011_L:0112	Hooked upright with a left arm at mid-height.	Zahnutá zvislica s ľavým ramenom v strede.
+SYM_0407	Ring with a right arm over a zigzag	Krúžok s pravým ramenom nad kľukatou čiarou	s011_L:0228	Ring with a right arm over a zigzag.	Krúžok s pravým ramenom nad kľukatou čiarou.
+SYM_0408	Double cross with a top loop and a curled foot	Dvojitý kríž s hornou slučkou a zahnutou pätou	s039_R:0032	Double cross with a top loop and a curled foot.	Dvojitý kríž s hornou slučkou a zahnutou pätou.
+SYM_0409	Hanging right ring on a bent sloping arm	Visiaci pravý krúžok na zahnutom šikmom ramene	s039_R:0094	Hanging right ring on a bent sloping arm.	Visiaci pravý krúžok na zahnutom šikmom ramene.
+SYM_0410	Long hooked stem and three teeth across one bar	Dlhá zahnutá zvislica a tri zuby na priečke	s039_R:0141	Long hooked stem and three teeth across one bar.	Dlhá zahnutá zvislica a tri zuby na priečke.
+SYM_0411	Left arc crossed by a bar with one upright	Ľavý oblúk preťatý priečkou s jednou zvislicou	s039_R:0248	Left arc crossed by a bar with one upright.	Ľavý oblúk preťatý priečkou s jednou zvislicou.
+SYM_0412	Tall left loop with a crossed right arm	Vysoká ľavá slučka s preťatým pravým ramenom	s039_R:0257 s052_L:0126	Tall left loop with a crossed right arm.	Vysoká ľavá slučka s preťatým pravým ramenom.
+SYM_0413	Two uprights with a short left arm	Dve zvislice s krátkym ľavým ramenom	s052_L:0039	Two uprights with a short left arm.	Dve zvislice s krátkym ľavým ramenom.
+SYM_0414	Upper right loop with a crossed descending stroke	Pravá horná slučka s preťatým klesajúcim ťahom	s052_L:0043	Upper right loop with a crossed descending stroke.	Pravá horná slučka s preťatým klesajúcim ťahom.
+SYM_0415	Two hanging rings beneath a separate bar	Dva visiace krúžky pod samostatnou priečkou	s052_L:0053	Two hanging rings beneath a separate bar.	Dva visiace krúžky pod samostatnou priečkou.
+SYM_0416	Loop at the top of a diagonally crossed stem	Slučka hore na šikmo preťatej zvislici	s052_L:0074 s052_L:0007	Loop at the top of a diagonally crossed stem.	Slučka hore na šikmo preťatej zvislici.
+SYM_0417	Single wave with two turned ends	Jedna vlna s dvoma zahnutými koncami	s052_L:0078	Single wave with two turned ends.	Jedna vlna s dvoma zahnutými koncami.
+SYM_0418	Looped stem with a rising crossbar and hooked tip	Zvislica so slučkou a stúpajúcou priečkou s háčikom	s052_L:0089	Looped stem with a rising crossbar and hooked tip.	Zvislica so slučkou a stúpajúcou priečkou s háčikom.
+SYM_0419	Two upper loops with a curved lower left tail	Dve horné slučky so zahnutým ľavým chvostom	s052_L:0102	Two upper loops with a curved lower left tail.	Dve horné slučky so zahnutým ľavým chvostom.
+SYM_0420	Left loop hanging from a top bar beside a stem	Ľavá slučka pod priečkou vedľa zvislice	s052_L:0117	Left loop hanging from a top bar beside a stem.	Ľavá slučka pod priečkou vedľa zvislice.
+SYM_0421	Figure eight joined to a right loop with a long tail	Osmička spojená s pravou slučkou s dlhým chvostom	s052_L:0191	Figure eight joined to a right loop with a long tail.	Osmička spojená s pravou slučkou s dlhým chvostom.
+SYM_0422	Sloping top loop above two loops on a stem	Šikmá horná slučka nad dvoma slučkami na zvislici	s052_L:0195	Sloping top loop above two loops on a stem.	Šikmá horná slučka nad dvoma slučkami na zvislici.
+SYM_0423	Three loops on a rising stem with a right branch	Tri slučky na stúpajúcej zvislici s pravou vetvou	s052_L:0199	Three loops on a rising stem with a right branch.	Tri slučky na stúpajúcej zvislici s pravou vetvou.
+SYM_0424	Left ring joined to a descending looped right stem	Ľavý krúžok spojený s pravou klesajúcou slučkou	s064_R:0071 s085_R:0055	Left ring joined to a descending looped right stem.	Ľavý krúžok spojený s pravou klesajúcou slučkou.
+SYM_0425	Oval crossed by a bar and a right stem	Ovál preťatý priečkou a pravou zvislicou	s064_R:0074 s090_L:0155	Oval crossed by a bar and a right stem.	Ovál preťatý priečkou a pravou zvislicou.
+SYM_0426	Looped angular tail with a right arm beneath a zigzag	Uhlový chvost so slučkou a pravým ramenom pod vlnovkou	s064_R:0099	Looped angular tail with a right arm beneath a zigzag.	Uhlový chvost so slučkou a pravým ramenom pod vlnovkou.
+SYM_0427	Top bar over a notched hanging stem	Horná priečka nad vrúbkovanou zvislicou	s064_R:0139	Top bar over a notched hanging stem.	Horná priečka nad vrúbkovanou zvislicou.
+SYM_0428	Left loop on a downstroke joined to a crossed bar	Ľavá slučka na zvislici spojená s preťatou priečkou	s076_L:0038 s085_R:0060	Left loop on a downstroke joined to a crossed bar.	Ľavá slučka na zvislici spojená s preťatou priečkou.
+SYM_0429	Bar with two short left strokes and a diagonal slash	Priečka s dvoma krátkymi ľavými ťahmi a šikmým rezom	s076_L:0053	Bar with two short left strokes and a diagonal slash.	Priečka s dvoma krátkymi ľavými ťahmi a šikmým rezom.
+SYM_0430	Round loop with a low sweeping right tail	Kruhová slučka s nízkym pravým chvostom	s076_L:0058 s064_R:0136	Round loop with a low sweeping right tail.	Kruhová slučka s nízkym pravým chvostom.
+SYM_0431	Right loop with two diverging left tails	Pravá slučka s dvoma rozbiehavými ľavými chvostami	s076_L:0061 s101_L:0058 s108_L:0140 s082_R:0037	Right loop with two diverging left tails.	Pravá slučka s dvoma rozbiehavými ľavými chvostami.
+SYM_0432	Crossed diagonals with a curled right end	Prekrížené uhlopriečky so zahnutým pravým koncom	s076_L:0070	Crossed diagonals with a curled right end.	Prekrížené uhlopriečky so zahnutým pravým koncom.
+SYM_0433	Loop at each end of a bar with two hanging strokes	Slučky na koncoch priečky s dvoma visiacimi ťahmi	s076_L:0094	Loop at each end of a bar with two hanging strokes.	Slučky na koncoch priečky s dvoma visiacimi ťahmi.
+SYM_0434	Long horizontal stroke with a row of short crossings	Dlhá vodorovná čiara s radom krátkych priečok	s076_L:0199	Long horizontal stroke with a row of short crossings.	Dlhá vodorovná čiara s radom krátkych priečok.
+SYM_0435	Ring with a right arm and curved left fork	Krúžok s pravým ramenom a zahnutou ľavou vidlicou	s082_R:0038	Ring with a right arm and curved left fork.	Krúžok s pravým ramenom a zahnutou ľavou vidlicou.
+SYM_0436	Bar with looped ends and rings above and below	Priečka so slučkami na koncoch a krúžkami hore aj dole	s082_R:0109	Bar with looped ends and rings above and below.	Priečka so slučkami na koncoch a krúžkami hore aj dole.
+SYM_0437	S joined to a right upright between two dots	S spojené s pravou zvislicou medzi dvoma bodkami	s082_R:0195	S joined to a right upright between two dots.	S spojené s pravou zvislicou medzi dvoma bodkami.
+SYM_0438	Figure eight joined to a cross flanked by two dots	Osmička spojená s krížom pri dvoch bodkách	s082_R:0216	Figure eight joined to a cross flanked by two dots.	Osmička spojená s krížom pri dvoch bodkách.
+SYM_0439	Two top loops with a lower right lobe	Dve horné slučky s pravým dolným oblúkom	s085_R:0036	Two top loops with a lower right lobe.	Dve horné slučky s pravým dolným oblúkom.
+SYM_0440	Three slanted teeth with a long middle stroke	Tri šikmé zuby s predĺženým stredným ťahom	s085_R:0041	Three slanted teeth with a long middle stroke.	Tri šikmé zuby s predĺženým stredným ťahom.
+SYM_0441	Upright through the upper of two sloping bars	Zvislica cez hornú z dvoch šikmých priečok	s085_R:0110	Upright through the upper of two sloping bars.	Zvislica cez hornú z dvoch šikmých priečok.
+SYM_0442	Left arch joined to a cross on the right	Ľavý oblúk spojený s krížom vpravo	s085_R:0115 s082_R:0010	Left arch joined to a cross on the right.	Ľavý oblúk spojený s krížom vpravo.
+SYM_0443	Triangle with a hooked diagonal extension	Trojuholník so šikmým predĺžením s háčikom	s090_L:0039	Triangle with a hooked diagonal extension.	Trojuholník so šikmým predĺžením s háčikom.
+SYM_0444	Two bars joined at their centers by a short stem	Dve priečky spojené uprostred krátkou zvislicou	s090_L:0078	Two bars joined at their centers by a short stem.	Dve priečky spojené uprostred krátkou zvislicou.
+SYM_0445	Right stem with a short hooked left arm	Pravá zvislica s krátkym zahnutým ľavým ramenom	s090_L:0085	Right stem with a short hooked left arm.	Pravá zvislica s krátkym zahnutým ľavým ramenom.
+SYM_0446	Small upper loop on a stem crossing a long base	Malá horná slučka na zvislici cez dlhú základňu	s090_L:0100	Small upper loop on a stem crossing a long base.	Malá horná slučka na zvislici cez dlhú základňu.
+SYM_0447	Crossed oval joined to a right loop and downstroke	Preťatý ovál spojený s pravou slučkou a zvislicou	s090_L:0106	Crossed oval joined to a right loop and downstroke.	Preťatý ovál spojený s pravou slučkou a zvislicou.
+SYM_0448	Tall hook with a lower loop and diagonal stroke	Vysoký háčik s dolnou slučkou a šikmým ťahom	s090_L:0109	Tall hook with a lower loop and diagonal stroke.	Vysoký háčik s dolnou slučkou a šikmým ťahom.
+SYM_0449	Two upper loops above a double cross	Dve horné slučky nad dvojitým krížom	s090_L:0118	Two upper loops above a double cross.	Dve horné slučky nad dvojitým krížom.
+SYM_0450	Open left curve joined to two horizontal arms	Otvorená ľavá krivka spojená s dvoma vodorovnými ramenami	s090_L:0152	Open left curve joined to two horizontal arms.	Otvorená ľavá krivka spojená s dvoma vodorovnými ramenami.
+SYM_0451	Two rounded lobes with a shared middle stroke	Dva zaoblené laloky so spoločným stredným ťahom	s096_R:0019	Two rounded lobes with a shared middle stroke.	Dva zaoblené laloky so spoločným stredným ťahom.
+SYM_0452	Sloping left fork crossed by a diagonal	Šikmá ľavá vidlica preťatá uhlopriečkou	s097_R:0041	Sloping left fork crossed by a diagonal.	Šikmá ľavá vidlica preťatá uhlopriečkou.
+SYM_0453	Right loop on a long diagonal with a dot above	Pravá slučka na dlhej uhlopriečke s bodkou hore	s097_R:0077	Right loop on a long diagonal with a dot above.	Pravá slučka na dlhej uhlopriečke s bodkou hore.
+SYM_0454	Small left loop and corner joined to a cross	Malá ľavá slučka a roh spojené s krížom	s097_R:0101	Small left loop and corner joined to a cross.	Malá ľavá slučka a roh spojené s krížom.
+SYM_0455	Narrow arch with rising slash and right arm	Úzky oblúk so stúpajúcim ťahom a pravým ramenom	s097_R:0104 s097_R:0107	Narrow arch with rising slash and right arm.	Úzky oblúk so stúpajúcim ťahom a pravým ramenom.
+SYM_0456	Double cross on a stem with a right foot	Dvojitý kríž na zvislici s pravou pätou	s097_R:0144	Double cross on a stem with a right foot.	Dvojitý kríž na zvislici s pravou pätou.
+SYM_0457	Two looped uprights across two parallel bars	Dve zvislice so slučkami cez dve rovnobežné priečky	s097_R:0147	Two looped uprights across two parallel bars.	Dve zvislice so slučkami cez dve rovnobežné priečky.
+SYM_0458	Flat sided loop with a short upper right arm	Slučka s rovnou stranou a krátkym pravým horným ramenom	s097_R:0175	Flat sided loop with a short upper right arm.	Slučka s rovnou stranou a krátkym pravým horným ramenom.
+SYM_0459	Inward spiral joined to a right cross	Vnútorná špirála spojená s pravým krížom	s097_R:0191	Inward spiral joined to a right cross.	Vnútorná špirála spojená s pravým krížom.
+SYM_0460	Angular lower loop joined to a long right loop	Hranatá dolná slučka spojená s dlhou pravou slučkou	s097_R:0194	Angular lower loop joined to a long right loop.	Hranatá dolná slučka spojená s dlhou pravou slučkou.
+SYM_0461	Central ring between a curved tail and a straight arm	Stredový krúžok medzi zahnutým chvostom a rovným ramenom	s101_L:0060	Central ring between a curved tail and a straight arm.	Stredový krúžok medzi zahnutým chvostom a rovným ramenom.
+SYM_0462	Descending bar with a short upper tick	Klesajúca priečka s krátkou hornou čiarkou	s101_L:0101	Descending bar with a short upper tick.	Klesajúca priečka s krátkou hornou čiarkou.
+SYM_0463	Right angle with a diagonal through the upright	Pravý uhol so šikmým ťahom cez zvislicu	s101_L:0217	Right angle with a diagonal through the upright.	Pravý uhol so šikmým ťahom cez zvislicu.
+SYM_0464	Two left uprights with a looped right extension	Dve ľavé zvislice so slučkou na pravom predĺžení	s101_L:0223	Two left uprights with a looped right extension.	Dve ľavé zvislice so slučkou na pravom predĺžení.
+SYM_0465	Two hooked downstrokes hanging from one bar	Dva zahnuté zvislé ťahy visiace z jednej priečky	s101_L:0229	Two hooked downstrokes hanging from one bar.	Dva zahnuté zvislé ťahy visiace z jednej priečky.
+SYM_0466	Tall looped arch joined to a lower right loop	Vysoký oblúk so slučkou spojený s pravou dolnou slučkou	s108_L:0103	Tall looped arch joined to a lower right loop.	Vysoký oblúk so slučkou spojený s pravou dolnou slučkou.
+SYM_0467	Upright with a raised hook on the right	Zvislica so zdvihnutým háčikom vpravo	s108_L:0122	Upright with a raised hook on the right.	Zvislica so zdvihnutým háčikom vpravo.
+SYM_0468	Bent horizontal bar with two oblique crossings	Ohnutá priečka s dvoma šikmými priesečníkmi	s108_L:0196	Bent horizontal bar with two oblique crossings.	Ohnutá priečka s dvoma šikmými priesečníkmi.
+SYM_0469	Bent horizontal bar with three oblique crossings	Ohnutá priečka s troma šikmými priesečníkmi	s108_L:0199	Bent horizontal bar with three oblique crossings.	Ohnutá priečka s troma šikmými priesečníkmi.
+SYM_0470	Slanted upright with right dot	Šikmá zvislica s pravou bodkou	s011_L:0031	Slanted upright with right dot.	Šikmá zvislica s pravou bodkou.
+SYM_0471	Bar over a single angled arch	Priečka nad hranatým oblúkom	s011_L:0044	Bar over a single angled arch.	Priečka nad hranatým oblúkom.
+SYM_0472	High left ring with falling stem and right arm	Vysoký ľavý krúžok s klesajúcou zvislicou a pravým ramenom	s011_L:0061	High left ring with falling stem and right arm.	Vysoký ľavý krúžok s klesajúcou zvislicou a pravým ramenom.
+SYM_0473	Seven-shaped stroke with upper dot	Ťah v tvare sedmičky s hornou bodkou	s011_L:0066	Seven-shaped stroke with upper dot.	Ťah v tvare sedmičky s hornou bodkou.
+SYM_0474	Seven-shaped stroke between dots	Ťah v tvare sedmičky medzi bodkami	s011_L:0069	Seven-shaped stroke between dots.	Ťah v tvare sedmičky medzi bodkami.
+SYM_0475	Open C below a separate bar	Otvorené C pod samostatnou čiarou	s011_L:0081	Open C below a separate bar.	Otvorené C pod samostatnou čiarou.
+SYM_0476	Open C above a separate bar	Otvorené C nad samostatnou čiarou	s011_L:0082	Open C above a separate bar.	Otvorené C nad samostatnou čiarou.
+SYM_0477	Small e below a wave	Malé e pod vlnovkou	s011_L:0090 s011_L:0093	Small e below a wave.	Malé e pod vlnovkou.
+SYM_0478	Two parallel hooked uprights	Dve rovnobežné zahnuté zvislice	s011_L:0106	Two parallel hooked uprights.	Dve rovnobežné zahnuté zvislice.
+SYM_0479	Short T on its side beneath a wave	Krátke otočené T pod vlnovkou	s011_L:0172	Short T on its side beneath a wave.	Krátke otočené T pod vlnovkou.
+SYM_0480	Zigzag beneath a curved stroke	Kľukatá čiara pod oblúkom	s011_L:0218	Zigzag beneath a curved stroke.	Kľukatá čiara pod oblúkom.
+SYM_0481	Loops at both ends of a bar with hanging left hook	Slučky na koncoch priečky s ľavým visiacim háčikom	s039_R:0014	Loops at both ends of a bar with hanging left hook.	Slučky na koncoch priečky s ľavým visiacim háčikom.
+SYM_0482	Left oval beside an upright	Ľavý ovál pri zvislici	s039_R:0023	Left oval beside an upright.	Ľavý ovál pri zvislici.
+SYM_0483	Looped lower hook with a detached upper ring	Dolný háčik so slučkou a oddeleným horným krúžkom	s039_R:0026	Looped lower hook with a detached upper ring.	Dolný háčik so slučkou a oddeleným horným krúžkom.
+SYM_0484	Long curved tail below an upper left loop and bar	Dlhý zahnutý chvost pod ľavou slučkou a priečkou	s039_R:0031 s052_L:0077	Long curved tail below an upper left loop and bar.	Dlhý zahnutý chvost pod ľavou slučkou a priečkou.
+SYM_0485	Lower right loop hanging from a T	Pravá dolná slučka na tvare T	s039_R:0036	Lower right loop hanging from a T.	Pravá dolná slučka na tvare T.
+SYM_0486	Lower right loop below a hooked top bar	Pravá dolná slučka pod zahnutou priečkou	s039_R:0040	Lower right loop below a hooked top bar.	Pravá dolná slučka pod zahnutou priečkou.
+SYM_0487	Low right loop above a baseline	Nízka pravá slučka nad základňou	s039_R:0044 s085_R:0019	Low right loop above a baseline.	Nízka pravá slučka nad základňou.
+SYM_0488	Upper bar and hanging hook with a foot	Horná priečka a visiaci háčik s pätou	s039_R:0048	Upper bar and hanging hook with a foot.	Horná priečka a visiaci háčik s pätou.
+SYM_0489	Top bar over a hooked stem with a dot	Horná priečka nad zahnutou zvislicou s bodkou	s039_R:0049	Top bar over a hooked stem with a dot.	Horná priečka nad zahnutou zvislicou s bodkou.
+SYM_0490	Short capped stem on a baseline with a dot	Krátka zvislica s čiarkou na základni s bodkou	s039_R:0052	Short capped stem on a baseline with a dot.	Krátka zvislica s čiarkou na základni s bodkou.
+SYM_0491	Crossed lower loop with a dot beneath	Prekrížená dolná slučka s bodkou dole	s039_R:0056	Crossed lower loop with a dot beneath.	Prekrížená dolná slučka s bodkou dole.
+SYM_0492	Small left loop with a raised right arm	Malá ľavá slučka so zdvihnutým pravým ramenom	s039_R:0057	Small left loop with a raised right arm.	Malá ľavá slučka so zdvihnutým pravým ramenom.
+SYM_0493	Arch with a right arm beneath an arc	Oblúk s pravým ramenom pod druhým oblúkom	s039_R:0245	Arch with a right arm beneath an arc.	Oblúk s pravým ramenom pod druhým oblúkom.
+SYM_0494	Lower loop with slanted rising stem	Dolná slučka so šikmým stúpajúcim ťahom	s052_L:0014 s076_L:0145	Lower loop with slanted rising stem.	Dolná slučka so šikmým stúpajúcim ťahom.
+SYM_0495	Lower left loop on a right angle	Dolná ľavá slučka na pravom uhle	s052_L:0042	Lower left loop on a right angle.	Dolná ľavá slučka na pravom uhle.
+SYM_0496	Left ring with crossed arm under a wave	Ľavý krúžok s preťatým ramenom pod vlnovkou	s052_L:0044	Left ring with crossed arm under a wave.	Ľavý krúžok s preťatým ramenom pod vlnovkou.
+SYM_0497	Ring at the top of two vertical legs	Krúžok na dvoch zvislých nohách	s052_L:0054	Ring at the top of two vertical legs.	Krúžok na dvoch zvislých nohách.
+SYM_0498	Hanging loop and hooked stem under a shared bar	Visiaca slučka a zahnutá zvislica pod spoločnou priečkou	s052_L:0057	Hanging loop and hooked stem under a shared bar.	Visiaca slučka a zahnutá zvislica pod spoločnou priečkou.
+SYM_0499	Two arches joined to a rising slash	Dva oblúky spojené so stúpajúcim rezom	s052_L:0063 s082_R:0062	Two arches joined to a rising slash.	Dva oblúky spojené so stúpajúcim rezom.
+SYM_0500	Two top loops on diverging stems	Dve horné slučky na rozbiehavých zvisliciach	s052_L:0064	Two top loops on diverging stems.	Dve horné slučky na rozbiehavých zvisliciach.
+SYM_0501	Hooked upright crossed by a diagonal	Zahnutá zvislica preťatá uhlopriečkou	s052_L:0073	Hooked upright crossed by a diagonal.	Zahnutá zvislica preťatá uhlopriečkou.
+SYM_0502	Low right ring with a horizontal extension	Nízky pravý krúžok s vodorovným predĺžením	s052_L:0079 s101_L:0091 s108_L:0009	Low right ring with a horizontal extension.	Nízky pravý krúžok s vodorovným predĺžením.
+SYM_0503	Low loop with a crossed right extension	Nízka slučka s preťatým pravým predĺžením	s052_L:0083 s101_L:0094	Low loop with a crossed right extension.	Nízka slučka s preťatým pravým predĺžením.
+SYM_0504	Upright with a diagonally crossed arm	Zvislica so šikmo preťatým ramenom	s052_L:0084	Upright with a diagonally crossed arm.	Zvislica so šikmo preťatým ramenom.
+SYM_0505	Two hanging stems with a top right loop	Dve visiace zvislice s pravou hornou slučkou	s052_L:0087	Two hanging stems with a top right loop.	Dve visiace zvislice s pravou hornou slučkou.
+SYM_0506	Tall hook joined to a slashed arm	Vysoký háčik spojený s preťatým ramenom	s052_L:0094	Tall hook joined to a slashed arm.	Vysoký háčik spojený s preťatým ramenom.
+SYM_0507	Curled left hook beneath a top bar	Zahnutý ľavý háčik pod hornou priečkou	s052_L:0118	Curled left hook beneath a top bar.	Zahnutý ľavý háčik pod hornou priečkou.
+SYM_0508	Double curve with a slashed upper arm	Dvojitý oblúk s preťatým horným ramenom	s052_L:0123	Double curve with a slashed upper arm.	Dvojitý oblúk s preťatým horným ramenom.
+SYM_0509	Upper loop with a bar through the lower stem	Horná slučka s priečkou cez dolnú časť zvislice	s052_L:0128 s082_R:0085	Upper loop with a bar through the lower stem.	Horná slučka s priečkou cez dolnú časť zvislice.
+SYM_0510	Crossed lower loop beside a small circle	Preťatá dolná slučka vedľa malého kruhu	s052_L:0142	Crossed lower loop beside a small circle.	Preťatá dolná slučka vedľa malého kruhu.
+SYM_0511	Tall left arch with a slashed right arm	Vysoký ľavý oblúk s preťatým pravým ramenom	s052_L:0160	Tall left arch with a slashed right arm.	Vysoký ľavý oblúk s preťatým pravým ramenom.
+SYM_0512	Cross with a bent right foot	Kríž s ohnutou pravou pätou	s052_L:0169 s064_R:0085	Cross with a bent right foot.	Kríž s ohnutou pravou pätou.
+SYM_0513	Cross ending in a right ring above a hook	Kríž ukončený pravým krúžkom nad háčikom	s052_L:0175	Cross ending in a right ring above a hook.	Kríž ukončený pravým krúžkom nad háčikom.
+SYM_0514	Double cross with hooked foot and upper dot	Dvojitý kríž so zahnutou pätou a hornou bodkou	s052_L:0184	Double cross with hooked foot and upper dot.	Dvojitý kríž so zahnutou pätou a hornou bodkou.
+SYM_0515	Two high loops with a left foot	Dve vysoké slučky s ľavou pätou	s052_L:0193	Two high loops with a left foot.	Dve vysoké slučky s ľavou pätou.
+SYM_0516	Angular figure eight beneath a ring	Hranatá osmička pod krúžkom	s052_L:0215	Angular figure eight beneath a ring.	Hranatá osmička pod krúžkom.
+SYM_0517	Lower loop with two diagonal cross strokes	Dolná slučka s dvoma šikmými priečkami	s052_L:0237	Lower loop with two diagonal cross strokes.	Dolná slučka s dvoma šikmými priečkami.
+SYM_0518	Three parallel uprights	Tri rovnobežné zvislice	s064_R:0032	Three parallel uprights.	Tri rovnobežné zvislice.
+SYM_0519	Figure eight with a top right arm	Osmička s pravým horným ramenom	s064_R:0035	Figure eight with a top right arm.	Osmička s pravým horným ramenom.
+SYM_0520	Hooked left stem joined to a right loop	Zahnutá ľavá zvislica spojená s pravou slučkou	s064_R:0049 s085_R:0025	Hooked left stem joined to a right loop.	Zahnutá ľavá zvislica spojená s pravou slučkou.
+SYM_0521	Looped upright with a middle right arm	Zvislica so slučkou a pravým stredným ramenom	s064_R:0051	Looped upright with a middle right arm.	Zvislica so slučkou a pravým stredným ramenom.
+SYM_0522	Double curve joined to a looped stem	Dvojitý oblúk spojený so zvislicou so slučkou	s064_R:0078	Double curve joined to a looped stem.	Dvojitý oblúk spojený so zvislicou so slučkou.
+SYM_0523	Double upright cross with a curled left end	Dvojitý zvislý kríž so zahnutým ľavým koncom	s064_R:0083	Double upright cross with a curled left end.	Dvojitý zvislý kríž so zahnutým ľavým koncom.
+SYM_0524	Figure eight with an upper right ring	Osmička s pravým horným krúžkom	s064_R:0089	Figure eight with an upper right ring.	Osmička s pravým horným krúžkom.
+SYM_0525	Tall left arch ending in a looped stem	Vysoký ľavý oblúk zakončený zvislicou so slučkou	s064_R:0097	Tall left arch ending in a looped stem.	Vysoký ľavý oblúk zakončený zvislicou so slučkou.
+SYM_0526	Double curve with an extended middle arm	Dvojitý oblúk s predĺženým stredným ramenom	s076_L:0034 s085_R:0094	Double curve with an extended middle arm.	Dvojitý oblúk s predĺženým stredným ramenom.
+SYM_0527	Single arch below a detached bar	Jeden oblúk pod oddelenou čiarou	s076_L:0050	Single arch below a detached bar.	Jeden oblúk pod oddelenou čiarou.
+SYM_0528	Tall lower loop with curled right tail	Vysoká dolná slučka so zahnutým pravým chvostom	s076_L:0065 s090_L:0091	Tall lower loop with curled right tail.	Vysoká dolná slučka so zahnutým pravým chvostom.
+SYM_0529	Two arches below a detached bar	Dva oblúky pod oddelenou čiarou	s076_L:0082	Two arches below a detached bar.	Dva oblúky pod oddelenou čiarou.
+SYM_0530	Upper left loop with crossed diagonal arm	Horná ľavá slučka s preťatým šikmým ramenom	s076_L:0100	Upper left loop with crossed diagonal arm.	Horná ľavá slučka s preťatým šikmým ramenom.
+SYM_0531	Lower ring joined to a double curve	Dolný krúžok spojený s dvojitým oblúkom	s076_L:0154	Lower ring joined to a double curve.	Dolný krúžok spojený s dvojitým oblúkom.
+SYM_0532	Left wave joined to a crossed arch and two uprights	Ľavá vlna spojená s preťatým oblúkom a dvoma zvislicami	s076_L:0167	Left wave joined to a crossed arch and two uprights.	Ľavá vlna spojená s preťatým oblúkom a dvoma zvislicami.
+SYM_0533	Descending double loop joined to a cross	Klesajúca dvojitá slučka spojená s krížom	s082_R:0033	Descending double loop joined to a cross.	Klesajúca dvojitá slučka spojená s krížom.
+SYM_0534	Hooked left cap with crossed arm	Zahnutý ľavý vrch s preťatým ramenom	s082_R:0053	Hooked left cap with crossed arm.	Zahnutý ľavý vrch s preťatým ramenom.
+SYM_0535	Hooked left cap with arm between dots	Zahnutý ľavý vrch s ramenom medzi bodkami	s082_R:0054	Hooked left cap with arm between dots.	Zahnutý ľavý vrch s ramenom medzi bodkami.
+SYM_0536	Single arch joined to a cross	Jeden oblúk spojený s krížom	s082_R:0058 s097_R:0042	Single arch joined to a cross.	Jeden oblúk spojený s krížom.
+SYM_0537	Left upright ring joined to a diagonal right loop	Ľavý vztýčený krúžok spojený so šikmou pravou slučkou	s082_R:0074	Left upright ring joined to a diagonal right loop.	Ľavý vztýčený krúžok spojený so šikmou pravou slučkou.
+SYM_0538	Left loop on a stem with right arm	Ľavá slučka na zvislici s pravým ramenom	s082_R:0078	Left loop on a stem with right arm.	Ľavá slučka na zvislici s pravým ramenom.
+SYM_0539	Right loop beneath a long horizontal stroke	Pravá slučka pod dlhou vodorovnou čiarou	s082_R:0090	Right loop beneath a long horizontal stroke.	Pravá slučka pod dlhou vodorovnou čiarou.
+SYM_0540	Two upper loops with a shared crossbar	Dve horné slučky so spoločnou priečkou	s082_R:0093	Two upper loops with a shared crossbar.	Dve horné slučky so spoločnou priečkou.
+SYM_0541	Looped stem with a left dot	Zvislica so slučkou a ľavou bodkou	s082_R:0094	Looped stem with a left dot.	Zvislica so slučkou a ľavou bodkou.
+SYM_0542	Open double cup	Otvorená dvojitá miska	s082_R:0124 s090_L:0125	Open double cup.	Otvorená dvojitá miska.
+SYM_0543	Figure eight with dotted right bar	Osmička s bodkou nad pravým ramenom	s082_R:0192	Figure eight with dotted right bar.	Osmička s bodkou nad pravým ramenom.
+SYM_0544	Lower left loop joined to an upper right loop	Dolná ľavá slučka spojená s pravou hornou slučkou	s085_R:0021	Lower left loop joined to an upper right loop.	Dolná ľavá slučka spojená s pravou hornou slučkou.
+SYM_0545	Left hook joined to a tall right loop	Ľavý háčik spojený s vysokou pravou slučkou	s085_R:0030	Left hook joined to a tall right loop.	Ľavý háčik spojený s vysokou pravou slučkou.
+SYM_0546	Looped right stem joined to a curled left tail	Pravá zvislica so slučkou spojená so zahnutým ľavým chvostom	s085_R:0035	Looped right stem joined to a curled left tail.	Pravá zvislica so slučkou spojená so zahnutým ľavým chvostom.
+SYM_0547	Capped left stem joined to a right loop	Ľavá zvislica s čiarkou spojená s pravou slučkou	s085_R:0044	Capped left stem joined to a right loop.	Ľavá zvislica s čiarkou spojená s pravou slučkou.
+SYM_0548	S crossed by a vertical stroke	S preťaté zvislou čiarou	s085_R:0065	S crossed by a vertical stroke.	S preťaté zvislou čiarou.
+SYM_0549	Narrow figure eight on an upright	Úzka osmička na zvislici	s085_R:0066	Narrow figure eight on an upright.	Úzka osmička na zvislici.
+SYM_0550	Loop with a sloping left tail below a bar	Slučka so šikmým ľavým chvostom pod čiarou	s085_R:0076	Loop with a sloping left tail below a bar.	Slučka so šikmým ľavým chvostom pod čiarou.
+SYM_0551	Seven shape below a detached bar	Tvar sedmičky pod oddelenou čiarou	s085_R:0085	Seven shape below a detached bar.	Tvar sedmičky pod oddelenou čiarou.
+SYM_0552	Two top loops on curved descending legs	Dve horné slučky na zakrivených nohách	s085_R:0091	Two top loops on curved descending legs.	Dve horné slučky na zakrivených nohách.
+SYM_0553	Curved stroke between two bars	Zakrivený ťah medzi dvoma priečkami	s085_R:0118	Curved stroke between two bars.	Zakrivený ťah medzi dvoma priečkami.
+SYM_0554	Angular S between two dots	Hranaté S medzi dvoma bodkami	s090_L:0087	Angular S between two dots.	Hranaté S medzi dvoma bodkami.
+SYM_0555	Pointed arch beside two dots	Špicatý oblúk vedľa dvoch bodiek	s090_L:0089	Pointed arch beside two dots.	Špicatý oblúk vedľa dvoch bodiek.
+SYM_0556	Angular ring with a falling right tail	Hranatý krúžok s klesajúcim pravým chvostom	s090_L:0140	Angular ring with a falling right tail.	Hranatý krúžok s klesajúcim pravým chvostom.
+SYM_0557	Tall angular lightning stroke	Vysoký hranatý bleskový ťah	s096_R:0024 s096_R:0139	Tall angular lightning stroke.	Vysoký hranatý bleskový ťah.
+SYM_0558	Lower left oval on a long rising arm	Dolný ľavý ovál na dlhom stúpajúcom ramene	s096_R:0046	Lower left oval on a long rising arm.	Dolný ľavý ovál na dlhom stúpajúcom ramene.
+SYM_0559	Two upper lobes around one hanging stem	Dva horné laloky okolo jednej visiacej zvislice	s096_R:0050	Two upper lobes around one hanging stem.	Dva horné laloky okolo jednej visiacej zvislice.
+SYM_0560	Long narrow loop on a diagonal	Dlhá úzka slučka na uhlopriečke	s096_R:0062	Long narrow loop on a diagonal.	Dlhá úzka slučka na uhlopriečke.
+SYM_0561	Paired upper loops with a small lower lobe	Pár horných slučiek s malým dolným lalokom	s096_R:0063	Paired upper loops with a small lower lobe.	Pár horných slučiek s malým dolným lalokom.
+SYM_0562	Triangular figure eight	Trojuholníková osmička	s096_R:0091	Triangular figure eight.	Trojuholníková osmička.
+SYM_0563	Cross with right foot	Kríž s pravou pätou	s096_R:0126	Cross with right foot.	Kríž s pravou pätou.
+SYM_0564	Bar spanning two short uprights	Priečka medzi dvoma krátkymi zvislicami	s096_R:0144	Bar spanning two short uprights.	Priečka medzi dvoma krátkymi zvislicami.
+SYM_0565	Double curve joined to an upright	Dvojitý oblúk spojený so zvislicou	s097_R:0020	Double curve joined to an upright.	Dvojitý oblúk spojený so zvislicou.
+SYM_0566	Upper right angle	Horný pravý uhol	s097_R:0032	Upper right angle.	Horný pravý uhol.
+SYM_0567	Lower left loop with a short right arm	Dolná ľavá slučka s krátkym pravým ramenom	s097_R:0038	Lower left loop with a short right arm.	Dolná ľavá slučka s krátkym pravým ramenom.
+SYM_0568	Crossed loop with a long curved tail	Preťatá slučka s dlhým zahnutým chvostom	s097_R:0113	Crossed loop with a long curved tail.	Preťatá slučka s dlhým zahnutým chvostom.
+SYM_0569	Forked cap with a diagonal loop	Rozvetvený vrch so šikmou slučkou	s101_L:0013	Forked cap with a diagonal loop.	Rozvetvený vrch so šikmou slučkou.
+SYM_0570	Angular lightning stroke with an upper tick	Hranatý bleskový ťah s hornou čiarkou	s101_L:0026	Angular lightning stroke with an upper tick.	Hranatý bleskový ťah s hornou čiarkou.
+SYM_0571	Left loop above a long baseline	Ľavá slučka nad dlhou základňou	s101_L:0051	Left loop above a long baseline.	Ľavá slučka nad dlhou základňou.
+SYM_0572	Right loop on a stem with a foot	Pravá slučka na zvislici s pätou	s101_L:0055	Right loop on a stem with a foot.	Pravá slučka na zvislici s pätou.
+SYM_0573	Curved tail and upper loop below a detached bar	Zahnutý chvost a horná slučka pod oddelenou čiarou	s101_L:0059	Curved tail and upper loop below a detached bar.	Zahnutý chvost a horná slučka pod oddelenou čiarou.
+SYM_0574	Open C with two dots by its right tips	Otvorené C s dvoma bodkami pri pravých koncoch	s101_L:0075	Open C with two dots by its right tips.	Otvorené C s dvoma bodkami pri pravých koncoch.
+SYM_0575	Open C joined to a cross	Otvorené C spojené s krížom	s101_L:0076	Open C joined to a cross.	Otvorené C spojené s krížom.
+SYM_0576	Small e with slashed right arm	Malé e s preťatým pravým ramenom	s101_L:0122	Small e with slashed right arm.	Malé e s preťatým pravým ramenom.
+SYM_0577	Small e joined to a right loop	Malé e spojené s pravou slučkou	s101_L:0125	Small e joined to a right loop.	Malé e spojené s pravou slučkou.
+SYM_0578	Small e with two upper ticks	Malé e s dvoma hornými čiarkami	s101_L:0128	Small e with two upper ticks.	Malé e s dvoma hornými čiarkami.
+SYM_0579	Small e between two dots	Malé e medzi dvoma bodkami	s101_L:0131	Small e between two dots.	Malé e medzi dvoma bodkami.
+SYM_0580	Double e beneath a bar	Dvojité e pod priečkou	s101_L:0134	Double e beneath a bar.	Dvojité e pod priečkou.
+SYM_0581	Loop on a long diagonal with right arm	Slučka na dlhej uhlopriečke s pravým ramenom	s101_L:0143	Loop on a long diagonal with right arm.	Slučka na dlhej uhlopriečke s pravým ramenom.
+SYM_0582	Hooked loop beside a dot	Zahnutá slučka vedľa bodky	s101_L:0146	Hooked loop beside a dot.	Zahnutá slučka vedľa bodky.
+SYM_0583	M-shaped stroke with crossed foot	Ťah v tvare M s preťatou pätou	s101_L:0153	M-shaped stroke with crossed foot.	Ťah v tvare M s preťatou pätou.
+SYM_0584	Cross with lower left loop and left dot	Kríž s ľavou dolnou slučkou a ľavou bodkou	s108_L:0017	Cross with lower left loop and left dot.	Kríž s ľavou dolnou slučkou a ľavou bodkou.
+SYM_0585	Long hanging loop joined to a cross	Dlhá visiaca slučka spojená s krížom	s108_L:0037	Long hanging loop joined to a cross.	Dlhá visiaca slučka spojená s krížom.
+SYM_0586	Cross with elongated lower right loop	Kríž s predĺženou pravou dolnou slučkou	s108_L:0041	Cross with elongated lower right loop.	Kríž s predĺženou pravou dolnou slučkou.
+SYM_0587	Double curve with a middle right loop	Dvojitý oblúk so strednou pravou slučkou	s108_L:0045	Double curve with a middle right loop.	Dvojitý oblúk so strednou pravou slučkou.
+SYM_0588	Upper loop with one slanted bar	Horná slučka s jednou šikmou priečkou	s108_L:0069	Upper loop with one slanted bar.	Horná slučka s jednou šikmou priečkou.
+SYM_0589	Upper loop with two slanted bars	Horná slučka s dvoma šikmými priečkami	s108_L:0073	Upper loop with two slanted bars.	Horná slučka s dvoma šikmými priečkami.
+SYM_0590	Detached foot below a hanging loop	Oddelená päta pod visiacou slučkou	s108_L:0097	Detached foot below a hanging loop.	Oddelená päta pod visiacou slučkou.
+SYM_0591	Hanging stroke with top bar and right dot	Visiaci ťah s hornou priečkou a pravou bodkou	s108_L:0105	Hanging stroke with top bar and right dot.	Visiaci ťah s hornou priečkou a pravou bodkou.
+SYM_0592	Angular double loop with raised stem and cross	Hranatá dvojitá slučka so zdvihnutou zvislicou a krížom	s121_R:0004	Angular double loop with raised stem and cross.	Hranatá dvojitá slučka so zdvihnutou zvislicou a krížom.
+SYM_0593	Wave ending in a right ring	Vlnovka ukončená pravým krúžkom	s011_L:0215	Wave ending in a right ring.	Vlnovka ukončená pravým krúžkom.
+SYM_0594	Hooked angular stroke with a curved lower leg	Hranatý ťah so zahnutou dolnou nohou	s011_L:0060 s039_R:0086 s052_L:0124	Hooked angular stroke with a curved lower leg.	Hranatý ťah so zahnutou dolnou nohou.
+SYM_0595	Sloping loop with a small top hook	Šikmá slučka s malým horným háčikom	s052_L:0049	Sloping loop with a small top hook.	Šikmá slučka s malým horným háčikom.
+SYM_0596	Tall R with a second top loop	Vysoké R s druhou hornou slučkou	s052_L:0109	Tall R with a second top loop.	Vysoké R s druhou hornou slučkou.
+SYM_0597	Wide V with looped right end	Široké V s pravou slučkou	s052_L:0151	Wide V with looped right end.	Široké V s pravou slučkou.
+SYM_0598	Heavy upright with two flared ends	Hrubá zvislica s rozšírenými koncami	s090_L:0038	Heavy upright with two flared ends.	Hrubá zvislica s rozšírenými koncami.
+SYM_0599	Pointed arch with a right hook	Špicatý oblúk s pravým háčikom	s090_L:0072	Pointed arch with a right hook.	Špicatý oblúk s pravým háčikom.
+SYM_0600	Heavy angular N	Hrubé hranaté N	s090_L:0158	Heavy angular N.	Hrubé hranaté N.
+SYM_0601	Low left oval with dot over the right arm	Nízky ľavý ovál s bodkou nad pravým ramenom	s101_L:0033	Low left oval with dot over the right arm.	Nízky ľavý ovál s bodkou nad pravým ramenom.
+SYM_0602	Nine shape beneath a wave	Tvar deviatky pod vlnovkou	s101_L:0140	Nine shape beneath a wave.	Tvar deviatky pod vlnovkou.
+SYM_0603	Left arch joined to a slashed foot	Ľavý oblúk spojený s preťatou pätou	s108_L:0013	Left arch joined to a slashed foot.	Ľavý oblúk spojený s preťatou pätou.
+SYM_0604	Upper loop with a low foot and high right circle	Horná slučka s dolnou pätou a pravým horným kruhom	s108_L:0033	Upper loop with a low foot and high right circle.	Horná slučka s dolnou pätou a pravým horným kruhom.
+SYM_0605	Three shape with rising curl above the arm	Tvar trojky so stúpajúcim háčikom nad ramenom	s108_L:0189	Three shape with rising curl above the arm.	Tvar trojky so stúpajúcim háčikom nad ramenom.
+SYM_0606	Bent bar with one slash and a high double tick	Ohnutá priečka so šikmým rezom a dvojitou hornou čiarkou	s108_L:0214	Bent bar with one slash and a high double tick.	Ohnutá priečka so šikmým rezom a dvojitou hornou čiarkou.
+SYM_0607	Double curve with a lower right figure eight	Dvojitý oblúk s pravou dolnou osmičkou	s121_R:0022	Double curve with a lower right figure eight.	Dvojitý oblúk s pravou dolnou osmičkou.
+SYM_0608	Double curve with a lower right ring	Dvojitý oblúk s pravým dolným krúžkom	s121_R:0025	Double curve with a lower right ring.	Dvojitý oblúk s pravým dolným krúžkom.
+SYM_0609	Double curve with a lower right crossed bar	Dvojitý oblúk s pravou preťatou dolnou priečkou	s121_R:0028	Double curve with a lower right crossed bar.	Dvojitý oblúk s pravou preťatou dolnou priečkou.
+SYM_0650	Open C · pointed mark	Otvorené C · špicatá značka	s076_L:0118	Open C with a pointed mark at the upper right.	Otvorené C, vpravo hore je špicatá značka.
+SYM_0651	Double loop with a cross · pointed mark	Dvojitá slučka s krížom · špicatá značka	s076_L:0127	Double loop with a cross with a pointed mark at the upper right.	Dvojitá slučka s krížom, vpravo hore je špicatá značka.
+SYM_0652	Double loop with a cross · small curl	Dvojitá slučka s krížom · malý háčik	s076_L:0130	Double loop with a cross with a small curl at the upper right.	Dvojitá slučka s krížom, vpravo hore je malý háčik.
+SYM_0653	Double loop with a cross · vertical tick	Dvojitá slučka s krížom · zvislá čiarka	s076_L:0133	Double loop with a cross with a vertical tick at the upper right.	Dvojitá slučka s krížom, vpravo hore je zvislá čiarka.
+SYM_0654	Double loop with a cross · round mark	Dvojitá slučka s krížom · okrúhla značka	s076_L:0136	Double loop with a cross with a round mark at the upper right.	Dvojitá slučka s krížom, vpravo hore je okrúhla značka.
+SYM_0655	Double loop with a cross · double tick	Dvojitá slučka s krížom · dvojitá čiarka	s076_L:0139	Double loop with a cross with a double tick at the upper right.	Dvojitá slučka s krížom, vpravo hore je dvojitá čiarka.
+SYM_0656	Low curved base · pointed mark	Nízka zakrivená základňa · špicatá značka	s097_R:0083	Low curved base with a pointed mark at the upper right.	Nízka zakrivená základňa, vpravo hore je špicatá značka.
+SYM_0657	Low curved base · round mark	Nízka zakrivená základňa · okrúhla značka	s097_R:0086	Low curved base with a round mark at the upper right.	Nízka zakrivená základňa, vpravo hore je okrúhla značka.
+SYM_0658	Flat bottomed C · pointed mark	C s plochým spodkom · špicatá značka	s097_R:0092	Flat bottomed C with a pointed mark at the upper right.	C s plochým spodkom, vpravo hore je špicatá značka.
+SYM_0659	Flat bottomed C · round mark	C s plochým spodkom · okrúhla značka	s097_R:0095	Flat bottomed C with a round mark at the upper right.	C s plochým spodkom, vpravo hore je okrúhla značka.
+SYM_0660	Small upper loop on a long stem · round mark	Malá horná slučka na dlhej zvislici · okrúhla značka	s097_R:0150	Small upper loop on a long stem with a round mark at the upper right.	Malá horná slučka na dlhej zvislici, vpravo hore je okrúhla značka.
+SYM_0661	Two arches and a long foot · round mark	Dva oblúky a dlhá päta · okrúhla značka	s097_R:0157	Two arches and a long foot with a round mark at the upper right.	Dva oblúky a dlhá päta, vpravo hore je okrúhla značka.
+SYM_0662	Two arches and a long foot · vertical tick	Dva oblúky a dlhá päta · zvislá čiarka	s097_R:0160	Two arches and a long foot with a vertical tick at the upper right.	Dva oblúky a dlhá päta, vpravo hore je zvislá čiarka.
+SYM_0663	Two arches and a long foot · double tick	Dva oblúky a dlhá päta · dvojitá čiarka	s097_R:0163	Two arches and a long foot with a double tick at the upper right.	Dva oblúky a dlhá päta, vpravo hore je dvojitá čiarka.
+SYM_0664	Arch and a long foot · round mark	Oblúk a dlhá päta · okrúhla značka	s097_R:0166	Arch and a long foot with a round mark at the upper right.	Oblúk a dlhá päta, vpravo hore je okrúhla značka.
+SYM_0665	Looped stem with trailing arm · round mark	Zvislica so slučkou a dlhým ramenom · okrúhla značka	s097_R:0179	Looped stem with trailing arm with a round mark at the upper right.	Zvislica so slučkou a dlhým ramenom, vpravo hore je okrúhla značka.
+SYM_0666	Looped stem with trailing arm · double tick	Zvislica so slučkou a dlhým ramenom · dvojitá čiarka	s097_R:0182	Looped stem with trailing arm with a double tick at the upper right.	Zvislica so slučkou a dlhým ramenom, vpravo hore je dvojitá čiarka.
+SYM_0667	Upright with right arm · round mark	Zvislica s pravým ramenom · okrúhla značka	s101_L:0063	Upright with right arm with a round mark at the upper right.	Zvislica s pravým ramenom, vpravo hore je okrúhla značka.
+SYM_0668	Upright with right arm · vertical tick	Zvislica s pravým ramenom · zvislá čiarka	s101_L:0064	Upright with right arm with a vertical tick at the upper right.	Zvislica s pravým ramenom, vpravo hore je zvislá čiarka.
+SYM_0669	Upright with right arm · pointed mark	Zvislica s pravým ramenom · špicatá značka	s101_L:0067	Upright with right arm with a pointed mark at the upper right.	Zvislica s pravým ramenom, vpravo hore je špicatá značka.
+SYM_0670	Upright with right arm · small curl	Zvislica s pravým ramenom · malý háčik	s101_L:0068	Upright with right arm with a small curl at the upper right.	Zvislica s pravým ramenom, vpravo hore je malý háčik.
+SYM_0671	Open round C · pointed mark	Otvorené okrúhle C · špicatá značka	s101_L:0079	Open round C with a pointed mark at the upper right.	Otvorené okrúhle C, vpravo hore je špicatá značka.
+SYM_0672	Open round C · small curl	Otvorené okrúhle C · malý háčik	s101_L:0080	Open round C with a small curl at the upper right.	Otvorené okrúhle C, vpravo hore je malý háčik.
+SYM_0673	Open round C · vertical tick	Otvorené okrúhle C · zvislá čiarka	s101_L:0072 s101_L:0083	Open round C with a vertical tick at the upper right.	Otvorené okrúhle C, vpravo hore je zvislá čiarka.
+SYM_0674	Open round C · round mark	Otvorené okrúhle C · okrúhla značka	s101_L:0084 s108_L:0021	Open round C with a round mark at the upper right.	Otvorené okrúhle C, vpravo hore je okrúhla značka.
+SYM_0675	Open round C · double tick	Otvorené okrúhle C · dvojitá čiarka	s101_L:0085	Open round C with a double tick at the upper right.	Otvorené okrúhle C, vpravo hore je dvojitá čiarka.
+SYM_0676	Bold right angle · pointed mark	Hrubý pravý uhol · špicatá značka	s101_L:0193	Bold right angle with a pointed mark at the upper right.	Hrubý pravý uhol, vpravo hore je špicatá značka.
+SYM_0677	Bold right angle · small curl	Hrubý pravý uhol · malý háčik	s101_L:0196	Bold right angle with a small curl at the upper right.	Hrubý pravý uhol, vpravo hore je malý háčik.
+SYM_0678	Bold right angle · vertical tick	Hrubý pravý uhol · zvislá čiarka	s101_L:0199 s097_R:0169	Bold right angle with a vertical tick at the upper right.	Hrubý pravý uhol, vpravo hore je zvislá čiarka.
+SYM_0679	Bold right angle · round mark	Hrubý pravý uhol · okrúhla značka	s101_L:0202	Bold right angle with a round mark at the upper right.	Hrubý pravý uhol, vpravo hore je okrúhla značka.
+SYM_0680	Bold right angle · double tick	Hrubý pravý uhol · dvojitá čiarka	s101_L:0205	Bold right angle with a double tick at the upper right.	Hrubý pravý uhol, vpravo hore je dvojitá čiarka.
+SYM_0681	Lower ring with right arm · small curl	Dolný krúžok s pravým ramenom · malý háčik	s108_L:0014	Lower ring with right arm with a small curl at the upper right.	Dolný krúžok s pravým ramenom, vpravo hore je malý háčik.
+SYM_0682	Lower ring with right arm · vertical tick	Dolný krúžok s pravým ramenom · zvislá čiarka	s108_L:0022	Lower ring with right arm with a vertical tick at the upper right.	Dolný krúžok s pravým ramenom, vpravo hore je zvislá čiarka.
+SYM_0683	Lower ring with right arm · round mark	Dolný krúžok s pravým ramenom · okrúhla značka	s108_L:0010	Lower ring with right arm with a round mark at the upper right.	Dolný krúžok s pravým ramenom, vpravo hore je okrúhla značka.
+SYM_0684	Lower ring with right arm · double tick	Dolný krúžok s pravým ramenom · dvojitá čiarka	s108_L:0026	Lower ring with right arm with a double tick at the upper right.	Dolný krúžok s pravým ramenom, vpravo hore je dvojitá čiarka.
+SYM_0685	Lower left loop on a base · pointed mark	Ľavá spodná slučka na základni · špicatá značka	s108_L:0029	Lower left loop on a base with a pointed mark at the upper right.	Ľavá spodná slučka na základni, vpravo hore je špicatá značka.
+SYM_0686	Lower left loop on a base · round mark	Ľavá spodná slučka na základni · okrúhla značka	s108_L:0025	Lower left loop on a base with a round mark at the upper right.	Ľavá spodná slučka na základni, vpravo hore je okrúhla značka.
+SYM_0687	Lower left loop on a base · double tick	Ľavá spodná slučka na základni · dvojitá čiarka	s108_L:0042	Lower left loop on a base with a double tick at the upper right.	Ľavá spodná slučka na základni, vpravo hore je dvojitá čiarka.
+SYM_0688	Hanging double loop · pointed mark	Visiaca dvojitá slučka · špicatá značka	s108_L:0046	Hanging double loop with a pointed mark at the upper right.	Visiaca dvojitá slučka, vpravo hore je špicatá značka.
+SYM_0689	Hanging double loop · small curl	Visiaca dvojitá slučka · malý háčik	s108_L:0050	Hanging double loop with a small curl at the upper right.	Visiaca dvojitá slučka, vpravo hore je malý háčik.
+SYM_0690	Hanging double loop · vertical tick	Visiaca dvojitá slučka · zvislá čiarka	s108_L:0054	Hanging double loop with a vertical tick at the upper right.	Visiaca dvojitá slučka, vpravo hore je zvislá čiarka.
+SYM_0691	Hanging double loop · round mark	Visiaca dvojitá slučka · okrúhla značka	s108_L:0058	Hanging double loop with a round mark at the upper right.	Visiaca dvojitá slučka, vpravo hore je okrúhla značka.
+SYM_0692	Hanging double loop · double tick	Visiaca dvojitá slučka · dvojitá čiarka	s108_L:0062	Hanging double loop with a double tick at the upper right.	Visiaca dvojitá slučka, vpravo hore je dvojitá čiarka.
+SYM_0693	Two-shaped stroke · pointed mark	Ťah v tvare dvojky · špicatá značka	s108_L:0053	Two-shaped stroke with a pointed mark at the upper right.	Ťah v tvare dvojky, vpravo hore je špicatá značka.
+SYM_0694	Two-shaped stroke · small curl	Ťah v tvare dvojky · malý háčik	s108_L:0057	Two-shaped stroke with a small curl at the upper right.	Ťah v tvare dvojky, vpravo hore je malý háčik.
+SYM_0695	Two-shaped stroke · vertical tick	Ťah v tvare dvojky · zvislá čiarka	s108_L:0061	Two-shaped stroke with a vertical tick at the upper right.	Ťah v tvare dvojky, vpravo hore je zvislá čiarka.
+SYM_0696	Two-shaped stroke · round mark	Ťah v tvare dvojky · okrúhla značka	s108_L:0049	Two-shaped stroke with a round mark at the upper right.	Ťah v tvare dvojky, vpravo hore je okrúhla značka.
+SYM_0697	Two-shaped stroke · double tick	Ťah v tvare dvojky · dvojitá čiarka	s108_L:0065	Two-shaped stroke with a double tick at the upper right.	Ťah v tvare dvojky, vpravo hore je dvojitá čiarka.
+SYM_0698	Thin right angle · pointed mark	Tenký pravý uhol · špicatá značka	s108_L:0066	Thin right angle with a pointed mark at the upper right.	Tenký pravý uhol, vpravo hore je špicatá značka.
+SYM_0699	Thin right angle · small curl	Tenký pravý uhol · malý háčik	s108_L:0070	Thin right angle with a small curl at the upper right.	Tenký pravý uhol, vpravo hore je malý háčik.
+SYM_0700	Thin right angle · vertical tick	Tenký pravý uhol · zvislá čiarka	s108_L:0074	Thin right angle with a vertical tick at the upper right.	Tenký pravý uhol, vpravo hore je zvislá čiarka.
+SYM_0701	Thin right angle · round mark	Tenký pravý uhol · okrúhla značka	s108_L:0078	Thin right angle with a round mark at the upper right.	Tenký pravý uhol, vpravo hore je okrúhla značka.
+SYM_0702	Thin right angle · double tick	Tenký pravý uhol · dvojitá čiarka	s108_L:0082	Thin right angle with a double tick at the upper right.	Tenký pravý uhol, vpravo hore je dvojitá čiarka.
+SYM_0703	Looped stem with crossbar · pointed mark	Zvislica so slučkou a priečkou · špicatá značka	s108_L:0081	Looped stem with crossbar with a pointed mark at the upper right.	Zvislica so slučkou a priečkou, vpravo hore je špicatá značka.
+SYM_0704	Looped stem with crossbar · round mark	Zvislica so slučkou a priečkou · okrúhla značka	s108_L:0077	Looped stem with crossbar with a round mark at the upper right.	Zvislica so slučkou a priečkou, vpravo hore je okrúhla značka.
+SYM_0705	Looped stem with crossbar · double tick	Zvislica so slučkou a priečkou · dvojitá čiarka	s108_L:0093	Looped stem with crossbar with a double tick at the upper right.	Zvislica so slučkou a priečkou, vpravo hore je dvojitá čiarka.
+SYM_0706	Sweeping tail with a loop · pointed mark	Zahnutý chvost so slučkou · špicatá značka	s108_L:0147	Sweeping tail with a loop with a pointed mark at the upper right.	Zahnutý chvost so slučkou, vpravo hore je špicatá značka.
+SYM_0707	Sweeping tail with a loop · small curl	Zahnutý chvost so slučkou · malý háčik	s108_L:0150	Sweeping tail with a loop with a small curl at the upper right.	Zahnutý chvost so slučkou, vpravo hore je malý háčik.
+SYM_0708	Sweeping tail with a loop · vertical tick	Zahnutý chvost so slučkou · zvislá čiarka	s108_L:0153	Sweeping tail with a loop with a vertical tick at the upper right.	Zahnutý chvost so slučkou, vpravo hore je zvislá čiarka.
+SYM_0709	Sweeping tail with a loop · round mark	Zahnutý chvost so slučkou · okrúhla značka	s108_L:0144	Sweeping tail with a loop with a round mark at the upper right.	Zahnutý chvost so slučkou, vpravo hore je okrúhla značka.
+SYM_0710	Sweeping tail with a loop · double tick	Zahnutý chvost so slučkou · dvojitá čiarka	s108_L:0156	Sweeping tail with a loop with a double tick at the upper right.	Zahnutý chvost so slučkou, vpravo hore je dvojitá čiarka.
+SYM_0711	Slanted fork · pointed mark	Šikmá vidlica · špicatá značka	s108_L:0159	Slanted fork with a pointed mark at the upper right.	Šikmá vidlica, vpravo hore je špicatá značka.
+SYM_0712	Slanted fork · small curl	Šikmá vidlica · malý háčik	s108_L:0162	Slanted fork with a small curl at the upper right.	Šikmá vidlica, vpravo hore je malý háčik.
+SYM_0713	Slanted fork · vertical tick	Šikmá vidlica · zvislá čiarka	s108_L:0165	Slanted fork with a vertical tick at the upper right.	Šikmá vidlica, vpravo hore je zvislá čiarka.
+SYM_0714	Slanted fork · round mark	Šikmá vidlica · okrúhla značka	s108_L:0168	Slanted fork with a round mark at the upper right.	Šikmá vidlica, vpravo hore je okrúhla značka.
+SYM_0715	Slanted fork · double tick	Šikmá vidlica · dvojitá čiarka	s108_L:0171	Slanted fork with a double tick at the upper right.	Šikmá vidlica, vpravo hore je dvojitá čiarka.
+SYM_0716	Three-shaped stroke with arm · pointed mark	Ťah v tvare trojky s ramenom · špicatá značka	s108_L:0174	Three-shaped stroke with arm with a pointed mark at the upper right.	Ťah v tvare trojky s ramenom, vpravo hore je špicatá značka.
+SYM_0717	Three-shaped stroke with arm · small curl	Ťah v tvare trojky s ramenom · malý háčik	s108_L:0177	Three-shaped stroke with arm with a small curl at the upper right.	Ťah v tvare trojky s ramenom, vpravo hore je malý háčik.
+SYM_0718	Three-shaped stroke with arm · vertical tick	Ťah v tvare trojky s ramenom · zvislá čiarka	s108_L:0180	Three-shaped stroke with arm with a vertical tick at the upper right.	Ťah v tvare trojky s ramenom, vpravo hore je zvislá čiarka.
+SYM_0719	Three-shaped stroke with arm · round mark	Ťah v tvare trojky s ramenom · okrúhla značka	s108_L:0183	Three-shaped stroke with arm with a round mark at the upper right.	Ťah v tvare trojky s ramenom, vpravo hore je okrúhla značka.
+SYM_0720	Three-shaped stroke with arm · double tick	Ťah v tvare trojky s ramenom · dvojitá čiarka	s108_L:0186	Three-shaped stroke with arm with a double tick at the upper right.	Ťah v tvare trojky s ramenom, vpravo hore je dvojitá čiarka.
+SYM_0721	Angular zigzag · pointed mark	Hranatý kľukatý ťah · špicatá značka	s108_L:0202	Angular zigzag with a pointed mark at the upper right.	Hranatý kľukatý ťah, vpravo hore je špicatá značka.
+SYM_0722	Angular zigzag · small curl	Hranatý kľukatý ťah · malý háčik	s108_L:0205	Angular zigzag with a small curl at the upper right.	Hranatý kľukatý ťah, vpravo hore je malý háčik.
+SYM_0723	Angular zigzag · vertical tick	Hranatý kľukatý ťah · zvislá čiarka	s108_L:0208	Angular zigzag with a vertical tick at the upper right.	Hranatý kľukatý ťah, vpravo hore je zvislá čiarka.
+SYM_0724	Angular zigzag · round mark	Hranatý kľukatý ťah · okrúhla značka	s108_L:0211	Angular zigzag with a round mark at the upper right.	Hranatý kľukatý ťah, vpravo hore je okrúhla značka.
+SYM_0725	Looped double curve · double tick	Dvojitý oblúk so slučkou · dvojitá čiarka	s121_R:0007	Looped double curve with a double tick at the lower right.	Dvojitý oblúk so slučkou, vpravo dole je dvojitá čiarka.
+SYM_0726	Looped double curve · v-shaped mark	Dvojitý oblúk so slučkou · značka v tvare v	s121_R:0010	Looped double curve with a v-shaped mark at the lower right.	Dvojitý oblúk so slučkou, vpravo dole je značka v tvare v.
+SYM_0727	Looped double curve · fork	Dvojitý oblúk so slučkou · vidlica	s121_R:0013	Looped double curve with a fork at the lower right.	Dvojitý oblúk so slučkou, vpravo dole je vidlica.
+SYM_0728	Looped double curve · diagonal cross	Dvojitý oblúk so slučkou · šikmý kríž	s121_R:0016	Looped double curve with a diagonal cross at the lower right.	Dvojitý oblúk so slučkou, vpravo dole je šikmý kríž.
+SYM_0729	Looped double curve · z-shaped mark	Dvojitý oblúk so slučkou · značka v tvare z	s121_R:0019	Looped double curve with a z-shaped mark at the lower right.	Dvojitý oblúk so slučkou, vpravo dole je značka v tvare z.
+SYM_0730	Tall upright with a bent tip	Vysoká zvislica so zahnutým vrchom	s011_L:0103	A long, nearly vertical stroke curls to the right at the top.	Dlhý takmer zvislý ťah sa hore stáča doprava.
+SYM_0731	Two-shaped stroke with dot	Ťah v tvare dvojky s bodkou	s052_L:0028	A small dot sits above the long foot of a low arch.	Malá bodka nad dlhou pätou nízkeho oblúka.
+SYM_0732	Open arc facing left	Otvorený oblúk smerujúci doľava	s052_L:0103	The ends of this single round stroke remain apart on the left.	Konce jedného okrúhleho ťahu sú vľavo oddelené.
+SYM_0733	Reverse S	Obrátené S	s064_R:0050 s076_L:0089	An upper curve bends left before a short return to the right.	Horný oblúk sa ohýba doľava a krátko sa vracia doprava.
+SYM_0734	Two arches with long foot	Dva oblúky s dlhou pätou	s085_R:0104	A low horizontal stroke continues from the foot of the second arch.	Z päty druhého oblúka pokračuje nízky vodorovný ťah.
+SYM_0735	Lower oval with curved neck	Dolný ovál so zahnutým krkom	s085_R:0128	The thin tail curls back above a lower oval.	Tenký chvost sa stáča nad dolným oválom.
+SYM_0736	Epsilon-shaped curve	Oblúk v tvare epsilonu	s090_L:0017	Two short curves open to the right and share a middle arm.	Dva krátke oblúky otvorené doprava majú spoločné stredné rameno.
+SYM_0737	Small plain ring	Malý jednoduchý krúžok	s097_R:0055	The stroke closes into a small empty oval without a connected arm.	Ťah tvorí malý prázdny ovál bez pripojeného ramena.
+SYM_0738	Double curve with a descending tail	Dvojitý oblúk s klesajúcim chvostom	s097_R:0071	Two short open lobes lead into a long falling stroke on the right.	Dva krátke otvorené oblúky prechádzajú vpravo do dlhého klesajúceho ťahu.
+SYM_0739	Rounded W with thick tip	Zaoblené W s hrubým koncom	s097_R:0131	A pair of rounded cups ends in a short thick rising stroke.	Pár zaoblených misiek končí krátkym hrubým stúpajúcim ťahom.
+SYM_0740	Lower ring with right arm · pointed mark	Dolný krúžok s pravým ramenom · špicatá značka	s108_L:0018	A small pointed mark sits above the arm of the low loop.	Malá špicatá značka leží nad ramenom nízkej slučky.
+SYM_0741	Lower left loop on a base · small curl	Ľavá spodná slučka na základni · malý háčik	s108_L:0030	The low left loop has a short curl over the foot at the right edge.	Vpravo nad pätou ľavej dolnej slučky je krátky háčik.
+SYM_0742	Lower left loop on a base · vertical tick	Ľavá spodná slučka na základni · zvislá čiarka	s108_L:0034	A short upright stands above the right foot of the angular arch.	Nad pravou pätou hranatého oblúka stojí krátka zvislica.
+SYM_0743	Lower left loop on a base · round mark	Ľavá spodná slučka na základni · okrúhla značka	s108_L:0038	A small ring sits above the long base to the right of the arch.	Nad dlhou základňou napravo od oblúka je malý krúžok.
+SYM_0744	Looped stem with crossbar · small curl	Zvislica so slučkou a priečkou · malý háčik	s108_L:0085	The sloping foot crosses the upright below a small right curl.	Šikmá päta pretína zvislicu pod malým pravým háčikom.
+SYM_0745	Looped stem with crossbar · vertical tick	Zvislica so slučkou a priečkou · zvislá čiarka	s108_L:0089	A separate short upright lies between the upper loop and the end of the bar.	Samostatná krátka zvislica leží medzi hornou slučkou a koncom priečky.
+SYM_0746	Sloping stem with arm · pointed mark	Šikmá zvislica s ramenom · špicatá značka	s108_L:0086	An angled mark sits over a short arm on the rising stroke.	Hranatá značka nad krátkym ramenom stúpajúceho ťahu.
+SYM_0747	Sloping stem with arm · small curl	Šikmá zvislica s ramenom · malý háčik	s108_L:0090	A small curl sits above the short horizontal arm of the rising stroke.	Malý háčik nad krátkym vodorovným ramenom stúpajúceho ťahu.
+SYM_0748	Sloping stem with arm · vertical tick	Šikmá zvislica s ramenom · zvislá čiarka	s108_L:0094	A detached tick stands above the right arm of the sloping stem.	Nad pravým ramenom šikmej zvislice je samostatná čiarka.
+SYM_0749	Sloping stem with arm · round mark	Šikmá zvislica s ramenom · okrúhla značka	s108_L:0098	A round mark appears over the short arm of a shallow slanted stroke.	Okrúhla značka nad krátkym ramenom mierne šikmého ťahu.
+SYM_0750	Looped double curve · low wave	Dvojitý oblúk so slučkou · dolná vlna	s121_R:0031	A short wave appears to the lower right of the looped double curve.	Vpravo dole pri dvojitom oblúku so slučkou je krátka vlna.

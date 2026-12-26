@@ -28,8 +28,14 @@ def build_symbols(pages, source, check, png, slug):
     directory.mkdir(exist_ok=True)
     for page in pages:
         pid = page["page_id"]
-        elements = {e["id"]: e for e in page["elements"] if e["element_type"] == "symbol"}
+        elements = {e["id"]: e for e in page["elements"] if e["element_type"] == "symbol" or e["id"] in assignments}
         occurrences = page["symbol_occurrences"]
+        recorded = {o["element_id"] for o in occurrences}
+        for eid, element in elements.items():
+            if eid not in recorded:
+                check(not element["transcription"] and not element["symbol_id"], eid)
+                element.update(element_type="symbol", representation="special_symbol")
+                occurrences.append(dict(element_id=eid, id=eid+"_occ", bbox_xyxy=element["bbox_xyxy"]))
         check(set(elements) == {o["element_id"] for o in occurrences}, pid)
         if not occurrences:
             continue
@@ -57,6 +63,8 @@ def build_symbols(pages, source, check, png, slug):
                               elementId=eid, bbox=occurrence["bbox_xyxy"], sourceSymbolId=original)
                 if code:
                     shapes[code]["samples"].append(sample)
+                    element.update(symbol_id=code, visual_symbol_review_v021={"decision":"provisional_match"})
+                    occurrence.update(canonical_graphical_symbol_id=code, status="ai_visual_provisional_match_v021")
                 else:
                     # Individual records have a page reference, never a new class ID.
                     number = int(eid.rsplit("_", 1)[1])

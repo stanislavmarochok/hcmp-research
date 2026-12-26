@@ -1,0 +1,278 @@
+{
+  "schema_version": "hcmp.annotation.v1",
+  "dataset_id": "tranchedino",
+  "dataset_version": "0.21",
+  "document_type": "cipher_key_page",
+  "page_id": "s159_R",
+  "image": {
+    "path": "images/s159_R.png",
+    "width": 2708,
+    "height": 3880,
+    "coordinate_system": "pixel_xyxy_half_open",
+    "rgb_pixel_sha256": "d883d11fba2c883dba9e34ad02171dd3cfa02d94d688410442d00dd7e4399722"
+  },
+  "metadata": {
+    "physical_key_id": null,
+    "source_spread": 159,
+    "split": "supplementary",
+    "conservative_group_id": "spread_159",
+    "visual_page_role": "cross_reference_only",
+    "primary": false,
+    "review_status": "ai_preliminary_not_human_verified",
+    "notes": [
+      "Refined alternative to same-page proposal; do not combine layers in a sample or split.",
+      "Page margins and obvious separator dots and leader lines excluded; visually ambiguous signs left unresolved.",
+      "Cross-reference page; reverse-side show-through excluded from mapping annotations.",
+      "Cross-reference page; reverse-side show-through excluded from mapping annotations."
+    ],
+    "acquisition_project": null
+  },
+  "sections": [
+    {
+      "id": "s159_R_refined_section_0001",
+      "kind": "section",
+      "status": "ai_preliminary_visual_v013",
+      "section_type": "heading",
+      "semantic_group": "metadata",
+      "reading_order": 0,
+      "child_ids": [
+        "s159_R_refined_entry_0002"
+      ],
+      "bbox_xyxy": [
+        700,
+        103,
+        1543,
+        225
+      ]
+    },
+    {
+      "id": "s159_R_refined_section_0004",
+      "kind": "section",
+      "status": "ai_preliminary_visual_v013",
+      "section_type": "cross_reference_note",
+      "semantic_group": "metadata",
+      "reading_order": 1,
+      "child_ids": [
+        "s159_R_refined_entry_0005",
+        "s159_R_refined_entry_0007"
+      ],
+      "bbox_xyxy": [
+        153,
+        325,
+        2221,
+        580
+      ]
+    }
+  ],
+  "entries": [
+    {
+      "id": "s159_R_refined_entry_0002",
+      "kind": "entry",
+      "status": "ai_preliminary_visual_v013",
+      "parent_id": "s159_R_refined_section_0001",
+      "entry_type": "single",
+      "child_ids": [
+        "s159_R_refined_element_0003"
+      ],
+      "bbox_xyxy": [
+        700,
+        103,
+        1543,
+        225
+      ]
+    },
+    {
+      "id": "s159_R_refined_entry_0005",
+      "kind": "entry",
+      "status": "ai_preliminary_visual_v013",
+      "parent_id": "s159_R_refined_section_0004",
+      "entry_type": "single",
+      "child_ids": [
+        "s159_R_refined_element_0006"
+      ],
+      "bbox_xyxy": [
+        153,
+        325,
+        2221,
+        491
+      ]
+    },
+    {
+      "id": "s159_R_refined_entry_0007",
+      "kind": "entry",
+      "status": "ai_preliminary_visual_v013",
+      "parent_id": "s159_R_refined_section_0004",
+      "entry_type": "single",
+      "child_ids": [
+        "s159_R_refined_element_0008"
+      ],
+      "bbox_xyxy": [
+        213,
+        474,
+        775,
+        580
+      ]
+    }
+  ],
+  "elements": [
+    {
+      "id": "s159_R_refined_element_0003",
+      "kind": "element",
+      "status": "ai_preliminary_visual_v013",
+      "bbox_xyxy": [
+        700,
+        103,
+        1543,
+        225
+      ],
+      "parent_id": "s159_R_refined_entry_0002",
+      "semantic_role": "metadata",
+      "element_type": "readable",
+      "representation": "handwritten_text",
+      "symbol_id": null,
+      "transcription": "Cum D. Bapta Sfondrato",
+      "semantic_annotation_status": "ai_visual_v021",
+      "semantic_verification_status": "not_human_verified",
+      "geometry_method": "manual_roi_then_ink_tightening",
+      "reference_roi_xyxy": [
+        218,
+        27,
+        487,
+        73
+      ],
+      "reference_view_width": 850,
+      "review_flags": [],
+      "crop_ref": {
+        "crop_archive": "refined_crops/s159_R_refined_crops.zip",
+        "crop_member": "s159_R_refined_element_0003.png",
+        "pixel_sha256": "491bfd735f955d019665028a030c20f32a89da049955c61a3953b4c1f6d2b05e",
+        "width": 843,
+        "height": 122
+      }
+    },
+    {
+      "id": "s159_R_refined_element_0006",
+      "kind": "element",
+      "status": "ai_preliminary_visual_v013",
+      "bbox_xyxy": [
+        153,
+        325,
+        2221,
+        491
+      ],
+      "parent_id": "s159_R_refined_entry_0005",
+      "semantic_role": "metadata",
+      "element_type": "readable",
+      "representation": "handwritten_text",
+      "symbol_id": null,
+      "transcription": null,
+      "semantic_annotation_status": "ai_preliminary_visual_v013",
+      "semantic_verification_status": "not_human_verified",
+      "geometry_method": "manual_roi_then_ink_tightening",
+      "reference_roi_xyxy": [
+        46,
+        99,
+        700,
+        154
+      ],
+      "reference_view_width": 850,
+      "review_flags": [
+        "foreground_near_roi_boundary"
+      ],
+      "crop_ref": {
+        "crop_archive": "refined_crops/s159_R_refined_crops.zip",
+        "crop_member": "s159_R_refined_element_0006.png",
+        "pixel_sha256": "05efa639da7081a9bc9bc6f7c98927051febe6542a0f8be5a0fb045777e4f066",
+        "width": 2068,
+        "height": 166
+      }
+    },
+    {
+      "id": "s159_R_refined_element_0008",
+      "kind": "element",
+      "status": "ai_preliminary_visual_v013",
+      "bbox_xyxy": [
+        213,
+        474,
+        775,
+        580
+      ],
+      "parent_id": "s159_R_refined_entry_0007",
+      "semantic_role": "metadata",
+      "element_type": "readable",
+      "representation": "handwritten_text",
+      "symbol_id": null,
+      "transcription": "die xi Junij 1494",
+      "semantic_annotation_status": "ai_visual_v021",
+      "semantic_verification_status": "not_human_verified",
+      "geometry_method": "manual_roi_then_ink_tightening",
+      "reference_roi_xyxy": [
+        64,
+        149,
+        245,
+        182
+      ],
+      "reference_view_width": 850,
+      "review_flags": [
+        "foreground_near_roi_boundary"
+      ],
+      "crop_ref": {
+        "crop_archive": "refined_crops/s159_R_refined_crops.zip",
+        "crop_member": "s159_R_refined_element_0008.png",
+        "pixel_sha256": "1489cab9a944386024e70f7902d745f45f2e66c1fcba5f7a834b5e5df5a6ae80",
+        "width": 562,
+        "height": 106
+      }
+    }
+  ],
+  "mappings": [],
+  "symbol_occurrences": [],
+  "local_key_groups": [],
+  "provenance": {
+    "source_schema_version": "0.13",
+    "source_dataset_version": "0.20",
+    "source_annotation_metadata": {
+      "schema_version": "0.13",
+      "page_id": "s159_R",
+      "layer": "refined",
+      "image_size": [
+        2708,
+        3880
+      ],
+      "coordinate_system": "canonical cropped page, pixel xyxy half-open",
+      "source_rgb_sha256": "d883d11fba2c883dba9e34ad02171dd3cfa02d94d688410442d00dd7e4399722",
+      "status": "ai_preliminary_visual_v013",
+      "completeness": "visible_heading_and_cross_reference_proposed_not_human_verified",
+      "semantic_status": "preliminary_not_ground_truth",
+      "semantic_revision": "0.18",
+      "notes": [
+        "Refined alternative to same-page proposal; do not combine layers in a sample or split.",
+        "Page margins and obvious separator dots and leader lines excluded; visually ambiguous signs left unresolved.",
+        "Cross-reference page; reverse-side show-through excluded from mapping annotations.",
+        "Cross-reference page; reverse-side show-through excluded from mapping annotations."
+      ],
+      "page_role_review": {
+        "page_id": "s159_R",
+        "previous_page_role": "partial_or_key_beginning",
+        "source_view": "canonical_rgb_hash_verified",
+        "visual_page_role": "cross_reference_only",
+        "observation": "Heading and a short handwritten referral, faint background table appears mirrored from the reverse; no recto substitution table.",
+        "mapping_task_disposition": "metadata_only_not_key_mapping",
+        "review_status": "ai_visual_preliminary",
+        "visual_confidence": "full_resolution_review",
+        "document_group_status": "unresolved"
+      },
+      "local_key_groups": []
+    },
+    "source_object_order": [
+      "s159_R_refined_section_0001",
+      "s159_R_refined_entry_0002",
+      "s159_R_refined_element_0003",
+      "s159_R_refined_section_0004",
+      "s159_R_refined_entry_0005",
+      "s159_R_refined_element_0006",
+      "s159_R_refined_entry_0007",
+      "s159_R_refined_element_0008"
+    ]
+  }
+}
