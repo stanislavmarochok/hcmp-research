@@ -1,5 +1,5 @@
-import {DrawingPreview,useDrawingCounts} from "./symbol-drawings.js?rev=ae35c367c30d";
-import {r as React, S as Link, y as DOM, z as useTooltip} from "./index-CWRCWwTA.js?rev=ae35c367c30d";
+import {DrawingPreview,useDrawingCounts} from "./symbol-drawings.js?rev=6fd4edc6d5e8";
+import {r as React, S as Link, y as DOM, z as useTooltip} from "./index-CWRCWwTA.js?rev=6fd4edc6d5e8";
 
 export function sampleRoute(sample) {
   return "#/library/documents/"+sample.sourceKey+

@@ -1,6 +1,6 @@
-import {r as React,S as Link} from "./index-CWRCWwTA.js?rev=ae35c367c30d";
-import {kinds,relations,ranked,pairMatches,trace,compose} from "./symbol-geometry.js?rev=ae35c367c30d";
-import {detect} from "./shape-detection.js?rev=ae35c367c30d";
+import {r as React,S as Link} from "./index-CWRCWwTA.js?rev=6fd4edc6d5e8";
+import {kinds,relations,ranked,pairMatches,trace,compose} from "./symbol-geometry.js?rev=6fd4edc6d5e8";
+import {detect} from "./shape-detection.js?rev=6fd4edc6d5e8";
 
 const el=(...args)=>React.createElement(...args);
 const tr=language=>(en,sk)=>language==="sk"?sk:en;
@@ -28,9 +28,9 @@ export function SignInToDraw({account,language}){
   }
   return el("div",{className:"graph-login"},
     el("button",{type:"button",className:"button button-secondary",disabled:!!(account?.loading||account?.pending),onClick:open},
-      glyph("CURVE"),t("Sign in to draw","Prihlásiť sa a kresliť")),
+      glyph("CURVE"),t("Sign in to draw samples","Prihlásiť sa a kresliť vzorky")),
     el("span",null,account?.failed?t("Sign-in failed. Try again.","Prihlásenie zlyhalo. Skúste znova."):
-      t("Use the drawing search and save your own samples.","Vyhľadávajte kreslením a ukladajte vlastné vzorky.")));
+      t("Anyone can search by drawing. Sign in to save your own samples.","Kreslením môže vyhľadávať každý. Ak chcete ukladať vlastné vzorky, prihláste sa.")));
 }
 function diagram(graph,highlight,language,onPick){
   const paths=graph.primitives.map(trace);

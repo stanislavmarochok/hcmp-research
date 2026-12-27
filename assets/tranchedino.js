@@ -1,7 +1,7 @@
-import {DocumentCredits} from "./research-credits.js?rev=ae35c367c30d";
-import {r as React, S as Link} from "./index-CWRCWwTA.js?rev=ae35c367c30d";
-import {fetchBytes, url, decode, importV1} from "./annotation-v1.js?rev=ae35c367c30d";
-import {DatasetExport} from "./dataset-export.js?rev=ae35c367c30d";
+import {DocumentCredits} from "./research-credits.js?rev=6fd4edc6d5e8";
+import {r as React, S as Link} from "./index-CWRCWwTA.js?rev=6fd4edc6d5e8";
+import {fetchBytes, url, decode, importV1} from "./annotation-v1.js?rev=6fd4edc6d5e8";
+import {DatasetExport} from "./dataset-export.js?rev=6fd4edc6d5e8";
 
 const el = React.createElement;
 const {useState,useMemo,useEffect} = React;

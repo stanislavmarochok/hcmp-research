@@ -33,7 +33,7 @@ The stable catalog ID starts each row of `tools/symbol-traces.txt`. Coordinates 
 
 Each pair has a direction from source to target. Search handles reversed relationships, so a dot inside a ring can also be found by looking for a ring containing a dot. The angular relation of two lines uses their acute angle. A gap of at most 0.48 grid units counts as contact. Relative sizes within a factor of 1.22 are similar. The drawing tool estimates paths from pen strokes after clearing or erasing. One stroke per part works best. Search combines the overlap of the six counts with overlap of typed relationships and orientations. Scores rank suggestions for visual review. Searching never changes an assignment.
 
-Drawing a search or a sample requires the active website session. Saved drawings still use the browser's local drawing collection and ZIP backup. The document importer displays the complete editor and archival schemas directly from the same JSON files as the download links.
+Anyone can search the library by drawing. Creating and saving sample drawings requires sign-in. Saved drawings still use the browser's local drawing collection and ZIP backup. The document importer displays the complete editor and archival schemas directly from the same JSON files as the download links.
 
 ## Visual families
 
