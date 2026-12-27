@@ -52,8 +52,6 @@
 .graph-pairs button>div{display:flex;flex:1;align-items:center;justify-content:center;flex-wrap:wrap;gap:.2rem .55rem;font-size:.81rem;color:var(--muted)}
 .graph-pairs button>div span+span{border-inline-start:1px solid var(--control-border);padding-inline-start:.5rem}
 .graph-search .shape-filters{align-items:center}
-.graph-search .shape-filters .family-select{display:flex;flex-wrap:wrap}
-.graph-search .family-select select{width:auto;max-width:100%}
 .graph-search .shape-grid{margin:1rem 0}
 .shape-grid .graph-score{text-align:center;background:var(--green-bg);color:var(--green-text);border-radius:1rem;padding:.25rem;font-size:.81rem}
 .graph-pairs button>div span:first-child{color:var(--ink);font-weight:650}
@@ -101,6 +99,5 @@
  .graph-parts small{display:none}
  .graph-conditions{grid-template-columns:minmax(0,1fr)}
  .symbol-search-heading .segmented.symbol-search-modes{grid-template-columns:repeat(2,minmax(0,1fr))}
- .graph-search .family-select{margin-right:0;min-width:0}
  .graph-pairs button{gap:.22rem}
 }

@@ -686,7 +686,6 @@
   "symbol-crops/s088_R_refined_element_0036.png": "5e1798fdaf2c70c928a659475295e706463d71c3da327f660b41aeed1ea76ee2",
   "symbol-crops/s088_R_refined_element_0051.png": "3eef050cc19407af8ac56605f3956afdc6360f43a78126689140aa36f9e6f69f",
   "symbol-crops/s088_R_refined_element_0070.png": "cc8bd0f9dac8e921a6b7b7f3226d59e0d3f623b5f9d07de990b94410e1a2efd0",
-  "visual_families.json": "0bb8eae2a9373719275c98f80abf178f3acbc37e49f2e5ebccc501a5ad6bdc19",
   "annotations/s011_L.json": "c6dae784ef2c9a487b811c3fc4487118fe3ca2c2b8f615dce4fa21e44a9da7f3",
   "annotations/s039_R.json": "a5cee758d7d95cb30a31fbda099c25af94b780b6088ea8cb1a61edd214a02e73",
   "annotations/s052_L.json": "41b5418a3e5540754f6b10ded9ac3eb4c369de9f35bf33888e2e12e2b587be98",
@@ -709,5 +708,5 @@
   "dataset.json": "78e49ed63c39af9a2b44533c57ef6466b510852e135012a38bb5b3201dac0068",
   "conversion_audit.json": "c65517c2bbec3a9f62db15498ad89b5adaccb05333b73296ca7268e7de049f9f",
   "missing-readings.csv": "5be77d96fd61faa7ee879cac4f00a70dc57909e1540ac5dd958e2dacc268c9af",
-  "README.md": "237efcb5caf9d07ff359fdbaa47cdaa2180eaba16a949792d9f190a1dae44d34"
+  "README.md": "2699391e76446df6423b0344d890d210ce0e3a021aee9558a4a774da9198d582"
 }

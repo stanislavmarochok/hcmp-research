@@ -1,6 +1,6 @@
 # Tranchedino v0.23
 
-All 14 v0.22 scans, annotations and splits are preserved. Three full facsimile leaves (83v, 84r, 86v) from merged_ordered.pdf are supplementary. For these new pages, letters and digits are readable text, ambiguous types are unknown, and unresolved glyphs have null IDs. Inspect the crop and review flags for modified letters. The original archive field identifies the pilot source. Each new annotation records the PDF digest, spread number and exact crop in the rotated spread. Visual IDs are provisional. Optional tags in visual_families.json describe appearance only. The pages include continuations and metadata. Physical key identities are unknown. Check the verification fields before using labels as ground truth.
+All 14 v0.22 scans, annotations and splits are preserved. Three full facsimile leaves (83v, 84r, 86v) from merged_ordered.pdf are supplementary. For these new pages, letters and digits are readable text, ambiguous types are unknown, and unresolved glyphs have null IDs. Inspect the crop and review flags for modified letters. The original archive field identifies the pilot source. Each new annotation records the PDF digest, spread number and exact crop in the rotated spread. Visual IDs are provisional. The pages include continuations and metadata. Physical key identities are unknown. Check the verification fields before using labels as ground truth.
 
 ## Acknowledgements
 

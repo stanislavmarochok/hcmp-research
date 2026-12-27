@@ -1,5 +1,5 @@
-import {DrawingPreview,useDrawingCounts} from "./symbol-drawings.js?rev=6fd4edc6d5e8";
-import {r as React, S as Link, y as DOM, z as useTooltip} from "./index-CWRCWwTA.js?rev=6fd4edc6d5e8";
+import {DrawingPreview,useDrawingCounts} from "./symbol-drawings.js?rev=61744e2c5d6c";
+import {r as React, S as Link, y as DOM, z as useTooltip} from "./index-CWRCWwTA.js?rev=61744e2c5d6c";
 
 export function sampleRoute(sample) {
   return "#/library/documents/"+sample.sourceKey+
@@ -17,90 +17,14 @@ export function inGroup(symbol,filter) {
   return !filter || (filter==="shared" ? documents(symbol)>1 : symbol.status===filter);
 }
 
-const storageKey="hcmp.visualFamilies.v1";
-function savedFamilies() {
-  try {
-    const data=JSON.parse(localStorage.getItem(storageKey));
-    if (data && typeof data==="object" && !Array.isArray(data)) return data;
-  } catch {}
-  return {};
-}
-
-export function useFamilies(labels={}) {
-  const [overrides,setOverrides]=React.useState(savedFamilies);
-  const [filter,select]=React.useState("");
-  const [temporary,setTemporary]=React.useState(false);
-  React.useEffect(()=>{
-    const refresh=e=>{if(e.key===storageKey) setOverrides(savedFamilies())};
-    window.addEventListener("storage",refresh);
-    return ()=>window.removeEventListener("storage",refresh);
-  },[]);
-  function get(symbol) {
-    const ids=overrides[symbol.id];
-    return Array.isArray(ids)?ids.filter(key=>Object.hasOwn(labels,key)):symbol.families||[];
-  }
-  function update(symbol,ids) {
-    const next={...overrides};
-    if (ids===null) delete next[symbol.id];
-    else next[symbol.id]=ids;
-    setOverrides(next);
-    try {localStorage.setItem(storageKey,JSON.stringify(next));setTemporary(false)}
-    catch {setTemporary(true)}
-  }
-  const matches=(symbol,key=filter)=>!key || (key==="none"?!get(symbol).length:get(symbol).includes(key));
-  return {labels,filter,select,get,update,matches,temporary,overrides};
-}
-
-export function ShapeFilters({symbols,language,value,change,families}) {
+export function ShapeFilters({symbols,language,value,change}) {
   const el=React.createElement, sk=language==="sk";
-  const visible=symbols.filter(s=>families.matches(s));
   return el("div",{className:"shape-filters",role:"group","aria-label":sk?"Typ záznamu":"Record type"},
     [["",sk?"Všetky":"All"],["provisional",sk?"Predbežné":"Provisional"],
       ["shared",sk?"Na viacerých stranách":"On multiple pages"],
       ["unidentified",sk?"Neurčené":"Unidentified"]].map(([key,title])=>
       el("button",{key,type:"button","aria-pressed":key===value,onClick:()=>change(key)},title,
-        key && el("span",null,visible.filter(s=>inGroup(s,key)).length))),
-    el("label",{className:"family-select"},sk?"Vizuálna skupina":"Visual family",
-      el("select",{value:families.filter,onChange:e=>{families.select(e.target.value);change(value)}},
-        el("option",{value:""},sk?"Všetky skupiny":"All families"),
-        ...[...Object.keys(families.labels),"none"].map(key=>el("option",{key,value:key},
-          key==="none"?(sk?"Bez skupiny":"No family"):families.labels[key][language],
-          " · ",symbols.filter(s=>inGroup(s,value)&&families.matches(s,key)).length)))));
-}
-
-export function VisualReview({symbol,symbols,language,families}) {
-  const el=React.createElement, t=(en,sk)=>language==="sk"?sk:en;
-  const active=families.get(symbol);
-  const byId=new Map(symbols.map(s=>[s.id,s]));
-  const candidates=(symbol.similar||[]).map(id=>byId.get(id)).filter(Boolean);
-  if (!candidates.length) return null;
-  const common=s=>families.get(s).filter(k=>active.includes(k)).length;
-  const results=candidates.map((s,i)=>({s,at:symbol.similarSamples?.[i],rank:i-Math.min(2,common(s))*1.5}))
-    .sort((a,b)=>a.rank-b.rank).slice(0,5);
-  const figure=(s,at=0)=>[
-    el("img",{key:"image",src:(s.samples[at]||s.samples[0]).image,alt:s.title[language]}),
-    el("b",{key:"code"},s.code)
-  ];
-  return el("section",{className:"family-review"},
-    el("fieldset",null,
-      el("legend",null,t("Visual families","Vizuálne skupiny")),
-      el("div",{className:"family-options"},
-        ...Object.entries(families.labels).map(([key,title])=>
-          el("label",{key},el("input",{type:"checkbox",checked:active.includes(key),
-            onChange:e=>families.update(symbol,e.target.checked?[...active,key]:active.filter(k=>k!==key))}),
-          title[language])),
-        Object.hasOwn(families.overrides,symbol.id)&&el("button",{type:"button",className:"text-link",
-          onClick:()=>families.update(symbol,null)},t("Reset to library","Obnoviť podľa knižnice"))),
-      el("small",{role:"status"},families.temporary?t("Storage unavailable. Changes are temporary.","Úložisko nie je dostupné. Zmeny sú dočasné."):
-        t("Choose any number of families. Your changes are saved in this browser.",
-          "Vyberte ľubovoľný počet skupín. Zmeny sa ukladajú v tomto prehliadači."))),
-    el("h2",null,t("Similar shapes","Podobné tvary")),
-    el("p",null,t("Compare the handwriting and open a candidate to inspect its samples. Suggestions never merge classes.",
-      "Porovnajte rukopis a otvorte vzorky jednotlivých znakov. Návrhy nikdy nezlučujú triedy.")),
-    el("div",{className:"family-candidates"},
-      el("div",{className:"family-original"},...figure(symbol),el("small",null,t("Selected","Vybraný znak"))),
-      results.map(({s,at})=>el(Link,{key:s.id,href:"#/library/symbols/"+s.id},
-        ...figure(s,at),el("small",null,s.title[language])))));
+        key && el("span",null,symbols.filter(s=>inGroup(s,key)).length))));
 }
 
 function Preview({symbol,anchor,language,hover,signedIn}) {

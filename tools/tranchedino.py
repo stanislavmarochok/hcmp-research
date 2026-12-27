@@ -19,7 +19,6 @@ from PIL import Image
 from symbol_catalog import build_symbols
 from symbol_composition import build_graphs, catalog_bytes
 from tranchedino_batch import NEW_PAGES, PAGES, append_batch
-from visual_families import visual_index
 from research_credits import COPY, PROJECT, SOURCE as PUBLICATION, attribution, credits_markdown, write_module
 
 LIB = ROOT / "library"
@@ -177,7 +176,7 @@ def digitize(ds, pages, shapes):
     ds["dataset_version"] = version
     files = {path:(SOURCE / path).read_bytes() for path in json.loads(INDEX.read_bytes())
              if path.startswith(("images/", "schemas/", "refined_crops/", "symbols/"))}
-    delta = {"visual_families.json":dump(visual_index(shapes, ROOT))}
+    delta = {}
     readings = {}
     for line in Path(__file__).with_name("tranchedino-readings.tsv").read_text(encoding="utf8").splitlines():
         ref, text = line.split("\t")
@@ -268,7 +267,6 @@ def digitize(ds, pages, shapes):
         "and unresolved glyphs have null IDs. Inspect the crop and review flags for modified letters. "
         "The original archive field identifies the pilot source. Each new annotation records the PDF digest, "
         "spread number and exact crop in the rotated spread. Visual IDs are provisional. "
-        "Optional tags in visual_families.json describe appearance only. "
         "The pages include continuations and metadata. Physical key identities are unknown. "
         "Check the verification fields before using labels as ground truth.\n" + credits_markdown()).encode()
     files.update(delta)
@@ -315,8 +313,7 @@ def build_catalog(old, ds, pages):
     check(not (old_keys | old_symbols) & {r["id"] for r in keys + classes}, "Legacy ID collision")
     if not reference_file.exists():
         reference_file.write_bytes(dump(legacy))
-    families = json.loads((SOURCE / 'v024/visual_families.json').read_bytes())['families']
-    return dict(schemaVersion=old["schemaVersion"], documents=keys + letters, symbols=classes, families=families,
+    return dict(schemaVersion=old["schemaVersion"], documents=keys + letters, symbols=classes,
                 featuredKeys=[keys[0]["id"]], references="/library/legacy-references.json")
 
 
@@ -339,8 +336,8 @@ def static_pages(catalog, ds):
 <html lang="{lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#fdfcf7"><meta name="hcmp-base" content="/hcmp-research/"><title>{title} — HCMP</title>
 <link data-hcmp-seo rel="canonical" href="{url}">
-<link rel="stylesheet" href="/hcmp-research/assets/index-D90Pf1XW.css?rev=6fd4edc6d5e8">
-<script type="module" src="/hcmp-research/assets/index-CWRCWwTA.js?rev=6fd4edc6d5e8"></script></head>
+<link rel="stylesheet" href="/hcmp-research/assets/index-D90Pf1XW.css?rev=61744e2c5d6c">
+<script type="module" src="/hcmp-research/assets/index-CWRCWwTA.js?rev=61744e2c5d6c"></script></head>
 <body><div id="root"><main class="site-wrap"><h1>{title}</h1>{body}</main></div></body></html>
 """, encoding="utf8")
 

@@ -1,24 +1,5 @@
-@import "./symbol-composition.css?rev=6fd4edc6d5e8";
-@import "./symbol-drawings.css?rev=6fd4edc6d5e8";
-.family-select,.family-options,.family-options label{display:flex;align-items:center;gap:.45rem;flex-wrap:wrap;font-size:.88rem}
-.family-select{margin-inline-start:auto;font-weight:600}
-.family-select select{background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:.5rem;padding:.45rem;font:inherit;max-width:100%}
-.family-review{border:1px solid var(--line);border-radius:.9rem;background:var(--surface);padding:clamp(.85rem,2vw,1.4rem);margin-block:1.2rem}
-.family-review fieldset{border:0;padding:0;margin:0;min-width:0}
-.family-review legend,.family-review h2{padding:0;font:600 1.2rem/1.35 Georgia,serif;margin:0 0 .4rem}
-.family-review h2{margin-top:1.2rem}
-.family-options{margin:.4rem 0 .7rem}
-.family-options label{cursor:pointer;border:1px solid var(--line);border-radius:.5rem;padding:.45rem .65rem}
-.family-options input{margin:0;width:1rem;height:1rem;accent-color:var(--forest)}
-.family-options label:has(:checked),.family-original{background:var(--highlight-surface)}
-.family-review p,.family-review small{color:var(--muted);font-size:.87rem;margin:0}
-.family-candidates{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:.6rem;margin-top:.85rem}
-.family-candidates>*{display:flex;flex-direction:column;align-items:center;gap:.45rem;padding:.6rem;border:1px solid var(--line);border-radius:.65rem;color:var(--ink);text-decoration:none;text-align:center;overflow-wrap:anywhere}
-.family-candidates>a:hover,.family-candidates>a:focus-visible,.family-candidates .family-original{border-color:var(--focus)}
-.family-candidates img{width:100%;height:5rem;object-fit:contain;background:#eef2ee;border-radius:.35rem}
-.family-candidates b{font:600 .85rem ui-monospace,monospace}
-@media(max-width:900px){.family-candidates{grid-template-columns:repeat(3,minmax(0,1fr))}.family-select{margin:0}}
-@media(max-width:520px){.family-candidates{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@import "./symbol-composition.css?rev=61744e2c5d6c";
+@import "./symbol-drawings.css?rev=61744e2c5d6c";
 .shape-filters {display:flex;flex-wrap:wrap;gap:.45rem;margin:1rem 0;scroll-margin-top:7rem}
 .shape-filters button {display:flex;gap:.45rem;align-items:center;font-size:.85rem;font-family:inherit;font-weight:600;cursor:pointer;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:1.5rem;padding:.42rem .8rem}
 .shape-filters button:hover {border-color:var(--focus)}

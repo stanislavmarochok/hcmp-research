@@ -19,21 +19,9 @@ const tools = {hash,thumbnail:()=>({bytes:Buffer.of(1)}),summary:()=>({})};
 const manifest=decode(await read("v024/dataset.json"));
 const index=decode(await read("v024/files.json"));
 const catalog=decode(await read("../catalog.json"));
-const tags=decode(await read(releasePath("visual_families.json")));
-assert.deepEqual(tags.families,catalog.families);
-const byId=new Map(catalog.symbols.map(s=>[s.id,s]));
-assert(catalog.symbols.some(s=>s.families.length>1));
-assert(catalog.symbols.some(s=>!s.families.length));
+assert(!("families" in catalog));
 for (const s of catalog.symbols) {
-  assert.deepEqual(s.families,tags.symbols[s.code]??[]);
-  assert(s.families.every(key=>Object.hasOwn(tags.families,key)));
-  assert.equal(new Set(s.similar).size,10);
-  assert(!s.similar.includes(s.id));
-  s.similar.forEach((id,i)=>{
-    const candidate=byId.get(id);
-    assert.equal(candidate.status,"provisional");
-    assert(candidate.samples[s.similarSamples[i]]);
-  });
+  assert(!("families" in s || "similar" in s || "similarSamples" in s));
 }
 const original=decode(await read("v022/symbol_library.json"));
 const revised=decode(await read(releasePath("symbol_library.json")));

@@ -1,7 +1,7 @@
-import {DocumentCredits} from "./research-credits.js?rev=6fd4edc6d5e8";
-import {r as React, S as Link} from "./index-CWRCWwTA.js?rev=6fd4edc6d5e8";
-import {fetchBytes, url, decode, importV1} from "./annotation-v1.js?rev=6fd4edc6d5e8";
-import {DatasetExport} from "./dataset-export.js?rev=6fd4edc6d5e8";
+import {DocumentCredits} from "./research-credits.js?rev=61744e2c5d6c";
+import {r as React, S as Link} from "./index-CWRCWwTA.js?rev=61744e2c5d6c";
+import {fetchBytes, url, decode, importV1} from "./annotation-v1.js?rev=61744e2c5d6c";
+import {DatasetExport} from "./dataset-export.js?rev=61744e2c5d6c";
 
 const el = React.createElement;
 const {useState,useMemo,useEffect} = React;
@@ -116,7 +116,6 @@ export function Tranchedino({record,catalog,language,tools,symbols,elementId,Mat
         el("div",{className:"contribution-actions"},action(t("Original ZIP · v0.20","Pôvodný ZIP · v0.20"),()=>run(download),!!busy),
           el(Link,{href:"#/library/symbols",className:"button button-secondary"},t("Symbol library","Knižnica symbolov")),
           fileLink("v024/symbol_library.json",t("Symbol JSON · v0.24","JSON symbolov · v0.24")),
-          fileLink("v024/visual_families.json",t("Visual families · JSON","Vizuálne skupiny · JSON")),
           fileLink("v024/missing-readings.csv",t("Missing readings · CSV","Chýbajúce čítania · CSV"))),
         el("details",{className:"document-surface"},
           el("summary",null,t("Import and review","Import a kontrola")),

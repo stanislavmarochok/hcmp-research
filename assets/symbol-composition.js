@@ -1,6 +1,6 @@
-import {r as React,S as Link} from "./index-CWRCWwTA.js?rev=6fd4edc6d5e8";
-import {kinds,relations,ranked,pairMatches,trace,compose} from "./symbol-geometry.js?rev=6fd4edc6d5e8";
-import {detect} from "./shape-detection.js?rev=6fd4edc6d5e8";
+import {r as React,S as Link} from "./index-CWRCWwTA.js?rev=61744e2c5d6c";
+import {kinds,relations,ranked,pairMatches,trace,compose} from "./symbol-geometry.js?rev=61744e2c5d6c";
+import {detect} from "./shape-detection.js?rev=61744e2c5d6c";
 
 const el=(...args)=>React.createElement(...args);
 const tr=language=>(en,sk)=>language==="sk"?sk:en;
@@ -143,7 +143,7 @@ export function Composition({symbol,symbols,language}) {
       el(ResultLinks,{list:matches,language})));
 }
 
-export function GeometrySearch({symbols,language,families,filter,inGroup,filters,grid,state}){
+export function GeometrySearch({symbols,language,filter,inGroup,filters,grid,state}){
   const t=tr(language);
   const [values,set]=React.useState(state.current.values||{});
   const [query,relate]=React.useState(state.current.query||{from:"",to:"",relation:""});
@@ -154,7 +154,7 @@ export function GeometrySearch({symbols,language,families,filter,inGroup,filters
   const available=symbols.filter(s=>s.composition);
   const results=available.filter(s=>kinds.every(k=>!values[k]||s.composition.counts[k]===Number(values[k]))&&
     pairMatches(s.composition,query));
-  const filtered=results.filter(s=>inGroup(s,filter)&&families.matches(s));
+  const filtered=results.filter(s=>inGroup(s,filter));
   const rows=active?ranked(filtered,active.composition,active.id):filtered.map(symbol=>({symbol}));
   const relationSelect=(name,title,options)=>el("label",null,title,
     el("select",{value:query[name],onChange:e=>{relate({...query,[name]:e.target.value});more(70)}},

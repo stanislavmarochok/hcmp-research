@@ -35,10 +35,6 @@ Each pair has a direction from source to target. Search handles reversed relatio
 
 Anyone can search the library by drawing. Creating and saving sample drawings requires sign-in. Saved drawings still use the browser's local drawing collection and ZIP backup. The document importer displays the complete editor and archival schemas directly from the same JSON files as the download links.
 
-## Visual families
-
-`tools/visual_families.py` contains optional, overlapping tags. The release includes the default memberships in `visual_families.json`. The browser stores personal changes locally, keyed by catalogue ID. Reset restores the defaults for that symbol. Suggestions compare the first reference crop to other samples by ink position at two scales and shared visual attributes. Orientation is preserved. The comparison never assigns an ID or merges classes.
-
 ## Attribution and document metadata
 
 The idea of storing historical cipher keys in a common management system originated in [VEGA 2/0054/24](https://uim.fei.stuba.sk/vyskum/). Stanislav Marochok built HCMP for his doctoral research at UIM FEI STU. He independently designed and implemented every step of digitization and used his own software and resources to build HCMP and the Tranchedino dataset. He used no VEGA project materials for either.

@@ -189,6 +189,20 @@ export async function importV1(state, inputs, store, tools, progress = () => {})
     check(rows.length === 1, id);
     files = {[rows[0].annotation]:pair,[rows[0].image]:await read(inputs.find(f => /\.png$/i.test(f.name)))};
   } else {
+    // Previously downloaded ZIPs must still match their original metadata checksums.
+    const previousMetadata = {
+      "0.23": {
+        "README.md": "237efcb5caf9d07ff359fdbaa47cdaa2180eaba16a949792d9f190a1dae44d34",
+        "visual_families.json": "0bb8eae2a9373719275c98f80abf178f3acbc37e49f2e5ebccc501a5ad6bdc19"
+      },
+      "0.24": {
+        "README.md": "cc0a70f81b48d23126d89b1ecf79e6d150c8c8083e4aa9e8fdccf9e291e14a25",
+        "visual_families.json": "95fc17c2292b219a5fc04b02cfd0412e0ee9962b182fa0128b43b2590aa88900"
+      }
+    }[info.manifest.dataset_version];
+    if(previousMetadata && files["visual_families.json"]) {
+      info.index = {...info.index,...previousMetadata};
+    }
     // Task ZIPs may carry a complete release plus derivative labels and crops.
     // Only the verified original members belong in an archival source.
     if (files["manifest.json"]) {
