@@ -113,7 +113,7 @@ const pathFor=(code,id)=>"drawings/"+code+"/"+id+".png";
 const yieldFrame=()=>new Promise(resolve=>setTimeout(resolve,0));
 
 export async function downloadDrawings(symbol,progress) {
-  const {drawingZip,downloadFile}=await import("./managed-datasets-DLKy2dIB.js?rev=cb38b38846ac");
+  const {drawingZip,downloadFile}=await import("./managed-datasets-DLKy2dIB.js?rev=ae35c367c30d");
   const {rows}=await drawings(symbol?.id,0,Infinity);
   if (!rows.length)throw Error("Empty collection");
   const files=Object.create(null),items=[];
@@ -129,7 +129,7 @@ export async function downloadDrawings(symbol,progress) {
 }
 
 export async function restoreDrawings(file,progress) {
-  const {drawingUnzip}=await import("./managed-datasets-DLKy2dIB.js?rev=cb38b38846ac");
+  const {drawingUnzip}=await import("./managed-datasets-DLKy2dIB.js?rev=ae35c367c30d");
   const files=drawingUnzip(new Uint8Array(await file.arrayBuffer()));
   const {schema:format,items}=JSON.parse(new TextDecoder().decode(files["symbols/labels.json"]));
   if(format!==schema || !Array.isArray(items) || !items.length)throw Error("Invalid archive");

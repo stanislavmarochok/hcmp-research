@@ -25,6 +25,16 @@ For the eight full leaves, `tools/ink_bounds.py` measures connected ink in the n
 
 Run `python tools/tranchedino.py rebuild-symbols` with Python 3.12, NumPy, Pillow, opencv-python and jsonschema. Then run `python tools/test_ink_bounds.py`, `python tools/version-assets.py`, `node tools/test-annotation-v1.mjs`, `node tools/test-task-export.mjs` and `node tools/test-document-credits.mjs`. The builder verifies the original v0.22 annotations before writing the new release.
 
+## Symbol composition
+
+The English and Slovak symbol pages use a provisional graphical model of the first reference sample. All six counts, part attributes and pair relationships are stored under `composition` in the downloadable public catalog and in the legacy reference records. The versioned manuscript annotation packages remain unchanged. The diagram is a normalized interpretation of a sample. Handwriting, small marks and the distinction between an oval and a returning stroke need human review.
+
+The stable catalog ID starts each row of `tools/symbol-traces.txt`. Coordinates use a small square grid with positive y down. Each digit pair gives x and y. Four digits specify the ends of a line. A prefix of `p` joins successive points with lines, `d` marks a point, `a` gives a quadratic arc and `c` a cubic curve. The prefixes `r` and `l` specify the centre and the two radii of a ring or tapered loop. Add a row when publishing a new catalog entry. Run `python tools/symbol_composition.py` with Node.js available and check `node tools/test-geometry.mjs`. The catalog rebuild also regenerates these graphs.
+
+Each pair has a direction from source to target. Search handles reversed relationships, so a dot inside a ring can also be found by looking for a ring containing a dot. The angular relation of two lines uses their acute angle. A gap of at most 0.48 grid units counts as contact. Relative sizes within a factor of 1.22 are similar. The drawing tool estimates paths from pen strokes after clearing or erasing. One stroke per part works best. Search combines the overlap of the six counts with overlap of typed relationships and orientations. Scores rank suggestions for visual review. Searching never changes an assignment.
+
+Drawing a search or a sample requires the active website session. Saved drawings still use the browser's local drawing collection and ZIP backup. The document importer displays the complete editor and archival schemas directly from the same JSON files as the download links.
+
 ## Visual families
 
 `tools/visual_families.py` contains optional, overlapping tags. The release includes the default memberships in `visual_families.json`. The browser stores personal changes locally, keyed by catalogue ID. Reset restores the defaults for that symbol. Suggestions compare the first reference crop to other samples by ink position at two scales and shared visual attributes. Orientation is preserved. The comparison never assigns an ID or merges classes.

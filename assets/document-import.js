@@ -1,15 +1,66 @@
-import {r as React, c as crop, s as rank, p as readImage} from "./index-CWRCWwTA.js?rev=cb38b38846ac";
-import {importedBoxes} from "./document-data.js?rev=cb38b38846ac";
+import {r as React, c as crop, s as rank, p as readImage} from "./index-CWRCWwTA.js?rev=ae35c367c30d";
+import {importedBoxes} from "./document-data.js?rev=ae35c367c30d";
 const el=React.createElement;
+
+function InlineSchema({language,files}){
+  const t=(en,sk)=>language==="sk"?sk:en;
+  const [active,open]=React.useState(false);
+  const [name,choose]=React.useState("");
+  const [retry,again]=React.useState(0);
+  const [result,set]=React.useState(null);
+  const [copied,mark]=React.useState(false);
+  const current=files.find(([file])=>file===name)?.[0]||files[0][0];
+  React.useEffect(()=>{
+    if(!active)return;
+    const controller=new AbortController();
+    mark(false);set(null);
+    (async()=>{
+      try{
+        const res=await fetch(new URL("../schemas/"+current,import.meta.url),{signal:controller.signal});
+        if(!res.ok)throw Error();
+        const text=JSON.stringify(await res.json(),null,2);
+        if(!controller.signal.aborted)set({current,text});
+      }catch{
+        if(!controller.signal.aborted)set({current,error:true});
+      }
+    })();
+    return ()=>controller.abort();
+  },[active,current,retry]);
+  const ready=result?.current===current;
+  const pre=React.useRef(null);
+  async function copy(){
+    try{await navigator.clipboard.writeText(result.text);mark(true);}
+    catch{const selection=window.getSelection();selection.selectAllChildren(pre.current);pre.current.focus();}
+  }
+  return el("details",{className:"graph-schema",onToggle:e=>open(e.currentTarget.open)},
+    el("summary",null,t("View full annotation schema","Zobraziť úplnú schému anotácií")),
+    active&&el(React.Fragment,null,
+      el("div",{className:"schema-tools"},
+        el("label",null,t("View","Zobraziť"),el("select",{value:current,onChange:e=>choose(e.target.value)},
+          ...files.map(([key,title])=>el("option",{key,value:key},title)))),
+        ready&&result.text&&el("button",{type:"button",className:"text-link",onClick:copy},
+          copied?t("Copied","Skopírované"):t("Copy JSON","Kopírovať JSON"))),
+      !ready?el("progress",{"aria-label":t("Loading schema","Načítava sa schéma")}):
+      result.error?el("p",{role:"alert"},t("Could not load the schema. ","Schému sa nepodarilo načítať. "),
+        el("button",{type:"button",className:"text-link",onClick:()=>again(n=>n+1)},t("Retry","Skúsiť znova"))):
+      el("pre",{ref:pre,tabIndex:0,role:"region","aria-label":current},el("code",null,result.text))));
+}
 
 export function ImportGuide({language,kind,archive=false}) {
   const t=(en,sk)=>language==="sk"?sk:en;
   const link=(name,label)=>el("a",{className:"text-link",href:new URL("../schemas/"+name,import.meta.url).href,download:name},label+" ↓");
+  const schema=el(InlineSchema,{language,files:[
+    !archive&&["workspace-annotations.schema.json",t("Editor schema","Schéma editora")],
+    (archive||kind!=="message")&&["page.schema.json",t("HCMP v1 page schema","Schéma strany HCMP v1")],
+    !archive&&kind!=="message"&&["key-example.json",t("Key example","Príklad kľúča")],
+    !archive&&kind!=="key"&&["message-example.json",t("Letter example","Príklad listu")],
+    archive&&["../library/tranchedino/annotations/s011_L.json",t("Annotated example","Príklad s anotáciami")]
+  ].filter(Boolean)});
   if (archive) return el("div",{className:"import-guide"},
     el("p",null,t("Choose one original PNG and its HCMP page JSON together. Coordinates are in pixels. Use the document editor for normalized JSON or COCO.",
       "Vyberte spolu pôvodný PNG a JSON strany HCMP. Súradnice sú v pixeloch. Pre normalizovaný JSON alebo COCO použite editor dokumentov.")),
     el("div",null,link("page.schema.json",t("Page schema","Schéma strany")),
-      link("../library/tranchedino/annotations/s011_L.json",t("Annotated example","Príklad s anotáciami"))));
+      link("../library/tranchedino/annotations/s011_L.json",t("Annotated example","Príklad s anotáciami"))),schema);
   return el("section",{className:"import-guide"},
     el("strong",null,t("Bring your own annotations","Import vlastných anotácií")),
     el("p",null,t("Choose the scan first, then import JSON in Annotations. You can also draw boxes on the scan.",
@@ -18,6 +69,7 @@ export function ImportGuide({language,kind,archive=false}) {
       kind!=="message" && link("key-example.json",t("Key example","Príklad kľúča")),
       kind!=="key" && link("message-example.json",t("Letter example","Príklad listu")),
       kind!=="message" && link("page.schema.json",t("HCMP v1 page schema","Schéma strany HCMP v1"))),
+    schema,
     el("details",null,el("summary",null,t("Coordinates, readings and symbols","Súradnice, prepisy a symboly")),
       el("p",null,t("In editor JSON, x and y locate the top left corner. Divide x and w by image width, y and h by height. Give each box a unique id and use parent to link it to a pair or line. Use transcription for one reading or variants for alternatives.",
         "V JSON editora označujú x a y ľavý horný roh. Vydeľte x a w šírkou obrázka, y a h výškou. Rámčeky majú jedinečné id a cez parent sa viažu na pár alebo riadok. Použite transcription pre jeden prepis alebo variants pre možnosti.")),

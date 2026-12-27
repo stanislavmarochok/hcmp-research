@@ -17,6 +17,7 @@ sys.path.insert(0, str(PRIVATE / "packages"))
 from jsonschema import Draft202012Validator
 from PIL import Image
 from symbol_catalog import build_symbols
+from symbol_composition import build_graphs, catalog_bytes
 from tranchedino_batch import NEW_PAGES, PAGES, append_batch
 from visual_families import visual_index
 from research_credits import COPY, PROJECT, SOURCE as PUBLICATION, attribution, credits_markdown, write_module
@@ -338,8 +339,8 @@ def static_pages(catalog, ds):
 <html lang="{lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#fdfcf7"><meta name="hcmp-base" content="/hcmp-research/"><title>{title} — HCMP</title>
 <link data-hcmp-seo rel="canonical" href="{url}">
-<link rel="stylesheet" href="/hcmp-research/assets/index-D90Pf1XW.css?rev=cb38b38846ac">
-<script type="module" src="/hcmp-research/assets/index-CWRCWwTA.js?rev=cb38b38846ac"></script></head>
+<link rel="stylesheet" href="/hcmp-research/assets/index-D90Pf1XW.css?rev=ae35c367c30d">
+<script type="module" src="/hcmp-research/assets/index-CWRCWwTA.js?rev=ae35c367c30d"></script></head>
 <body><div id="root"><main class="site-wrap"><h1>{title}</h1>{body}</main></div></body></html>
 """, encoding="utf8")
 
@@ -403,7 +404,7 @@ def rebuild(old, ds, pages):
     write_module(ROOT)
     static_pages(catalog, ds)
     temp = PRIVATE / "catalog.next"
-    temp.write_bytes(dump(catalog))
+    temp.write_bytes(catalog_bytes(catalog, build_graphs()))
     temp.replace(CATALOG)
 
 

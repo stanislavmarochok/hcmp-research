@@ -1,5 +1,5 @@
-import {DrawingPreview,useDrawingCounts} from "./symbol-drawings.js?rev=cb38b38846ac";
-import {r as React, S as Link, y as DOM, z as useTooltip} from "./index-CWRCWwTA.js?rev=cb38b38846ac";
+import {DrawingPreview,useDrawingCounts} from "./symbol-drawings.js?rev=ae35c367c30d";
+import {r as React, S as Link, y as DOM, z as useTooltip} from "./index-CWRCWwTA.js?rev=ae35c367c30d";
 
 export function sampleRoute(sample) {
   return "#/library/documents/"+sample.sourceKey+
@@ -103,7 +103,7 @@ export function VisualReview({symbol,symbols,language,families}) {
         ...figure(s,at),el("small",null,s.title[language])))));
 }
 
-function Preview({symbol,anchor,language,hover}) {
+function Preview({symbol,anchor,language,hover,signedIn}) {
   const el=React.createElement, sk=language==="sk";
   const ref=React.useRef(null);
   React.useLayoutEffect(()=>{
@@ -136,15 +136,15 @@ function Preview({symbol,anchor,language,hover}) {
     el("small",null,sk?"Vzorky":"Samples"," · ",symbol.samples.length,"　",sk?"Strany":"Pages"," · ",documents(symbol)),
     el("div",null,symbol.samples.map(s=>el(Link,{key:s.id,href:sampleRoute(s)},
       el("img",{src:s.image,alt:""}),sampleLabel(s)))),
-    el(DrawingPreview,{symbol,language})),document.body);
+    signedIn && el(DrawingPreview,{symbol,language})),document.body);
 }
 
-export function SymbolGrid({rows,language,contribution}) {
+export function SymbolGrid({rows,language,contribution,signedIn}) {
   const el=React.createElement, hover=useTooltip();
-  const counts=useDrawingCounts();
+  const counts=useDrawingCounts(signedIn);
   const active=hover.preview;
   return el("div",{className:"library-grid shape-grid"},
-    rows.map(({entry:s,contributed})=>{
+    rows.map(({entry:s,contributed,score})=>{
       if (contributed) return contribution(s);
       const show=e=>{
         if (window.matchMedia("(hover: hover)").matches || e.currentTarget.matches(":focus-visible"))
@@ -154,9 +154,10 @@ export function SymbolGrid({rows,language,contribution}) {
         "data-status":s.status,onMouseEnter:show,onMouseLeave:hover.release,onFocus:show,onBlur:hover.release},
         el("span",{className:"shape-ref"},s.code,
           el("span",{"aria-label":(language==="sk"?"Vzorky ":"Samples ")+s.samples.length},"×",s.samples.length,
-            counts?.get(s.id)>0 && el("b",{className:"ink-tally",title:language==="sk"?"Moje kresby":"My drawings"}," +",counts.get(s.id)))),
+            signedIn && counts?.get(s.id)>0 && el("b",{className:"ink-tally",title:language==="sk"?"Moje kresby":"My drawings"}," +",counts.get(s.id)))),
         el("img",{src:s.samples[0].image,alt:"",loading:"lazy"}),
+        score!=null&&el("small",{className:"graph-score"},Math.round(score*100),language==="sk"?"% podobnosť":"% similar"),
         el("span",{className:"shape-name"},s.title[language]));
     }),
-    active && rows.some(r=>r.entry===active.symbol) && el(Preview,{...active,language,hover,key:active.symbol.id}));
+    active && rows.some(r=>r.entry===active.symbol) && el(Preview,{...active,language,hover,signedIn,key:active.symbol.id}));
 }

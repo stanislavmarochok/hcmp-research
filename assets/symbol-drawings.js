@@ -1,6 +1,7 @@
-import {r as React} from "./index-CWRCWwTA.js?rev=cb38b38846ac";
-import {attachPad,size} from "./drawing-pad.js?rev=cb38b38846ac";
-import {drawingCounts,drawings,saveDrawing,removeDrawing,subscribe,downloadDrawings,restoreDrawings} from "./drawing-store.js?rev=cb38b38846ac";
+import {r as React} from "./index-CWRCWwTA.js?rev=ae35c367c30d";
+import {SignInToDraw} from "./symbol-composition.js?rev=ae35c367c30d";
+import {attachPad,size} from "./drawing-pad.js?rev=ae35c367c30d";
+import {drawingCounts,drawings,saveDrawing,removeDrawing,subscribe,downloadDrawings,restoreDrawings} from "./drawing-store.js?rev=ae35c367c30d";
 
 const el=(...args)=>React.createElement(...args);
 const translate=language=>(en,sk)=>language==="sk"?sk:en;
@@ -13,9 +14,10 @@ const warning=t=>t("Browser storage unavailable. Allow site storage or free up s
 const storageNote=t=>t("Saved in this browser only. Export a ZIP before clearing site data or switching devices.",
   "Uložené iba v tomto prehliadači. Pred vymazaním údajov alebo zmenou zariadenia exportujte ZIP.");
 
-function useRecords(id,offset,limit) {
+function useRecords(id,offset,limit,enabled=true) {
   const [data,set]=React.useState(null);
   React.useEffect(()=>{
+    if(!enabled)return;
     let active=true,revision=0;
     function reload(event){
       if(event?.detail && id && event.detail!==id)return;
@@ -27,10 +29,10 @@ function useRecords(id,offset,limit) {
     reload();
     const unsubscribe=subscribe(reload);
     return ()=>{active=false;unsubscribe();};
-  },[id,offset,limit]);
+  },[id,offset,limit,enabled]);
   return data && data.id===id && data.offset===offset?data:null;
 }
-export function useDrawingCounts(){return useRecords(null,0,0)?.counts;}
+export function useDrawingCounts(enabled){return useRecords(null,0,0,enabled)?.counts;}
 
 function DrawingImage({record,download=false}) {
   const [src,set]=React.useState("");
@@ -194,7 +196,11 @@ function Backup({symbol,language,total}) {
     (pending||status)&&el("small",{role:"status"},pending||status));
 }
 
-export function DrawingCollection({symbol,symbols,language}) {
+export function DrawingCollection({account,...props}) {
+  if(!account?.user)return el(SignInToDraw,{account,language:props.language});
+  return el(PrivateDrawings,{...props,key:account.user.id});
+}
+function PrivateDrawings({symbol,symbols,language}) {
   const t=translate(language);
   const [open,setOpen]=React.useState(false);
   const [page,go]=React.useState(0);
