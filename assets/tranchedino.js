@@ -1,9 +1,9 @@
-import {isAdmin,publishPage} from "./library-review.js?rev=43ed0fc20752";
-import {reviewBytes} from "./annotation-v1.js?rev=43ed0fc20752";
-import {DocumentCredits} from "./research-credits.js?rev=43ed0fc20752";
-import {r as React, S as Link} from "./index-CWRCWwTA.js?rev=43ed0fc20752";
-import {fetchBytes, url, decode, importV1} from "./annotation-v1.js?rev=43ed0fc20752";
-import {DatasetExport} from "./dataset-export.js?rev=43ed0fc20752";
+import {isAdmin,publishPage} from "./library-review.js?rev=7ea6c01999ab";
+import {reviewBytes} from "./annotation-v1.js?rev=7ea6c01999ab";
+import {DocumentCredits} from "./research-credits.js?rev=7ea6c01999ab";
+import {r as React, S as Link} from "./index-CWRCWwTA.js?rev=7ea6c01999ab";
+import {fetchBytes, url, decode, importV1} from "./annotation-v1.js?rev=7ea6c01999ab";
+import {DatasetExport} from "./dataset-export.js?rev=7ea6c01999ab";
 
 const el = React.createElement;
 const {useState,useMemo,useEffect} = React;

@@ -1,8 +1,8 @@
-import {r as React} from "./index-CWRCWwTA.js?rev=43ed0fc20752";
-import {SignInToDraw} from "./symbol-composition.js?rev=43ed0fc20752";
-import {attachPad,size} from "./drawing-pad.js?rev=43ed0fc20752";
-import {SymbolPicker,Thumb} from "./shape-editor.js?rev=43ed0fc20752";
-import {drawingStore} from "./drawing-store.js?rev=43ed0fc20752";
+import {r as React} from "./index-CWRCWwTA.js?rev=7ea6c01999ab";
+import {SignInToDraw} from "./symbol-composition.js?rev=7ea6c01999ab";
+import {attachPad,size} from "./drawing-pad.js?rev=7ea6c01999ab";
+import {SymbolPicker,Thumb,Bin} from "./shape-editor.js?rev=7ea6c01999ab";
+import {drawingStore} from "./drawing-store.js?rev=7ea6c01999ab";
 
 const el=(...args)=>React.createElement(...args);
 const translate=language=>(en,sk)=>language==="sk"?sk:en;
@@ -36,7 +36,7 @@ function useRecords(owner,id,offset,limit) {
 }
 export function useDrawingCounts(owner){return useRecords(owner,null,0,0)?.counts;}
 
-function DrawingImage({record,download=false}) {
+function DrawingImage({record,edit,disabled,language}) {
   const [src,set]=React.useState("");
   React.useEffect(()=>{
     const url=URL.createObjectURL(record.png);
@@ -45,7 +45,9 @@ function DrawingImage({record,download=false}) {
   },[record.png]);
   if(!src)return null;
   const image=el("img",{src,alt:record.code,width:94,height:94});
-  return download?el("a",{href:src,download:record.code+"-"+record.id+".png"},image):image;
+  return edit?el(React.Fragment,null,
+    button(image,edit,disabled,{className:"sample-reference","aria-label":translate(language)("Edit drawing","Upraviť kresbu")}),
+    el("a",{className:"text-link",href:src,download:record.code+"-"+record.id+".png"},"PNG ↓")):image;
 }
 export function DrawingPreview({symbol,language,owner}) {
   const data=useRecords(owner,symbol.id,0,4);
@@ -67,7 +69,7 @@ function Studio({symbols,language,owner,record,close}) {
   const [message,setMessage]=React.useState("");
   const [error,setError]=React.useState("");
   const [saved,count]=React.useState(0);
-  const dialog=React.useRef(null),canvas=React.useRef(null),pad=React.useRef(null);
+  const root=React.useRef(null),canvas=React.useRef(null),pad=React.useRef(null);
   const writing=React.useRef(false);
   const symbol=symbols[idx],name=title(symbol,language);
   const photos=symbol.samples.map(s=>typeof s==="string"?s:s.image);
@@ -75,8 +77,7 @@ function Studio({symbols,language,owner,record,close}) {
 
   const locked=saving||state.drawing;
   React.useEffect(()=>{
-    const node=dialog.current;
-    node.showModal();
+    root.current.scrollIntoView({block:"nearest"});
     pad.current=attachPad(canvas.current,update);
     if(record){
       const editor=pad.current;
@@ -87,7 +88,7 @@ function Studio({symbols,language,owner,record,close}) {
       }).catch(()=>setError(warning(t))).finally(()=>setSaving(false));
     }
     canvas.current.focus({preventScroll:true});
-    return ()=>{pad.current.destroy();node.close();};
+    return ()=>pad.current.destroy();
   },[]);
   React.useEffect(()=>{
     if(!state.ink)return;
@@ -122,7 +123,7 @@ function Studio({symbols,language,owner,record,close}) {
     }
   }
   function shortcuts(event){
-    if(locked || event.target.tagName==="SELECT")return;
+    if(locked || event.target.closest("select,input,textarea"))return;
     if(event.key==="Enter" && event.target===canvas.current){
       event.preventDefault();if(!event.repeat)save();
     }
@@ -133,8 +134,7 @@ function Studio({symbols,language,owner,record,close}) {
       if(event.shiftKey||key==="y")pad.current.redo();else pad.current.undo();
     }
   }
-  return el("dialog",{className:"ink-studio",ref:dialog,"aria-labelledby":"ink-heading",
-    onCancel:e=>{e.preventDefault();leave();},onKeyDown:shortcuts},
+  return el("section",{className:"ink-studio inline-ink",ref:root,"aria-labelledby":"ink-heading",onKeyDown:shortcuts},
     el("div",{className:"ink-bar"},
       el("h2",{id:"ink-heading"},record?t("Edit drawing","Upraviť kresbu"):t("Draw samples","Kresliť vzorky")),
       button("×",leave,locked,{"aria-label":t("Close","Zavrieť"),className:"ink-close"})),
@@ -225,7 +225,7 @@ function PrivateDrawings({symbol,symbols,language,owner}) {
   return el("section",{className:"ink-collection"+(symbol?"":" ink-compact")},
     el("div",{className:"ink-bar"},
       button(t("Draw samples","Kresliť vzorky"),()=>setOpen(true),!!data?.error,
-        {className:"button button-primary ink-open","aria-haspopup":"dialog"}),
+        {className:"button button-primary ink-open",disabled:!!open||!!data?.error,"aria-expanded":!!open}),
       el("strong",null,t("My drawings","Moje kresby")," · ",total??"…"),
       el(Backup,{language,symbol,total,owner})),
     (error||data?.error)?el("p",{role:"alert"},warning(t)):
@@ -233,10 +233,10 @@ function PrivateDrawings({symbol,symbols,language,owner}) {
         "Precvičujte ľubovoľný znak. Kresby zostávajú v prehliadači a nepotrebujú dokument.")),
     symbol&&total>0&&el("div",{className:"ink-gallery"},data.rows.map(record=>
       el("figure",{key:record.id},
-        el(DrawingImage,{record,download:true}),
+        el(DrawingImage,{record,language,disabled:!!open,edit:()=>setOpen(record)}),
         el("figcaption",null,el("small",null,new Date(record.created).toLocaleDateString(language)),
-          button(t("Edit","Upraviť"),()=>setOpen(record),false,{className:"text-link"}),
-          button("×",()=>remove(record),false,{className:"ink-remove","aria-label":t("Delete drawing","Odstrániť kresbu")}))))),
+          button(t("Edit","Upraviť"),()=>setOpen(record),!!open,{className:"text-link"}),
+          el(Bin,{label:t("Delete drawing","Odstrániť kresbu"),onClick:()=>remove(record),disabled:!!open}))))),
     symbol&&total>12&&el("div",{className:"ink-pages"},
       button("←",()=>go(page-1),page===0,{"aria-label":t("Newer drawings","Novšie kresby")}),
       (page+1)+" / "+Math.ceil(total/12),

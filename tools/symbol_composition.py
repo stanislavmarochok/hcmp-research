@@ -18,7 +18,7 @@ def catalog_bytes(catalog, graphs):
         key = symbol['id']
         if key not in graphs:
             raise ValueError(f'No visual trace for {key}')
-        graph = dict(version=1, status='provisional', sampleId=symbol['samples'][0]['id'], **graphs[key])
+        graph = dict({'version':1, 'status':'provisional', 'sampleId':symbol['samples'][0]['id']}, **graphs[key])
         packed[key] = json.dumps(graph, separators=(',', ':'))
         symbol['composition'] = key
     lines = json.dumps(catalog, ensure_ascii=False, indent=2).splitlines()

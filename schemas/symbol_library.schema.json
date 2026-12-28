@@ -31,6 +31,7 @@
             "type": "string",
             "minLength": 1
           },
+          "composition": {"$ref": "urn:hcmp:composition:v2"},
           "samples": {
             "type": "array",
             "items": {

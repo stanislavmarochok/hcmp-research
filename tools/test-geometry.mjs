@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import {readFile} from "node:fs/promises";
-import {compose,kinds,pairMatches,ranked,relations,similarity} from "../assets/symbol-geometry.js";
+import {compose,importedGraph,matchesStructure,kinds,pairMatches,ranked,relations,similarity} from "../assets/symbol-geometry.js";
 import {detect} from "../assets/shape-detection.js";
 
 const read=async file=>JSON.parse(await readFile(new URL("../library/"+file+".json",import.meta.url)));
@@ -16,7 +16,7 @@ for(const s of all){
   assert(graph.primitives.length);
   assert.equal(graph.relations.length,graph.primitives.length*(graph.primitives.length-1)/2);
   assert.deepEqual(Object.keys(graph.counts),kinds);
-  const recomputed=compose(graph.primitives.map(({type,points})=>({type,points})));
+  const recomputed=compose(graph.primitives);
   for(const key of Object.keys(recomputed))assert.deepEqual(graph[key],recomputed[key],s.code);
   for(const p of graph.primitives){
     assert(p.size>0 && Number.isFinite(p.size));
@@ -77,4 +77,32 @@ assert.equal(detect([wave]).counts.CURVE,1);
 assert.deepEqual(detect([vert,{tool:"clear"},horiz]),detect([horiz]));
 assert.equal(detect([horiz,{...horiz,tool:"eraser",width:36}]).primitives.length,0);
 assert.equal(detect([horiz,{...vert,tool:"eraser",width:36}]).counts.LINE,2);
+const letter=(value,x,y)=>({type:"LETTER",value,points:[[x,y],[.75,1]]});
+const digit=(value,x,y)=>({...letter(value,x,y),type:"DIGIT"});
+const mixed=compose([letter("f",1,3),line(1.75,3,7,3),{type:"RING",points:[[8,3],[1,1]]},
+  letter("a",3,6),letter("b",5,6),letter("A",7,6),digit("7",3,8),digit("7",5,8)]);
+assert.deepEqual(mixed.counts,{LINE:1,DOT:0,ARC:0,CURVE:0,RING:1,LOOP:0,LETTER:4,DIGIT:2});
+assert.equal(mixed.characters["7"],2);
+assert.equal(new Set(mixed.primitives.map(p=>p.id)).size,8);
+assert.deepEqual(importedGraph(JSON.parse(JSON.stringify({composition:mixed}))),mixed);
+assert.deepEqual(importedGraph({classes:[{symbol_id:"sample",composition:mixed}]},"sample"),mixed);
+assert.throws(()=>importedGraph({symbol_id:"wrong",composition:mixed},"sample"));
+assert.equal(importedGraph({version:1,primitives:[bar]}).counts.LETTER,0);
+for(const [from,to,label] of [["P1","P2","connected"],["P2","P3","connected"],
+  ["P2","P4","above"],["P2","P5","above"],["P3","P4","above"],["P3","P5","above"],["P4","P5","left_of"]]){
+  assert(mixed.relations.find(e=>e.source===from&&e.target===to).labels.includes(label),from+" "+label+" "+to);
+}
+assert(matchesStructure(mixed,{DIGIT:"2",LINE:"1"},"Aab77",[
+  {from:"LETTER",fromValue:"a",relation:"below",to:"RING"},
+  {from:"LETTER",fromValue:"b",relation:"right_of",to:"LETTER",toValue:"a"},
+  {from:"DIGIT",fromValue:"7",relation:"below",to:"LETTER",toValue:"a"}]));
+assert(!matchesStructure(mixed,{},"aa"));
+assert(!matchesStructure(mixed,{},"777"));
+assert(!matchesStructure(mixed,{DIGIT:"1"}));
+assert(similarity(compose([letter("a",2,3)]),compose([letter("A",2,3)]))<1);
+for(const v of ["aa","0"," ",null,""])assert.throws(()=>compose([letter(v,0,0)]));
+for(const v of ["A","10","-1",7,""])assert.throws(()=>compose([digit(v,0,0)]));
+assert.equal(compose([letter("Ž",1,1)]).characters.Ž,1);
+assert.throws(()=>importedGraph({primitives:[{...bar,id:"P2"}]}));
+console.log("Mixed components, repeated values, case, IDs, multiple relations and JSON round trips passed.");
 console.log("Passed",all.length,"catalog graphs, relation directions, all six drawn shapes, search ranking and erasing.");

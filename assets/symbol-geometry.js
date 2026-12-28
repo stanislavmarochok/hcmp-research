@@ -1,6 +1,31 @@
 // Normalized coordinates, positive y down. Angles are undirected in degrees.
 // RING is a closed oval. LOOP has a tapered join or returning pen stroke.
-export const kinds=["LINE","DOT","ARC","CURVE","RING","LOOP"];
+export const kinds=["LINE","DOT","ARC","CURVE","RING","LOOP","LETTER","DIGIT"];
+export const character=type=>type==="LETTER"||type==="DIGIT";
+export const validValue=(type,value)=>typeof value==="string"&&
+  (type==="LETTER"?/^\p{L}$/u.test(value):type==="DIGIT"?/^[0-9]$/.test(value):false);
+
+export function components(parts){
+  if(!Array.isArray(parts)||parts.length>40)throw Error("Expected up to 40 components");
+  return parts.map(({type,points,value},i)=>{
+    const count={DOT:1,LINE:2,ARC:3,CURVE:4}[type]||2;
+    if(!kinds.includes(type)||!Array.isArray(points)||points.length!==count||
+      !points.every(p=>Array.isArray(p)&&p.length===2&&p.every(v=>Number.isFinite(v)&&Math.abs(v)<=1000))||
+      ((closed(type)||character(type))&&points[1].some(v=>v<=0))||
+      (character(type)?!validValue(type,value):value!==undefined))
+      throw Error("Invalid component P"+(i+1));
+    return {type,points,...(character(type)?{value}:{})};
+  });
+}
+export function importedGraph(input,code){
+  const row=Array.isArray(input?.classes)?input.classes.find(s=>s.symbol_id===code):
+    Array.isArray(input?.symbols)?input.symbols.find(s=>s.code===code):input;
+  if(code&&row?.symbol_id&&row.symbol_id!==code)throw Error("Wrong symbol");
+  const graph=row?.composition??row;
+  if(!graph?.primitives?.length||![1,2].includes(graph.version??1))throw Error("Invalid composition");
+  if(graph.primitives.some((p,i)=>p.id!==undefined&&p.id!=="P"+(i+1)))throw Error("Invalid component IDs");
+  return compose(graph.primitives);
+}
 export const relations={
   topology:["intersects","touches","connected","inside","contains","overlaps","disjoint"],
   position:["above","below","left_of","right_of","above_left","above_right","below_left","below_right","centered"],
@@ -22,6 +47,10 @@ function curve(points,t) {
 }
 export function trace({type,points}) {
   if(type==="DOT"||type==="LINE")return points;
+  if(character(type)){
+    const [[x,y],[w,h]]=points;
+    return [[x-w,y-h],[x+w,y-h],[x+w,y+h],[x-w,y+h],[x-w,y-h]];
+  }
   if(closed(type)){
     const [[x,y],[rx,ry]]=points;
     return Array.from({length:41},(_,i)=>{
@@ -40,9 +69,9 @@ function attributes(spec,i) {
   const {type,points}=spec, path=trace(spec),{w,h,c}=bounds(path);
   const chord=dist(path[0],path.at(-1)), size=type==="DOT"?.55:Math.max(w,h,chord);
   const length=path.slice(1).reduce((n,p,j)=>n+dist(path[j],p),0);
-  return {id:"P"+(i+1),type,points,center:c.map(round),size:round(size),
-    orientation:type==="DOT"||closed(type)?null:round(direction(path[0],path.at(-1))),
-    curvature:type==="DOT"?null:round(1-chord/Math.max(.001,length))};
+  return {id:"P"+(i+1),type,points,...(character(type)?{value:spec.value}:{}),center:c.map(round),size:round(size),
+    orientation:type==="DOT"||character(type)||closed(type)?null:round(direction(path[0],path.at(-1))),
+    curvature:type==="DOT"||character(type)?null:round(1-chord/Math.max(.001,length))};
 }
 function segmentDistance(p,a,b) {
   const dx=b[0]-a[0],dy=b[1]-a[1];
@@ -66,7 +95,7 @@ function inside([x,y],path){
 const cross=(p,a,b)=>(p[0]-a[0])*(b[1]-a[1])-(p[1]-a[1])*(b[0]-a[0]);
 function topology(a,b,A,B,angle) {
   const tol=.48;
-  const ends=(n,path)=>closed(n.type)?[]:n.type==="DOT"?[path[0]]:[path[0],path.at(-1)];
+  const ends=(n,path)=>closed(n.type)||character(n.type)?[]:n.type==="DOT"?[path[0]]:[path[0],path.at(-1)];
   const ea=ends(a,A),eb=ends(b,B);
   if(angle!=null && angle<=10){
     const [[x,y],[u,v]]=A, dx=(u-x)/a.size,dy=(v-y)/a.size;
@@ -95,6 +124,7 @@ function topology(a,b,A,B,angle) {
     }
     if(within&&!border)return n===a?"contains":"inside";
   }
+  if(touched&&((character(a.type)&&eb.length)||(character(b.type)&&ea.length)))return "connected";
   if(touched)return "touches";
   return A.some(p=>distance(p,B)<=tol)||B.some(p=>distance(p,A)<=tol)?"touches":"disjoint";
 }
@@ -109,28 +139,55 @@ function relate(a,b) {
     size:a.size>b.size*1.22?"larger_than":b.size>a.size*1.22?"smaller_than":"equal_size"};
 }
 export function compose(specs) {
-  const primitives=specs.map(attributes);
+  const primitives=components(specs).map(attributes);
   const counts=Object.fromEntries(kinds.map(k=>[k,primitives.filter(p=>p.type===k).length]));
   const relations=[];
   primitives.forEach((a,i)=>primitives.slice(i+1).forEach(b=>relations.push(relate(a,b))));
-  return {counts,primitives,relations};
+  const values=primitives.filter(p=>character(p.type)).map(p=>p.value);
+  if(values.length)for(const edge of relations)
+    edge.labels=relationLabels(edge,primitives[+edge.source.slice(1)-1],primitives[+edge.target.slice(1)-1]);
+  return {counts,primitives,relations,...(values.length?{version:2,characters:Object.fromEntries(
+    [...new Set(values)].map(v=>[v,values.filter(c=>c===v).length]))}:{})};
 }
-export function pairMatches(graph,{from,to,relation}) {
-  if(!relation&&!from&&!to)return true;
+// A diagonal also satisfies each of its axis directions. Keep the original label intact.
+export function relationLabels(edge,a,b){
+  const labels=[edge.topology,edge.position,edge.angle,edge.size].filter(Boolean);
+  if(edge.topology==="touches"&&[a.type,b.type].some(closed)&&[a.type,b.type].includes("LINE"))
+    labels.push("connected");
+  if(character(a.type)||character(b.type)){
+    const [dx,dy]=a.center.map((v,i)=>v-b.center[i]);
+    if(Math.abs(dx)>=.65)labels.push(dx<0?"left_of":"right_of");
+    if(Math.abs(dy)>=.65)labels.push(dy<0?"above":"below");
+  }
+  return [...new Set(labels)];
+}
+export function matchesStructure(graph,counts={},values="",queries=[]){
+  if(!graph||!kinds.every(k=>counts[k]==null||counts[k]===""||(graph.counts[k]??0)===Number(counts[k])))return false;
+  const chars=Array.from(values);
+  for(const c of new Set(chars)){
+    if(graph.primitives.filter(p=>p.value===c).length<chars.filter(x=>x===c).length)return false;
+  }
+  return queries.every(q=>pairMatches(graph,q));
+}
+export function pairMatches(graph,{from,to,relation,fromValue,toValue}) {
+  const fits=(p,type,value)=>(!type||p.type===type)&&(!value||p.value===value);
+  if(!relation&&!to&&!toValue)return !from&&!fromValue||graph.primitives.some(p=>fits(p,from,fromValue));
+  if(!relation&&!from&&!fromValue)return graph.primitives.some(p=>fits(p,to,toValue));
   return graph.relations.some(edge=>{
-    const a=graph.primitives[Number(edge.source.slice(1))-1].type;
-    const b=graph.primitives[Number(edge.target.slice(1))-1].type;
-    const labels=[edge.topology,edge.position,edge.angle,edge.size];
-    return ((!from||a===from)&&(!to||b===to)&&(!relation||labels.includes(relation)))||
-      ((!from||b===from)&&(!to||a===to)&&(!relation||labels.includes(inverse[relation]||relation)));
+    const a=graph.primitives[Number(edge.source.slice(1))-1];
+    const b=graph.primitives[Number(edge.target.slice(1))-1];
+    const labels=relationLabels(edge,a,b);
+    return (fits(a,from,fromValue)&&fits(b,to,toValue)&&(!relation||labels.includes(relation)))||
+      (fits(b,from,fromValue)&&fits(a,to,toValue)&&(!relation||labels.includes(inverse[relation]||relation)));
   });
 }
 function features(graph){
   const bag=new Map();
   const add=(key,w=1)=>bag.set(key,(bag.get(key)||0)+w);
-  const type=id=>graph.primitives[Number(id.slice(1))-1].type;
+  const type=id=>{const p=graph.primitives[Number(id.slice(1))-1];return p.type+(p.value??"")};
   for(const p of graph.primitives){
     add(p.type,2);
+    if(p.value)add(p.type+p.value,3);
     if(p.orientation!==null)add(p.type+Math.round(p.orientation/30)%6);
     if(p.type==="ARC"||p.type==="CURVE")add(p.type+Math.round(p.curvature*4),.4);
   }
@@ -151,7 +208,7 @@ function signature(graph){
   return cache.get(graph);
 }
 export function similarity(a,b){
-  const sizes=kinds.map(k=>[a.counts[k],b.counts[k]]);
+  const sizes=kinds.map(k=>[a.counts[k]??0,b.counts[k]??0]);
   const countScore=2*sizes.reduce((n,[x,y])=>n+Math.min(x,y),0)/(a.primitives.length+b.primitives.length||1);
   const A=signature(a),B=signature(b);
   let total=0,common=0;

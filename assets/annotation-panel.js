@@ -1,11 +1,11 @@
-import {r as React, S as Link} from "./index-CWRCWwTA.js?rev=43ed0fc20752";
-import {SymbolPicker} from "./shape-editor.js?rev=43ed0fc20752";
-import {isV1} from "./annotation-v1.js?rev=43ed0fc20752";
-import {Transcription,warning} from "./key-transcription.js?rev=43ed0fc20752";
-import {readingIssue} from "./key-readings.js?rev=43ed0fc20752";
-import {ObjectTree} from "./annotation-tree.js?rev=43ed0fc20752";
-import {hierarchy} from "./annotation-order.js?rev=43ed0fc20752";
-import {KeyPreview,useReadingHover} from "./key-preview.js?rev=43ed0fc20752";
+import {r as React, S as Link} from "./index-CWRCWwTA.js?rev=7ea6c01999ab";
+import {SymbolPicker} from "./shape-editor.js?rev=7ea6c01999ab";
+import {isV1} from "./annotation-v1.js?rev=7ea6c01999ab";
+import {Transcription,warning} from "./key-transcription.js?rev=7ea6c01999ab";
+import {readingIssue} from "./key-readings.js?rev=7ea6c01999ab";
+import {ObjectTree} from "./annotation-tree.js?rev=7ea6c01999ab";
+import {hierarchy} from "./annotation-order.js?rev=7ea6c01999ab";
+import {KeyPreview,useReadingHover} from "./key-preview.js?rev=7ea6c01999ab";
 
 const el = React.createElement;
 const choices = {
@@ -68,7 +68,7 @@ export function AnnotationPanel({tree,data,symbols,selected,libraryShapes,change
     const assignable=!source||data.dataset_version==="0.24"||data.dataset_id!=="tranchedino";
     if(key==="symbol_id"&&editable&&assignable){
       if(selected.element_type!=="symbol"&&!value)return null;
-      return el("div",{key},labels[key][Number(sk)],el(SymbolPicker,{language,symbols,value,
+      return el("div",{key},labels[key][Number(sk)],el(SymbolPicker,{documentMode:true,language,symbols,value,
         crop:box&&image&&el("svg",{viewBox:box.slice(0,2).concat(box[2]-box[0],box[3]-box[1]).join(" "),width:90,height:66},
           el("svg",{x:box[0],y:box[1],width:box[2]-box[0],height:box[3]-box[1],overflow:"hidden"},
             el("image",{href:image,x:-box[0],y:-box[1],width,height}))),

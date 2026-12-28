@@ -17,6 +17,8 @@ const open=async image=>{
 };
 const run=(tasks,src=source)=>taskFiles(src,tasks,catalog.symbols,()=>{},open);
 const files=await run(["types","symbols","htr","yolo","coco"]);
+const classes=decode(files["symbols/compositions.json"]).classes;
+assert(classes.some(s=>s.symbol_id==="SYM_0821"&&s.composition.characters.a===1));
 const manifest=decode(files["manifest.json"]);
 assert.equal(manifest.dataset_version,"0.24");
 assert.equal(closed,22);

@@ -1,0 +1,773 @@
+{
+  "classes": [
+    {
+      "symbol_id": "SYM_0821",
+      "composition": {
+        "version": 1,
+        "status": "provisional",
+        "sampleId": "s085_L_refined_element_0209_occ",
+        "counts": {
+          "LINE": 3,
+          "DOT": 0,
+          "ARC": 1,
+          "CURVE": 0,
+          "RING": 1,
+          "LOOP": 0
+        },
+        "primitives": [
+          {
+            "id": "P1",
+            "type": "ARC",
+            "points": [
+              [
+                5,
+                0
+              ],
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                9
+              ]
+            ],
+            "center": [
+              2.92,
+              4.5
+            ],
+            "size": 9.85,
+            "orientation": 113.96,
+            "curvature": 0.1
+          },
+          {
+            "id": "P2",
+            "type": "LINE",
+            "points": [
+              [
+                1,
+                5
+              ],
+              [
+                7,
+                5
+              ]
+            ],
+            "center": [
+              4,
+              5
+            ],
+            "size": 6,
+            "orientation": 0,
+            "curvature": 0
+          },
+          {
+            "id": "P3",
+            "type": "RING",
+            "points": [
+              [
+                8,
+                5
+              ],
+              [
+                1,
+                1
+              ]
+            ],
+            "center": [
+              8,
+              5
+            ],
+            "size": 2,
+            "orientation": null,
+            "curvature": 1
+          },
+          {
+            "id": "P4",
+            "type": "LINE",
+            "points": [
+              [
+                4,
+                1
+              ],
+              [
+                6,
+                1
+              ]
+            ],
+            "center": [
+              5,
+              1
+            ],
+            "size": 2,
+            "orientation": 0,
+            "curvature": 0
+          },
+          {
+            "id": "P5",
+            "type": "LINE",
+            "points": [
+              [
+                6,
+                1
+              ],
+              [
+                8,
+                2
+              ]
+            ],
+            "center": [
+              7,
+              1.5
+            ],
+            "size": 2.24,
+            "orientation": 26.57,
+            "curvature": 0
+          }
+        ],
+        "relations": [
+          {
+            "source": "P1",
+            "target": "P2",
+            "topology": "touches",
+            "position": "left_of",
+            "size": "larger_than"
+          },
+          {
+            "source": "P1",
+            "target": "P3",
+            "topology": "disjoint",
+            "position": "left_of",
+            "size": "larger_than"
+          },
+          {
+            "source": "P1",
+            "target": "P4",
+            "topology": "disjoint",
+            "position": "below_left",
+            "size": "larger_than"
+          },
+          {
+            "source": "P1",
+            "target": "P5",
+            "topology": "disjoint",
+            "position": "below_left",
+            "size": "larger_than"
+          },
+          {
+            "source": "P2",
+            "target": "P3",
+            "topology": "touches",
+            "position": "left_of",
+            "size": "larger_than"
+          },
+          {
+            "source": "P2",
+            "target": "P4",
+            "topology": "disjoint",
+            "position": "below",
+            "angle": "parallel",
+            "degrees": 0,
+            "size": "larger_than"
+          },
+          {
+            "source": "P2",
+            "target": "P5",
+            "topology": "disjoint",
+            "position": "below_left",
+            "angle": "oblique",
+            "degrees": 27,
+            "size": "larger_than"
+          },
+          {
+            "source": "P3",
+            "target": "P4",
+            "topology": "disjoint",
+            "position": "below_right",
+            "size": "equal_size"
+          },
+          {
+            "source": "P3",
+            "target": "P5",
+            "topology": "disjoint",
+            "position": "below",
+            "size": "equal_size"
+          },
+          {
+            "source": "P4",
+            "target": "P5",
+            "topology": "connected",
+            "position": "left_of",
+            "angle": "oblique",
+            "degrees": 27,
+            "size": "equal_size"
+          }
+        ]
+      }
+    },
+    {
+      "symbol_id": "SYM_0822",
+      "composition": {
+        "version": 1,
+        "status": "provisional",
+        "sampleId": "s085_L_refined_element_0212_occ",
+        "counts": {
+          "LINE": 3,
+          "DOT": 0,
+          "ARC": 1,
+          "CURVE": 0,
+          "RING": 1,
+          "LOOP": 0
+        },
+        "primitives": [
+          {
+            "id": "P1",
+            "type": "ARC",
+            "points": [
+              [
+                5,
+                0
+              ],
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                9
+              ]
+            ],
+            "center": [
+              2.92,
+              4.5
+            ],
+            "size": 9.85,
+            "orientation": 113.96,
+            "curvature": 0.1
+          },
+          {
+            "id": "P2",
+            "type": "LINE",
+            "points": [
+              [
+                1,
+                5
+              ],
+              [
+                7,
+                5
+              ]
+            ],
+            "center": [
+              4,
+              5
+            ],
+            "size": 6,
+            "orientation": 0,
+            "curvature": 0
+          },
+          {
+            "id": "P3",
+            "type": "RING",
+            "points": [
+              [
+                8,
+                5
+              ],
+              [
+                1,
+                1
+              ]
+            ],
+            "center": [
+              8,
+              5
+            ],
+            "size": 2,
+            "orientation": null,
+            "curvature": 1
+          },
+          {
+            "id": "P4",
+            "type": "LINE",
+            "points": [
+              [
+                4,
+                7
+              ],
+              [
+                6,
+                7
+              ]
+            ],
+            "center": [
+              5,
+              7
+            ],
+            "size": 2,
+            "orientation": 0,
+            "curvature": 0
+          },
+          {
+            "id": "P5",
+            "type": "LINE",
+            "points": [
+              [
+                6,
+                7
+              ],
+              [
+                8,
+                8
+              ]
+            ],
+            "center": [
+              7,
+              7.5
+            ],
+            "size": 2.24,
+            "orientation": 26.57,
+            "curvature": 0
+          }
+        ],
+        "relations": [
+          {
+            "source": "P1",
+            "target": "P2",
+            "topology": "touches",
+            "position": "left_of",
+            "size": "larger_than"
+          },
+          {
+            "source": "P1",
+            "target": "P3",
+            "topology": "disjoint",
+            "position": "left_of",
+            "size": "larger_than"
+          },
+          {
+            "source": "P1",
+            "target": "P4",
+            "topology": "disjoint",
+            "position": "above_left",
+            "size": "larger_than"
+          },
+          {
+            "source": "P1",
+            "target": "P5",
+            "topology": "disjoint",
+            "position": "above_left",
+            "size": "larger_than"
+          },
+          {
+            "source": "P2",
+            "target": "P3",
+            "topology": "touches",
+            "position": "left_of",
+            "size": "larger_than"
+          },
+          {
+            "source": "P2",
+            "target": "P4",
+            "topology": "disjoint",
+            "position": "above_left",
+            "angle": "parallel",
+            "degrees": 0,
+            "size": "larger_than"
+          },
+          {
+            "source": "P2",
+            "target": "P5",
+            "topology": "disjoint",
+            "position": "above_left",
+            "angle": "oblique",
+            "degrees": 27,
+            "size": "larger_than"
+          },
+          {
+            "source": "P3",
+            "target": "P4",
+            "topology": "disjoint",
+            "position": "above_right",
+            "size": "equal_size"
+          },
+          {
+            "source": "P3",
+            "target": "P5",
+            "topology": "disjoint",
+            "position": "above_right",
+            "size": "equal_size"
+          },
+          {
+            "source": "P4",
+            "target": "P5",
+            "topology": "connected",
+            "position": "left_of",
+            "angle": "oblique",
+            "degrees": 27,
+            "size": "equal_size"
+          }
+        ]
+      }
+    },
+    {
+      "symbol_id": "SYM_0824",
+      "composition": {
+        "version": 1,
+        "status": "provisional",
+        "sampleId": "s085_L_refined_element_0218_occ",
+        "counts": {
+          "LINE": 1,
+          "DOT": 0,
+          "ARC": 2,
+          "CURVE": 0,
+          "RING": 1,
+          "LOOP": 0
+        },
+        "primitives": [
+          {
+            "id": "P1",
+            "type": "ARC",
+            "points": [
+              [
+                5,
+                0
+              ],
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                9
+              ]
+            ],
+            "center": [
+              2.92,
+              4.5
+            ],
+            "size": 9.85,
+            "orientation": 113.96,
+            "curvature": 0.1
+          },
+          {
+            "id": "P2",
+            "type": "LINE",
+            "points": [
+              [
+                1,
+                5
+              ],
+              [
+                7,
+                5
+              ]
+            ],
+            "center": [
+              4,
+              5
+            ],
+            "size": 6,
+            "orientation": 0,
+            "curvature": 0
+          },
+          {
+            "id": "P3",
+            "type": "RING",
+            "points": [
+              [
+                8,
+                5
+              ],
+              [
+                1,
+                1
+              ]
+            ],
+            "center": [
+              8,
+              5
+            ],
+            "size": 2,
+            "orientation": null,
+            "curvature": 1
+          },
+          {
+            "id": "P4",
+            "type": "ARC",
+            "points": [
+              [
+                7,
+                7
+              ],
+              [
+                6,
+                3
+              ],
+              [
+                4,
+                7
+              ]
+            ],
+            "center": [
+              5.5,
+              6
+            ],
+            "size": 3,
+            "orientation": 0,
+            "curvature": 0.43
+          }
+        ],
+        "relations": [
+          {
+            "source": "P1",
+            "target": "P2",
+            "topology": "touches",
+            "position": "left_of",
+            "size": "larger_than"
+          },
+          {
+            "source": "P1",
+            "target": "P3",
+            "topology": "disjoint",
+            "position": "left_of",
+            "size": "larger_than"
+          },
+          {
+            "source": "P1",
+            "target": "P4",
+            "topology": "disjoint",
+            "position": "above_left",
+            "size": "larger_than"
+          },
+          {
+            "source": "P2",
+            "target": "P3",
+            "topology": "touches",
+            "position": "left_of",
+            "size": "larger_than"
+          },
+          {
+            "source": "P2",
+            "target": "P4",
+            "topology": "touches",
+            "position": "above_left",
+            "size": "larger_than"
+          },
+          {
+            "source": "P3",
+            "target": "P4",
+            "topology": "disjoint",
+            "position": "above_right",
+            "size": "smaller_than"
+          }
+        ]
+      }
+    },
+    {
+      "symbol_id": "SYM_0826",
+      "composition": {
+        "version": 1,
+        "status": "provisional",
+        "sampleId": "s085_L_refined_element_0224_occ",
+        "counts": {
+          "LINE": 3,
+          "DOT": 0,
+          "ARC": 1,
+          "CURVE": 0,
+          "RING": 1,
+          "LOOP": 0
+        },
+        "primitives": [
+          {
+            "id": "P1",
+            "type": "ARC",
+            "points": [
+              [
+                5,
+                0
+              ],
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                9
+              ]
+            ],
+            "center": [
+              2.92,
+              4.5
+            ],
+            "size": 9.85,
+            "orientation": 113.96,
+            "curvature": 0.1
+          },
+          {
+            "id": "P2",
+            "type": "LINE",
+            "points": [
+              [
+                1,
+                5
+              ],
+              [
+                7,
+                5
+              ]
+            ],
+            "center": [
+              4,
+              5
+            ],
+            "size": 6,
+            "orientation": 0,
+            "curvature": 0
+          },
+          {
+            "id": "P3",
+            "type": "RING",
+            "points": [
+              [
+                8,
+                5
+              ],
+              [
+                1,
+                1
+              ]
+            ],
+            "center": [
+              8,
+              5
+            ],
+            "size": 2,
+            "orientation": null,
+            "curvature": 1
+          },
+          {
+            "id": "P4",
+            "type": "LINE",
+            "points": [
+              [
+                5,
+                6
+              ],
+              [
+                6,
+                8
+              ]
+            ],
+            "center": [
+              5.5,
+              7
+            ],
+            "size": 2.24,
+            "orientation": 63.43,
+            "curvature": 0
+          },
+          {
+            "id": "P5",
+            "type": "LINE",
+            "points": [
+              [
+                7,
+                6
+              ],
+              [
+                8,
+                8
+              ]
+            ],
+            "center": [
+              7.5,
+              7
+            ],
+            "size": 2.24,
+            "orientation": 63.43,
+            "curvature": 0
+          }
+        ],
+        "relations": [
+          {
+            "source": "P1",
+            "target": "P2",
+            "topology": "touches",
+            "position": "left_of",
+            "size": "larger_than"
+          },
+          {
+            "source": "P1",
+            "target": "P3",
+            "topology": "disjoint",
+            "position": "left_of",
+            "size": "larger_than"
+          },
+          {
+            "source": "P1",
+            "target": "P4",
+            "topology": "disjoint",
+            "position": "above_left",
+            "size": "larger_than"
+          },
+          {
+            "source": "P1",
+            "target": "P5",
+            "topology": "disjoint",
+            "position": "above_left",
+            "size": "larger_than"
+          },
+          {
+            "source": "P2",
+            "target": "P3",
+            "topology": "touches",
+            "position": "left_of",
+            "size": "larger_than"
+          },
+          {
+            "source": "P2",
+            "target": "P4",
+            "topology": "disjoint",
+            "position": "above_left",
+            "angle": "oblique",
+            "degrees": 63,
+            "size": "larger_than"
+          },
+          {
+            "source": "P2",
+            "target": "P5",
+            "topology": "disjoint",
+            "position": "above_left",
+            "angle": "oblique",
+            "degrees": 63,
+            "size": "larger_than"
+          },
+          {
+            "source": "P3",
+            "target": "P4",
+            "topology": "disjoint",
+            "position": "above_right",
+            "size": "equal_size"
+          },
+          {
+            "source": "P3",
+            "target": "P5",
+            "topology": "touches",
+            "position": "above",
+            "size": "equal_size"
+          },
+          {
+            "source": "P4",
+            "target": "P5",
+            "topology": "disjoint",
+            "position": "left_of",
+            "angle": "parallel",
+            "degrees": 0,
+            "size": "equal_size"
+          }
+        ]
+      }
+    }
+  ]
+}

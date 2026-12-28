@@ -1,12 +1,12 @@
 // The archive trigger checks every asset path against auth.uid() before snapshotting.
 // Never infer the publisher from user-editable fields in the manifest.
-import {compose} from "./symbol-geometry.js?rev=43ed0fc20752";
-import {decode,fetchBytes,reviewBytes} from "./annotation-v1.js?rev=43ed0fc20752";
+import {compose,components} from "./symbol-geometry.js?rev=7ea6c01999ab";
+import {decode,fetchBytes,reviewBytes} from "./annotation-v1.js?rev=7ea6c01999ab";
 
 const curator="bd8cbb04-f247-4c3b-befd-315075d079f2";
 export const isAdmin=account=>account?.user?.id===curator;
 const marker=curator+"/catalog-review-v1.json";
-const backend=()=>import("./workspace-client-D0rs_O04.js?rev=43ed0fc20752");
+const backend=()=>import("./workspace-client-D0rs_O04.js?rev=7ea6c01999ab");
 let current;
 
 async function latest(){
@@ -33,7 +33,10 @@ export async function reviewedCatalog(catalog){
   }
   for(const symbol of catalog.symbols){
     const changes=symbols[symbol.id];
-    if(changes?.parts)symbol.composition={...symbol.composition,...compose(changes.parts),status:"edited"};
+    if(changes?.parts){
+      const graph=compose(changes.parts);
+      symbol.composition={version:1,sampleId:symbol.composition?.sampleId,...graph,status:"edited"};
+    }
     symbol.samples=symbol.samples.filter(sample=>!Object.hasOwn(samples,sample.elementId));
   }
   for(const entry of Object.values(samples)){
@@ -88,7 +91,8 @@ export function publishMessage(account,id,message){
 }
 export function saveParts(account,symbol,parts){
   return publish(account,state=>{
-    state.symbols[symbol.id]={parts:parts.map(({type,points})=>({type,points}))};
+    if(!parts.length)throw Error("Empty composition");
+    state.symbols[symbol.id]={version:2,parts:components(parts)};
   });
 }
 export function unlink(account,sample){

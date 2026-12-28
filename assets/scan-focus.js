@@ -1,4 +1,4 @@
-import {r as React} from "./index-CWRCWwTA.js?rev=43ed0fc20752";
+import {r as React} from "./index-CWRCWwTA.js?rev=7ea6c01999ab";
 
 // The shared viewer owns the zoom controls. For an explicit selection, choose
 // the largest step that still fits the whole object and animate both axes.

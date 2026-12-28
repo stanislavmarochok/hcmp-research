@@ -1,0 +1,79 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:hcmp:composition:v2",
+  "type": "object",
+  "description": "Atomic components in page coordinates. Each occurrence has a separate P-number. Counts and relationships are computed from the ordered components.",
+  "required": ["primitives"],
+  "properties": {
+    "version": {"enum": [1, 2]},
+    "primitives": {
+      "type": "array", "minItems": 1, "maxItems": 40,
+      "items": {"$ref": "#/$defs/component"}
+    },
+    "counts": {
+      "type": "object",
+      "propertyNames": {"$ref": "#/$defs/kind"},
+      "additionalProperties": {"type": "integer", "minimum": 0}
+    },
+    "characters": {
+      "type": "object",
+      "propertyNames": {"pattern": "^[\\p{L}0-9]$"},
+      "additionalProperties": {"type": "integer", "minimum": 1}
+    },
+    "relations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["source", "target"],
+        "properties": {
+          "source": {"$ref": "#/$defs/id"},
+          "target": {"$ref": "#/$defs/id"},
+          "labels": {"type": "array", "uniqueItems": true, "items": {"type": "string"}}
+        }
+      }
+    }
+  },
+  "$defs": {
+    "kind": {"enum": ["LINE", "DOT", "ARC", "CURVE", "RING", "LOOP", "LETTER", "DIGIT"]},
+    "id": {"type": "string", "pattern": "^P[1-9][0-9]*$"},
+    "point": {
+      "type": "array", "minItems": 2, "maxItems": 2,
+      "items": {"type": "number", "minimum": -1000, "maximum": 1000}
+    },
+    "component": {
+      "type": "object",
+      "required": ["type", "points"],
+      "properties": {
+        "id": {"$ref": "#/$defs/id"},
+        "type": {"$ref": "#/$defs/kind"},
+        "points": {"type": "array", "items": {"$ref": "#/$defs/point"}},
+        "value": {"type": "string", "minLength": 1, "maxLength": 1}
+      },
+      "oneOf": [
+        {"properties": {"type": {"const": "DOT"}, "points": {"minItems": 1, "maxItems": 1}}},
+        {"properties": {"type": {"enum": ["LINE", "RING", "LOOP", "LETTER", "DIGIT"]}, "points": {"minItems": 2, "maxItems": 2}}},
+        {"properties": {"type": {"const": "ARC"}, "points": {"minItems": 3, "maxItems": 3}}},
+        {"properties": {"type": {"const": "CURVE"}, "points": {"minItems": 4, "maxItems": 4}}}
+      ],
+      "allOf": [
+        {
+          "if": {"properties": {"type": {"enum": ["RING", "LOOP", "LETTER", "DIGIT"]}}},
+          "then": {"properties": {"points": {
+            "description": "Centre, followed by positive half-width and half-height.",
+            "prefixItems": [true, {"items": {"exclusiveMinimum": 0}}]
+          }}}
+        },
+        {
+          "if": {"properties": {"type": {"enum": ["LETTER", "DIGIT"]}}},
+          "then": {
+            "required": ["value"],
+            "if": {"properties": {"type": {"const": "LETTER"}}},
+            "then": {"properties": {"value": {"pattern": "^\\p{L}$"}}},
+            "else": {"properties": {"value": {"pattern": "^[0-9]$"}}}
+          },
+          "else": {"not": {"required": ["value"]}}
+        }
+      ]
+    }
+  }
+}

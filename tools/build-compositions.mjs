@@ -3,6 +3,11 @@ import {readFile} from "node:fs/promises";
 import {compose} from "../assets/symbol-geometry.js";
 
 function parse(token) {
+  const atom=/^([\p{L}0-9]):(\d)(\d)([1-9])([1-9])$/u.exec(token);
+  if(atom){
+    const [,value,x,y,w,h]=atom;
+    return [{type:/[0-9]/.test(value)?"DIGIT":"LETTER",value,points:[[+x,+y],[+w,+h]]}];
+  }
   const shape=token[0];
   const type={r:"RING",l:"LOOP",d:"DOT",a:"ARC",c:"CURVE"}[shape];
   if(!/^(?:[0-9]{4}|p(?:[0-9]{2}){2,}|[rl][0-9]{2}[1-9]{2}|d[0-9]{2}|a[0-9]{6}|c[0-9]{8})$/.test(token))

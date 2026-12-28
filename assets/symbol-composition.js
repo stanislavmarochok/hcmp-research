@@ -1,12 +1,13 @@
-import {r as React,S as Link} from "./index-CWRCWwTA.js?rev=43ed0fc20752";
-import {kinds,relations,ranked,pairMatches,trace,compose} from "./symbol-geometry.js?rev=43ed0fc20752";
-import {EditParts,SymbolPicker,Thumb} from "./shape-editor.js?rev=43ed0fc20752";
+import {r as React,S as Link} from "./index-CWRCWwTA.js?rev=7ea6c01999ab";
+import {GridOptions,Pages} from "./library-pages.js?rev=7ea6c01999ab";
+import {kinds,relations,ranked,matchesStructure,character,validValue,relationLabels,trace,compose} from "./symbol-geometry.js?rev=7ea6c01999ab";
+import {EditParts,SymbolPicker,Thumb} from "./shape-editor.js?rev=7ea6c01999ab";
 export {label,glyph,diagram,comparisonRows};
-import {detect} from "./shape-detection.js?rev=43ed0fc20752";
+import {detect} from "./shape-detection.js?rev=7ea6c01999ab";
 
 const el=(...args)=>React.createElement(...args);
 const tr=language=>(en,sk)=>language==="sk"?sk:en;
-const skLabels={LINE:"Čiara",DOT:"Bodka",ARC:"Oblúk",CURVE:"Krivka",RING:"Krúžok",LOOP:"Slučka",
+const skLabels={LETTER:"Písmeno",DIGIT:"Číslica",LINE:"Čiara",DOT:"Bodka",ARC:"Oblúk",CURVE:"Krivka",RING:"Krúžok",LOOP:"Slučka",
   topology:"Kontakt",angle:"Uhol",position:"Poloha",size:"Veľkosť",intersects:"pretína",touches:"dotýka sa",
   connected:"spojené koncami",disjoint:"oddelené",inside:"vnútri",contains:"obsahuje",overlaps:"prekrýva",
   above:"nad",below:"pod",left_of:"vľavo",right_of:"vpravo",above_left:"vľavo hore",above_right:"vpravo hore",
@@ -16,7 +17,14 @@ const label=(key,lang)=>lang==="sk"?skLabels[key]:kinds.includes(key)?
   key[0]+key.slice(1).toLowerCase():key.replaceAll("_"," ");
 const icons={LINE:"M4 20 20 4",DOT:"M12 12h.01",ARC:"M3 18Q12 -7 21 18",CURVE:"M3 17C6 -7 18 31 21 7",
   RING:"M20 12a8 8 0 1 1-16 0 8 8 0 0 1 16 0",LOOP:"M12 21C3 14 4 4 12 4S21 14 12 21Z"};
+export function characterMark(p,attrs){
+  const [[x,y],[w,h]]=p.points;
+  return el("text",{...attrs,x,y,fill:"currentColor",fontFamily:"Georgia,serif",fontSize:h*2.35,
+    fontStyle:p.type==="LETTER"?"italic":"normal",textAnchor:"middle",dominantBaseline:"central",
+    textLength:w*1.7,lengthAdjust:"spacingAndGlyphs"},p.value);
+}
 function glyph(type){
+  if(character(type))return el("span",{"data-primitive":type,className:"atom-icon","aria-hidden":true},type==="LETTER"?"Aa":"7");
   return el("svg",{viewBox:"0 0 24 24",width:23,height:23,fill:"none","aria-hidden":true,"data-primitive":type},
     el("path",{d:icons[type],stroke:"currentColor",strokeWidth:type==="DOT"?7:2.1,strokeLinecap:"round",strokeLinejoin:"round"}));
 }
@@ -45,6 +53,7 @@ function diagram(graph,highlight,language,onPick){
     ...graph.primitives.map((p,i)=>{
       const attrs={key:p.id,"data-primitive":p.type,onClick:onPick?()=>onPick(p.id):undefined,opacity:!highlight||highlight.includes(p.id)?1:.15};
       const name=el("title",null,p.id+" · "+label(p.type,language));
+      if(character(p.type))return characterMark(p,attrs);
       if(p.type==="DOT")return el("circle",{...attrs,cx:p.center[0],cy:p.center[1],r:.42,fill:"currentColor"},name);
       return el("polyline",{...attrs,points:paths[i].map(v=>v.join(",")).join(" "),fill:"none",
         stroke:"currentColor",strokeWidth:.33,strokeLinecap:"round",strokeLinejoin:"round"},name);
@@ -52,18 +61,19 @@ function diagram(graph,highlight,language,onPick){
 }
 function counts(graph,language){
   return el("div",{className:"graph-counts"},...kinds.map(k=>el("div",{key:k,"data-off":!graph.counts[k]},
-    glyph(k),label(k,language),el("b",null,graph.counts[k]))));
+    glyph(k),label(k,language),el("b",null,graph.counts[k]??0))));
 }
-function ResultLinks({list,language,limit=6,compact=false}){
+function ResultLinks({list,language,limit=6,compact=false,onPick}){
   const t=tr(language);
   return el("div",{className:"graph-results"+(compact?" graph-small":"")},
-    ...list.slice(0,limit).map(({symbol:s,score})=>el(Link,{key:s.id,href:"#/library/symbols/"+s.id,title:s.title[language]},
+    ...list.slice(0,limit).map(({symbol:s,score})=>el(onPick?"button":Link,{key:s.id,...(onPick?{type:"button",onClick:()=>onPick(s.code)}:{href:"#/library/symbols/"+s.id}),title:s.title[language]},
       el(Thumb,{symbol:s,language}),
       el("strong",null,s.code),score!=null&&el("small",null,Math.round(score*100),"% ",t("similar","podobnosť")),
       el("span",null,s.title[language]))));
 }
 function kindHint(p,language){
   const t=tr(language);
+  if(character(p.type))return label(p.type,language)+" · "+p.value;
   if(p.orientation==null)return label(p.type,language);
   const deg=Math.round(p.orientation)%180;
   const dir=deg<=12||deg>=168?t("horizontal","vodorovná"):Math.abs(90-deg)<=12?t("vertical","zvislá"):t("diagonal","šikmá");
@@ -83,19 +93,19 @@ function ModelExample({language}){
 function comparisonRows(graph,language,selected,select){
   const t=tr(language);
   const byId=id=>graph.primitives[Number(id.slice(1))-1];
-  const chip=id=>el("span",{className:"graph-id","data-primitive":byId(id).type,title:kindHint(byId(id),language)},id);
+  const chip=id=>el("span",{className:"graph-id","data-primitive":byId(id).type,title:kindHint(byId(id),language)},id,byId(id).value?" · "+byId(id).value:"");
   if(!graph.relations.length)return el("p",null,t("This symbol has a single part.","Tento znak má jeden prvok."));
   return el("div",{className:"graph-pairs"},
     ...graph.relations.map(edge=>{
       const key=edge.source+"-"+edge.target;
       return el("button",{key,type:"button","aria-pressed":selected===key,
         onClick:()=>select(selected===key?"":key)},
-        chip(edge.source),el("div",null,...Object.keys(relations).map(k=>edge[k]&&
-          el("span",{key:k,title:label(k,language)},label(edge[k],language),k==="angle"?" "+edge.degrees+"°":""))),chip(edge.target));
+        chip(edge.source),el("div",null,...relationLabels(edge,byId(edge.source),byId(edge.target)).map(k=>
+          el("span",{key:k},label(k,language),k===edge.angle?" "+edge.degrees+"°":""))),chip(edge.target));
     }));
 }
 
-export function Composition({symbol,symbols,language,account}) {
+export function Composition({symbol,symbols,language,account,reference}) {
   const t=tr(language),graph=symbol.composition;
   const [picked,pick]=React.useState("");
   const [view,setView]=React.useState("compare");
@@ -113,7 +123,8 @@ export function Composition({symbol,symbols,language,account}) {
       el("small",null,t("Size","Veľkosť")," ",p.size))));
   return el("section",{className:"graph-card","aria-labelledby":"graph-heading"},
     el("header",null,el("h2",{id:"graph-heading"},t("Symbol composition","Zloženie znaku")),
-      el(EditParts,{account,symbol,language}),el("span",null,graph.status==="edited"?t("Edited trace","Upravený nákres"):t("Provisional trace","Predbežný nákres"))),
+      el("span",null,graph.status==="edited"?t("Edited trace","Upravený nákres"):t("Provisional trace","Predbežný nákres"))),
+    el(EditParts,{account,symbol,language,reference},el(React.Fragment,null,
     counts(graph,language),
     el("div",{className:"graph-inspector"},
       el("div",{className:"graph-visual"},
@@ -130,9 +141,11 @@ export function Composition({symbol,symbols,language,account}) {
         el("p",null,tab==="parts"?t("Select a part to highlight it in the diagram.","Vyberte prvok na zvýraznenie v nákrese."):
           t("Read left to right. Select a pair to highlight both parts.","Čítajte zľava doprava. Vyberte dvojicu na zvýraznenie oboch prvkov.")),
         tab==="parts"?partList:comparisonRows(graph,language,picked,pick),
-        picked&&el("button",{type:"button",className:"text-link",onClick:()=>pick("")},t("Show all parts","Zobraziť všetky prvky")))),
+        picked&&el("button",{type:"button",className:"text-link",onClick:()=>pick("")},t("Show all parts","Zobraziť všetky prvky")))))),
     el("details",{className:"graph-notes"},
       el("summary",null,t("How to read this model","Ako čítať tento model")),
+      el("p",null,t("Each letter or digit represents one visible character. Case and position are preserved. These components describe appearance only and leave the document transcription unchanged.",
+        "Každé písmeno alebo číslica predstavuje jeden viditeľný znak. Veľkosť písmen a poloha sa zachovajú. Prvky opisujú iba vzhľad a nemenia prepis dokumentu.")),
       el("p",null,t("A ring is a closed oval. A loop is a returning stroke with a narrower join. An arc bends one way and a curve can change direction. The diagram simplifies the handwriting in the reference sample. A different hand may join or separate strokes.",
         "Krúžok je uzavretý ovál. Slučka je spätný ťah s užším spojom. Oblúk sa ohýba na jednu stranu a krivka môže meniť smer. Nákres zjednodušuje rukopis vzorky. Iný pisár môže ťahy spájať alebo oddeľovať.")),
       el("p",null,t("Size is the span in diagram units. Angles run clockwise from the horizontal. Lines can intersect, meet at their ends, or touch along a stroke. The relationship view also compares position and size.",
@@ -145,52 +158,81 @@ export function Composition({symbol,symbols,language,account}) {
       el(ResultLinks,{list:matches,language})));
 }
 
-export function GeometrySearch({symbols,language,filter,inGroup,filters,grid,state}){
+export function StructureFilters({language,criteria,update,children}){
   const t=tr(language);
-  const [values,set]=React.useState(state.current.values||{});
-  const [query,relate]=React.useState(state.current.query||{from:"",to:"",relation:""});
-  const [target,select]=React.useState(state.current.target||"");
-  const [limit,more]=React.useState(state.current.limit||70);
-  React.useEffect(()=>{state.current={values,query,target,limit}},[state,values,query,target,limit]);
-  const active=symbols.find(s=>s.id===target);
-  const available=symbols.filter(s=>s.composition);
-  const results=available.filter(s=>kinds.every(k=>!values[k]||s.composition.counts[k]===Number(values[k]))&&
-    pairMatches(s.composition,query));
-  const filtered=results.filter(s=>inGroup(s,filter));
-  const rows=active?ranked(filtered,active.composition,active.id):filtered.map(symbol=>({symbol}));
-  const relationSelect=(name,title,options)=>el("label",null,title,
-    el("select",{value:query[name],onChange:e=>{relate({...query,[name]:e.target.value});more(70)}},
-      el("option",{value:""},name==="relation"?t("Any relationship","Ľubovoľný vzťah"):t("Any shape","Ľubovoľný tvar")),options));
-  const option=k=>el("option",{value:k,key:k},label(k,language));
-  function reset(){
-    set({});relate({from:"",to:"",relation:""});select("");more(70);
+  const {counts={},characters="",queries=[{}]}=criteria;
+  const patch=fields=>update({...criteria,...fields});
+  function condition(q,index){
+    const set=fields=>patch({queries:queries.map((row,i)=>i===index?{...row,...fields}:row)});
+    const option=k=>el("option",{value:k,key:k},label(k,language));
+    function field(key,title){
+      const type=q[key],valueKey=key+"Value";
+      return el("div",null,el("label",null,title,
+        el("select",{value:type||"",onChange:e=>set({[key]:e.target.value,[valueKey]:""})},
+          el("option",{value:""},t("Any component","Ľubovoľný prvok")),kinds.map(option))),
+        character(type)&&el("input",{"aria-label":title+" · "+label(type,language),placeholder:t("Any value","Ľubovoľná hodnota"),
+          value:q[valueKey]||"",onChange:e=>{
+            const v=e.target.value;if(!v||validValue(type,v))set({[valueKey]:v});
+          }}));
+    }
+    return el("div",{key:index,className:"graph-conditions"},
+      field("from",t("First component","Prvý prvok")),
+      el("label",null,t("Relationship","Vzťah"),
+        el("select",{value:q.relation||"",onChange:e=>set({relation:e.target.value})},
+          el("option",{value:""},t("Any relationship","Ľubovoľný vzťah")),
+          Object.entries(relations).map(([group,names])=>el("optgroup",{label:label(group,language),key:group},names.map(option))))),
+      field("to",t("Second component","Druhý prvok")),
+      queries.length>1&&el("button",{type:"button",className:"text-link",onClick:()=>patch({queries:queries.filter((_,i)=>i!==index)})},t("Remove","Odobrať")));
   }
-  return el("div",{className:"graph-search"},
-    el("header",null,el("h3",null,t("Shape counts","Počty tvarov")),
-      el("button",{type:"button",className:"text-link",onClick:reset},t("Reset geometry","Obnoviť geometriu"))),
-    el("p",null,t("Enter an exact count. Leave a field blank for any number or use 0 to exclude a shape.",
-      "Zadajte presný počet. Prázdne pole povoľuje ľubovoľný počet a nula tvar vylúči.")),
+  return el("div",{className:"structure-filters"},
     el("div",{className:"graph-inputs"},...kinds.map(k=>el("label",{key:k},
       el("span",null,glyph(k),label(k,language)),el("input",{type:"number",inputMode:"numeric",min:0,max:40,
-        placeholder:t("Any","Ľubovoľný"),value:values[k]??"",onChange:e=>{
-          const v=e.target.value;if(/^\d{0,2}$/.test(v)){set({...values,[k]:v});more(70)}
+        placeholder:t("Any","Ľubovoľný"),value:counts[k]??"",onChange:e=>{
+          const v=e.target.value;if(/^\d{0,2}$/.test(v)&&Number(v)<=40)patch({counts:{...counts,[k]:v}});
         }})))),
-    el("div",{className:"graph-conditions"},
-      relationSelect("from",t("First shape","Prvý tvar"),kinds.map(option)),
-      relationSelect("relation",t("Relationship","Vzťah"),Object.entries(relations).map(([group,names])=>
-        el("optgroup",{label:label(group,language),key:group},names.map(option)))),
-      relationSelect("to",t("Second shape","Druhý tvar"),kinds.map(option)),
-      el("label",null,t("Rank by structure","Zoradiť podľa štruktúry"),
-        el(SymbolPicker,{value:active?.code,language,symbols:symbols.filter(s=>s.composition),
-          empty:t("Library order","Poradie v knižnici"),onPick:s=>{select(s?.id||"");more(70)}}))),
-    active&&el("div",{className:"graph-template"},diagram(active.composition,null,language),
-      el("p",null,active.code," · ",active.title[language],el("br"),t("Other symbols ranked by shape counts, orientation and relationships.","Ostatné znaky podľa počtu tvarov, orientácie a vzťahov."))),
-    filters(results),
-    el("h3",{role:"status"},t("Matching symbols","Zodpovedajúce znaky")," · ",rows.length),
-    rows.length?grid(rows.slice(0,limit).map(({symbol,score})=>({entry:symbol,score}))):el("p",null,t("Try removing a count or changing a relationship.","Skúste odstrániť počet alebo zmeniť vzťah.")),
-    limit<rows.length&&el("button",{type:"button",className:"button button-secondary",onClick:()=>more(limit+70)},t("Show more","Zobraziť viac")));
+    el("div",{className:"character-filter"},
+      el("label",null,t("Contains characters","Obsahuje znaky"),
+        el("input",{type:"text",placeholder:"aA77",value:characters,onChange:e=>{
+          const v=e.target.value;if(/^[\p{L}0-9]{0,40}$/u.test(v))patch({characters:v});
+        }})),children),
+    el("small",null,t("Case matters. Repeat a character to require it more than once. Order is unrestricted.",
+      "Rozlišujú sa malé a veľké písmená. Pre viac výskytov znak zopakujte. Na poradí nezáleží.")),
+    queries.map(condition),el("button",{type:"button",className:"text-link",onClick:()=>patch({queries:[...queries,{}]})},
+      t("+ Add relationship","+ Pridať vzťah")));
 }
-export function DrawingResults({language,symbols,strokes,submitted,visual}) {
+
+export function GeometrySearch({symbols,language,filter,inGroup,filters,grid,state,layout}){
+  const t=tr(language);
+  const [criteria,set]=React.useState(state.current.criteria||{});
+  const [target,select]=React.useState(state.current.target||"");
+  const [page,go]=React.useState(state.current.page||0);
+  const previousFilter=React.useRef(filter);
+  React.useEffect(()=>{if(previousFilter.current!==filter){go(0);previousFilter.current=filter}},[filter]);
+  React.useEffect(()=>{state.current={criteria,target,page}},[state,criteria,target,page]);
+  const active=symbols.find(s=>s.id===target);
+  const results=React.useMemo(()=>symbols.filter(s=>matchesStructure(s.composition,criteria.counts,criteria.characters,criteria.queries)),[criteria,symbols]);
+  const filtered=results.filter(s=>inGroup(s,filter));
+  const rows=active?ranked(filtered,active.composition,active.id):filtered.map(symbol=>({symbol}));
+  const current=Math.max(0,Math.min(page,Math.ceil(rows.length/layout.size)-1));
+  function reset(){set({});select("");go(0)}
+  return el("div",{className:"graph-search"},
+    el("header",null,el("h3",null,t("Component counts","Počty prvkov")),
+      el("button",{type:"button",className:"text-link",onClick:reset},t("Reset geometry","Obnoviť geometriu"))),
+    el("p",null,t("Enter an exact count. Leave a field blank for any number or use 0 to exclude a component.",
+      "Zadajte presný počet. Prázdne pole povoľuje ľubovoľný počet a nula prvok vylúči.")),
+    el(StructureFilters,{language,criteria,update:v=>{set(v);go(0)}},
+      el("div",null,t("Rank by structure","Zoradiť podľa štruktúry"),
+        el(SymbolPicker,{value:active?.code,language,symbols:symbols.filter(s=>s.composition),
+          empty:t("Library order","Poradie v knižnici"),onPick:s=>{select(s?.id||"");go(0)}}))),
+    active&&el("div",{className:"graph-template"},diagram(active.composition,null,language),
+      el("p",null,active.code," · ",active.title[language])),
+    filters(results),el(GridOptions,{layout,language,reset:()=>go(0)}),
+    el("h3",{role:"status"},t("Matching symbols","Zodpovedajúce znaky")," · ",rows.length),
+    rows.length?grid(rows.slice(current*layout.size,(current+1)*layout.size).map(({symbol,score})=>({entry:symbol,score}))):
+      el("p",null,t("Try removing a count or changing a relationship.","Skúste odstrániť počet alebo zmeniť vzťah.")),
+    rows.length>0&&el(Pages,{page:current,size:layout.size,total:rows.length,language,turn:go}));
+}
+export function DrawingResults({language,symbols,strokes,submitted,visual,onPick}) {
   const t=tr(language);
   const [imageMode,compare]=React.useState(false);
   const graph=React.useMemo(()=>detect(strokes),[strokes]);
@@ -210,5 +252,5 @@ export function DrawingResults({language,symbols,strokes,submitted,visual}) {
       el("div",{className:"graph-switch"},
         ...[[false,t("Structure","Štruktúra")],[true,t("Image similarity","Podobnosť obrázkov")]].map(([flag,title])=>
           el("button",{key:title,type:"button","aria-pressed":flag===imageMode,onClick:()=>compare(flag)},title))),
-      imageMode?visual:el(ResultLinks,{list,language,limit:12,compact:true})));
+      imageMode?visual:el(ResultLinks,{list,language,limit:12,compact:true,onPick})));
 }

@@ -1,6 +1,6 @@
-import {creditFields,unpackDocument} from "./document-credits.js?rev=43ed0fc20752";
-import {objectsOf} from "./document-data.js?rev=43ed0fc20752";
-import {decode,fetchBytes,releasePath,reviewBytes} from "./annotation-v1.js?rev=43ed0fc20752";
+import {creditFields,unpackDocument} from "./document-credits.js?rev=7ea6c01999ab";
+import {objectsOf} from "./document-data.js?rev=7ea6c01999ab";
+import {decode,fetchBytes,releasePath,reviewBytes} from "./annotation-v1.js?rev=7ea6c01999ab";
 
 const encode=value=>new TextEncoder().encode(typeof value==="string"?value:JSON.stringify(value,null,2));
 const categories=["element","entry","section","line"];
@@ -215,6 +215,12 @@ export async function taskFiles(source,tasks,symbols=[],progress=()=>{},open=ope
   for (const [split,data] of Object.entries(coco)) out["coco/instances_"+split+".json"]=encode(data);
   for (const [name,items] of Object.entries(crops))
     out[name+"/labels.json"]=encode({dataset_id:id,dataset_version:version,items});
+  if(has("symbols")||has("complete")){
+    const included=has("symbols")&&!has("complete")?new Set(crops.symbols.map(c=>c.label)):null;
+    const classes=symbols.filter(s=>s.composition&&(!included||included.has(s.code)))
+      .map(s=>({symbol_id:s.code,composition:s.composition}));
+    if(classes.length)out["symbols/compositions.json"]=encode({dataset_id:id,dataset_version:version,classes});
+  }
   out["manifest.json"]=encode(manifest);
   return out;
 }

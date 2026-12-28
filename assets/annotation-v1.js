@@ -238,7 +238,7 @@ export async function importV1(state, inputs, store, tools, progress = () => {})
         report.dataset_version===info.manifest.dataset_version &&
         Array.isArray(report.tasks) && report.tasks.includes("complete"),"task manifest");
       for (const name of Object.keys(files)) if (!Object.hasOwn(info.index,name)) {
-        check(/^(?:manifest\.json|data\.yaml|(?:train|val|test|supplementary|unassigned)\.txt|(?:htr|types|symbols)\/labels\.json|coco\/instances_\w+\.json|labels\/[\w-]+\.txt|crops\/\w+\/[\w-]+\/\d+\.png)$/.test(name),name);
+        check(/^(?:manifest\.json|data\.yaml|(?:train|val|test|supplementary|unassigned)\.txt|symbols\/compositions\.json|(?:htr|types|symbols)\/labels\.json|coco\/instances_\w+\.json|labels\/[\w-]+\.txt|crops\/\w+\/[\w-]+\/\d+\.png)$/.test(name),name);
         delete files[name];
       }
       archive=tools.zip(files);
