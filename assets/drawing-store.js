@@ -1,9 +1,16 @@
 // Personal drawings have their own store. They never impersonate a manuscript crop.
 const table="drawings";
+const stores=new Map();
+export function drawingStore(owner){
+  if(typeof owner!=="string"||!owner)throw Error("Sign in to manage samples.");
+  if(!stores.has(owner))stores.set(owner,openStore(owner));
+  return stores.get(owner);
+}
+function openStore(owner){
 let opening;
 function database() {
   if (!opening) opening=new Promise((resolve,reject)=>{
-    const request=indexedDB.open("hcmp-symbol-drawings",1);
+    const request=indexedDB.open("hcmp-symbol-drawings-"+owner,1);
     request.onupgradeneeded=()=>{
       const store=request.result.createObjectStore(table,{keyPath:"id"});
       store.createIndex("symbol",["symbolId","created","id"],{unique:true});
@@ -36,7 +43,7 @@ async function transaction(write,run) {
 
 const range=id=>id?IDBKeyRange.bound([id],[id,[]]):undefined;
 let countsCache;
-export function drawingCounts(){
+function drawingCounts(){
   if(countsCache)return countsCache;
   countsCache=transaction(false,store=>{
     const counts=new Map();
@@ -53,7 +60,7 @@ export function drawingCounts(){
   return countsCache;
 }
 
-export function drawings(id,offset=0,limit=12) {
+function drawings(id,offset=0,limit=12) {
   return transaction(false,store=>{
     const index=store.index("symbol"),key=range(id);
     const total=index.count(key);
@@ -73,7 +80,7 @@ export function drawings(id,offset=0,limit=12) {
 // Notify other tabs after the write has committed, including when a user goes
 // back to the library from a symbol opened in a separate window.
 const updates=new EventTarget();
-const channel=typeof BroadcastChannel==="function"?new BroadcastChannel("hcmp-drawings-v1"):null;
+const channel=typeof BroadcastChannel==="function"?new BroadcastChannel("hcmp-drawings-v1-"+owner):null;
 function signal(id){
   // An insertion needs one indexed count, even with thousands of other samples.
   if(!id)countsCache=null;
@@ -92,15 +99,15 @@ function signal(id){
 }
 if(channel)channel.onmessage=event=>signal(event.data);
 function changed(id){signal(id);channel?.postMessage(id);}
-export function subscribe(callback){
+function subscribe(callback){
   updates.addEventListener("change",callback);
   return ()=>updates.removeEventListener("change",callback);
 }
-export async function saveDrawing(record) {
-  await transaction(true,store=>{store.add(record);return ()=>{};});
+async function saveDrawing(record) {
+  await transaction(true,store=>{store.put(record);return ()=>{};});
   changed(record.symbolId);
 }
-export async function removeDrawing(record) {
+async function removeDrawing(record) {
   await transaction(true,store=>{store.delete(record.id);return ()=>{};});
   changed(record.symbolId);
 }
@@ -112,8 +119,8 @@ const validId=/^[A-Za-z0-9_-]{1,140}$/;
 const pathFor=(code,id)=>"drawings/"+code+"/"+id+".png";
 const yieldFrame=()=>new Promise(resolve=>setTimeout(resolve,0));
 
-export async function downloadDrawings(symbol,progress) {
-  const {drawingZip,downloadFile}=await import("./managed-datasets-DLKy2dIB.js?rev=61744e2c5d6c");
+async function downloadDrawings(symbol,progress) {
+  const {drawingZip,downloadFile}=await import("./managed-datasets-DLKy2dIB.js?rev=43ed0fc20752");
   const {rows}=await drawings(symbol?.id,0,Infinity);
   if (!rows.length)throw Error("Empty collection");
   const files=Object.create(null),items=[];
@@ -128,8 +135,8 @@ export async function downloadDrawings(symbol,progress) {
   downloadFile(drawingZip(files),"hcmp-drawings-"+(symbol?.code||"all")+".zip");
 }
 
-export async function restoreDrawings(file,progress) {
-  const {drawingUnzip}=await import("./managed-datasets-DLKy2dIB.js?rev=61744e2c5d6c");
+async function restoreDrawings(file,progress) {
+  const {drawingUnzip}=await import("./managed-datasets-DLKy2dIB.js?rev=43ed0fc20752");
   const files=drawingUnzip(new Uint8Array(await file.arrayBuffer()));
   const {schema:format,items}=JSON.parse(new TextDecoder().decode(files["symbols/labels.json"]));
   if(format!==schema || !Array.isArray(items) || !items.length)throw Error("Invalid archive");
@@ -164,4 +171,6 @@ export async function restoreDrawings(file,progress) {
   });
   if(added)changed(null);
   return added;
+}
+return {drawingCounts,drawings,saveDrawing,removeDrawing,subscribe,downloadDrawings,restoreDrawings};
 }

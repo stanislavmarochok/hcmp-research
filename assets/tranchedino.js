@@ -1,7 +1,9 @@
-import {DocumentCredits} from "./research-credits.js?rev=61744e2c5d6c";
-import {r as React, S as Link} from "./index-CWRCWwTA.js?rev=61744e2c5d6c";
-import {fetchBytes, url, decode, importV1} from "./annotation-v1.js?rev=61744e2c5d6c";
-import {DatasetExport} from "./dataset-export.js?rev=61744e2c5d6c";
+import {isAdmin,publishPage} from "./library-review.js?rev=43ed0fc20752";
+import {reviewBytes} from "./annotation-v1.js?rev=43ed0fc20752";
+import {DocumentCredits} from "./research-credits.js?rev=43ed0fc20752";
+import {r as React, S as Link} from "./index-CWRCWwTA.js?rev=43ed0fc20752";
+import {fetchBytes, url, decode, importV1} from "./annotation-v1.js?rev=43ed0fc20752";
+import {DatasetExport} from "./dataset-export.js?rev=43ed0fc20752";
 
 const el = React.createElement;
 const {useState,useMemo,useEffect} = React;
@@ -22,14 +24,19 @@ function previewStore(hash) {
   };
 }
 
-export function Tranchedino({record,catalog,language,tools,symbols,elementId,MatchPanel,copy,runMatching}) {
+export function Tranchedino({account,record,catalog,language,tools,symbols,elementId,MatchPanel,copy,runMatching}) {
   const sk = language === "sk";
   const t = (en,slovak) => sk ? slovak : en;
   const [busy,progress] = useState("");
   const [error,fail] = useState("");
   const [state,update] = useState(null);
   const [id,choose] = useState("");
-  const [editing,editCopy] = useState(false);
+  const [mode,edit] = useState(null);
+  const admin=isAdmin(account);
+  const editing=!!account?.user&&mode?.owner===account.user.id;
+  const direct=editing&&mode.direct&&admin;
+  const start=direct=>edit({owner:account.user.id,direct});
+  useEffect(()=>edit(null),[account?.user?.id]);
   const [matching,showMatches] = useState(!!runMatching);
   const libraryShapes=useMemo(()=>{
     const index=new Map();
@@ -55,10 +62,10 @@ export function Tranchedino({record,catalog,language,tools,symbols,elementId,Mat
       scan.src=record.image;
       const [json]=await Promise.all([fetchBytes("v024/"+row.annotation),scan.decode()]);
       if (!active) return;
-      const page = {pageId:record.pageId,publicRecord:true,namespace:"hcmp.annotation.v1",id:record.id,kind:"key",
+      const page = {pageId:record.pageId,publicRecord:true,liveReview:true,namespace:"hcmp.annotation.v1",id:record.id,kind:"key",
         width:record.metadata.sourceSize[0],height:record.metadata.sourceSize[1],filename:row.image.split("/").pop(),
         scanUrl:record.image,sourceStatus:record.transcription.status,
-        layers:[{path:row.annotation,annotation:await store.put(json)}]};
+        layers:[{path:row.annotation,annotation:await store.put(reviewBytes(json,record.review))}]};
       if (active) {update({pages:[page]});choose(page.id);}
     });
     return () => {active=false;};
@@ -95,8 +102,10 @@ export function Tranchedino({record,catalog,language,tools,symbols,elementId,Mat
           record.metadata.folio?t("Folio ","Fólio ")+record.metadata.folio+" · ":"",record.metadata.sourceSize.join(" × ")," px · ",record.split," · ",
           t("AI-assisted · Awaiting review","S pomocou AI · Čaká na kontrolu"))),
       el("div",{className:"contribution-actions"},
-        fileLink("images/"+record.pageId+".png","PNG"),fileLink("v024/annotations/"+record.pageId+".json","JSON"),
-        !editing && action(t("Edit a copy","Upraviť kópiu"),()=>editCopy(true),!selected),
+        fileLink("images/"+record.pageId+".png","PNG"),action("JSON",()=>run(async()=>tools.download(await store.get(selected.layers[0].annotation),selected.pageId+".json")),!selected||!!busy),
+        !editing && admin && action(t("Edit original","Upraviť originál"),()=>start(true),!selected),
+        !editing && (account?.user ? action(t("Edit a copy","Upraviť kópiu"),()=>start(false),!selected) :
+          action(t("Sign in to edit a copy","Prihlásiť sa a upraviť kópiu"),()=>account?.google?account.signIn():document.querySelector('[aria-controls="hcmp-account-panel"]')?.click(),!!account?.loading||!!account?.pending)),
         el("button",{type:"button",className:"button button-lime","aria-expanded":matching,
           onClick:()=>showMatches(!matching)},matching?copy.closeMatchSearch:copy.runLetterSearch))) :
     el("header",null,el(Link,{className:"text-link",href:"#/datasets"},t("← All datasets","← Všetky dátové súbory")),
@@ -127,15 +136,26 @@ export function Tranchedino({record,catalog,language,tools,symbols,elementId,Mat
     !record && !selected && el(DocumentCredits,{record:docs[0],language,dataset:true}),
     busy && el("div",{className:"load-track",role:"status"},el("progress",{"aria-label":busy}),busy),error && el("p",{role:"alert"},error),
     selected && (editing || !record) && el("div",{className:"contribution-actions"},
-      editing && el("p",null,t("Local copy · Save the page, then export before leaving.","Lokálna kópia · Pred odchodom uložte a exportujte stranu.")),
+      editing && el("strong",null,direct?t("Editing the original · Saving publishes your changes","Upravujete originál · Uložením zverejníte zmeny"):
+        t("Saving creates a private copy in Datasets","Uložením vytvoríte súkromnú kópiu v dátových súboroch")),
+      editing && action(t("Cancel","Zrušiť"),()=>edit(null),!!busy),
       !record && el("select",{"aria-label":"Page",value:id,onChange:e=>choose(e.target.value)},state.pages.map(p=>el("option",{key:p.id,value:p.id},p.pageId))),
-      action(t("Export saved JSON","Exportovať uložený JSON"),()=>run(async()=>tools.download(await store.get(selected.layers[0].annotation),selected.pageId+".json")),!!busy),
+      !record && action(t("Export saved JSON","Exportovať uložený JSON"),()=>run(async()=>tools.download(await store.get(selected.layers[0].annotation),selected.pageId+".json")),!!busy),
       state.sources?.[0] && action(t("Export saved ZIP","Exportovať uložený ZIP"),()=>run(async()=>
         tools.download(await tools.exportSource(state,state.sources[0],store),"tranchedino-review.zip")),!!busy),
       !record && action(t("Close preview","Zavrieť náhľad"),()=>update(null),!!busy)),
-    selected && el(tools.Editor,{key:selected.id,page:record?{...selected,libraryShapes,
-      initialElement:elementId?.startsWith(record.pageId+"_refined_element_")?elementId:null}:selected,language,store,editable:editing||!record,busy:!!busy,symbols:[],
-      save:async page=>update({...state,pages:state.pages.map(p=>p.id===page.id?page:p)})}),
+    selected && el(tools.Editor,{key:selected.id+(editing?mode.owner:""),page:record?{...selected,libraryShapes,
+      initialElement:elementId?.startsWith(record.pageId+"_refined_element_")?elementId:null}:selected,language,store,editable:editing||(!record&&!!account?.user),busy:!!busy,symbols:symbols||[],
+      save:async page=>{
+        if(!account?.user||record&&!editing)throw Error("Sign in to save changes.");
+        if(!record)return update({...state,pages:state.pages.map(p=>p.id===page.id?page:p)});
+        progress(t("Saving…","Ukladá sa…"));
+        try{
+          const bytes=await store.get(page.layers[0].annotation);
+          if(direct)await publishPage(account,record,bytes,symbols);
+          else await tools.copyPage(account.user,page,bytes,record);
+        }finally{progress("")}
+      }}),
     !record && !selected && [true,false].map(primary=>el("section",{key:String(primary)},
       el("h2",null,primary?t("Primary pages","Hlavné strany"):t("Supplementary pages","Doplnkové strany")),
       el("div",{className:"tr-grid"},docs.filter(p=>p.primary===primary).map(card)))));

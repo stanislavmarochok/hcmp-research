@@ -1,8 +1,8 @@
-import {r as React} from "./index-CWRCWwTA.js?rev=61744e2c5d6c";
-import {editorView,fetchBytes,decode} from "./annotation-v1.js?rev=61744e2c5d6c";
-import {KeyPreview} from "./key-preview.js?rev=61744e2c5d6c";
-import {hierarchy} from "./annotation-order.js?rev=61744e2c5d6c";
-import {objectsOf} from "./document-data.js?rev=61744e2c5d6c";
+import {r as React} from "./index-CWRCWwTA.js?rev=43ed0fc20752";
+import {editorView,fetchBytes,decode,reviewBytes} from "./annotation-v1.js?rev=43ed0fc20752";
+import {KeyPreview} from "./key-preview.js?rev=43ed0fc20752";
+import {hierarchy} from "./annotation-order.js?rev=43ed0fc20752";
+import {objectsOf} from "./document-data.js?rev=43ed0fc20752";
 
 const el=React.createElement;
 export function ComparisonKey({record,symbols,language}) {
@@ -15,7 +15,7 @@ export function ComparisonKey({record,symbols,language}) {
     if (!record.annotationV1) return;
     let active=true;
     setPage(null);
-    fetchBytes("v024/annotations/"+record.pageId+".json").then(decode).then(data=>{
+    fetchBytes("v024/annotations/"+record.pageId+".json").then(bytes=>decode(reviewBytes(bytes,record.review))).then(data=>{
       if (data.page_id!==record.pageId) throw Error("Wrong page");
       if (active) setPage(data);
     }).catch(()=>{if(active)setPage(false);});

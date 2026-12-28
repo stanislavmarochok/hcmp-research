@@ -1,6 +1,8 @@
-import {r as React,S as Link} from "./index-CWRCWwTA.js?rev=61744e2c5d6c";
-import {kinds,relations,ranked,pairMatches,trace,compose} from "./symbol-geometry.js?rev=61744e2c5d6c";
-import {detect} from "./shape-detection.js?rev=61744e2c5d6c";
+import {r as React,S as Link} from "./index-CWRCWwTA.js?rev=43ed0fc20752";
+import {kinds,relations,ranked,pairMatches,trace,compose} from "./symbol-geometry.js?rev=43ed0fc20752";
+import {EditParts,SymbolPicker,Thumb} from "./shape-editor.js?rev=43ed0fc20752";
+export {label,glyph,diagram,comparisonRows};
+import {detect} from "./shape-detection.js?rev=43ed0fc20752";
 
 const el=(...args)=>React.createElement(...args);
 const tr=language=>(en,sk)=>language==="sk"?sk:en;
@@ -56,7 +58,7 @@ function ResultLinks({list,language,limit=6,compact=false}){
   const t=tr(language);
   return el("div",{className:"graph-results"+(compact?" graph-small":"")},
     ...list.slice(0,limit).map(({symbol:s,score})=>el(Link,{key:s.id,href:"#/library/symbols/"+s.id,title:s.title[language]},
-      el("img",{src:s.samples[0]?.image,loading:"lazy",alt:s.title[language]}),
+      el(Thumb,{symbol:s,language}),
       el("strong",null,s.code),score!=null&&el("small",null,Math.round(score*100),"% ",t("similar","podobnosť")),
       el("span",null,s.title[language]))));
 }
@@ -93,7 +95,7 @@ function comparisonRows(graph,language,selected,select){
     }));
 }
 
-export function Composition({symbol,symbols,language}) {
+export function Composition({symbol,symbols,language,account}) {
   const t=tr(language),graph=symbol.composition;
   const [picked,pick]=React.useState("");
   const [view,setView]=React.useState("compare");
@@ -111,12 +113,12 @@ export function Composition({symbol,symbols,language}) {
       el("small",null,t("Size","Veľkosť")," ",p.size))));
   return el("section",{className:"graph-card","aria-labelledby":"graph-heading"},
     el("header",null,el("h2",{id:"graph-heading"},t("Symbol composition","Zloženie znaku")),
-      el("span",null,t("Provisional trace","Predbežný nákres"))),
+      el(EditParts,{account,symbol,language}),el("span",null,graph.status==="edited"?t("Edited trace","Upravený nákres"):t("Provisional trace","Predbežný nákres"))),
     counts(graph,language),
     el("div",{className:"graph-inspector"},
       el("div",{className:"graph-visual"},
         el("div",{className:"graph-images","data-view":view},
-          view==="compare"&&el("figure",null,el("img",{src:sample.image,alt:symbol.title[language]}),
+          sample&&view==="compare"&&el("figure",null,el("img",{src:sample.image,alt:symbol.title[language]}),
             el("figcaption",null,t("Original sample","Pôvodná vzorka"))),
           el("figure",null,diagram(graph,picked?picked.split("-"):null,language,id=>{change("parts");pick(picked===id?"":id)}),
             el("figcaption",null,t("Geometric model","Geometrický model")))),
@@ -179,10 +181,8 @@ export function GeometrySearch({symbols,language,filter,inGroup,filters,grid,sta
         el("optgroup",{label:label(group,language),key:group},names.map(option)))),
       relationSelect("to",t("Second shape","Druhý tvar"),kinds.map(option)),
       el("label",null,t("Rank by structure","Zoradiť podľa štruktúry"),
-        el("select",{value:target,onChange:e=>{select(e.target.value);more(70)}},
-          el("option",{value:""},t("Library order","Poradie v knižnici")),
-          ...symbols.filter(s=>s.composition).sort((a,b)=>a.code.localeCompare(b.code)).map(s=>
-            el("option",{value:s.id,key:s.id},s.code+" · "+s.title[language]))))),
+        el(SymbolPicker,{value:active?.code,language,symbols:symbols.filter(s=>s.composition),
+          empty:t("Library order","Poradie v knižnici"),onPick:s=>{select(s?.id||"");more(70)}}))),
     active&&el("div",{className:"graph-template"},diagram(active.composition,null,language),
       el("p",null,active.code," · ",active.title[language],el("br"),t("Other symbols ranked by shape counts, orientation and relationships.","Ostatné znaky podľa počtu tvarov, orientácie a vzťahov."))),
     filters(results),

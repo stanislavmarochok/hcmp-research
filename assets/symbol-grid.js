@@ -1,5 +1,6 @@
-import {DrawingPreview,useDrawingCounts} from "./symbol-drawings.js?rev=61744e2c5d6c";
-import {r as React, S as Link, y as DOM, z as useTooltip} from "./index-CWRCWwTA.js?rev=61744e2c5d6c";
+import {Thumb} from "./shape-editor.js?rev=43ed0fc20752";
+import {DrawingPreview,useDrawingCounts} from "./symbol-drawings.js?rev=43ed0fc20752";
+import {r as React, S as Link, y as DOM, z as useTooltip} from "./index-CWRCWwTA.js?rev=43ed0fc20752";
 
 export function sampleRoute(sample) {
   return "#/library/documents/"+sample.sourceKey+
@@ -60,7 +61,7 @@ function Preview({symbol,anchor,language,hover,signedIn}) {
     el("small",null,sk?"Vzorky":"Samples"," · ",symbol.samples.length,"　",sk?"Strany":"Pages"," · ",documents(symbol)),
     el("div",null,symbol.samples.map(s=>el(Link,{key:s.id,href:sampleRoute(s)},
       el("img",{src:s.image,alt:""}),sampleLabel(s)))),
-    signedIn && el(DrawingPreview,{symbol,language})),document.body);
+    signedIn && el(DrawingPreview,{symbol,language,owner:signedIn})),document.body);
 }
 
 export function SymbolGrid({rows,language,contribution,signedIn}) {
@@ -79,7 +80,7 @@ export function SymbolGrid({rows,language,contribution,signedIn}) {
         el("span",{className:"shape-ref"},s.code,
           el("span",{"aria-label":(language==="sk"?"Vzorky ":"Samples ")+s.samples.length},"×",s.samples.length,
             signedIn && counts?.get(s.id)>0 && el("b",{className:"ink-tally",title:language==="sk"?"Moje kresby":"My drawings"}," +",counts.get(s.id)))),
-        el("img",{src:s.samples[0].image,alt:"",loading:"lazy"}),
+        el(Thumb,{symbol:s,language}),
         score!=null&&el("small",{className:"graph-score"},Math.round(score*100),language==="sk"?"% podobnosť":"% similar"),
         el("span",{className:"shape-name"},s.title[language]));
     }),

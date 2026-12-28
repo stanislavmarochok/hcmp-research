@@ -1,4 +1,4 @@
-import {compose} from "./symbol-geometry.js?rev=61744e2c5d6c";
+import {compose} from "./symbol-geometry.js?rev=43ed0fc20752";
 
 const distance=([x,y],[u,v])=>Math.hypot(x-u,y-v);
 const compact=path=>path.filter((p,i)=>!i||distance(p,path[i-1])>.01);
@@ -47,7 +47,7 @@ function visiblePaths(strokes){
 const product=([x,y],[u,v])=>x*u+y*v;
 const turn=([x,y],[u,v])=>x*v-y*u;
 const sub=(a,b)=>a.map((v,i)=>v-b[i]);
-function parts(path,width,depth=0){
+export function parts(path,width,depth=0){
   const {x,y,w,h,size}=box(path),first=path[0],last=path.at(-1);
   if(size<Math.max(width*.95,7))return [{type:"DOT",points:[[x+w/2,y+h/2]]}];
   const length=path.slice(1).reduce((sum,q,i)=>sum+distance(path[i],q),0);

@@ -26,6 +26,14 @@ export function editorView(page, libraryShapes) {
   }
   return isV1(page) ? { ...page, objects: arrays.flatMap(name => page[name]) } : page;
 }
+// Render published corrections separately from the checksummed release.
+export function reviewBytes(bytes,edits) {
+  if(!edits)return bytes;
+  const page=editorView(decode(bytes));
+  if(edits.metadata)page.metadata=edits.metadata;
+  page.objects=page.objects.map(item=>({...item,...edits[item.id]}));
+  return new TextEncoder().encode(editorText(page));
+}
 export function editorText(page) {
   if (!isV1(page)) return JSON.stringify(page, null, 2);
   const {objects, ...source} = page;
@@ -35,10 +43,18 @@ export function editorText(page) {
     return [o.id,{...original,symbol_id:libraryMatch.original}];
   }));
   for (const name of arrays) source[name] = page[name].map(o => byId.get(o.id));
-  source.symbol_occurrences = page.symbol_occurrences.map(o => {
+  source.symbol_occurrences = page.symbol_occurrences.filter(o=>
+    byId.get(o.element_id)?.element_type!=="readable" || page.elements.find(e=>e.id===o.element_id)?.element_type==="readable"
+  ).map(o => {
     const element = byId.get(o.element_id);
-    return {...o, bbox_xyxy:element.bbox_xyxy, canonical_graphical_symbol_id:element.symbol_id};
+    return {...o, bbox_xyxy:element.bbox_xyxy, canonical_graphical_symbol_id:element.symbol_id,
+      ...(o.canonical_graphical_symbol_id!==element.symbol_id?{status:element.symbol_id?"human_draft":"unresolved"}:{})};
   });
+  const known=new Set(source.symbol_occurrences.map(o=>o.element_id));
+  for(const item of source.elements)if(item.symbol_id&&!known.has(item.id)){
+    source.symbol_occurrences.push({id:item.id+"_occ",element_id:item.id,bbox_xyxy:item.bbox_xyxy,
+      canonical_graphical_symbol_id:item.symbol_id,status:"human_draft"});
+  }
   return JSON.stringify(source, null, 2);
 }
 
@@ -75,7 +91,7 @@ function validate(value, schema, path) {
   }
 }
 
-export async function validateReview(page, info, row, custom=false) {
+export async function validateReview(page, info, row, custom=false, review=false) {
   info ||= await release(page.dataset_version);
   if (custom) {
     validate(page, info.schema, page.page_id);
@@ -116,12 +132,23 @@ export async function validateReview(page, info, row, custom=false) {
     same(page[key],original[key],key);
   for (const key of ["split","primary","physical_key_id","source_spread"]) same(page.metadata[key],row[key],key);
   const elements = new Map(page.elements.map(e => [e.id,e]));
+  if(review){
+    const seen=new Set();
+    for(const o of page.symbol_occurrences){
+      const element=elements.get(o.element_id);
+      check(element&&!seen.has(o.element_id)&&element.symbol_id===o.canonical_graphical_symbol_id,o.id);
+      same(o.bbox_xyxy,element.bbox_xyxy,o.id);
+      seen.add(o.element_id);
+    }
+    for(const element of page.elements)if(element.symbol_id)check(seen.has(element.id)&&element.element_type==="symbol",element.id);
+  }
   for (const key of [...arrays,"symbol_occurrences"]) {
+    if(review&&key==="symbol_occurrences")continue;
     check(page[key].length === original[key].length,key);
     page[key].forEach((obj,i) => {
       const old = original[key][i];
       for (const field of ["id","kind","parent_id","child_ids","element_id","crop_ref","symbol_id","canonical_graphical_symbol_id"])
-        same(obj[field],old[field],key+" "+field);
+        if(!review||field!=="symbol_id")same(obj[field],old[field],key+" "+field);
       const [x,y,right,bottom] = obj.bbox_xyxy;
       check(x < right && y < bottom && right <= page.image.width && bottom <= page.image.height,obj.id);
       if (key === "symbol_occurrences") same(obj.bbox_xyxy,elements.get(obj.element_id).bbox_xyxy,obj.id);
@@ -229,7 +256,7 @@ export async function importV1(state, inputs, store, tools, progress = () => {})
     const image = files[row.image], bytes = files[row.annotation];
     check(await hash(image) === info.index[row.image],row.image);
     const doc = decode(bytes);
-    await validateReview(doc,info,row);
+    await validateReview(doc,info,row,false,doc.dataset_version==="0.24"&&!!tools.allowNewPages);
     const existing = next.pages.find(p => p.namespace === "hcmp.annotation.v1" && p.pageId === row.page_id);
     if (existing) check(existing.layers[0].annotation.checksum === await hash(bytes) &&
       existing.image.checksum === info.index[row.image], row.page_id);

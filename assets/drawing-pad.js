@@ -20,8 +20,10 @@ export function attachPad(canvas,notify) {
   let pen=10,lines=[],future=[],pointer=null;
   function refresh(){
     context.clearRect(0,0,size,size);
-    for (const {points,width} of lines)
-      points.forEach((point,i)=>segment(context,points[i-1],point,width));
+    for (const {points,width,base} of lines){
+      if(base)context.putImageData(base,0,0);
+      else points.forEach((point,i)=>segment(context,points[i-1],point,width));
+    }
     notify({ink:lines.length>0,redo:future.length>0,drawing:false});
   }
   function append(event) {
@@ -58,6 +60,16 @@ export function attachPad(canvas,notify) {
   const handlers={pointerdown:down,pointermove:move,pointerup:end,pointercancel:end,lostpointercapture:end};
   for(const [name,handler] of Object.entries(handlers))canvas.addEventListener(name,handler);
   return {
+    load(bitmap){
+      const ratio=Math.min(1,size/bitmap.width,size/bitmap.height);
+      const w=bitmap.width*ratio,h=bitmap.height*ratio;
+      context.drawImage(bitmap,(size-w)/2,(size-h)/2,w,h);
+      const base=context.getImageData(0,0,size,size);
+      const pixels=base.data;
+      for(let i=0;i<pixels.length;i+=4)
+        if(pixels[i]===255&&pixels[i+1]===255&&pixels[i+2]===255)pixels[i+3]=0;
+      lines=[{base}];refresh();
+    },
     width(value){pen=value;},
     undo(){if(lines.length && pointer===null){future.push(lines.pop());refresh();}},
     redo(){if(future.length && pointer===null){lines.push(future.pop());refresh();}},

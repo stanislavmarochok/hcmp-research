@@ -1,10 +1,11 @@
-import {r as React, S as Link} from "./index-CWRCWwTA.js?rev=61744e2c5d6c";
-import {isV1} from "./annotation-v1.js?rev=61744e2c5d6c";
-import {Transcription,warning} from "./key-transcription.js?rev=61744e2c5d6c";
-import {readingIssue} from "./key-readings.js?rev=61744e2c5d6c";
-import {ObjectTree} from "./annotation-tree.js?rev=61744e2c5d6c";
-import {hierarchy} from "./annotation-order.js?rev=61744e2c5d6c";
-import {KeyPreview,useReadingHover} from "./key-preview.js?rev=61744e2c5d6c";
+import {r as React, S as Link} from "./index-CWRCWwTA.js?rev=43ed0fc20752";
+import {SymbolPicker} from "./shape-editor.js?rev=43ed0fc20752";
+import {isV1} from "./annotation-v1.js?rev=43ed0fc20752";
+import {Transcription,warning} from "./key-transcription.js?rev=43ed0fc20752";
+import {readingIssue} from "./key-readings.js?rev=43ed0fc20752";
+import {ObjectTree} from "./annotation-tree.js?rev=43ed0fc20752";
+import {hierarchy} from "./annotation-order.js?rev=43ed0fc20752";
+import {KeyPreview,useReadingHover} from "./key-preview.js?rev=43ed0fc20752";
 
 const el = React.createElement;
 const choices = {
@@ -44,7 +45,7 @@ export function AnnotationLayout({className,children}) {
     React.cloneElement(panel,{tree}));
 }
 
-export function AnnotationPanel({tree,data,selected,libraryShapes,change,pick,editable,busy,children,language,image,width,height,save,dirty,error}) {
+export function AnnotationPanel({tree,data,symbols,selected,libraryShapes,change,pick,editable,busy,children,language,image,width,height,save,dirty,error}) {
   const sk = language === "sk";
   const t = (en,slovak) => sk ? slovak : en;
   const type = obj => ({section:t("Section","Sekcia"),entry:t("Pair","Dvojica"),pair:t("Pair","Dvojica"),
@@ -64,9 +65,22 @@ export function AnnotationPanel({tree,data,selected,libraryShapes,change,pick,ed
   const related = selected && list.filter(o => o.id===selected.parent_id || selected.child_ids?.includes(o.id));
   function field(key) {
     const value = selected[key] ?? "";
+    const assignable=!source||data.dataset_version==="0.24"||data.dataset_id!=="tranchedino";
+    if(key==="symbol_id"&&editable&&assignable){
+      if(selected.element_type!=="symbol"&&!value)return null;
+      return el("div",{key},labels[key][Number(sk)],el(SymbolPicker,{language,symbols,value,
+        crop:box&&image&&el("svg",{viewBox:box.slice(0,2).concat(box[2]-box[0],box[3]-box[1]).join(" "),width:90,height:66},
+          el("svg",{x:box[0],y:box[1],width:box[2]-box[0],height:box[3]-box[1],overflow:"hidden"},
+            el("image",{href:image,x:-box[0],y:-box[1],width,height}))),
+        onPick:s=>change({symbol_id:s?.code||null,element_type:"symbol",representation:"special_symbol"})}));
+    }
     const locked = source && key==="symbol_id";
     const props = {value,readOnly:locked,placeholder:locked?t("Unassigned","Nepriradené"):"",
-      onChange:e=>change({[key]:key==="reading_order"?e.target.valueAsNumber:e.target.value || null})};
+      onChange:e=>change({[key]:key==="reading_order"?e.target.valueAsNumber:e.target.value || null,
+        ...(key==="element_type"&&editable&&assignable?{
+          representation:e.target.value==="symbol"?"special_symbol":e.target.value==="readable"?"handwritten_text":"unknown",
+          ...(e.target.value==="symbol"?{}:{symbol_id:null})
+        }:{} )})};
     const options = choices[key];
     return el("label",{key},labels[key][Number(sk)],
       options ? el("select",props,
@@ -77,7 +91,7 @@ export function AnnotationPanel({tree,data,selected,libraryShapes,change,pick,ed
         t("Original ID · read-only","Pôvodné ID · iba na čítanie")));
   }
   const box = selected?.bbox_xyxy;
-  const shape = source && libraryShapes?.get(selected?.id);
+  const shape = editable ? symbols?.find(s=>s.code===selected?.symbol_id) : source && libraryShapes?.get(selected?.id);
   const symbolId = shape?.id || (source && selected?.symbol_id && "tranchedino-"+selected.symbol_id.toLowerCase().replaceAll("_","-"));
   const symbolLink = symbolId && el(Link,{className:"ap-symbol-link text-link",target:"_blank",rel:"noopener",
     href:"#/library/symbols/"+symbolId},shape?.status==="unidentified"?t("Unidentified sample","Neurčená vzorka"):

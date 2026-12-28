@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import {readFile} from "node:fs/promises";
 import {createHash} from "node:crypto";
-import {importV1,editorView,editorText,decode,validateReview,root,releasePath} from "../assets/annotation-v1.js";
+import {importV1,editorView,editorText,reviewBytes,decode,validateReview,root,releasePath} from "../assets/annotation-v1.js";
 import {readingIssue,readingRows,readingSections} from "../assets/key-readings.js";
 
 import {hierarchy} from "../assets/annotation-order.js";
@@ -58,6 +58,21 @@ for (const shape of catalog.symbols) {
 }
 assert.equal(samples.size,manifest.counts.symbol_occurrences);
 assert(catalog.symbols.some(s=>new Set(s.samples.map(x=>x.sourceKey)).size>1));
+// Shared corrections must leave the release unchanged and keep both ID fields in sync.
+{
+  const {elementId,sourceKey}=catalog.symbols[0].samples[0];
+  const row=manifest.pages.find(p=>p.page_id===catalog.documents.find(d=>d.id===sourceKey).pageId);
+  const bytes=await read(releasePath(row.annotation));
+  const unlinked=decode(reviewBytes(bytes,{[elementId]:{symbol_id:null}}));
+  const occurrence=p=>p.symbol_occurrences.find(o=>o.element_id===elementId);
+  assert.equal(occurrence(unlinked).canonical_graphical_symbol_id,null);
+  assert.equal(readingIssue(unlinked.elements.find(e=>e.id===elementId)),"symbol");
+  await validateReview(unlinked,null,row,false,true);
+  await assert.rejects(validateReview(unlinked,null,row));
+  occurrence(unlinked).canonical_graphical_symbol_id="SYM_0000";
+  await assert.rejects(validateReview(unlinked,null,row,false,true));
+  assert.equal(occurrence(decode(bytes)).canonical_graphical_symbol_id,catalog.symbols[0].code);
+}
 const state={pages:[],sources:[]};
 for(const row of manifest.pages) {
   const raw=await read(releasePath(row.annotation));

@@ -1,6 +1,6 @@
-import {creditFields,unpackDocument} from "./document-credits.js?rev=61744e2c5d6c";
-import {objectsOf} from "./document-data.js?rev=61744e2c5d6c";
-import {decode,fetchBytes,releasePath} from "./annotation-v1.js?rev=61744e2c5d6c";
+import {creditFields,unpackDocument} from "./document-credits.js?rev=43ed0fc20752";
+import {objectsOf} from "./document-data.js?rev=43ed0fc20752";
+import {decode,fetchBytes,releasePath,reviewBytes} from "./annotation-v1.js?rev=43ed0fc20752";
 
 const encode=value=>new TextEncoder().encode(typeof value==="string"?value:JSON.stringify(value,null,2));
 const categories=["element","entry","section","line"];
@@ -41,7 +41,7 @@ export async function collectionSource({state,revision,id,catalog,store,getDocum
     const {width,height}=await tools.thumbnail(image);
     let json;
     if (record.annotationV1) {
-      json=await fetchBytes(releasePath("annotations/"+record.pageId+".json"));
+      json=reviewBytes(await fetchBytes(releasePath("annotations/"+record.pageId+".json")),record.review);
       page.namespace="hcmp.annotation.v1";
       page.pageId=record.pageId;
     } else {
@@ -179,7 +179,7 @@ export async function taskFiles(source,tasks,symbols=[],progress=()=>{},open=ope
         if (obj.kind!=="element" || !Object.keys(crops).length) continue;
         const group=doc.dataset_id==="tranchedino" && ["0.21","0.22","0.23","0.24"].includes(doc.dataset_version) ?
           groups.get("tranchedino-"+doc.page_id.toLowerCase().replaceAll("_","-")+"/"+obj.id):null;
-        const symbol=group?.status==="provisional"?group.code:obj.symbol_id;
+        const symbol=doc.dataset_version==="0.24"?obj.symbol_id:group?.status==="provisional"?group.code:obj.symbol_id;
         const labels={};
         if (crops.types) labels.types=obj.element_type || "unknown";
         if (crops.htr && obj.transcription?.trim()) labels.htr=obj.transcription;
