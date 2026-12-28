@@ -1,6 +1,7 @@
-import {r as React, S as Link, z as useTooltip, ScanViewer, scanCopy} from "./index-CWRCWwTA.js?rev=7ea6c01999ab";
-import {readingIssue} from "./key-readings.js?rev=7ea6c01999ab";
-import {category,warning} from "./key-transcription.js?rev=7ea6c01999ab";
+import {useScanEdit,boxStyle,EditOverlay} from "./scan-edit.js?rev=d566f72809ac";
+import {r as React, S as Link, z as useTooltip, ScanViewer, scanCopy} from "./index-CWRCWwTA.js?rev=d566f72809ac";
+import {readingIssue} from "./key-readings.js?rev=d566f72809ac";
+import {category,warning} from "./key-transcription.js?rev=d566f72809ac";
 
 const el=React.createElement;
 const bounds=(obj,w,h)=>{
@@ -8,8 +9,8 @@ const bounds=(obj,w,h)=>{
   return [x/w,y/h,(right-x)/w,(bottom-y)/h];
 };
 
-// Use the home slider's viewer in browse mode. The editor keeps its geometry tools.
-export function KeyPreview({tree,image,width,height,language,selected,locate,pick,title,libraryShapes}) {
+export function KeyPreview({tree,image,width,height,language,selected,locate,pick,title,libraryShapes,editor}) {
+  const {draft,interaction}=useScanEdit(editor);
   const hover=useTooltip();
   const [loaded,setLoaded]=React.useState(null);
   React.useEffect(()=>{
@@ -21,28 +22,29 @@ export function KeyPreview({tree,image,width,height,language,selected,locate,pic
   const sk=language==="sk";
   const record={image,kind:"key",title:{[language]:title},metadata:{sourceSize:[width,height]}};
   const target=tree.nodes.get(locate?.id)?.obj;
-  const focus=React.useMemo(()=>target && bounds(target,width,height),[locate,width,height,target?.id]);
+  const focus=React.useMemo(()=>target?.bbox_xyxy && bounds(target,width,height),[locate,width,height,target?.id]);
   const [dismissed,dismiss]=React.useState(null);
-  const pinned=locate && locate!==dismissed && selected?.id===locate.id && libraryShapes?.has(selected.id);
-  const index=pinned ? tree.sequence.indexOf(selected) : hover.preview;
+  const pinned=!editor&&locate && locate!==dismissed && selected?.id===locate.id && libraryShapes?.has(selected.id);
+  const index=editor?null:pinned ? tree.sequence.indexOf(selected) : hover.preview;
   const current=tree.sequence[index];
   const info=current && tree.nodes.get(current.id);
   const shape=libraryShapes?.get(current?.id);
   function close(){dismiss(locate);hover.close();}
   const boxes=React.useMemo(()=>tree.sequence.map((obj,index)=>{
+    if(!obj.bbox_xyxy)return null;
     const node=tree.nodes.get(obj.id);
     const [x,y,w,h]=bounds(obj,width,height);
     const name=[node.name,node.value].filter(Boolean).join(" · ");
-    const active=selected?.id===obj.id;
+    const active=editor?editor.selected.has(obj.id):selected?.id===obj.id;
     return el("button",{key:obj.id,type:"button",className:"scan-box scan-box-"+node.kind+(active?" active":""),
-      style:{left:x*100+"%",top:y*100+"%",width:w*100+"%",height:h*100+"%"},
+      style:boxStyle({id:obj.id,x,y,w,h},draft),"data-locked":editor?.locked.has(obj.id),
       "data-annotation-index":index,"data-box-id":obj.id,"data-issue":category(readingIssue(obj))||undefined,
       "aria-pressed":active,"aria-label":name,tabIndex:active||(!selected&&!index)?0:-1,
-      onClick:()=>{hover.close();pick(obj.id);},onMouseEnter:()=>{if(!pinned)hover.show(index);},onMouseLeave:hover.release,
-      onFocus:()=>hover.show(index),onBlur:hover.release});
-  }),[tree,width,height,selected,pick,pinned]);
+      onClick:e=>{if(editor){if(!e.detail)editor.onPick(obj.id);return}hover.close();pick(obj.id);},onMouseEnter:()=>{if(!editor&&!pinned)hover.show(index);},onMouseLeave:hover.release,
+      onFocus:()=>!editor&&hover.show(index),onBlur:hover.release});
+  }),[tree,width,height,selected,pick,pinned,editor,draft]);
   return el("div",{className:"ap-scan kr-preview"+(loaded===image?"":" scan-pending"),onKeyDown:e=>{if(e.key==="Escape")close();}},
-    el(ScanViewer,{record,language,copy:scanCopy[language],ctrlZoom:true,focusBox:focus,autoZoom:true,
+    el(ScanViewer,{record,language,copy:scanCopy[language],ctrlZoom:true,focusBox:focus,autoZoom:!editor,interaction,
       tooltipIndex:index,tooltipHover:hover,
       tooltip:info && (shape ? el("div",{className:"scan-tooltip scan-tooltip-interactive kr-symbol-popover"},
         el(Link,{href:"#/library/symbols/"+shape.id,target:"_blank",rel:"noopener"},
@@ -53,7 +55,7 @@ export function KeyPreview({tree,image,width,height,language,selected,locate,pic
         el("span",null,info.parent?.name || (sk?"Sekcia":"Section")),
         el("strong",null,[info.name,info.value].filter(Boolean).join(" · ")),
         warning(readingIssue(current),sk,true)))
-    },boxes));
+    },boxes,editor&&el(EditOverlay,{editor,draft})));
 }
 
 // Only move the opposite pane, and only when its matching row or box is outside view.

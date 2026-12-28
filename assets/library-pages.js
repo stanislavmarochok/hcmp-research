@@ -1,4 +1,4 @@
-import {r as React} from "./index-CWRCWwTA.js?rev=7ea6c01999ab";
+import {r as React} from "./index-CWRCWwTA.js?rev=d566f72809ac";
 const el=(...args)=>React.createElement(...args);
 const tr=language=>(en,sk)=>language==="sk"?sk:en;
 const clamp=(v,max)=>Math.max(1,Math.min(max,v));
@@ -45,7 +45,7 @@ export function Pages({page,size,total,language,turn,complete=true}){
   const go=p=>{
     if(!Number.isInteger(p)||p<1||complete&&p>last)return;
     set("");turn(p-1);
-    requestAnimationFrame(()=>document.querySelector(".grid-options")?.scrollIntoView({block:"start"}));
+    requestAnimationFrame(()=>document.querySelector(".library-grid")?.scrollIntoView({block:"start"}));
   };
   const n=page+1;
   const nums=Array.from(new Set([1,n-1,n,n+1,n+2,last])).filter(i=>i>0&&i<=last).sort((a,b)=>a-b);

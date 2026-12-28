@@ -1,11 +1,11 @@
-import {r as React, S as Link} from "./index-CWRCWwTA.js?rev=7ea6c01999ab";
-import {SymbolPicker} from "./shape-editor.js?rev=7ea6c01999ab";
-import {isV1} from "./annotation-v1.js?rev=7ea6c01999ab";
-import {Transcription,warning} from "./key-transcription.js?rev=7ea6c01999ab";
-import {readingIssue} from "./key-readings.js?rev=7ea6c01999ab";
-import {ObjectTree} from "./annotation-tree.js?rev=7ea6c01999ab";
-import {hierarchy} from "./annotation-order.js?rev=7ea6c01999ab";
-import {KeyPreview,useReadingHover} from "./key-preview.js?rev=7ea6c01999ab";
+import {r as React, S as Link} from "./index-CWRCWwTA.js?rev=d566f72809ac";
+import {SymbolPicker} from "./shape-editor.js?rev=d566f72809ac";
+import {isV1} from "./annotation-v1.js?rev=d566f72809ac";
+import {Transcription,warning} from "./key-transcription.js?rev=d566f72809ac";
+import {readingIssue} from "./key-readings.js?rev=d566f72809ac";
+import {ObjectTree} from "./annotation-tree.js?rev=d566f72809ac";
+import {hierarchy} from "./annotation-order.js?rev=d566f72809ac";
+import {KeyPreview,useReadingHover} from "./key-preview.js?rev=d566f72809ac";
 
 const el = React.createElement;
 const choices = {
@@ -30,31 +30,32 @@ const short = obj => obj.id.split("_refined_").pop().replace(/^(element|section|
 
 export function AnnotationLayout({className,children}) {
   const [scan,panel]=children;
-  const {data,language,selected,pick}=panel.props;
+  const {data,language,selected,pick,editor,treeTools}=panel.props;
   const tree=React.useMemo(()=>hierarchy(data,language==="sk"),[data,language]);
-  const source=isV1(data);
+  const source=isV1(data)||data.workspace;
   const ref=useReadingHover(tree,source);
   const [open,setOpen]=React.useState(false);
   return el("div",{ref,className,"data-browsing":open},
     el("button",{type:"button",className:"ot-switch","aria-expanded":open,onClick:()=>setOpen(!open)},
       open ? (language==="sk"?"← Snímka":"← Back to scan") :
         (language==="sk"?"Hierarchia objektov":"Object hierarchy")+" · "+tree.nodes.size),
-    el(ObjectTree,{tree,language,selected,pick:id=>{pick(id);setOpen(false);}}),
-    source && !panel.props.editable && panel.props.image ?
+    el(ObjectTree,{tree,language,selected,editor,tools:treeTools,
+      closeTree:()=>setOpen(false),pick:(id,multi)=>{pick(id,multi);setOpen(false);}}),
+    panel.props.image && panel.props.width && panel.props.height ?
       el(KeyPreview,{...panel.props,tree}) : scan,
     React.cloneElement(panel,{tree}));
 }
 
-export function AnnotationPanel({tree,data,symbols,selected,libraryShapes,change,pick,editable,busy,children,language,image,width,height,save,dirty,error}) {
+export function AnnotationPanel({tree,data,symbols,selected,libraryShapes,change,pick,editable,busy,children,language,image,width,height,save,dirty,error,workspaceProperties}) {
   const sk = language === "sk";
   const t = (en,slovak) => sk ? slovak : en;
   const type = obj => ({section:t("Section","Sekcia"),entry:t("Pair","Dvojica"),pair:t("Pair","Dvojica"),
-    element:t("Element","Prvok")})[obj.kind] || obj.kind;
+    line:t("Line","Riadok"),element:t("Element","Prvok")})[obj.kind] || obj.kind;
   const list = tree.sequence;
   const index = list.indexOf(selected);
-  const title = obj => type(obj)+" "+short(obj);
+  const title = obj => type(obj)+" "+(data.workspace?"#"+tree.nodes.get(obj.id).number:short(obj));
   const panel = React.useRef(null);
-  const source = isV1(data);
+  const source = isV1(data)||data.workspace;
   const [reading,showReading] = React.useState(source && !editable);
   React.useEffect(()=>{ if (editable) showReading(false); },[editable]);
   React.useEffect(() => {
@@ -91,14 +92,14 @@ export function AnnotationPanel({tree,data,symbols,selected,libraryShapes,change
         t("Original ID · read-only","Pôvodné ID · iba na čítanie")));
   }
   const box = selected?.bbox_xyxy;
-  const shape = editable ? symbols?.find(s=>s.code===selected?.symbol_id) : source && libraryShapes?.get(selected?.id);
-  const symbolId = shape?.id || (source && selected?.symbol_id && "tranchedino-"+selected.symbol_id.toLowerCase().replaceAll("_","-"));
+  const shape = data.workspace ? null : editable ? symbols?.find(s=>s.code===selected?.symbol_id) : source && libraryShapes?.get(selected?.id);
+  const symbolId = shape?.id || (!data.workspace && source && selected?.symbol_id && "tranchedino-"+selected.symbol_id.toLowerCase().replaceAll("_","-"));
   const symbolLink = symbolId && el(Link,{className:"ap-symbol-link text-link",target:"_blank",rel:"noopener",
     href:"#/library/symbols/"+symbolId},shape?.status==="unidentified"?t("Unidentified sample","Neurčená vzorka"):
       (shape?.code || selected.symbol_id)+" · "+t("Symbol library","Knižnica symbolov")," ↗");
   return el("aside",{className:"ap-panel","aria-label":t("Annotation properties","Vlastnosti anotácie")},
     source && el("div",{className:"kr-tabs"},
-      el("button",{type:"button","aria-pressed":reading,onClick:()=>showReading(true)},t("Transcription","Prepis")," · ",data.mappings.length),
+      el("button",{type:"button","aria-pressed":reading,onClick:()=>showReading(true)},t("Transcription","Prepis")," · ",data.workspace?data.entries.length:data.mappings.length),
       el("button",{type:"button","aria-pressed":!reading,onClick:()=>showReading(false)},t("Properties","Vlastnosti"))),
     symbolLink,
     source && reading && el(Transcription,{data,image,width,height,selected,pick,sk,
@@ -110,7 +111,7 @@ export function AnnotationPanel({tree,data,symbols,selected,libraryShapes,change
       button("→",t("Next annotation","Ďalšia anotácia"),list[index+1])),
     !reading && el("div",{className:"ap-body",ref:panel},
       selected && el("strong",{className:"ap-selection"},title(selected)," · ",tree.nodes.get(selected.id).name),
-      !selected ? el("p",null,t("Select an element, pair or section on the scan to see its properties.",
+      !selected ? data.workspace ? workspaceProperties : el("p",null,t("Select an element, pair or section on the scan to see its properties.",
         "Vyberte prvok, dvojicu alebo sekciu na snímke a zobrazia sa jej vlastnosti.")) :
       el(React.Fragment,null,
         warning(readingIssue(selected),sk,true),
@@ -118,15 +119,15 @@ export function AnnotationPanel({tree,data,symbols,selected,libraryShapes,change
           role:"img","aria-label":title(selected)},
           el("svg",{width:box[2]-box[0],height:box[3]-box[1],overflow:"hidden"},
             el("image",{href:image,x:-box[0],y:-box[1],width,height}))),
-        el("fieldset",{disabled:!editable||busy,className:"ap-fields"},
+        data.workspace ? workspaceProperties : el("fieldset",{disabled:!editable||busy,className:"ap-fields"},
           (fields[selected.kind]||[]).filter(k=>k in selected || k==="entry_type" || k==="element_type").map(field)),
         related.length>0 && el("div",{className:"ap-related"},
           related.map(o=>button(title(o),o.id,o))),
         el("details",null,el("summary",null,t("ID, coordinates & status","ID, súradnice a stav")),
-          el("code",null,selected.id),box && el("p",null,box.join(", ")+" px"),
+          el("code",null,selected.id),box && el("p",null,box.map(Math.round).join(", ")+" px"),
           el("p",null,selected.status),selected.review_flags?.length>0 && el("p",null,selected.review_flags.join(", "))),
-        el("details",null,el("summary",null,t("Predictions & review","Predikcie a kontrola")),children))),
-    editable && el("div",{className:"ap-footer"},
+        !data.workspace && el("details",null,el("summary",null,t("Predictions & review","Predikcie a kontrola")),children))),
+    editable && !data.workspace && el("div",{className:"ap-footer"},
       error && el("small",{role:"alert"},error),
       el("button",{type:"button",className:"button button-primary",disabled:busy,onClick:save},
         t("Save page and review","Uložiť stranu a kontrolu"),dirty?" •":"")));

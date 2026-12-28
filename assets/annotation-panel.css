@@ -269,3 +269,62 @@
   .kr-section .kr-row {padding-inline:.2rem;grid-template-columns:26% 1.25rem minmax(0,1fr)}
   .kr-preview .scan-zoom .button {min-height:1.8rem;padding:.2rem .4rem}
 }
+
+/* Personal documents use the same three panes and compact viewport as the library. */
+.site-wrap.contribution:has(.ap-document),.document-surface.contribution:has(.ap-document){max-width:99rem}
+.owner-bar,.owner-actions,.ot-edit{display:flex;align-items:center;gap:.55rem;flex-wrap:wrap}
+.owner-bar{justify-content:space-between}
+.owner-bar h1{font:600 clamp(1.55rem,3vw,2.2rem)/1.2 var(--serif);margin:0;overflow-wrap:anywhere}
+.owner-actions .owner-delete{color:#ae3532;border-color:currentColor}
+[data-theme=dark] .owner-actions .owner-delete{color:#ffaaa2}
+.owner-metadata>summary{cursor:pointer;color:var(--green-text);font-weight:600;padding-block:.65rem}
+.owner-metadata[open]{display:grid;gap:.6rem}
+.workspace-fields,.workspace-fields fieldset{min-width:0}
+.workspace-fields .annotation-properties{padding:.2rem}
+.workspace-fields .contribution-coordinates{grid-template-columns:repeat(2,minmax(0,1fr))}
+.contribution-annotations .workspace-tools{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem}
+.workspace-tools .button,.workspace-tools select{font-size:.84rem;padding:.4rem .65rem;min-height:2.2rem}
+.contribution-annotations .annotation-hint{margin:0}
+.ot-tree .ot-edit{padding:0 .8rem .7rem;gap:.35rem}
+.ot-tree .ot-edit button{font-size:.8rem;border:1px solid var(--control-border);padding:.32rem .48rem;border-radius:.42rem}
+.ot-edit button:hover,.ot-edit button[aria-pressed=true]{background:var(--highlight-surface)}
+.ot-tree button:disabled{opacity:.5;cursor:default}
+.ot-lock{padding:.45rem;color:var(--muted)}
+.ot-lock[aria-pressed=false]:enabled{opacity:.45}
+.ot-line:hover .ot-lock:enabled,.ot-lock:focus-visible{opacity:1}
+.scan-viewport[data-tool] .annotation-image{user-select:none;isolation:isolate}
+.scan-viewport[data-tool=select] .scan-box[data-locked=false]{cursor:move;touch-action:none}
+.scan-viewport[data-tool] .scan-box[data-locked=true]{border-style:dashed}
+.scan-viewport:is([data-tool=draw],[data-tool=multi]) .annotation-image{cursor:crosshair;touch-action:none}
+.scan-viewport[data-tool=pan]{cursor:grab;touch-action:none}
+.scan-viewport:is([data-tool=pan],[data-tool=draw]) .scan-box{pointer-events:none}
+.scan-viewport .annotation-image :is(.annotation-handles,.contribution-preview){z-index:100}
+@media(max-width:50rem){
+  .contribution .contribution-annotations.ap-document{margin:0;padding:.35rem}
+  .owner-actions .button{padding:.45rem .8rem;min-height:2.3rem}
+}
+
+.site-wrap.workspace.contribution:has(.ap-document){padding-block-start:1rem}
+.contribution .document-identity{gap:.45rem;margin-top:.5rem}
+.owner-facts{display:flex;flex-wrap:wrap;gap:.65rem;align-items:center;font-size:.92rem;color:var(--muted)}
+.contribution .ot-tree .ot-search{display:flex}
+.contribution .ot-tree .ot-search input[type=search]{padding:0;background:transparent;border:none;min-height:1.55rem}
+.contribution .ot-tree button,.contribution .workspace-tools button{min-height:2rem}
+.contribution .ot-tree .ot-edit button{font-size:.77rem;min-height:1.85rem}
+.contribution .workspace-tools>label{display:flex;align-items:center;gap:.4rem;font-size:.85rem;white-space:nowrap}
+.contribution .workspace-tools>label select{width:auto}
+.contribution .document-identity .contribution-text{margin:0}
+.contribution .workspace-tools .segmented{display:flex;flex-wrap:wrap}
+.contribution .workspace-tools .segmented button{padding-inline:.6rem;font-size:.83rem}
+.annotation-files>summary{cursor:pointer;font-size:.86rem;color:var(--muted);font-weight:600}
+.annotation-files .contribution-actions{margin-block:.45rem}
+.workspace-tools .button[disabled],.ot-edit button[disabled]{opacity:.5}
+.workspace-tools .segmented{flex-wrap:wrap}
+.contribution-annotations .ap-layout{scroll-margin-block:6rem}
+
+@container editor (max-width:45rem){
+  .contribution .workspace-tools .segmented{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:100%}
+  .contribution .workspace-tools .segmented button{padding:.35rem}
+  .contribution .workspace-tools .button{padding:.38rem .55rem;font-size:.8rem}
+  .contribution .workspace-tools>label{font-size:.8rem}
+}

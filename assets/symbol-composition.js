@@ -1,13 +1,13 @@
-import {r as React,S as Link} from "./index-CWRCWwTA.js?rev=7ea6c01999ab";
-import {GridOptions,Pages} from "./library-pages.js?rev=7ea6c01999ab";
-import {kinds,relations,ranked,matchesStructure,character,validValue,relationLabels,trace,compose} from "./symbol-geometry.js?rev=7ea6c01999ab";
-import {EditParts,SymbolPicker,Thumb} from "./shape-editor.js?rev=7ea6c01999ab";
+import {r as React,S as Link} from "./index-CWRCWwTA.js?rev=d566f72809ac";
+import {GridOptions,Pages} from "./library-pages.js?rev=d566f72809ac";
+import {kinds,relations,ranked,matchesStructure,character,validValue,relationLabels,trace,compose} from "./symbol-geometry.js?rev=d566f72809ac";
+import {Board,EditParts,SymbolPicker,Thumb} from "./shape-editor.js?rev=d566f72809ac";
 export {label,glyph,diagram,comparisonRows};
-import {detect} from "./shape-detection.js?rev=7ea6c01999ab";
+import {detect} from "./shape-detection.js?rev=d566f72809ac";
 
 const el=(...args)=>React.createElement(...args);
 const tr=language=>(en,sk)=>language==="sk"?sk:en;
-const skLabels={LETTER:"Písmeno",DIGIT:"Číslica",LINE:"Čiara",DOT:"Bodka",ARC:"Oblúk",CURVE:"Krivka",RING:"Krúžok",LOOP:"Slučka",
+const skLabels={LETTER:"Písmeno",DIGIT:"Číslica",LINE:"Čiara",DOT:"Bodka",ARC:"Oblúk",CURVE:"Krivka",RING:"Krúžok",
   topology:"Kontakt",angle:"Uhol",position:"Poloha",size:"Veľkosť",intersects:"pretína",touches:"dotýka sa",
   connected:"spojené koncami",disjoint:"oddelené",inside:"vnútri",contains:"obsahuje",overlaps:"prekrýva",
   above:"nad",below:"pod",left_of:"vľavo",right_of:"vpravo",above_left:"vľavo hore",above_right:"vpravo hore",
@@ -16,7 +16,7 @@ const skLabels={LETTER:"Písmeno",DIGIT:"Číslica",LINE:"Čiara",DOT:"Bodka",AR
 const label=(key,lang)=>lang==="sk"?skLabels[key]:kinds.includes(key)?
   key[0]+key.slice(1).toLowerCase():key.replaceAll("_"," ");
 const icons={LINE:"M4 20 20 4",DOT:"M12 12h.01",ARC:"M3 18Q12 -7 21 18",CURVE:"M3 17C6 -7 18 31 21 7",
-  RING:"M20 12a8 8 0 1 1-16 0 8 8 0 0 1 16 0",LOOP:"M12 21C3 14 4 4 12 4S21 14 12 21Z"};
+  RING:"M20 12a8 8 0 1 1-16 0 8 8 0 0 1 16 0"};
 export function characterMark(p,attrs){
   const [[x,y],[w,h]]=p.points;
   return el("text",{...attrs,x,y,fill:"currentColor",fontFamily:"Georgia,serif",fontSize:h*2.35,
@@ -146,8 +146,8 @@ export function Composition({symbol,symbols,language,account,reference}) {
       el("summary",null,t("How to read this model","Ako čítať tento model")),
       el("p",null,t("Each letter or digit represents one visible character. Case and position are preserved. These components describe appearance only and leave the document transcription unchanged.",
         "Každé písmeno alebo číslica predstavuje jeden viditeľný znak. Veľkosť písmen a poloha sa zachovajú. Prvky opisujú iba vzhľad a nemenia prepis dokumentu.")),
-      el("p",null,t("A ring is a closed oval. A loop is a returning stroke with a narrower join. An arc bends one way and a curve can change direction. The diagram simplifies the handwriting in the reference sample. A different hand may join or separate strokes.",
-        "Krúžok je uzavretý ovál. Slučka je spätný ťah s užším spojom. Oblúk sa ohýba na jednu stranu a krivka môže meniť smer. Nákres zjednodušuje rukopis vzorky. Iný pisár môže ťahy spájať alebo oddeľovať.")),
+      el("p",null,t("A ring is a closed oval. An arc bends one way and a curve can change direction. The diagram simplifies the handwriting in the reference sample. A different hand may join or separate strokes.",
+        "Krúžok je uzavretý ovál. Oblúk sa ohýba na jednu stranu a krivka môže meniť smer. Nákres zjednodušuje rukopis vzorky. Iný pisár môže ťahy spájať alebo oddeľovať.")),
       el("p",null,t("Size is the span in diagram units. Angles run clockwise from the horizontal. Lines can intersect, meet at their ends, or touch along a stroke. The relationship view also compares position and size.",
         "Veľkosť je rozpätie v jednotkách nákresu. Uhly sa merajú od vodorovnej osi v smere hodinových ručičiek. Čiary sa môžu pretínať, spájať koncami alebo dotýkať na ťahu. Prehľad vzťahov porovnáva aj polohu a veľkosť.")),
       el(ModelExample,{language}),
@@ -206,30 +206,47 @@ export function GeometrySearch({symbols,language,filter,inGroup,filters,grid,sta
   const [criteria,set]=React.useState(state.current.criteria||{});
   const [target,select]=React.useState(state.current.target||"");
   const [page,go]=React.useState(state.current.page||0);
+  const [parts,change]=React.useState(state.current.parts||[]);
+  const [drawing,show]=React.useState(state.current.drawing||false);
+  const [generation,resetBoard]=React.useState(0);
+  const deferred=React.useDeferredValue(parts);
+  const query=React.useMemo(()=>drawing&&deferred.length?compose(deferred):null,[drawing,deferred]);
   const previousFilter=React.useRef(filter);
   React.useEffect(()=>{if(previousFilter.current!==filter){go(0);previousFilter.current=filter}},[filter]);
-  React.useEffect(()=>{state.current={criteria,target,page}},[state,criteria,target,page]);
-  const active=symbols.find(s=>s.id===target);
+  React.useEffect(()=>{state.current={criteria,target,page,parts,drawing}},[state,criteria,target,page,parts,drawing]);
+  const active=!drawing&&symbols.find(s=>s.id===target);
   const results=React.useMemo(()=>symbols.filter(s=>matchesStructure(s.composition,criteria.counts,criteria.characters,criteria.queries)),[criteria,symbols]);
-  const filtered=results.filter(s=>inGroup(s,filter));
-  const rows=active?ranked(filtered,active.composition,active.id):filtered.map(symbol=>({symbol}));
+  const rows=React.useMemo(()=>{
+    const filtered=results.filter(s=>inGroup(s,filter));
+    if(query)return ranked(filtered,query);
+    if(active)return ranked(filtered,active.composition,active.id);
+    return filtered.map(symbol=>({symbol}));
+  },[results,filter,inGroup,query,active]);
   const current=Math.max(0,Math.min(page,Math.ceil(rows.length/layout.size)-1));
-  function reset(){set({});select("");go(0)}
+  function reset(){set({});select("");change([]);resetBoard(n=>n+1);go(0)}
   return el("div",{className:"graph-search"},
-    el("header",null,el("h3",null,t("Component counts","Počty prvkov")),
+    el("header",null,el("div",{className:"graph-switch"},
+      [t("Library reference","Predloha z knižnice"),t("Draw with shapes","Kresliť pomocou tvarov")].map((name,i)=>
+        el("button",{key:name,type:"button","aria-pressed":drawing===!!i,onClick:()=>{show(!!i);go(0)}},name))),
       el("button",{type:"button",className:"text-link",onClick:reset},t("Reset geometry","Obnoviť geometriu"))),
+    el("div",{className:drawing?"geo-layout geometry-query":"geometry-query"},
+    drawing&&el(Board,{key:generation,parts,language,change:next=>{change(next);go(0)}}),
+    el("div",null,el("h3",null,t("Component counts","Počty prvkov")),
     el("p",null,t("Enter an exact count. Leave a field blank for any number or use 0 to exclude a component.",
       "Zadajte presný počet. Prázdne pole povoľuje ľubovoľný počet a nula prvok vylúči.")),
     el(StructureFilters,{language,criteria,update:v=>{set(v);go(0)}},
-      el("div",null,t("Rank by structure","Zoradiť podľa štruktúry"),
+      !drawing&&el("div",null,t("Rank by structure","Zoradiť podľa štruktúry"),
         el(SymbolPicker,{value:active?.code,language,symbols:symbols.filter(s=>s.composition),
           empty:t("Library order","Poradie v knižnici"),onPick:s=>{select(s?.id||"");go(0)}}))),
     active&&el("div",{className:"graph-template"},diagram(active.composition,null,language),
       el("p",null,active.code," · ",active.title[language])),
-    filters(results),el(GridOptions,{layout,language,reset:()=>go(0)}),
+    query&&el("div",{className:"graph-reading"},diagram(query,null,language),counts(query,language)),
+    drawing&&el("p",null,t("Results below update as you draw. Use counts to narrow the results.","Výsledky nižšie sa menia pri kreslení. Spresnite ich počtom prvkov.")))),
+    filters(results),
     el("h3",{role:"status"},t("Matching symbols","Zodpovedajúce znaky")," · ",rows.length),
     rows.length?grid(rows.slice(current*layout.size,(current+1)*layout.size).map(({symbol,score})=>({entry:symbol,score}))):
       el("p",null,t("Try removing a count or changing a relationship.","Skúste odstrániť počet alebo zmeniť vzťah.")),
+    el(GridOptions,{layout,language,reset:()=>go(0)}),
     rows.length>0&&el(Pages,{page:current,size:layout.size,total:rows.length,language,turn:go}));
 }
 export function DrawingResults({language,symbols,strokes,submitted,visual,onPick}) {

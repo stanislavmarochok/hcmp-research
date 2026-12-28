@@ -1,6 +1,5 @@
 // Normalized coordinates, positive y down. Angles are undirected in degrees.
-// RING is a closed oval. LOOP has a tapered join or returning pen stroke.
-export const kinds=["LINE","DOT","ARC","CURVE","RING","LOOP","LETTER","DIGIT"];
+export const kinds=["LINE","DOT","ARC","CURVE","RING","LETTER","DIGIT"];
 export const character=type=>type==="LETTER"||type==="DIGIT";
 export const validValue=(type,value)=>typeof value==="string"&&
   (type==="LETTER"?/^\p{L}$/u.test(value):type==="DIGIT"?/^[0-9]$/.test(value):false);
@@ -8,8 +7,10 @@ export const validValue=(type,value)=>typeof value==="string"&&
 export function components(parts){
   if(!Array.isArray(parts)||parts.length>40)throw Error("Expected up to 40 components");
   return parts.map(({type,points,value},i)=>{
-    const count={DOT:1,LINE:2,ARC:3,CURVE:4}[type]||2;
-    if(!kinds.includes(type)||!Array.isArray(points)||points.length!==count||
+    // Older catalog revisions used a separate name for narrow closed strokes.
+    if(type==="LOOP")type="RING";
+    const count={DOT:1,LINE:2,ARC:3}[type]||2;
+    if(!kinds.includes(type)||!Array.isArray(points)||(type==="CURVE"?points.length<4||points.length>maxCurvePoints:points.length!==count)||
       !points.every(p=>Array.isArray(p)&&p.length===2&&p.every(v=>Number.isFinite(v)&&Math.abs(v)<=1000))||
       ((closed(type)||character(type))&&points[1].some(v=>v<=0))||
       (character(type)?!validValue(type,value):value!==undefined))
@@ -39,7 +40,15 @@ const rad=Math.PI/180, round=n=>Math.round(n*100)/100||0;
 const dist=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1]);
 const direction=(a,b)=>(Math.atan2(b[1]-a[1],b[0]-a[0])/rad+180)%180;
 const angleDiff=(a,b)=>Math.min(Math.abs(a-b),180-Math.abs(a-b));
-const closed=type=>type==="RING"||type==="LOOP";
+const closed=type=>type==="RING";
+export const maxCurvePoints=16;
+// Bézier degree elevation adds a draggable handle without changing the trace.
+export function elevate(points){
+  const n=points.length;
+  if(n>=maxCurvePoints)return points;
+  return [points[0],...points.slice(1).map((p,i)=>p.map((x,j)=>
+    ((i+1)*points[i][j]+(n-i-1)*x)/n)),points[n-1]];
+}
 function curve(points,t) {
   while(points.length>1)points=points.slice(1).map(([x,y],i)=>
     [(1-t)*points[i][0]+t*x,(1-t)*points[i][1]+t*y]);
@@ -55,7 +64,7 @@ export function trace({type,points}) {
     const [[x,y],[rx,ry]]=points;
     return Array.from({length:41},(_,i)=>{
       const a=i*Math.PI/20;
-      return [x+rx*Math.cos(a)*(type==="LOOP"?1-.34*Math.sin(a):1),y+ry*Math.sin(a)];
+      return [x+rx*Math.cos(a),y+ry*Math.sin(a)];
     });
   }
   return Array.from({length:25},(_,i)=>curve(points,i/24));

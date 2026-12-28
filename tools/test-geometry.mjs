@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import {readFile} from "node:fs/promises";
-import {compose,importedGraph,matchesStructure,kinds,pairMatches,ranked,relations,similarity} from "../assets/symbol-geometry.js";
+import {compose,elevate,trace,importedGraph,matchesStructure,kinds,pairMatches,ranked,relations,similarity} from "../assets/symbol-geometry.js";
 import {detect} from "../assets/shape-detection.js";
 
 const read=async file=>JSON.parse(await readFile(new URL("../library/"+file+".json",import.meta.url)));
@@ -68,7 +68,7 @@ assert.equal(cross.relations[0].degrees,90);
 assert.equal(ranked(symbols,cross)[0].symbol.code,"SYM_0301");
 assert.equal(ranked(symbols,detect([circle(),pen([200,200])]))[0].symbol.code,"SYM_0229");
 assert.equal(ranked(symbols,detect([pen([370,190],[20,190]),pen([20,280],[370,280])]))[0].symbol.code,"SYM_0302");
-assert.equal(detect([circle(40,100)]).counts.LOOP,1);
+assert.equal(detect([circle(40,100)]).counts.RING,1);
 assert.equal(detect([pen([20,20],[100,130],[200,20])]).counts.LINE,2);
 const arc=pen(...Array.from({length:41},(_,i)=>[i*5,Math.sin(i*Math.PI/40)*85]));
 const wave=pen(...Array.from({length:41},(_,i)=>[i*5,Math.sin(i*Math.PI/20)*35]));
@@ -77,11 +77,23 @@ assert.equal(detect([wave]).counts.CURVE,1);
 assert.deepEqual(detect([vert,{tool:"clear"},horiz]),detect([horiz]));
 assert.equal(detect([horiz,{...horiz,tool:"eraser",width:36}]).primitives.length,0);
 assert.equal(detect([horiz,{...vert,tool:"eraser",width:36}]).counts.LINE,2);
+assert(!kinds.includes("LOOP"));
+assert.deepEqual(compose([{...ring,type:"LOOP"}]),compose([ring]));
+const cubic={type:"CURVE",points:[[0,1],[2,4],[5,6],[9,1]]};
+let extended=cubic;
+for(let n=5;n<=16;n++){
+  extended={...cubic,points:elevate(extended.points)};
+  assert.equal(extended.points.length,n);
+  const pts=trace(extended);
+  trace(cubic).forEach(([x,y],i)=>assert(Math.hypot(x-pts[i][0],y-pts[i][1])<1e-10));
+  assert.deepEqual(importedGraph({primitives:[extended]}),compose([extended]));
+}
+for(const count of [3,17])assert.throws(()=>compose([{...cubic,points:Array(count).fill([0,1])}]));
 const letter=(value,x,y)=>({type:"LETTER",value,points:[[x,y],[.75,1]]});
 const digit=(value,x,y)=>({...letter(value,x,y),type:"DIGIT"});
 const mixed=compose([letter("f",1,3),line(1.75,3,7,3),{type:"RING",points:[[8,3],[1,1]]},
   letter("a",3,6),letter("b",5,6),letter("A",7,6),digit("7",3,8),digit("7",5,8)]);
-assert.deepEqual(mixed.counts,{LINE:1,DOT:0,ARC:0,CURVE:0,RING:1,LOOP:0,LETTER:4,DIGIT:2});
+assert.deepEqual(mixed.counts,{LINE:1,DOT:0,ARC:0,CURVE:0,RING:1,LETTER:4,DIGIT:2});
 assert.equal(mixed.characters["7"],2);
 assert.equal(new Set(mixed.primitives.map(p=>p.id)).size,8);
 assert.deepEqual(importedGraph(JSON.parse(JSON.stringify({composition:mixed}))),mixed);
@@ -105,4 +117,4 @@ for(const v of ["A","10","-1",7,""])assert.throws(()=>compose([digit(v,0,0)]));
 assert.equal(compose([letter("Ž",1,1)]).characters.Ž,1);
 assert.throws(()=>importedGraph({primitives:[{...bar,id:"P2"}]}));
 console.log("Mixed components, repeated values, case, IDs, multiple relations and JSON round trips passed.");
-console.log("Passed",all.length,"catalog graphs, relation directions, all six drawn shapes, search ranking and erasing.");
+console.log("Passed",all.length,"catalog graphs, relation directions, all five drawn shapes, search ranking and erasing.");

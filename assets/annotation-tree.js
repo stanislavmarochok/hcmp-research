@@ -1,8 +1,8 @@
-import {r as React} from "./index-CWRCWwTA.js?rev=7ea6c01999ab";
-import {readingIssue} from "./key-readings.js?rev=7ea6c01999ab";
-import {warning} from "./key-transcription.js?rev=7ea6c01999ab";
+import {r as React} from "./index-CWRCWwTA.js?rev=d566f72809ac";
+import {readingIssue} from "./key-readings.js?rev=d566f72809ac";
+import {warning} from "./key-transcription.js?rev=d566f72809ac";
 
-import {fold} from "./annotation-order.js?rev=7ea6c01999ab";
+import {fold} from "./annotation-order.js?rev=d566f72809ac";
 
 const el=React.createElement;
 const paths = {
@@ -15,7 +15,7 @@ const paths = {
 };
 const icon=name=>el("svg",{viewBox:"0 0 20 20",width:16,height:16,fill:"none",stroke:"currentColor",
   strokeWidth:1.6,strokeLinecap:"round",strokeLinejoin:"round","aria-hidden":true},el("path",{d:paths[name]}));
-export function ObjectTree({tree,selected,pick,language}) {
+export function ObjectTree({tree,selected,pick,language,tools,editor,closeTree}) {
   const sk=language==="sk",t=(a,b)=>sk?b:a;
   const {nodes,roots}=tree;
   const [query,search]=React.useState("");
@@ -26,6 +26,13 @@ export function ObjectTree({tree,selected,pick,language}) {
   const title=t("Objects","Objekty");
   const list=React.useRef(null);
   const active=selected?.id;
+  const drag=React.useRef(null);
+  function drop(event,id,commit=false){
+    if(!drag.current||!editor?.canReparent?.(drag.current,id))return;
+    event.preventDefault();
+    event.dataTransfer.dropEffect="move";
+    if(commit){editor.onReparent(drag.current,id);drag.current=null}
+  }
   const term=fold(query.trim());
   const shown=new Set();
   if (term) for (const n of nodes.values()) {
@@ -79,22 +86,33 @@ export function ObjectTree({tree,selected,pick,language}) {
       const open=!!term || expanded.has(obj.id);
       const full=name+(n.value?" · "+n.value:"");
       return el("li",{key:obj.id},
-        el("div",{className:"ot-line","data-kind":kind,"data-selected":active===obj.id},
+        el("div",{className:"ot-line","data-kind":kind,"data-selected":editor?.selected.has(obj.id)??active===obj.id,
+          onDragOver:e=>drop(e,obj.id),onDrop:e=>drop(e,obj.id,true)},
           children.length ? el("button",{type:"button",className:"ot-expand",disabled:!!term,
             "aria-label":(open?t("Collapse","Zbaliť"):t("Expand","Rozbaliť"))+" "+name,
             "aria-expanded":open,onClick:()=>toggle(obj.id)},icon("chevron")) : el("span",{className:"ot-indent"}),
           el("button",{type:"button",className:"ot-pick",title:full+" · "+obj.id,
             "data-id":obj.id,"aria-current":active===obj.id?"true":undefined,
-            onClick:()=>{if (children.length && !open) toggle(obj.id);pick(obj.id);}},
+            draggable:!!editor?.onReparent&&!editor.locked.has(obj.id),
+            onDragStart:e=>{
+              drag.current=editor.selected.has(obj.id)?editor.selected:new Set([obj.id]);
+              e.dataTransfer.setData("text/plain",obj.id);
+            },onDragEnd:()=>{drag.current=null},
+            onClick:e=>{if (children.length && !open) toggle(obj.id);pick(obj.id,editor?.multiple&&(e.ctrlKey||e.shiftKey||e.metaKey));}},
             icon(kind),el("span",{className:"ot-label"},name),
             n.value && el("strong",null,n.value),
             warning(readingIssue(obj),sk),
-            kind==="section" ? el("small",null,children.length) : kind==="pair" && el("small",null,"#"+n.number))),
+            kind==="section" ? el("small",null,children.length) : kind==="pair" && el("small",null,"#"+n.number)),
+          editor?.onLock&&el("button",{type:"button",className:"ot-lock",title:obj.locked?editor.copy.unlock:editor.copy.lock,
+            "aria-label":obj.locked?editor.copy.unlock:editor.copy.lock,"aria-pressed":!!obj.locked,
+            disabled:!obj.locked&&editor.locked.has(obj.id),onClick:()=>editor.onLock(new Set([obj.id]))},
+            el(editor.locked.has(obj.id)?editor.Lock:editor.Unlock,{size:14}))),
         children.length>0 && open && branch(children));
     }));
   }
   return el("nav",{className:"ot-tree","aria-label":t("Annotation hierarchy","Hierarchia anotácií")},
     el("div",{className:"ot-head"},icon("tree"),el("strong",null,title),el("small",null,nodes.size)),
+    tools?.(closeTree),
     el("label",{className:"ot-search"},icon("search"),el("input",{type:"search",value:query,
       placeholder:t("Find text, symbol or ID","Text, symbol alebo ID"),
       "aria-label":t("Search objects","Hľadať objekty"),onChange:e=>search(e.target.value)})),
@@ -102,5 +120,5 @@ export function ObjectTree({tree,selected,pick,language}) {
       el("button",{type:"button",onClick:()=>{search("");expand(new Set(nodes.keys()));}},t("Expand all","Rozbaliť všetko")),
       el("button",{type:"button",onClick:()=>{search("");expand(new Set());}},t("Collapse all","Zbaliť všetko"))),
     el("div",{className:"ot-list",ref:list,onKeyDown:keyboard},
-      term && !shown.size ? el("p",null,t("No matching objects","Žiadne zodpovedajúce objekty")) : branch(roots)));
+      !nodes.size?el("p",null,t("No objects yet.","Zatiaľ bez objektov.")):term && !shown.size ? el("p",null,t("No matching objects","Žiadne zodpovedajúce objekty")) : branch(roots)));
 }

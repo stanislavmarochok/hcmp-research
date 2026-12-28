@@ -1,6 +1,7 @@
-import {Thumb} from "./shape-editor.js?rev=7ea6c01999ab";
-import {DrawingPreview,useDrawingCounts} from "./symbol-drawings.js?rev=7ea6c01999ab";
-import {r as React, S as Link, y as DOM, z as useTooltip} from "./index-CWRCWwTA.js?rev=7ea6c01999ab";
+import {diagram} from "./symbol-composition.js?rev=d566f72809ac";
+import {Thumb} from "./shape-editor.js?rev=d566f72809ac";
+import {DrawingPreview,useDrawingCounts} from "./symbol-drawings.js?rev=d566f72809ac";
+import {r as React, S as Link, y as DOM, z as useTooltip} from "./index-CWRCWwTA.js?rev=d566f72809ac";
 
 export function sampleRoute(sample) {
   return "#/library/documents/"+sample.sourceKey+
@@ -26,6 +27,54 @@ export function ShapeFilters({symbols,language,value,change}) {
       ["unidentified",sk?"Neurčené":"Unidentified"]].map(([key,title])=>
       el("button",{key,type:"button","aria-pressed":key===value,onClick:()=>change(key)},title,
         key && el("span",null,symbols.filter(s=>inGroup(s,key)).length))));
+}
+
+// Encrypted letters reference a symbol on a normalized scan rectangle.
+// Keep those occurrences separate from the key crops used as editing references.
+function letterSamples(documents,symbol,language){
+  const samples=[];
+  for(const doc of documents){
+    if(!["ciphertext","message"].includes(doc.kind))continue;
+    const [width,height]=doc.metadata?.sourceSize||[];
+    if(!width||!height)continue;
+    for(const [index,mark] of (doc.scanAnnotations||[]).entries()){
+      if(mark.kind!=="element"||!mark.box||(mark.symbolId??mark.cipherToken?.symbolId)!==symbol.id)continue;
+      const [x,y,w,h]=mark.box;
+      const caption=doc.title[language]+" · "+(mark.row+1)+"."+(mark.index+1);
+      samples.push({id:doc.id+"-"+index,sourceKey:doc.id,caption,scan:doc.image,width,height,
+        box:[x*width,y*height,w*width,h*height]});
+    }
+  }
+  return samples;
+}
+function LetterCrop({sample}){
+  const el=React.createElement,{caption,width,height,scan,box:[x,y,w,h]}=sample;
+  return el("figure",null,el(Link,{href:sampleRoute(sample)},
+    el("svg",{viewBox:[0,0,w,h].join(" "),role:"img","aria-label":caption,className:"letter-crop"},
+      el("svg",{width:w,height:h,overflow:"hidden"},el("image",{href:scan,x:-x,y:-y,width,height})))),
+    el("figcaption",null,el(Link,{className:"text-link",href:sampleRoute(sample)},caption)));
+}
+
+export function SampleGroups({heading,symbol,samples,documents=[],language,render}){
+  const el=React.createElement, sk=language==="sk";
+  const kinds=new Map(documents.map(d=>[d.id,d.kind]));
+  const keys=[],messages=[],other=[];
+  for(const sample of samples){
+    const kind=kinds.get(sample.sourceKey)||sample.sourceKind;
+    (kind==="key"?keys:["ciphertext","message"].includes(kind)?messages:other).push(sample);
+  }
+  if(symbol)messages.push(...letterSamples(documents,symbol,language));
+  function group(items,title){
+    return el("section",{className:"sample-group"},
+      el("h3",null,title,el("span",{className:"symbol-code"},items.length)),
+      items.length?el("div",{className:"symbol-samples symbol-samples-large"},items.map((sample,i)=>sample.scan?el(LetterCrop,{key:sample.id,sample}):render(sample,i))):
+        el("p",null,sk?"Zatiaľ bez vzoriek.":"No samples yet."));
+  }
+  return el(React.Fragment,null,
+    el("h2",null,heading," ",el("span",{className:"symbol-code"},keys.length+messages.length+other.length)),
+    group(keys,sk?"Šifrovacie kľúče":"Cipher keys"),
+    group(messages,sk?"Šifrované dokumenty":"Encrypted documents"),
+    other.length>0&&group(other,symbol?(sk?"Ďalšie vzorky":"Other samples"):(sk?"Nahrané vzorky":"Uploaded samples")));
 }
 
 function Preview({symbol,anchor,language,hover,signedIn}) {
@@ -59,7 +108,10 @@ function Preview({symbol,anchor,language,hover,signedIn}) {
     el("strong",null,symbol.title[language]),
     el("p",null,symbol.description[language]),
     el("small",null,sk?"Vzorky":"Samples"," · ",symbol.samples.length,"　",sk?"Strany":"Pages"," · ",documents(symbol)),
-    el("div",null,symbol.samples.map(s=>el(Link,{key:s.id,href:sampleRoute(s)},
+    el("div",null,
+      symbol.composition?.primitives.length>0&&el(Link,{href:"#/library/symbols/"+symbol.id},
+        diagram(symbol.composition,null,language),sk?"Geometria":"Geometry"),
+      symbol.samples.map(s=>el(Link,{key:s.id,href:sampleRoute(s)},
       el("img",{src:s.image,alt:""}),sampleLabel(s)))),
     signedIn && el(DrawingPreview,{symbol,language,owner:signedIn})),document.body);
 }

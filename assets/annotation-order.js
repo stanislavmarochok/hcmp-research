@@ -3,7 +3,7 @@ const terms = {
   nomenclator_column:"Stĺpec nomenklátora",ngram_doubled_letters:"Zdvojené písmená",
   unassigned_standalone:"Nezaradené",cross_reference_note:"Odkaz",metadata:"Metadáta",
   plaintext:"Otvorený text",ciphertext:"Šifrový text",section_heading:"Nadpis",
-  null_symbol:"Nulový symbol",unknown:"Neznáme",section:"Sekcia",entry:"Položka",
+  null_symbol:"Nulový symbol",unknown:"Neznáme",line:"Riadok",section:"Sekcia",entry:"Položka",
   pair:"Dvojica",element:"Prvok",symbol:"Symbol",readable:"Text"
 };
 export const fold=value=>value.normalize("NFD").replace(/\p{M}/gu,"").toLowerCase();
@@ -40,6 +40,7 @@ export function hierarchy(page,sk) {
       n.name=n.children.map(c=>reading(c.obj)).join(" · ");
       if (n.name==="—") n.name=text(n.children[0].obj.semantic_role || "entry",sk);
     }
+    if(o.caption&&o.kind!=="section")n.name=o.caption;
     n.number=Number(o.id.match(/_(\d+)$/)?.[1]) || sequence.length+1;
     n.search=fold([o.id,n.name,n.value,o.kind,o.entry_type,o.section_type,o.semantic_role,o.element_type,
       o.symbol_id,o.transcription,"#"+n.number].join(" "));

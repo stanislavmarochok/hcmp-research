@@ -34,7 +34,7 @@
     }
   },
   "$defs": {
-    "kind": {"enum": ["LINE", "DOT", "ARC", "CURVE", "RING", "LOOP", "LETTER", "DIGIT"]},
+    "kind": {"enum": ["LINE", "DOT", "ARC", "CURVE", "RING", "LETTER", "DIGIT"]},
     "id": {"type": "string", "pattern": "^P[1-9][0-9]*$"},
     "point": {
       "type": "array", "minItems": 2, "maxItems": 2,
@@ -51,13 +51,13 @@
       },
       "oneOf": [
         {"properties": {"type": {"const": "DOT"}, "points": {"minItems": 1, "maxItems": 1}}},
-        {"properties": {"type": {"enum": ["LINE", "RING", "LOOP", "LETTER", "DIGIT"]}, "points": {"minItems": 2, "maxItems": 2}}},
+        {"properties": {"type": {"enum": ["LINE", "RING", "LETTER", "DIGIT"]}, "points": {"minItems": 2, "maxItems": 2}}},
         {"properties": {"type": {"const": "ARC"}, "points": {"minItems": 3, "maxItems": 3}}},
-        {"properties": {"type": {"const": "CURVE"}, "points": {"minItems": 4, "maxItems": 4}}}
+        {"properties": {"type": {"const": "CURVE"}, "points": {"minItems": 4, "maxItems": 16}}}
       ],
       "allOf": [
         {
-          "if": {"properties": {"type": {"enum": ["RING", "LOOP", "LETTER", "DIGIT"]}}},
+          "if": {"properties": {"type": {"enum": ["RING", "LETTER", "DIGIT"]}}},
           "then": {"properties": {"points": {
             "description": "Centre, followed by positive half-width and half-height.",
             "prefixItems": [true, {"items": {"exclusiveMinimum": 0}}]

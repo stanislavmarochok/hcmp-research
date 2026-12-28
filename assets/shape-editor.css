@@ -128,3 +128,16 @@
 .editor-reference img{width:100%;height:8rem;border:1px solid var(--line);border-radius:.7rem;object-fit:contain;background:var(--inset-surface);padding:.25rem}
 .graph-card{scroll-margin:7.5rem}
 .ink-gallery figure>a{font-size:.77rem}
+
+.geo-board .geo-actions .button{padding:.35rem .65rem;font-size:.84rem;min-height:2.1rem}
+.geo-zoom{justify-content:center}
+.geo-zoom .button[aria-pressed=true]{background:var(--forest);color:white}
+.geo-paper[data-pan=true],.geo-paper[data-pan=true] [data-part]{cursor:grab}
+.geo-paper[data-pan=true]:active{cursor:grabbing}
+.geo-paper:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+.geometry-query{margin-block:1rem}
+.geometry-query>div{min-width:0}
+.geometry-query .graph-reading{margin-top:1rem}
+.graph-search .grid-options label,.graph-search .page-nav label{display:flex}
+.graph-search .grid-options select{width:auto}
+.library-grid{scroll-margin-block-start:6rem}

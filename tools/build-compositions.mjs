@@ -9,8 +9,8 @@ function parse(token) {
     return [{type:/[0-9]/.test(value)?"DIGIT":"LETTER",value,points:[[+x,+y],[+w,+h]]}];
   }
   const shape=token[0];
-  const type={r:"RING",l:"LOOP",d:"DOT",a:"ARC",c:"CURVE"}[shape];
-  if(!/^(?:[0-9]{4}|p(?:[0-9]{2}){2,}|[rl][0-9]{2}[1-9]{2}|d[0-9]{2}|a[0-9]{6}|c[0-9]{8})$/.test(token))
+  const type={r:"RING",l:"RING",d:"DOT",a:"ARC",c:"CURVE"}[shape];
+  if(!/^(?:[0-9]{4}|p(?:[0-9]{2}){2,}|[rl][0-9]{2}[1-9]{2}|d[0-9]{2}|a[0-9]{6}|c(?:[0-9]{2}){4,16})$/.test(token))
     throw Error("Bad trace "+token);
   const points=token.match(/\d\d/g).map(pair=>[+pair[0],+pair[1]]);
   if(type)return [{type,points}];

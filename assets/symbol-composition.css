@@ -4,13 +4,11 @@
 [data-primitive=ARC]{color:#9e3f56}
 [data-primitive=CURVE]{color:#734da0}
 [data-primitive=RING]{color:#315fab}
-[data-primitive=LOOP]{color:#916510}
 :root[data-theme=dark] [data-primitive=LINE]{color:#69decb}
 :root[data-theme=dark] [data-primitive=DOT]{color:#ffac73}
 :root[data-theme=dark] [data-primitive=ARC]{color:#ff96ae}
 :root[data-theme=dark] [data-primitive=CURVE]{color:#c6a9ff}
 :root[data-theme=dark] [data-primitive=RING]{color:#90bdff}
-:root[data-theme=dark] [data-primitive=LOOP]{color:#f3d16f}
 .graph-card,.graph-login{margin:1rem 0;border-radius:1rem;padding:clamp(.85rem,2vw,1.4rem);background:var(--surface);border:1px solid var(--control-border);box-shadow:0 6px 20px var(--card-shadow);color:var(--ink)}
 .graph-login{display:flex;align-items:center;gap:.8rem;flex-wrap:wrap;font-size:.88rem;color:var(--muted);padding:.75rem 1rem}
 .symbol-search-controls .graph-login{margin:0;border:none;box-shadow:none;padding:0}

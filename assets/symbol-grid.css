@@ -1,6 +1,6 @@
-@import "./shape-editor.css?rev=7ea6c01999ab";
-@import "./symbol-composition.css?rev=7ea6c01999ab";
-@import "./symbol-drawings.css?rev=7ea6c01999ab";
+@import "./shape-editor.css?rev=d566f72809ac";
+@import "./symbol-composition.css?rev=d566f72809ac";
+@import "./symbol-drawings.css?rev=d566f72809ac";
 .shape-filters {display:flex;flex-wrap:wrap;gap:.45rem;margin:1rem 0;scroll-margin-top:7rem}
 .shape-filters button {display:flex;gap:.45rem;align-items:center;font-size:.85rem;font-family:inherit;font-weight:600;cursor:pointer;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:1.5rem;padding:.42rem .8rem}
 .shape-filters button:hover {border-color:var(--focus)}
@@ -42,3 +42,11 @@
 @media(max-width:50rem){.library-grid.shape-grid {grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media(max-width:39rem){.library-grid.shape-grid {grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:30rem){.library-grid.shape-grid {grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+.shape-preview .graph-diagram{display:block;width:100%;height:4.6rem;border-radius:.4rem;background:var(--highlight-surface)}
+.shape-preview a:hover .graph-diagram{outline:2px solid var(--focus)}
+.sample-group{margin-top:1rem;border-top:1px solid var(--line);padding-top:1rem}
+.sample-group h3{display:flex;align-items:center;gap:.65rem;font-size:1.13rem;margin:0 0 .65rem}
+.sample-group p{color:var(--muted);font-size:.9rem}
+.sample-group .letter-crop{display:block;width:100%;height:8rem;border-radius:.5rem;overflow:hidden}
+.sample-group figcaption{overflow-wrap:anywhere}

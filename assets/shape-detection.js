@@ -1,4 +1,4 @@
-import {compose} from "./symbol-geometry.js?rev=7ea6c01999ab";
+import {compose} from "./symbol-geometry.js?rev=d566f72809ac";
 
 const distance=([x,y],[u,v])=>Math.hypot(x-u,y-v);
 const compact=path=>path.filter((p,i)=>!i||distance(p,path[i-1])>.01);
@@ -61,7 +61,7 @@ export function parts(path,width,depth=0){
         if(distance(p[i],p[j])>size*.065)continue;
         const cut=p.slice(i,j+1),mid=box(cut);
         if(Math.min(mid.w,mid.h)<size*.16)continue;
-        const result=[{type:"LOOP",points:[[mid.x+mid.w/2,mid.y+mid.h/2],[mid.w/2,mid.h/2]]}];
+        const result=[{type:"RING",points:[[mid.x+mid.w/2,mid.y+mid.h/2],[mid.w/2,mid.h/2]]}];
         for(const tail of [p.slice(0,i+1),p.slice(j)])
           if(box(tail).size>size*.13)result.push(...parts(tail,width,depth+1));
         return result;
@@ -80,7 +80,7 @@ export function parts(path,width,depth=0){
   if(depth<4&&sharp<.42&&!round)
     return [...parts(p.slice(0,index+1),width,depth+1),...parts(p.slice(index),width,depth+1)];
   if(round){
-    const type=Math.min(w,h)<.6*size||sharp<.22?"LOOP":"RING";
+    const type="RING";
     return [{type,points:[[x+w/2,y+h/2],[w/2,h/2]]}];
   }
   const bends=p.map(q=>turn(sub(q,first),vec)/(chord||1));
@@ -105,7 +105,7 @@ export function detect(strokes) {
     if(specs.length>40)break;
   }
   for(const spec of specs)spec.points=spec.points.map((p,i)=>p.map((v,k)=>{
-    const radius=i===1&&["LOOP","RING"].includes(spec.type);
+    const radius=i===1&&spec.type==="RING";
     return Math.round((radius?v*scale:.5+(v-(k?y:x))*scale)*100)/100;
   }));
   return specs.length>40?{...compose(specs.slice(0,40)),truncated:true}:compose(specs);
