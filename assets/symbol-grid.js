@@ -1,7 +1,8 @@
-import {diagram} from "./symbol-composition.js?rev=d566f72809ac";
-import {Thumb} from "./shape-editor.js?rev=d566f72809ac";
-import {DrawingPreview,useDrawingCounts} from "./symbol-drawings.js?rev=d566f72809ac";
-import {r as React, S as Link, y as DOM, z as useTooltip} from "./index-CWRCWwTA.js?rev=d566f72809ac";
+import {Verification} from "./verification.js?rev=b8a6fc62e228";
+import {diagram} from "./symbol-composition.js?rev=b8a6fc62e228";
+import {Thumb} from "./shape-editor.js?rev=b8a6fc62e228";
+import {DrawingPreview,useDrawingCounts} from "./symbol-drawings.js?rev=b8a6fc62e228";
+import {r as React, S as Link, y as DOM, z as useTooltip} from "./index-CWRCWwTA.js?rev=b8a6fc62e228";
 
 export function sampleRoute(sample) {
   return "#/library/documents/"+sample.sourceKey+
@@ -134,7 +135,8 @@ export function SymbolGrid({rows,language,contribution,signedIn}) {
             signedIn && counts?.get(s.id)>0 && el("b",{className:"ink-tally",title:language==="sk"?"Moje kresby":"My drawings"}," +",counts.get(s.id)))),
         el(Thumb,{symbol:s,language}),
         score!=null&&el("small",{className:"graph-score"},Math.round(score*100),language==="sk"?"% podobnosť":"% similar"),
-        el("span",{className:"shape-name"},s.title[language]));
+        el("span",{className:"shape-name"},s.title[language],
+          el(Verification,{record:s,kind:"symbol",language,user:signedIn,card:true})));
     }),
     active && rows.some(r=>r.entry===active.symbol) && el(Preview,{...active,language,hover,signedIn,key:active.symbol.id}));
 }

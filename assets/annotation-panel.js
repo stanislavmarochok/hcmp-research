@@ -1,11 +1,11 @@
-import {r as React, S as Link} from "./index-CWRCWwTA.js?rev=d566f72809ac";
-import {SymbolPicker} from "./shape-editor.js?rev=d566f72809ac";
-import {isV1} from "./annotation-v1.js?rev=d566f72809ac";
-import {Transcription,warning} from "./key-transcription.js?rev=d566f72809ac";
-import {readingIssue} from "./key-readings.js?rev=d566f72809ac";
-import {ObjectTree} from "./annotation-tree.js?rev=d566f72809ac";
-import {hierarchy} from "./annotation-order.js?rev=d566f72809ac";
-import {KeyPreview,useReadingHover} from "./key-preview.js?rev=d566f72809ac";
+import {r as React, S as Link} from "./index-CWRCWwTA.js?rev=b8a6fc62e228";
+import {SymbolPicker} from "./shape-editor.js?rev=b8a6fc62e228";
+import {isV1} from "./annotation-v1.js?rev=b8a6fc62e228";
+import {Transcription,warning} from "./key-transcription.js?rev=b8a6fc62e228";
+import {readingIssue} from "./key-readings.js?rev=b8a6fc62e228";
+import {ObjectTree} from "./annotation-tree.js?rev=b8a6fc62e228";
+import {hierarchy} from "./annotation-order.js?rev=b8a6fc62e228";
+import {KeyPreview,useReadingHover} from "./key-preview.js?rev=b8a6fc62e228";
 
 const el = React.createElement;
 const choices = {
@@ -40,7 +40,7 @@ export function AnnotationLayout({className,children}) {
       open ? (language==="sk"?"← Snímka":"← Back to scan") :
         (language==="sk"?"Hierarchia objektov":"Object hierarchy")+" · "+tree.nodes.size),
     el(ObjectTree,{tree,language,selected,editor,tools:treeTools,
-      closeTree:()=>setOpen(false),pick:(id,multi)=>{pick(id,multi);setOpen(false);}}),
+      closeTree:()=>setOpen(false),pick:(id,multi)=>{pick(id,multi);if(!editor?.canReparent)setOpen(false);}}),
     panel.props.image && panel.props.width && panel.props.height ?
       el(KeyPreview,{...panel.props,tree}) : scan,
     React.cloneElement(panel,{tree}));

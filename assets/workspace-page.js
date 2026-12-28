@@ -1,11 +1,11 @@
 // Workspace boxes stay normalized in storage. Build a view model for the
 // shared hierarchy and transcription components without modifying the upload.
 export function workspacePage(annotations,width,height,roles,labels){
-  const objects=annotations.map(box=>{
+  const objects=annotations.map((box,index)=>{
     const {x,y,w,h,type,id,caption,parent}=box;
     const readings=box.tokenKind==="untranscribed"?[]:box.variants?.filter(Boolean)||[];
     const symbol=box.symbol||(box.elementType==="symbol"?readings.join(" / "):"");
-    return {id,kind:type,parent_id:parent,child_ids:[],caption,
+    return {id,number:index+1,kind:type,parent_id:parent,child_ids:[],caption,
       bbox_xyxy:[x*width,y*height,(x+w)*width,(y+h)*height],
       section_type:type==="section"?caption||labels.section:undefined,
       element_type:box.elementType,semantic_role:roles.get(id),

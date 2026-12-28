@@ -1,12 +1,12 @@
 // The archive trigger checks every asset path against auth.uid() before snapshotting.
 // Never infer the publisher from user-editable fields in the manifest.
-import {compose,components} from "./symbol-geometry.js?rev=d566f72809ac";
-import {decode,fetchBytes,reviewBytes} from "./annotation-v1.js?rev=d566f72809ac";
+import {compose,components} from "./symbol-geometry.js?rev=b8a6fc62e228";
+import {decode,fetchBytes,reviewBytes} from "./annotation-v1.js?rev=b8a6fc62e228";
 
 const curator="bd8cbb04-f247-4c3b-befd-315075d079f2";
 export const isAdmin=account=>account?.user?.id===curator;
 const marker=curator+"/catalog-review-v1.json";
-const backend=()=>import("./workspace-client-D0rs_O04.js?rev=d566f72809ac");
+const backend=()=>import("./workspace-client-D0rs_O04.js?rev=b8a6fc62e228");
 let current;
 
 async function latest(){
@@ -45,6 +45,17 @@ export async function reviewedCatalog(catalog){
   for(const symbol of catalog.symbols){
     const graph=symbol.composition;
     if(graph&&!symbol.samples.some(s=>s.id===graph.sampleId))graph.sampleId=symbol.samples[0]?.id;
+  }
+  // Include encrypted-document crops in the version reviewed on each symbol page.
+  const byId=new Map([...catalog.symbols,...catalog.legacy?.symbols||[]].map(s=>[s.id,s]));
+  for(const doc of [...catalog.documents,...catalog.legacy?.documents||[]]){
+    if(!["ciphertext","message"].includes(doc.kind))continue;
+    for(const mark of doc.scanAnnotations||[]){
+      const symbol=byId.get(mark.symbolId??mark.cipherToken?.symbolId);
+      if(!symbol||mark.kind!=="element"||!mark.box)continue;
+      if(!symbol.letterCrops)Object.defineProperty(symbol,"letterCrops",{value:[]});
+      symbol.letterCrops.push([doc.id,mark.box]);
+    }
   }
   return catalog;
 }

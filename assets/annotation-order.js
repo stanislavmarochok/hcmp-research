@@ -41,7 +41,7 @@ export function hierarchy(page,sk) {
       if (n.name==="—") n.name=text(n.children[0].obj.semantic_role || "entry",sk);
     }
     if(o.caption&&o.kind!=="section")n.name=o.caption;
-    n.number=Number(o.id.match(/_(\d+)$/)?.[1]) || sequence.length+1;
+    n.number=page.workspace?o.number:Number(o.id.match(/_(\d+)$/)?.[1]) || sequence.length+1;
     n.search=fold([o.id,n.name,n.value,o.kind,o.entry_type,o.section_type,o.semantic_role,o.element_type,
       o.symbol_id,o.transcription,"#"+n.number].join(" "));
     sequence.push(o);

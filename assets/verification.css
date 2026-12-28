@@ -1,0 +1,22 @@
+.verified-mark{display:inline-flex;align-items:center;gap:.32rem;color:#177151;vertical-align:middle;font:650 .83rem/1.35 system-ui}
+[data-theme=dark] .verified-mark{color:#71d6ae}
+.verified-mark svg{flex:none}
+.library-feature .verified-mark:not(summary .verified-mark){background:var(--surface);padding:.32rem .62rem;border-radius:1rem}
+.library-feature .verification-retry{color:inherit}
+.library-feature .verification [role=alert]{padding:.35rem .55rem;border-radius:.4rem;background:var(--surface)}
+.library-card .verified-mark{margin-inline-start:.3rem;vertical-align:-.15em}
+.shape-name .verified-mark svg{width:15px;height:15px}
+.verification{width:fit-content;max-width:100%;margin:.5rem 0;text-align:left;color:var(--ink);font:500 .86rem/1.4 system-ui}
+.verification summary{display:flex;align-items:center;gap:.55rem;width:fit-content;cursor:pointer;list-style:none;padding:.35rem .65rem;background:var(--surface);border:1px solid var(--control-border);border-radius:1.2rem}
+.verification summary::-webkit-details-marker{display:none}
+.verification summary:hover,.verification[open] summary{border-color:var(--focus)}
+.verification[open] summary>svg{transform:rotate(180deg)}
+.verification-count{font-size:.77rem;font-variant-numeric:tabular-nums;padding:.09rem .42rem;border-radius:1rem;background:var(--green-bg);color:var(--green-text)}
+.verification-checks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.15rem .65rem;padding:.42rem;margin-top:.4rem;border:1px solid var(--line);border-radius:.7rem;background:var(--surface);color:var(--ink)}
+.verification .verification-checks label{display:flex;align-items:center;gap:.5rem;cursor:pointer;padding:.4rem .55rem;border-radius:.42rem;font:inherit;line-height:1.35}
+.verification-checks label:hover,.verification-checks label:focus-within{background:var(--highlight-surface)}
+.verification .verification-checks input[type=checkbox]{width:1rem;height:1rem;min-height:0;flex:none;margin:0;padding:0;accent-color:#197452;cursor:pointer}
+.verification-checks[aria-busy=true] label{cursor:progress;opacity:.72}
+.verification [role=alert],.verification-retry{font-size:.83rem;margin-top:.35rem}
+.verification [role=alert]{color:var(--ink)}
+@media(max-width:38rem){.verification-checks{grid-template-columns:1fr}}

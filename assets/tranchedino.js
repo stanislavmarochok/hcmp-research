@@ -1,9 +1,10 @@
-import {isAdmin,publishPage} from "./library-review.js?rev=d566f72809ac";
-import {reviewBytes} from "./annotation-v1.js?rev=d566f72809ac";
-import {DocumentCredits} from "./research-credits.js?rev=d566f72809ac";
-import {r as React, S as Link} from "./index-CWRCWwTA.js?rev=d566f72809ac";
-import {fetchBytes, url, decode, importV1} from "./annotation-v1.js?rev=d566f72809ac";
-import {DatasetExport} from "./dataset-export.js?rev=d566f72809ac";
+import {Verification} from "./verification.js?rev=b8a6fc62e228";
+import {isAdmin,publishPage} from "./library-review.js?rev=b8a6fc62e228";
+import {reviewBytes} from "./annotation-v1.js?rev=b8a6fc62e228";
+import {DocumentCredits} from "./research-credits.js?rev=b8a6fc62e228";
+import {r as React, S as Link} from "./index-CWRCWwTA.js?rev=b8a6fc62e228";
+import {fetchBytes, url, decode, importV1} from "./annotation-v1.js?rev=b8a6fc62e228";
+import {DatasetExport} from "./dataset-export.js?rev=b8a6fc62e228";
 
 const el = React.createElement;
 const {useState,useMemo,useEffect} = React;
@@ -100,7 +101,8 @@ export function Tranchedino({account,record,catalog,language,tools,symbols,eleme
           el("span",{className:"library-type-chip"},t("Cipher key","Šifrovací kľúč"))),
         el("h1",null,record.title[language]),el("p",null,
           record.metadata.folio?t("Folio ","Fólio ")+record.metadata.folio+" · ":"",record.metadata.sourceSize.join(" × ")," px · ",record.split," · ",
-          t("AI-assisted · Awaiting review","S pomocou AI · Čaká na kontrolu"))),
+          t("AI-assisted","S pomocou AI")),
+        !editing && el(Verification,{record,language,user:account?.user?.id})),
       el("div",{className:"contribution-actions"},
         fileLink("images/"+record.pageId+".png","PNG"),action("JSON",()=>run(async()=>tools.download(await store.get(selected.layers[0].annotation),selected.pageId+".json")),!selected||!!busy),
         !editing && admin && action(t("Edit original","Upraviť originál"),()=>start(true),!selected),
