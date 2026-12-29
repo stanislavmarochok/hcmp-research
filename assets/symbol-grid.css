@@ -1,6 +1,6 @@
-@import "./shape-editor.css?rev=543ff1b5473f";
-@import "./symbol-composition.css?rev=543ff1b5473f";
-@import "./symbol-drawings.css?rev=543ff1b5473f";
+@import "./shape-editor.css?rev=0547c5ea5b2f";
+@import "./symbol-composition.css?rev=0547c5ea5b2f";
+@import "./symbol-drawings.css?rev=0547c5ea5b2f";
 .shape-filters {display:flex;flex-wrap:wrap;gap:.45rem;margin:1rem 0;scroll-margin-top:7rem}
 .shape-filters button {display:flex;gap:.45rem;align-items:center;font-size:.85rem;font-family:inherit;font-weight:600;cursor:pointer;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:1.5rem;padding:.42rem .8rem}
 .shape-filters button:hover {border-color:var(--focus)}

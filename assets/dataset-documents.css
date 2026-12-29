@@ -73,7 +73,6 @@
 .ds-catalog .text-link {white-space:nowrap}
 .ds-index {margin-top:2rem}
 .workspace.site-wrap:has(.ds-builder) {padding-top:1.15rem}
-.site-back+.workspace .ds-builder>a {display:none}
 .ds-builder {display:grid;gap:1rem;max-width:54rem;margin-inline:auto}
 .ds-builder .ds-panel {gap:1.15rem;padding:clamp(1rem,2.5vw,2rem)}
 .ds-builder h1 {font:600 clamp(2.1rem,4vw,3rem)/1.1 var(--serif);margin-bottom:.55rem}

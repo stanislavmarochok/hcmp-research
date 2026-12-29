@@ -1,6 +1,6 @@
-import {creditFields,unpackDocument} from "./document-credits.js?rev=543ff1b5473f";
-import {objectsOf} from "./document-data.js?rev=543ff1b5473f";
-import {decode,fetchBytes,releasePath,reviewBytes} from "./annotation-v1.js?rev=543ff1b5473f";
+import {creditFields,unpackDocument} from "./document-credits.js?rev=0547c5ea5b2f";
+import {objectsOf} from "./document-data.js?rev=0547c5ea5b2f";
+import {decode,fetchBytes,releasePath,reviewBytes} from "./annotation-v1.js?rev=0547c5ea5b2f";
 
 const encode=value=>new TextEncoder().encode(typeof value==="string"?value:JSON.stringify(value,null,2));
 const categories=["element","entry","section","line"];

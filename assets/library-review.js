@@ -1,12 +1,12 @@
 // The archive trigger checks every asset path against auth.uid() before snapshotting.
 // Never infer the publisher from user-editable fields in the manifest.
-import {compose,components} from "./symbol-geometry.js?rev=543ff1b5473f";
-import {decode,fetchBytes,reviewBytes} from "./annotation-v1.js?rev=543ff1b5473f";
+import {compose,components} from "./symbol-geometry.js?rev=0547c5ea5b2f";
+import {decode,fetchBytes,reviewBytes} from "./annotation-v1.js?rev=0547c5ea5b2f";
 
 const curator="bd8cbb04-f247-4c3b-befd-315075d079f2";
 export const isAdmin=account=>account?.user?.id===curator;
 const marker=curator+"/catalog-review-v1.json";
-const backend=()=>import("./workspace-client-D0rs_O04.js?rev=543ff1b5473f");
+const backend=()=>import("./workspace-client-D0rs_O04.js?rev=0547c5ea5b2f");
 let current;
 
 async function latest(){
