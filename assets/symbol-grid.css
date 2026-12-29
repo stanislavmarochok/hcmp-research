@@ -1,6 +1,6 @@
-@import "./shape-editor.css?rev=b8a6fc62e228";
-@import "./symbol-composition.css?rev=b8a6fc62e228";
-@import "./symbol-drawings.css?rev=b8a6fc62e228";
+@import "./shape-editor.css?rev=80efca9df08d";
+@import "./symbol-composition.css?rev=80efca9df08d";
+@import "./symbol-drawings.css?rev=80efca9df08d";
 .shape-filters {display:flex;flex-wrap:wrap;gap:.45rem;margin:1rem 0;scroll-margin-top:7rem}
 .shape-filters button {display:flex;gap:.45rem;align-items:center;font-size:.85rem;font-family:inherit;font-weight:600;cursor:pointer;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:1.5rem;padding:.42rem .8rem}
 .shape-filters button:hover {border-color:var(--focus)}
@@ -32,6 +32,7 @@
   .library:has(.shape-filters) .symbol-search-heading h2 {font-size:1.25rem}
   .shape-filters {margin:.65rem 0}
   .library-grid.shape-grid {gap:.45rem}
+  .home-library .library-grid.shape-grid {grid-template-columns:repeat(5,minmax(0,1fr));gap:.75rem}
   .shape-grid .shape {display:grid;grid-template-columns:36% minmax(0,1fr);grid-template-rows:auto 1fr;padding:.38rem;gap:.25rem .42rem}
   .shape-grid .shape img {grid-column:1;grid-row:1/3;align-self:center;height:3.75rem}
   .shape-name {font-size:clamp(.75rem,.89vw,.85rem);text-align:left;overflow:hidden;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical}

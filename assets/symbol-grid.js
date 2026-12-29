@@ -1,8 +1,8 @@
-import {Verification} from "./verification.js?rev=b8a6fc62e228";
-import {diagram} from "./symbol-composition.js?rev=b8a6fc62e228";
-import {Thumb} from "./shape-editor.js?rev=b8a6fc62e228";
-import {DrawingPreview,useDrawingCounts} from "./symbol-drawings.js?rev=b8a6fc62e228";
-import {r as React, S as Link, y as DOM, z as useTooltip} from "./index-CWRCWwTA.js?rev=b8a6fc62e228";
+import {Verification} from "./verification.js?rev=80efca9df08d";
+import {diagram} from "./symbol-composition.js?rev=80efca9df08d";
+import {Thumb} from "./shape-editor.js?rev=80efca9df08d";
+import {DrawingPreview,useDrawingCounts} from "./symbol-drawings.js?rev=80efca9df08d";
+import {r as React, S as Link, y as DOM, z as useTooltip} from "./index-CWRCWwTA.js?rev=80efca9df08d";
 
 export function sampleRoute(sample) {
   return "#/library/documents/"+sample.sourceKey+
@@ -78,9 +78,30 @@ export function SampleGroups({heading,symbol,samples,documents=[],language,rende
     other.length>0&&group(other,symbol?(sk?"Ďalšie vzorky":"Other samples"):(sk?"Nahrané vzorky":"Uploaded samples")));
 }
 
-function Preview({symbol,anchor,language,hover,signedIn}) {
+// Uploaded samples are full-size data URLs. Only fetch them for the open preview.
+function useUploadedSamples(id) {
+  const [images,setImages]=React.useState(null);
+  React.useEffect(()=>{
+    if (!id) return;
+    const controller=new AbortController();
+    const {signal}=controller;
+    async function load() {
+      const {publicWorkspaceClient,workspaceRequest}=await import("./workspace-client-D0rs_O04.js?rev=80efca9df08d");
+      if (signal.aborted) return;
+      const row=await workspaceRequest(publicWorkspaceClient.from("hcmp_symbols")
+        .select("samples").eq("id",id).maybeSingle().abortSignal(signal));
+      if (!signal.aborted) setImages(row?.samples??[]);
+    }
+    load().catch(()=>{if (!signal.aborted) setImages([]);});
+    return ()=>controller.abort();
+  },[id]);
+  return images;
+}
+
+function Preview({symbol,anchor,language,hover,signedIn,contributed}) {
   const el=React.createElement, sk=language==="sk";
   const ref=React.useRef(null);
+  const uploads=useUploadedSamples(contributed ? symbol.id : null);
   React.useLayoutEffect(()=>{
     const node=ref.current, rect=anchor.getBoundingClientRect();
     const {innerWidth:w,innerHeight:h}=window;
@@ -103,18 +124,21 @@ function Preview({symbol,anchor,language,hover,signedIn}) {
       window.removeEventListener("resize",dismiss);
       window.removeEventListener("keydown",dismiss);
     };
-  },[anchor]);
+  },[anchor,uploads]);
   return DOM.createPortal(el("aside",{className:"shape-preview",ref,...hover.region,
-    "aria-label":symbol.title[language],onKeyDown:e=>{if(e.key==="Escape"){anchor.focus();hover.close();}}},
-    el("strong",null,symbol.title[language]),
-    el("p",null,symbol.description[language]),
-    el("small",null,sk?"Vzorky":"Samples"," · ",symbol.samples.length,"　",sk?"Strany":"Pages"," · ",documents(symbol)),
+    "aria-label":symbol.title[language]??symbol.title,onKeyDown:e=>{if(e.key==="Escape"){anchor.focus();hover.close();}}},
+    el("strong",null,symbol.title[language]??symbol.title),
+    el("p",null,symbol.description?.[language]??symbol.description),
+    contributed ? el("small",null,sk?"Vzorky":"Samples"," · ",uploads===null?"…":uploads.length||(sk?"Nedostupné":"Unavailable")) :
+      el("small",null,sk?"Vzorky":"Samples"," · ",symbol.samples.length,"　",sk?"Strany":"Pages"," · ",documents(symbol)),
     el("div",null,
       symbol.composition?.primitives.length>0&&el(Link,{href:"#/library/symbols/"+symbol.id},
         diagram(symbol.composition,null,language),sk?"Geometria":"Geometry"),
-      symbol.samples.map(s=>el(Link,{key:s.id,href:sampleRoute(s)},
-      el("img",{src:s.image,alt:""}),sampleLabel(s)))),
-    signedIn && el(DrawingPreview,{symbol,language,owner:signedIn})),document.body);
+      contributed ? (uploads?.length ? uploads : [symbol.preview]).map((src,i)=>
+        el(Link,{key:i,href:"#/library/symbols/"+symbol.id},el("img",{src,alt:""}),symbol.code," #",i+1)) :
+        symbol.samples.map(s=>el(Link,{key:s.id,href:sampleRoute(s)},
+          el("img",{src:s.image,alt:""}),sampleLabel(s)))),
+    signedIn && !contributed && el(DrawingPreview,{symbol,language,owner:signedIn})),document.body);
 }
 
 export function SymbolGrid({rows,language,contribution,signedIn}) {
@@ -123,20 +147,20 @@ export function SymbolGrid({rows,language,contribution,signedIn}) {
   const active=hover.preview;
   return el("div",{className:"library-grid shape-grid"},
     rows.map(({entry:s,contributed,score})=>{
-      if (contributed) return contribution(s);
+      if (contributed && contribution) return contribution(s);
       const show=e=>{
         if (window.matchMedia("(hover: hover)").matches || e.currentTarget.matches(":focus-visible"))
-          hover.show({symbol:s,anchor:e.currentTarget});
+          hover.show({symbol:s,anchor:e.currentTarget,contributed});
       };
       return el(Link,{className:"library-card symbol-card shape",key:s.id,href:"#/library/symbols/"+s.id,
         "data-status":s.status,onMouseEnter:show,onMouseLeave:hover.release,onFocus:show,onBlur:hover.release},
         el("span",{className:"shape-ref"},s.code,
-          el("span",{"aria-label":(language==="sk"?"Vzorky ":"Samples ")+s.samples.length},"×",s.samples.length,
+          !contributed && el("span",{"aria-label":(language==="sk"?"Vzorky ":"Samples ")+s.samples.length},"×",s.samples.length,
             signedIn && counts?.get(s.id)>0 && el("b",{className:"ink-tally",title:language==="sk"?"Moje kresby":"My drawings"}," +",counts.get(s.id)))),
         el(Thumb,{symbol:s,language}),
         score!=null&&el("small",{className:"graph-score"},Math.round(score*100),language==="sk"?"% podobnosť":"% similar"),
-        el("span",{className:"shape-name"},s.title[language],
-          el(Verification,{record:s,kind:"symbol",language,user:signedIn,card:true})));
+        el("span",{className:"shape-name"},s.title[language]??s.title,
+          el(Verification,{id:s.id,record:contributed?undefined:s,kind:"symbol",language,user:signedIn,card:true})));
     }),
     active && rows.some(r=>r.entry===active.symbol) && el(Preview,{...active,language,hover,signedIn,key:active.symbol.id}));
 }
