@@ -1,6 +1,18 @@
-# Tranchedino v0.24
+# Tranchedino v0.25
 
-The active dataset uses HCMP v1. The 14 earlier pages and their split assignments are unchanged. The five new full facsimile leaves and the three from v0.23 are supplementary pending human review. The v0.23 annotations and crop archives remain available at their original paths. See `library/tranchedino/v024/` for the release index, annotations, split manifest and review list. Select **Complete dataset** for v0.24. The original CLI export and original ZIP button still provide v0.20.
+Select **Complete dataset** for the current HCMP v1 release. The original ZIP button and CLI export still provide v0.20. The 22 scans, evaluation splits and element IDs are unchanged from v0.24. All earlier releases remain available at their original paths.
+
+The visual review assigns 892 samples to 608 provisional classes. One mark on s087_R remains unidentified. The 1,800 text readings include 99 additions, 62 of which carry a `reading_review` flag. The [change log](../library/tranchedino/v025/conversion_audit.json) records the affected symbol assignments and old codes. The [review list](../library/tranchedino/v025/missing-readings.csv) links to elements that still lack both a transcription and a symbol ID.
+
+Run `python tools/tranchedino.py rebuild-symbols` to validate the v0.24 baseline, apply the review and regenerate the crops, annotations, catalog, compositions and static pages. The review inputs use a page ID and four-digit element number such as `s086_L:0106`.
+
+- `tranchedino-025-symbols.tsv` lists the target code, sample references and English and Slovak names. A dash retains the prior name. An empty sample list changes the name only. Retired codes link to the class of their first sample. The samples from SYM_0523 split between SYM_0753 and SYM_0815.
+- `tranchedino-025-regions.tsv` gives native pixel windows and optional selection polygons for crowded or faint marks. `tranchedino_bounds.py` measures visible ink with no added margin. Right and bottom coordinates are exclusive. Entries, sections and local groups take the exact union of their children.
+- `tranchedino-025-readings.tsv` gives the literal reading and either `preliminary` or `review`. Inspect flagged readings and overlapping strokes on the scans before treating them as training labels.
+
+## Earlier full leaves in v0.23 and v0.24
+
+The 14 earlier pages retained their split assignments. The five new full facsimile leaves and the three from v0.23 are supplementary pending human review. See `library/tranchedino/v024/` for the previous release index, annotations, split manifest and review list.
 
 | Page | Folio | Elements | Readings | Assigned glyphs | Unassigned glyphs |
 |---|---|---:|---:|---:|---:|
@@ -31,7 +43,7 @@ The English and Slovak symbol pages use a provisional graphical model of the fir
 
 Letter and digit components use one case-sensitive Unicode letter or one ASCII digit. The first point gives the centre, the second the positive half-width and half-height. Each occurrence has a separate ID. Repeated values in search require at least that many occurrences. Add relationship filters to constrain position. A character is a visual component and carries no transcription.
 
-The trace tokens `a:6211` and `7:4811` illustrate the two character types. Four provisional traces (SYM_0821, SYM_0822, SYM_0824 and SYM_0826) now use letters. Their previous geometric interpretations, including all original relationships, are preserved in [the reference archive](../library/composition-history-v1.json).
+The trace tokens `a:6211` and `7:4811` illustrate the two character types. For a drawing saved in the editor a trace row may instead contain the JSON array of parts to preserve fractional coordinates and control points. Earlier interpretations of SYM_0821, SYM_0822, SYM_0824 and SYM_0826 are preserved in [the reference archive](../library/composition-history-v1.json).
 
 The inline editor exports JSON. It also accepts a matching symbol from a catalog or the `symbols/compositions.json` included in symbol and complete task exports. It recalculates statistics and relationships before saving. The [composition schema](../schemas/composition.schema.json) accepts both graph versions. New catalog edits store ordered parts in the existing JSONB manifest. The [additional database check](../supabase/migrations/20261228000000_symbol_components.sql) validates version 2 component lists on writes.
 
@@ -47,7 +59,7 @@ Anyone can search the library by drawing. Creating and saving sample drawings re
 
 The idea of storing historical cipher keys in a common management system originated in [VEGA 2/0054/24](https://uim.fei.stuba.sk/vyskum/). Stanislav Marochok built HCMP for his doctoral research at UIM FEI STU. He independently designed and implemented every step of digitization and used his own software and resources to build HCMP and the Tranchedino dataset. He used no VEGA project materials for either.
 
-The acquisition project for all 17 Tranchedino pages is 23-03-12-A. The public copy and export metadata are defined in `tools/research_credits.py`. Release v0.22 added project metadata and acknowledgements to v0.21 without changing its annotations or splits. The complete package includes the credit in its README. Every task ZIP includes page credits in the manifest.
+The acquisition project for all 22 Tranchedino pages is 23-03-12-A. The public copy and export metadata are defined in `tools/research_credits.py`. Release v0.22 added project metadata and acknowledgements to v0.21 without changing its annotations or splits. The complete package includes the credit in its README. Every task ZIP includes page credits in the manifest.
 
 Account documents use the existing moderated notes field to persist optional credits. The editor separates it into notes, acquisition project and acknowledgements and displays the remaining character budget. Archival and editor JSON use `metadata.acquisition_project` and `metadata.acknowledgements`.
 
@@ -83,7 +95,7 @@ Run `python tools/tranchedino.py rebuild-symbols` to rebuild the public catalog 
 
 The public index covers every annotated symbol occurrence. The bilingual visual identifications live in `tools/tranchedino-shapes.tsv`. Each sample reference gives the source page and element number, e.g. `s052_L:0097`. Review the original ink, including orientation, loops, dots and crossings, before adding a sample to a group. Keep existing group codes stable. A distinctive shape may have one sample. Omitted occurrences appear individually as unidentified with a page reference. All groups are provisional and describe handwriting only.
 
-The public catalog records the source document, element, box and original ID for each crop. The v0.24 annotations, viewer, task exports and `library/catalog.json` share the same codes. Existing links to formerly unidentified symbols resolve to the corresponding shape.
+The public catalog records the source document, element, box and original ID for each crop. The v0.25 annotations, viewer, task exports and `library/catalog.json` share the same codes. Existing links to formerly unidentified symbols resolve to the corresponding shape.
 
 ## Source release
 

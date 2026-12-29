@@ -1,8 +1,8 @@
-import {r as React,y as DOM,w as languages,ImageSearch,DrawSearch} from "./index-CWRCWwTA.js?rev=0547c5ea5b2f";
-import {compose,elevate,maxCurvePoints,kinds,trace,ranked,character,validValue,matchesStructure,importedGraph} from "./symbol-geometry.js?rev=0547c5ea5b2f";
-import {parts as recognize} from "./shape-detection.js?rev=0547c5ea5b2f";
-import {glyph,label,diagram,comparisonRows,characterMark,StructureFilters} from "./symbol-composition.js?rev=0547c5ea5b2f";
-import {isAdmin,unlink,saveParts} from "./library-review.js?rev=0547c5ea5b2f";
+import {r as React,y as DOM,w as languages,ImageSearch,DrawSearch} from "./index-CWRCWwTA.js?rev=5e60f69fb51f";
+import {compose,elevate,maxCurvePoints,kinds,trace,ranked,character,validValue,matchesStructure,importedGraph} from "./symbol-geometry.js?rev=5e60f69fb51f";
+import {parts as recognize} from "./shape-detection.js?rev=5e60f69fb51f";
+import {glyph,label,diagram,comparisonRows,characterMark,StructureFilters} from "./symbol-composition.js?rev=5e60f69fb51f";
+import {isAdmin,unlink,saveParts} from "./library-review.js?rev=5e60f69fb51f";
 
 const el=(...args)=>React.createElement(...args);
 const tr=language=>(en,sk)=>language==="sk"?sk:en;

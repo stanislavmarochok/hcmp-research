@@ -7,8 +7,18 @@ const read=async file=>JSON.parse(await readFile(new URL("../library/"+file+".js
 const {symbols}=await read("catalog");
 const archived=(await read("legacy-references")).symbols;
 const all=[...symbols,...archived];
-assert.equal(symbols.length,645);
+assert.equal(symbols.length,609);
 assert.equal(archived.length,78);
+for(const code of ["SYM_0742","SYM_0743"]) {
+  const graph=symbols.find(s=>s.code===code).composition;
+  assert.equal(graph.counts.ARC,1);
+  assert(!graph.characters?.d);
+}
+for(const [code,value] of [["0315","b"],["0538","q"],["0526","3"],["0814","f"]]){
+  const symbol=symbols.find(s=>s.code==="SYM_"+code);
+  assert(symbol);
+  assert.equal(symbol.composition.characters[value],1);
+}
 for(const s of all){
   const graph=s.composition;
   assert.equal(graph.sampleId,s.samples[0].id);

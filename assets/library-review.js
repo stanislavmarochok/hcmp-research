@@ -1,12 +1,12 @@
 // The archive trigger checks every asset path against auth.uid() before snapshotting.
 // Never infer the publisher from user-editable fields in the manifest.
-import {compose,components} from "./symbol-geometry.js?rev=0547c5ea5b2f";
-import {decode,fetchBytes,reviewBytes} from "./annotation-v1.js?rev=0547c5ea5b2f";
+import {compose,components} from "./symbol-geometry.js?rev=5e60f69fb51f";
+import {decode,fetchBytes,reviewBytes,releasePath} from "./annotation-v1.js?rev=5e60f69fb51f";
 
 const curator="bd8cbb04-f247-4c3b-befd-315075d079f2";
 export const isAdmin=account=>account?.user?.id===curator;
 const marker=curator+"/catalog-review-v1.json";
-const backend=()=>import("./workspace-client-D0rs_O04.js?rev=0547c5ea5b2f");
+const backend=()=>import("./workspace-client-D0rs_O04.js?rev=5e60f69fb51f");
 let current;
 
 async function latest(){
@@ -17,12 +17,28 @@ async function latest(){
   return row||{revision:0,state:{title:"HCMP · Library revisions",format:"hcmp-review-1",pages:[],sources:[],documents:{},symbols:{},samples:{}}};
 }
 
+// Five curator removals are incorporated in the v0.25 baseline. Retire only
+// those exact null deltas. A new removal saved after migration still applies.
+export function rebaseReview(state){
+  if(state.tranchedinoVersion)return state;
+  for(const [page,number] of [["s097_R","0098"],["s097_R","0125"],["s097_R","0141"],["s088_R","0052"],["s087_R","0048"]]){
+    const id=page+"_refined_element_"+number;
+    const edits=state.documents["tranchedino-"+page.toLowerCase().replace("_","-")];
+    if(state.samples[id]!==null||edits?.[id]?.symbol_id!==null)continue;
+    delete state.samples[id];
+    delete edits[id].symbol_id;
+    if(!Object.keys(edits[id]).length)delete edits[id];
+  }
+  state.tranchedinoVersion="0.25";
+  return state;
+}
+
 export async function reviewedCatalog(catalog){
   try{current=await latest()}catch{
     current=null;
     return {...catalog,offlineReview:true};
   }
-  const {documents,symbols,samples}=current.state;
+  const {documents,symbols,samples}=rebaseReview(current.state);
   const byCode=new Map(catalog.symbols.map(s=>[s.code,s]));
   for(const doc of catalog.documents)if(documents[doc.id]){
     doc.review=documents[doc.id];
@@ -124,7 +140,7 @@ function crop(scan,[x,y,right,bottom]){
   return canvas.toDataURL();
 }
 export async function publishPage(account,record,bytes,symbols){
-  const original=await fetchBytes("v024/annotations/"+record.pageId+".json");
+  const original=await fetchBytes(releasePath("annotations/"+record.pageId+".json"));
   const baseline=decode(original),before=decode(reviewBytes(original,record.review)),after=decode(bytes);
   if(after.page_id!==record.pageId)throw Error("Wrong page");
   return publish(account,async state=>{

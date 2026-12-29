@@ -21,7 +21,8 @@ const shapes={};
 for(const line of rows){
   const [id,...tokens]=line.split(/\s+/);
   if(!tokens.length||Object.hasOwn(shapes,id))throw Error(id);
-  const graph=compose(tokens.flatMap(parse));
+  // Reviewed editor shapes retain fractional coordinates and the original control points.
+  const graph=compose(tokens[0].startsWith("[")?JSON.parse(tokens.join(" ")):tokens.flatMap(parse));
   if(graph.primitives.some(p=>!p.size))throw Error("Empty part on "+id);
   shapes[id]=graph;
 }

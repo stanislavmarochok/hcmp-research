@@ -1,0 +1,840 @@
+{
+  "source_version": "0.24",
+  "dataset_version": "0.25",
+  "status": "ai_preliminary_not_human_verified",
+  "counts": {
+    "verified_element_crops": 2787,
+    "transcriptions": 1800,
+    "unresolved_symbol_occurrences": 1,
+    "assigned_symbol_occurrences": 892,
+    "sections": 115,
+    "entries": 1268,
+    "elements": 2787,
+    "mappings": 1032,
+    "symbol_occurrences": 893,
+    "symbol_classes": 608,
+    "pages": 22
+  },
+  "changed_boxes": {
+    "elements": 1737,
+    "entries": 796,
+    "sections": 75,
+    "local_key_groups": 6
+  },
+  "added_transcriptions": 99,
+  "selection_regions": 187,
+  "reassignments": {
+    "s011_L_refined_element_0209": {
+      "previous": "SYM_0326",
+      "symbol_id": "SYM_0860"
+    },
+    "s011_L_refined_element_0218": {
+      "previous": "SYM_0480",
+      "symbol_id": "SYM_0341"
+    },
+    "s011_L_refined_element_0237": {
+      "previous": "SYM_0326",
+      "symbol_id": "SYM_0858"
+    },
+    "s011_L_refined_element_0240": {
+      "previous": "SYM_0326",
+      "symbol_id": "SYM_0859"
+    },
+    "s039_R_refined_element_0053": {
+      "previous": "SYM_0301",
+      "symbol_id": "SYM_0060"
+    },
+    "s039_R_refined_element_0091": {
+      "previous": "SYM_0041",
+      "symbol_id": "SYM_0050"
+    },
+    "s052_L_refined_element_0017": {
+      "previous": "SYM_0041",
+      "symbol_id": "SYM_0780"
+    },
+    "s052_L_refined_element_0044": {
+      "previous": "SYM_0496",
+      "symbol_id": "SYM_0424"
+    },
+    "s052_L_refined_element_0063": {
+      "previous": "SYM_0499",
+      "symbol_id": "SYM_0867"
+    },
+    "s052_L_refined_element_0064": {
+      "previous": "SYM_0500",
+      "symbol_id": "SYM_0033"
+    },
+    "s052_L_refined_element_0083": {
+      "previous": "SYM_0503",
+      "symbol_id": "SYM_0760"
+    },
+    "s052_L_refined_element_0084": {
+      "previous": "SYM_0504",
+      "symbol_id": "SYM_0931"
+    },
+    "s052_L_refined_element_0097": {
+      "previous": "SYM_0004",
+      "symbol_id": "SYM_0958"
+    },
+    "s052_L_refined_element_0199": {
+      "previous": "SYM_0423",
+      "symbol_id": "SYM_0421"
+    },
+    "s052_L_refined_element_0215": {
+      "previous": "SYM_0516",
+      "symbol_id": "SYM_0691"
+    },
+    "s064_R_refined_element_0021": {
+      "previous": "SYM_0326",
+      "symbol_id": "SYM_0860"
+    },
+    "s064_R_refined_element_0071": {
+      "previous": "SYM_0424",
+      "symbol_id": "SYM_0863"
+    },
+    "s064_R_refined_element_0083": {
+      "previous": "SYM_0523",
+      "symbol_id": "SYM_0753"
+    },
+    "s076_L_refined_element_0118": {
+      "previous": "SYM_0650",
+      "symbol_id": "SYM_0671"
+    },
+    "s076_L_refined_element_0151": {
+      "previous": "SYM_0309",
+      "symbol_id": "SYM_0861"
+    },
+    "s082_R_refined_element_0010": {
+      "previous": "SYM_0442",
+      "symbol_id": "SYM_0960"
+    },
+    "s082_R_refined_element_0081": {
+      "previous": "SYM_0010",
+      "symbol_id": "SYM_0957"
+    },
+    "s082_R_refined_element_0090": {
+      "previous": "SYM_0539",
+      "symbol_id": "SYM_0318"
+    },
+    "s085_R_refined_element_0019": {
+      "previous": "SYM_0487",
+      "symbol_id": "SYM_0865"
+    },
+    "s085_R_refined_element_0021": {
+      "previous": "SYM_0544",
+      "symbol_id": "SYM_0760"
+    },
+    "s085_R_refined_element_0104": {
+      "previous": "SYM_0734",
+      "symbol_id": "SYM_0382"
+    },
+    "s085_R_refined_element_0108": {
+      "previous": "SYM_0010",
+      "symbol_id": "SYM_0957"
+    },
+    "s090_L_refined_element_0023": {
+      "previous": "SYM_0007",
+      "symbol_id": "SYM_0758"
+    },
+    "s090_L_refined_element_0091": {
+      "previous": "SYM_0528",
+      "symbol_id": "SYM_0866"
+    },
+    "s090_L_refined_element_0100": {
+      "previous": "SYM_0446",
+      "symbol_id": "SYM_0509"
+    },
+    "s090_L_refined_element_0155": {
+      "previous": "SYM_0425",
+      "symbol_id": "SYM_0864"
+    },
+    "s096_R_refined_element_0063": {
+      "previous": "SYM_0561",
+      "symbol_id": "SYM_0559"
+    },
+    "s096_R_refined_element_0100": {
+      "previous": "SYM_0400",
+      "symbol_id": "SYM_0953"
+    },
+    "s096_R_refined_element_0117": {
+      "previous": "SYM_0010",
+      "symbol_id": "SYM_0957"
+    },
+    "s097_R_refined_element_0042": {
+      "previous": "SYM_0536",
+      "symbol_id": "SYM_0869"
+    },
+    "s097_R_refined_element_0083": {
+      "previous": "SYM_0656",
+      "symbol_id": "SYM_0693"
+    },
+    "s097_R_refined_element_0086": {
+      "previous": "SYM_0657",
+      "symbol_id": "SYM_0696"
+    },
+    "s097_R_refined_element_0092": {
+      "previous": "SYM_0658",
+      "symbol_id": "SYM_0671"
+    },
+    "s097_R_refined_element_0095": {
+      "previous": "SYM_0659",
+      "symbol_id": "SYM_0674"
+    },
+    "s097_R_refined_element_0098": {
+      "previous": "SYM_0129",
+      "symbol_id": "SYM_0793"
+    },
+    "s097_R_refined_element_0125": {
+      "previous": "SYM_0233",
+      "symbol_id": "SYM_0024"
+    },
+    "s097_R_refined_element_0137": {
+      "previous": null,
+      "symbol_id": "SYM_0949"
+    },
+    "s097_R_refined_element_0141": {
+      "previous": "SYM_0129",
+      "symbol_id": "SYM_0854"
+    },
+    "s108_L_refined_element_0013": {
+      "previous": "SYM_0603",
+      "symbol_id": "SYM_0454"
+    },
+    "s108_L_refined_element_0037": {
+      "previous": "SYM_0585",
+      "symbol_id": "SYM_0533"
+    },
+    "s108_L_refined_element_0041": {
+      "previous": "SYM_0586",
+      "symbol_id": "SYM_0512"
+    },
+    "s108_L_refined_element_0066": {
+      "previous": "SYM_0698",
+      "symbol_id": "SYM_0676"
+    },
+    "s108_L_refined_element_0069": {
+      "previous": "SYM_0588",
+      "symbol_id": "SYM_0509"
+    },
+    "s108_L_refined_element_0070": {
+      "previous": "SYM_0699",
+      "symbol_id": "SYM_0677"
+    },
+    "s108_L_refined_element_0074": {
+      "previous": "SYM_0700",
+      "symbol_id": "SYM_0678"
+    },
+    "s108_L_refined_element_0078": {
+      "previous": "SYM_0701",
+      "symbol_id": "SYM_0679"
+    },
+    "s108_L_refined_element_0082": {
+      "previous": "SYM_0702",
+      "symbol_id": "SYM_0680"
+    },
+    "s108_L_refined_element_0086": {
+      "previous": "SYM_0746",
+      "symbol_id": "SYM_0669"
+    },
+    "s108_L_refined_element_0090": {
+      "previous": "SYM_0747",
+      "symbol_id": "SYM_0670"
+    },
+    "s108_L_refined_element_0094": {
+      "previous": "SYM_0748",
+      "symbol_id": "SYM_0668"
+    },
+    "s108_L_refined_element_0098": {
+      "previous": "SYM_0749",
+      "symbol_id": "SYM_0667"
+    },
+    "s088_L_refined_element_0024": {
+      "previous": "SYM_0752",
+      "symbol_id": "SYM_0301"
+    },
+    "s088_L_refined_element_0036": {
+      "previous": null,
+      "symbol_id": "SYM_0871"
+    },
+    "s088_L_refined_element_0061": {
+      "previous": null,
+      "symbol_id": "SYM_0872"
+    },
+    "s088_L_refined_element_0062": {
+      "previous": null,
+      "symbol_id": "SYM_0951"
+    },
+    "s088_L_refined_element_0090": {
+      "previous": "SYM_0759",
+      "symbol_id": "SYM_0424"
+    },
+    "s088_L_refined_element_0098": {
+      "previous": null,
+      "symbol_id": "SYM_0536"
+    },
+    "s088_L_refined_element_0099": {
+      "previous": null,
+      "symbol_id": "SYM_0873"
+    },
+    "s088_L_refined_element_0110": {
+      "previous": null,
+      "symbol_id": "SYM_0874"
+    },
+    "s088_L_refined_element_0118": {
+      "previous": null,
+      "symbol_id": "SYM_0875"
+    },
+    "s088_L_refined_element_0136": {
+      "previous": null,
+      "symbol_id": "SYM_0876"
+    },
+    "s088_L_refined_element_0172": {
+      "previous": null,
+      "symbol_id": "SYM_0877"
+    },
+    "s088_L_refined_element_0174": {
+      "previous": null,
+      "symbol_id": "SYM_0878"
+    },
+    "s088_L_refined_element_0254": {
+      "previous": null,
+      "symbol_id": "SYM_0879"
+    },
+    "s088_R_refined_element_0031": {
+      "previous": null,
+      "symbol_id": "SYM_0871"
+    },
+    "s088_R_refined_element_0040": {
+      "previous": null,
+      "symbol_id": "SYM_0228"
+    },
+    "s088_R_refined_element_0048": {
+      "previous": null,
+      "symbol_id": "SYM_0880"
+    },
+    "s088_R_refined_element_0052": {
+      "previous": "SYM_0301",
+      "symbol_id": "SYM_0855"
+    },
+    "s088_R_refined_element_0056": {
+      "previous": null,
+      "symbol_id": "SYM_0953"
+    },
+    "s088_R_refined_element_0057": {
+      "previous": "SYM_0464",
+      "symbol_id": "SYM_0862"
+    },
+    "s088_R_refined_element_0064": {
+      "previous": null,
+      "symbol_id": "SYM_0881"
+    },
+    "s088_R_refined_element_0097": {
+      "previous": null,
+      "symbol_id": "SYM_0882"
+    },
+    "s088_R_refined_element_0145": {
+      "previous": null,
+      "symbol_id": "SYM_0883"
+    },
+    "s088_R_refined_element_0149": {
+      "previous": null,
+      "symbol_id": "SYM_0884"
+    },
+    "s088_R_refined_element_0155": {
+      "previous": null,
+      "symbol_id": "SYM_0885"
+    },
+    "s088_R_refined_element_0158": {
+      "previous": null,
+      "symbol_id": "SYM_0886"
+    },
+    "s091_L_refined_element_0023": {
+      "previous": null,
+      "symbol_id": "SYM_0887"
+    },
+    "s091_L_refined_element_0040": {
+      "previous": null,
+      "symbol_id": "SYM_0888"
+    },
+    "s091_L_refined_element_0060": {
+      "previous": "SYM_0779",
+      "symbol_id": "SYM_0309"
+    },
+    "s091_L_refined_element_0076": {
+      "previous": null,
+      "symbol_id": "SYM_0954"
+    },
+    "s091_L_refined_element_0080": {
+      "previous": "SYM_0315",
+      "symbol_id": "SYM_0959"
+    },
+    "s091_L_refined_element_0092": {
+      "previous": null,
+      "symbol_id": "SYM_0387"
+    },
+    "s091_L_refined_element_0096": {
+      "previous": null,
+      "symbol_id": "SYM_0524"
+    },
+    "s091_L_refined_element_0111": {
+      "previous": null,
+      "symbol_id": "SYM_0733"
+    },
+    "s091_L_refined_element_0124": {
+      "previous": null,
+      "symbol_id": "SYM_0889"
+    },
+    "s091_L_refined_element_0139": {
+      "previous": null,
+      "symbol_id": "SYM_0955"
+    },
+    "s084_L_refined_element_0018": {
+      "previous": "SYM_0007",
+      "symbol_id": "SYM_0856"
+    },
+    "s084_L_refined_element_0029": {
+      "previous": null,
+      "symbol_id": "SYM_0890"
+    },
+    "s084_L_refined_element_0036": {
+      "previous": "SYM_0523",
+      "symbol_id": "SYM_0815"
+    },
+    "s084_L_refined_element_0041": {
+      "previous": null,
+      "symbol_id": "SYM_0891"
+    },
+    "s084_L_refined_element_0045": {
+      "previous": null,
+      "symbol_id": "SYM_0892"
+    },
+    "s084_L_refined_element_0048": {
+      "previous": null,
+      "symbol_id": "SYM_0893"
+    },
+    "s084_L_refined_element_0052": {
+      "previous": null,
+      "symbol_id": "SYM_0894"
+    },
+    "s084_L_refined_element_0053": {
+      "previous": null,
+      "symbol_id": "SYM_0956"
+    },
+    "s084_L_refined_element_0061": {
+      "previous": null,
+      "symbol_id": "SYM_0895"
+    },
+    "s084_L_refined_element_0064": {
+      "previous": null,
+      "symbol_id": "SYM_0454"
+    },
+    "s084_L_refined_element_0065": {
+      "previous": null,
+      "symbol_id": "SYM_0896"
+    },
+    "s084_L_refined_element_0076": {
+      "previous": null,
+      "symbol_id": "SYM_0897"
+    },
+    "s084_L_refined_element_0081": {
+      "previous": null,
+      "symbol_id": "SYM_0898"
+    },
+    "s084_L_refined_element_0104": {
+      "previous": null,
+      "symbol_id": "SYM_0899"
+    },
+    "s084_L_refined_element_0107": {
+      "previous": null,
+      "symbol_id": "SYM_0900"
+    },
+    "s085_L_refined_element_0034": {
+      "previous": null,
+      "symbol_id": "SYM_0901"
+    },
+    "s085_L_refined_element_0047": {
+      "previous": null,
+      "symbol_id": "SYM_0559"
+    },
+    "s085_L_refined_element_0054": {
+      "previous": null,
+      "symbol_id": "SYM_0902"
+    },
+    "s085_L_refined_element_0067": {
+      "previous": null,
+      "symbol_id": "SYM_0903"
+    },
+    "s085_L_refined_element_0070": {
+      "previous": null,
+      "symbol_id": "SYM_0853"
+    },
+    "s085_L_refined_element_0073": {
+      "previous": null,
+      "symbol_id": "SYM_0904"
+    },
+    "s085_L_refined_element_0076": {
+      "previous": null,
+      "symbol_id": "SYM_0905"
+    },
+    "s085_L_refined_element_0079": {
+      "previous": null,
+      "symbol_id": "SYM_0906"
+    },
+    "s085_L_refined_element_0103": {
+      "previous": null,
+      "symbol_id": "SYM_0587"
+    },
+    "s085_L_refined_element_0117": {
+      "previous": null,
+      "symbol_id": "SYM_0907"
+    },
+    "s085_L_refined_element_0120": {
+      "previous": "SYM_0315",
+      "symbol_id": "SYM_0959"
+    },
+    "s085_L_refined_element_0123": {
+      "previous": null,
+      "symbol_id": "SYM_0908"
+    },
+    "s085_L_refined_element_0125": {
+      "previous": null,
+      "symbol_id": "SYM_0949"
+    },
+    "s085_L_refined_element_0142": {
+      "previous": null,
+      "symbol_id": "SYM_0909"
+    },
+    "s085_L_refined_element_0145": {
+      "previous": null,
+      "symbol_id": "SYM_0910"
+    },
+    "s085_L_refined_element_0148": {
+      "previous": null,
+      "symbol_id": "SYM_0911"
+    },
+    "s085_L_refined_element_0151": {
+      "previous": null,
+      "symbol_id": "SYM_0912"
+    },
+    "s085_L_refined_element_0179": {
+      "previous": null,
+      "symbol_id": "SYM_0668"
+    },
+    "s086_L_refined_element_0057": {
+      "previous": null,
+      "symbol_id": "SYM_0913"
+    },
+    "s086_L_refined_element_0060": {
+      "previous": null,
+      "symbol_id": "SYM_0914"
+    },
+    "s086_L_refined_element_0069": {
+      "previous": "SYM_0830",
+      "symbol_id": "SYM_0321"
+    },
+    "s086_L_refined_element_0072": {
+      "previous": null,
+      "symbol_id": "SYM_0915"
+    },
+    "s086_L_refined_element_0073": {
+      "previous": null,
+      "symbol_id": "SYM_0916"
+    },
+    "s086_L_refined_element_0080": {
+      "previous": null,
+      "symbol_id": "SYM_0917"
+    },
+    "s086_L_refined_element_0081": {
+      "previous": null,
+      "symbol_id": "SYM_0918"
+    },
+    "s086_L_refined_element_0103": {
+      "previous": null,
+      "symbol_id": "SYM_0874"
+    },
+    "s086_L_refined_element_0106": {
+      "previous": null,
+      "symbol_id": "SYM_0950"
+    },
+    "s086_L_refined_element_0108": {
+      "previous": null,
+      "symbol_id": "SYM_0950"
+    },
+    "s086_L_refined_element_0118": {
+      "previous": null,
+      "symbol_id": "SYM_0919"
+    },
+    "s086_L_refined_element_0130": {
+      "previous": null,
+      "symbol_id": "SYM_0920"
+    },
+    "s086_L_refined_element_0151": {
+      "previous": null,
+      "symbol_id": "SYM_0921"
+    },
+    "s086_L_refined_element_0161": {
+      "previous": null,
+      "symbol_id": "SYM_0922"
+    },
+    "s086_L_refined_element_0163": {
+      "previous": null,
+      "symbol_id": "SYM_0923"
+    },
+    "s086_L_refined_element_0167": {
+      "previous": "SYM_0832",
+      "symbol_id": "SYM_0870"
+    },
+    "s086_L_refined_element_0188": {
+      "previous": null,
+      "symbol_id": "SYM_0924"
+    },
+    "s086_L_refined_element_0191": {
+      "previous": null,
+      "symbol_id": "SYM_0925"
+    },
+    "s086_L_refined_element_0204": {
+      "previous": null,
+      "symbol_id": "SYM_0926"
+    },
+    "s086_L_refined_element_0210": {
+      "previous": null,
+      "symbol_id": "SYM_0927"
+    },
+    "s086_L_refined_element_0216": {
+      "previous": null,
+      "symbol_id": "SYM_0928"
+    },
+    "s086_R_refined_element_0024": {
+      "previous": null,
+      "symbol_id": "SYM_0545"
+    },
+    "s086_R_refined_element_0036": {
+      "previous": null,
+      "symbol_id": "SYM_0929"
+    },
+    "s086_R_refined_element_0040": {
+      "previous": null,
+      "symbol_id": "SYM_0760"
+    },
+    "s086_R_refined_element_0042": {
+      "previous": null,
+      "symbol_id": "SYM_0782"
+    },
+    "s086_R_refined_element_0046": {
+      "previous": null,
+      "symbol_id": "SYM_0424"
+    },
+    "s086_R_refined_element_0047": {
+      "previous": "SYM_0506",
+      "symbol_id": "SYM_0520"
+    },
+    "s086_R_refined_element_0050": {
+      "previous": null,
+      "symbol_id": "SYM_0756"
+    },
+    "s086_R_refined_element_0051": {
+      "previous": null,
+      "symbol_id": "SYM_0930"
+    },
+    "s086_R_refined_element_0055": {
+      "previous": null,
+      "symbol_id": "SYM_0308"
+    },
+    "s086_R_refined_element_0056": {
+      "previous": null,
+      "symbol_id": "SYM_0421"
+    },
+    "s086_R_refined_element_0063": {
+      "previous": null,
+      "symbol_id": "SYM_0931"
+    },
+    "s086_R_refined_element_0067": {
+      "previous": null,
+      "symbol_id": "SYM_0730"
+    },
+    "s086_R_refined_element_0068": {
+      "previous": null,
+      "symbol_id": "SYM_0932"
+    },
+    "s086_R_refined_element_0079": {
+      "previous": null,
+      "symbol_id": "SYM_0933"
+    },
+    "s086_R_refined_element_0080": {
+      "previous": null,
+      "symbol_id": "SYM_0934"
+    },
+    "s086_R_refined_element_0087": {
+      "previous": null,
+      "symbol_id": "SYM_0153"
+    },
+    "s086_R_refined_element_0088": {
+      "previous": null,
+      "symbol_id": "SYM_0416"
+    },
+    "s086_R_refined_element_0093": {
+      "previous": null,
+      "symbol_id": "SYM_0935"
+    },
+    "s086_R_refined_element_0096": {
+      "previous": null,
+      "symbol_id": "SYM_0587"
+    },
+    "s086_R_refined_element_0105": {
+      "previous": "SYM_0464",
+      "symbol_id": "SYM_0862"
+    },
+    "s086_R_refined_element_0110": {
+      "previous": null,
+      "symbol_id": "SYM_0129"
+    },
+    "s086_R_refined_element_0118": {
+      "previous": null,
+      "symbol_id": "SYM_0936"
+    },
+    "s086_R_refined_element_0120": {
+      "previous": null,
+      "symbol_id": "SYM_0952"
+    },
+    "s086_R_refined_element_0128": {
+      "previous": null,
+      "symbol_id": "SYM_0937"
+    },
+    "s086_R_refined_element_0134": {
+      "previous": null,
+      "symbol_id": "SYM_0359"
+    },
+    "s087_R_refined_element_0030": {
+      "previous": null,
+      "symbol_id": "SYM_0454"
+    },
+    "s087_R_refined_element_0040": {
+      "previous": null,
+      "symbol_id": "SYM_0938"
+    },
+    "s087_R_refined_element_0044": {
+      "previous": null,
+      "symbol_id": "SYM_0867"
+    },
+    "s087_R_refined_element_0048": {
+      "previous": "SYM_0301",
+      "transcription": "4"
+    },
+    "s087_R_refined_element_0064": {
+      "previous": null,
+      "symbol_id": "SYM_0939"
+    },
+    "s087_R_refined_element_0065": {
+      "previous": null,
+      "symbol_id": "SYM_0940"
+    },
+    "s087_R_refined_element_0080": {
+      "previous": null,
+      "symbol_id": "SYM_0941"
+    },
+    "s087_R_refined_element_0083": {
+      "previous": null,
+      "symbol_id": "SYM_0942"
+    },
+    "s087_R_refined_element_0093": {
+      "previous": null,
+      "symbol_id": "SYM_0943"
+    },
+    "s087_R_refined_element_0095": {
+      "previous": null,
+      "symbol_id": "SYM_0944"
+    },
+    "s087_R_refined_element_0100": {
+      "previous": null,
+      "symbol_id": "SYM_0887"
+    },
+    "s087_R_refined_element_0103": {
+      "previous": null,
+      "symbol_id": "SYM_0533"
+    },
+    "s087_R_refined_element_0105": {
+      "previous": null,
+      "symbol_id": "SYM_0945"
+    },
+    "s087_R_refined_element_0120": {
+      "previous": null,
+      "symbol_id": "SYM_0795"
+    },
+    "s087_R_refined_element_0123": {
+      "previous": null,
+      "symbol_id": "SYM_0946"
+    },
+    "s087_R_refined_element_0124": {
+      "previous": "SYM_0311",
+      "symbol_id": "SYM_0857"
+    },
+    "s087_R_refined_element_0125": {
+      "previous": null,
+      "symbol_id": "SYM_0947"
+    },
+    "s087_R_refined_element_0149": {
+      "previous": "SYM_0315",
+      "symbol_id": "SYM_0512"
+    },
+    "s087_R_refined_element_0190": {
+      "previous": null,
+      "symbol_id": "SYM_0948"
+    },
+    "s087_R_refined_element_0225": {
+      "previous": "SYM_0513",
+      "symbol_id": "SYM_0868"
+    },
+    "s087_R_refined_element_0232": {
+      "previous": null,
+      "symbol_id": "SYM_0412"
+    }
+  },
+  "retired_codes": {
+    "SYM_0523": "SYM_0753",
+    "SYM_0423": "SYM_0421",
+    "SYM_0446": "SYM_0509",
+    "SYM_0480": "SYM_0341",
+    "SYM_0496": "SYM_0424",
+    "SYM_0500": "SYM_0033",
+    "SYM_0504": "SYM_0931",
+    "SYM_0516": "SYM_0691",
+    "SYM_0539": "SYM_0318",
+    "SYM_0544": "SYM_0760",
+    "SYM_0561": "SYM_0559",
+    "SYM_0585": "SYM_0533",
+    "SYM_0586": "SYM_0512",
+    "SYM_0588": "SYM_0509",
+    "SYM_0603": "SYM_0454",
+    "SYM_0650": "SYM_0671",
+    "SYM_0656": "SYM_0693",
+    "SYM_0657": "SYM_0696",
+    "SYM_0658": "SYM_0671",
+    "SYM_0659": "SYM_0674",
+    "SYM_0698": "SYM_0676",
+    "SYM_0699": "SYM_0677",
+    "SYM_0700": "SYM_0678",
+    "SYM_0701": "SYM_0679",
+    "SYM_0702": "SYM_0680",
+    "SYM_0734": "SYM_0382",
+    "SYM_0746": "SYM_0669",
+    "SYM_0747": "SYM_0670",
+    "SYM_0748": "SYM_0668",
+    "SYM_0749": "SYM_0667",
+    "SYM_0752": "SYM_0301",
+    "SYM_0759": "SYM_0424",
+    "SYM_0779": "SYM_0309",
+    "SYM_0830": "SYM_0321"
+  },
+  "acquisition_project": "23-03-12-A",
+  "acknowledgements": "This research was supported by the Early Stage Grant of the Faculty of Electrical Engineering and Information Technology, Slovak University of Technology in Bratislava, under project No. 23-03-12-A.",
+  "source_publication": "Francesco Tranchedino, Diplomatische Geheimschriften (Codex Vindobonensis 2398, Graz, 1970)",
+  "research_attribution": {
+    "author": "Stanislav Marochok",
+    "institution": "UIM FEI STU",
+    "concept_project": "VEGA 2/0054/24",
+    "concept": "The original idea of storing and managing historical cipher keys in a common system arose within VEGA 2/0054/24, “Digitalizácia, analýza, spracovanie a lúštenie historických šifrovaných dokumentov”.",
+    "doctoral_research": "Stanislav Marochok created HCMP for his doctoral research at UIM FEI STU in Bratislava as part of his work on VEGA 2/0054/24.",
+    "authorship": "Marochok independently designed and implemented the website and every step of its digitization process. He used his own software and resources to build HCMP and create the Tranchedino dataset. He used no VEGA project materials for either.",
+    "project_listing": "https://uim.fei.stuba.sk/vyskum/"
+  }
+}

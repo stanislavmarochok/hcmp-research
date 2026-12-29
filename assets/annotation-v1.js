@@ -1,8 +1,9 @@
 // The immutable release index is generated only after full schema and pixel validation.
 export const root = new URL("../library/tranchedino/", import.meta.url);
 export const url = path => new URL(path, root).href;
-export const releasePath = (path,version="0.24") => {
-  if (!["0.21","0.22","0.23","0.24"].includes(version) || /^(images|schemas|symbols|refined_crops)\//.test(path)) return path;
+export const activeVersion = "0.25";
+export const releasePath = (path,version=activeVersion) => {
+  if (!["0.21","0.22","0.23","0.24",activeVersion].includes(version) || /^(images|schemas|symbols|refined_crops)\//.test(path)) return path;
   return path.startsWith("symbol-crops/")?"../"+path:"v"+version.replace(".","")+"/"+path;
 };
 export const decode = bytes => JSON.parse(new TextDecoder().decode(bytes));
@@ -256,7 +257,7 @@ export async function importV1(state, inputs, store, tools, progress = () => {})
     const image = files[row.image], bytes = files[row.annotation];
     check(await hash(image) === info.index[row.image],row.image);
     const doc = decode(bytes);
-    await validateReview(doc,info,row,false,doc.dataset_version==="0.24"&&!!tools.allowNewPages);
+    await validateReview(doc,info,row,false,["0.24",activeVersion].includes(doc.dataset_version)&&!!tools.allowNewPages);
     const existing = next.pages.find(p => p.namespace === "hcmp.annotation.v1" && p.pageId === row.page_id);
     if (existing) check(existing.layers[0].annotation.checksum === await hash(bytes) &&
       existing.image.checksum === info.index[row.image], row.page_id);

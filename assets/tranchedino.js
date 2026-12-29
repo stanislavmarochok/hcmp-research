@@ -1,10 +1,10 @@
-import {Verification} from "./verification.js?rev=0547c5ea5b2f";
-import {isAdmin,publishPage} from "./library-review.js?rev=0547c5ea5b2f";
-import {reviewBytes} from "./annotation-v1.js?rev=0547c5ea5b2f";
-import {DocumentCredits} from "./research-credits.js?rev=0547c5ea5b2f";
-import {r as React, S as Link} from "./index-CWRCWwTA.js?rev=0547c5ea5b2f";
-import {fetchBytes, url, decode, importV1} from "./annotation-v1.js?rev=0547c5ea5b2f";
-import {DatasetExport} from "./dataset-export.js?rev=0547c5ea5b2f";
+import {Verification} from "./verification.js?rev=5e60f69fb51f";
+import {isAdmin,publishPage} from "./library-review.js?rev=5e60f69fb51f";
+import {reviewBytes,releasePath} from "./annotation-v1.js?rev=5e60f69fb51f";
+import {DocumentCredits} from "./research-credits.js?rev=5e60f69fb51f";
+import {r as React, S as Link} from "./index-CWRCWwTA.js?rev=5e60f69fb51f";
+import {fetchBytes, url, decode, importV1} from "./annotation-v1.js?rev=5e60f69fb51f";
+import {DatasetExport} from "./dataset-export.js?rev=5e60f69fb51f";
 
 const el = React.createElement;
 const {useState,useMemo,useEffect} = React;
@@ -61,7 +61,7 @@ export function Tranchedino({account,record,catalog,language,tools,symbols,eleme
       const scan=new Image();
       scan.decoding="async";
       scan.src=record.image;
-      const [json]=await Promise.all([fetchBytes("v024/"+row.annotation),scan.decode()]);
+      const [json]=await Promise.all([fetchBytes(releasePath(row.annotation)),scan.decode()]);
       if (!active) return;
       const page = {pageId:record.pageId,publicRecord:true,liveReview:true,namespace:"hcmp.annotation.v1",id:record.id,kind:"key",
         width:record.metadata.sourceSize[0],height:record.metadata.sourceSize[1],filename:row.image.split("/").pop(),
@@ -97,7 +97,7 @@ export function Tranchedino({account,record,catalog,language,tools,symbols,eleme
     el("header",{className:"library-detail-header library-feature tr-banner"},
       el("div",null,
         el("nav",null,el(Link,{className:"text-link",href:"#/library/documents"},t("← Documents","← Dokumenty")),
-          el(Link,{className:"text-link",href:route},"Tranchedino 0.24"),
+          el(Link,{className:"text-link",href:route},"Tranchedino 0.25"),
           el("span",{className:"library-type-chip"},t("Cipher key","Šifrovací kľúč"))),
         el("h1",null,record.title[language]),el("p",null,
           record.metadata.folio?t("Folio ","Fólio ")+record.metadata.folio+" · ":"",record.metadata.sourceSize.join(" × ")," px · ",record.split," · ",
@@ -112,12 +112,12 @@ export function Tranchedino({account,record,catalog,language,tools,symbols,eleme
           onClick:()=>showMatches(!matching)},matching?copy.closeMatchSearch:copy.runLetterSearch))) :
     el("header",null,el(Link,{className:"text-link",href:"#/datasets"},t("← All datasets","← Všetky dátové súbory")),
       el("h1",null,"Francesco Tranchedino Nomenclator Keys"),
-      el("p",null,t("Version 0.24 · 22 pages · 884 symbol occurrences",
-        "Verzia 0.24 · 22 strán · 884 výskytov symbolov")));
+      el("p",null,t("Version 0.25 · 22 pages · 893 symbol occurrences",
+        "Verzia 0.25 · 22 strán · 893 výskytov symbolov")));
   return el("article",{className:record?"tr-page tr-record":"tr-page"},header,
     record && el(DocumentCredits,{record,language}),
-    !record && el("p",null,t("1,701 transcriptions · 774 samples in 535 provisional classes · 110 unidentified glyphs. Five new leaves (79v, 80v, 81v, 82r and 83r) and three earlier leaves (83v, 84r and 86v) have tight ink bounds and await human review.",
-      "1 701 prepisov · 774 vzoriek v 535 predbežných triedach · 110 neurčených znakov. Päť nových strán (79v, 80v, 81v, 82r a 83r) a tri staršie strany (83v, 84r a 86v) majú tesné ohraničenie rukopisu a čakajú na ľudskú kontrolu.")),
+    !record && el("p",null,t("1,800 transcriptions · 892 samples in 608 provisional classes · 1 unidentified mark. The revised boxes follow the ink on all 22 pages. Faint or overlapping strokes and uncertain readings still need human review.",
+      "1 800 prepisov · 892 vzoriek v 608 predbežných triedach · 1 neurčený znak. Upravené rámčeky sledujú rukopis na všetkých 22 stranách. Slabé alebo prekrývajúce sa ťahy a neisté čítania si ešte vyžadujú ľudskú kontrolu.")),
     record ? matching && el(React.Suspense,{fallback:el("p",null,copy.loading)},
       el(MatchPanel,{copy:record.transcription.mappings.length ? copy : {...copy,exampleMatching:t(
         "The example letters use earlier keys. This page has no comparison codes in the letter catalog.",
@@ -126,12 +126,13 @@ export function Tranchedino({account,record,catalog,language,tools,symbols,eleme
       el(React.Fragment,null,
         el("div",{className:"contribution-actions"},action(t("Original ZIP · v0.20","Pôvodný ZIP · v0.20"),()=>run(download),!!busy),
           el(Link,{href:"#/library/symbols",className:"button button-secondary"},t("Symbol library","Knižnica symbolov")),
-          fileLink("v024/symbol_library.json",t("Symbol JSON · v0.24","JSON symbolov · v0.24")),
-          fileLink("v024/missing-readings.csv",t("Missing readings · CSV","Chýbajúce čítania · CSV"))),
+          fileLink(releasePath("symbol_library.json"),t("Symbol JSON · v0.25","JSON symbolov · v0.25")),
+          fileLink(releasePath("conversion_audit.json"),t("Review changes · JSON","Zmeny po kontrole · JSON")),
+          fileLink(releasePath("missing-readings.csv"),t("Missing readings · CSV","Chýbajúce čítania · CSV"))),
         el("details",{className:"document-surface"},
           el("summary",null,t("Import and review","Import a kontrola")),
-          el("p",null,t("Select an original PNG and its annotation JSON together, or the complete v0.20, v0.21, v0.22, v0.23 or v0.24 ZIP. This preview stays in this tab. Export your edits before leaving. For saved work, import into your private dataset.",
-            "Vyberte pôvodný PNG a JSON spolu alebo celý ZIP v0.20, v0.21, v0.22, v0.23 alebo v0.24. Pred zatvorením karty exportujte úpravy. Pre trvalé uloženie importujte do vlastného dátového súboru.")),
+          el("p",null,t("Select an original PNG and its annotation JSON together, or the complete v0.20, v0.21, v0.22, v0.23, v0.24 or v0.25 ZIP. This preview stays in this tab. Export your edits before leaving. For saved work, import into your private dataset.",
+            "Vyberte pôvodný PNG a JSON spolu alebo celý ZIP v0.20, v0.21, v0.22, v0.23, v0.24 alebo v0.25. Pred zatvorením karty exportujte úpravy. Pre trvalé uloženie importujte do vlastného dátového súboru.")),
           el("input",{type:"file",multiple:true,accept:".zip,.png,.json",disabled:!!busy,
             "aria-label":"HCMP v1",onChange:e=>{const files=[...e.target.files];e.target.value="";if(files.length)run(()=>upload(files));}}))),
     !record && !selected && el(DatasetExport,{language,tools,symbols,disabled:!!busy}),
