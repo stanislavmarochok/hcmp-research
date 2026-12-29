@@ -1,8 +1,8 @@
-import {r as React} from "./index-CWRCWwTA.js?rev=80efca9df08d";
-import {SignInToDraw} from "./symbol-composition.js?rev=80efca9df08d";
-import {attachPad,size} from "./drawing-pad.js?rev=80efca9df08d";
-import {SymbolPicker,Thumb,Bin} from "./shape-editor.js?rev=80efca9df08d";
-import {drawingStore} from "./drawing-store.js?rev=80efca9df08d";
+import {r as React} from "./index-CWRCWwTA.js?rev=543ff1b5473f";
+import {SignInToDraw} from "./symbol-composition.js?rev=543ff1b5473f";
+import {attachPad,size} from "./drawing-pad.js?rev=543ff1b5473f";
+import {SymbolPicker,Thumb,Bin} from "./shape-editor.js?rev=543ff1b5473f";
+import {drawingStore} from "./drawing-store.js?rev=543ff1b5473f";
 
 const el=(...args)=>React.createElement(...args);
 const translate=language=>(en,sk)=>language==="sk"?sk:en;
