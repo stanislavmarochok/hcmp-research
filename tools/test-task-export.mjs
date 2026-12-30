@@ -20,8 +20,8 @@ const files=await run(["types","symbols","htr","yolo","coco"]);
 const classes=decode(files["symbols/compositions.json"]).classes;
 assert(classes.some(s=>s.symbol_id==="SYM_0821"&&s.composition.characters.a===1));
 const manifest=decode(files["manifest.json"]);
-assert.equal(manifest.dataset_version,"0.25");
-assert.equal(closed,22);
+assert.equal(manifest.dataset_version,"0.26");
+assert.equal(closed,30);
 for (const page of manifest.pages) {
   assert.equal(page.acquisition_project,"23-03-12-A");
   assert.match(page.acknowledgements,/Early Stage Grant.*23-03-12-A/);
@@ -54,8 +54,8 @@ for (const p of source.pages) {
   }
   count+=labels.length;
 }
-assert.equal(count,4170);
-for (const [task,expected] of [["symbols",893],["types",2787],["htr",1800]]) {
+assert.equal(count,5837);
+for (const [task,expected] of [["symbols",1137],["types",3858],["htr",2626]]) {
   const {items}=decode(files[task+"/labels.json"]);
   assert.equal(items.length,expected);
   for (const row of items) {

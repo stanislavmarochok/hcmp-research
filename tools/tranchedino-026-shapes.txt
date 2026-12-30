@@ -1,0 +1,62 @@
+961|Upright on a single baseline|Zvislica na jednej základni
+962|Three parallel horizontal bars|Tri rovnobežné vodorovné čiary
+963|Pointed arch with a right loop|Špicatý oblúk s pravou slučkou
+964|Rising diagonal with a triangular tip|Stúpajúca uhlopriečka s trojuholníkovým hrotom
+965|Low left ring below a long top arm|Dolný ľavý krúžok pod dlhým horným ramenom
+966|Crossed angular stem ending in a ring|Preškrtnutá hranatá stopka zakončená krúžkom
+967|Three beside two short bars|Trojka vedľa dvoch krátkych čiar
+968|Upright with a pointed lower right hook|Zvislica so špicatým háčikom vpravo dole
+969|Tall looped stem with a crossed foot|Vysoká stopka so slučkou a prekríženou pätou
+970|Bent left stroke crossed by a descending hook|Ohnutý ľavý ťah prekrížený klesajúcim háčikom
+971|K shape under a sweeping top bar|Tvar K pod pretiahnutou hornou čiarou
+972|Two opposing hooks meeting at the middle|Dva protiľahlé háčiky spojené v strede
+973|Open left loop with a downturned right lobe|Otvorená ľavá slučka s pravým oblúkom nadol
+974|Two with a crossed right arm|Dvojka s prekríženým pravým ramenom
+975|Stepped stem on a left arm|Stupňovitá stopka na ľavom ramene
+976|R with two slashes on its leg|R s dvoma šikmými čiarami na nožičke
+977|Inward curl with a descending tail|Vnútorné zatočenie s klesajúcim chvostom
+978|Angular N with a right foot|Hranaté N s pravou pätou
+979|Top ring on two legs above a bar|Horný krúžok na dvoch nohách nad priečkou
+980|Cross with a single upper right dot|Kríž s jednou bodkou vpravo hore
+981|Looped stem joined to a crossed arm|Stopka so slučkou napojená na prekrížené rameno
+982|Wave beside a slanted loop|Vlnovka vedľa šikmej slučky
+983|Small a joined to a crossed arm|Malé a spojené s prekríženým ramenom
+984|Small a joined to an upright at the right|Malé a napojené na pravú zvislicu
+985|Seven with a second top bar|Sedmička s druhou hornou čiarou
+986|Downward triangle crossed at the left|Trojuholník obrátený nadol s prekrížením vľavo
+987|Nine with a crossed right arm|Deviatka s prekríženým pravým ramenom
+988|Right loop crossed by a diagonal tail|Pravá slučka so šikmým pretínajúcim chvostom
+989|Two stacked loops with a short upper arm|Dve slučky nad sebou s krátkym horným ramenom
+990|Looped descender with a crossed arm|Slučka so spodným ťahom a prekríženým ramenom
+991|Tall f with a slashed arm|Vysoké f s preškrtnutým ramenom
+992|Right hook extending from a tall upright|Pravý háčik vychádzajúci z vysokej zvislice
+993|Tall hooked stem joined to a small cross|Vysoká zahnutá stopka s malým krížom
+994|Two tall curved stems with a shared falling loop|Dve vysoké zahnuté stopky so spoločnou klesajúcou slučkou
+995|Two parallel strokes falling to the right|Dve rovnobežné čiary klesajúce doprava
+996|Single horizontal bar|Jedna vodorovná čiara
+997|Thick corner with a dot and a raised ring|Hrubý roh s bodkou a vyvýšeným krúžkom
+998|Upright with a right arm and a raised u|Zvislica s pravým ramenom a horným u
+999|Low loop and curved tail with a raised a|Nízka slučka a zakrivený chvost s horným a
+1000|Low loop and curved tail with a raised e|Nízka slučka a zakrivený chvost s horným e
+1001|Low loop and curved tail with a raised i|Nízka slučka a zakrivený chvost s horným i
+1002|Low loop and curved tail with a raised o|Nízka slučka a zakrivený chvost s horným o
+1003|Low loop and curved tail with a raised u|Nízka slučka a zakrivený chvost s horným u
+1004|Low loop with one slash through its tail|Nízka slučka s jedným šikmým ťahom cez chvost
+1005|Low loop with two slashes through its tail|Nízka slučka s dvoma šikmými ťahmi cez chvost
+1006|Twin arches with two slashes on the foot|Dva oblúky s dvoma šikmými čiarami na päte
+1007|Twin arches with a raised a above the foot|Dva oblúky s horným a nad pätou
+1008|Twin arches with a raised e above the foot|Dva oblúky s horným e nad pätou
+1009|Twin arches under a bar with a loop on the right|Dva oblúky pod čiarou s pravou slučkou
+1010|R with a slash through the trailing leg|R so šikmou čiarou cez predĺženú nožičku
+1011|Two with a loop at the end of its foot|Dvojka so slučkou na konci päty
+1012|Upright with a slash through its foot|Zvislica so šikmou čiarou cez pätu
+1013|Diagonal cross with two parallel falling arms|Šikmý kríž s dvoma rovnobežnými klesajúcimi ramenami
+1014|Sloping quadrilateral with a middle bar|Šikmý štvoruholník so strednou priečkou
+1015|Double cross with a long right foot|Dvojitý kríž s dlhou pravou pätou
+1016|Short wave between two dots|Krátka vlnovka medzi dvoma bodkami
+1017|Upper ring above a short right hook|Horný krúžok nad krátkym pravým háčikom
+1018|Single arch with two slashes on its foot|Jeden oblúk s dvoma šikmými čiarami cez pätu
+1019|Single arch with two upright ticks on its foot|Jeden oblúk s dvoma čiarkami na päte
+1020|Twin arches and a raised b on the foot|Dva oblúky a horné b nad pätou
+1021|Single arch and a raised b on the foot|Jeden oblúk a horné b nad pätou
+1022|Crossed looped tail ending in a hook|Prekrížený chvost so slučkou a koncovým háčikom

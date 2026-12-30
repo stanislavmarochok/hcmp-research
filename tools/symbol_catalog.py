@@ -6,6 +6,47 @@ from pathlib import Path
 from tranchedino_batch import NEW_PAGES, PAGES, batch_lines
 
 
+def add_classes(shapes, lines, check, slug):
+    for line in lines:
+        number, en, sk = line.split('|')
+        code = f'SYM_{int(number):04d}'
+        check(code not in shapes and en and sk, code)
+        shapes[code] = dict(id=slug(code), code=code, status='provisional', samples=[],
+                            title=dict(en=en, sk=sk), description=dict(en=en+'.', sk=sk+'.'))
+
+
+def append_samples(pages, shapes, assignments, source, check, slug, files):
+    """Keep the original samples and reference drawings of the reviewed classes."""
+    by_code = {s['code']: s for s in shapes if s['status'] != 'unidentified'}
+    pending = [s for s in shapes if s['status'] == 'unidentified']
+    add_classes(by_code, batch_lines('-shapes', ('026',)), check, slug)
+    directory = source.parent / 'symbol-crops/v026'
+    directory.mkdir(exist_ok=True, parents=True)
+    for page in pages:
+        pid = page['page_id']
+        path = page['elements'][0]['crop_ref']['crop_archive']
+        files[path] = (source / path).read_bytes()
+        files[page['image']['path']] = (source / page['image']['path']).read_bytes()
+        with zipfile.ZipFile(source / path) as crops:
+            for element in page['elements']:
+                if element['element_type'] != 'symbol':
+                    continue
+                eid = element['id']
+                code = assignments.pop(eid, None)
+                check(code in by_code, eid)
+                member = element['crop_ref']['crop_member']
+                (directory / member).write_bytes(crops.read(member))
+                box = element['bbox_xyxy']
+                occ = eid + '_occ'
+                element.update(symbol_id=code, visual_symbol_review_v026=dict(decision='provisional_match'))
+                page['symbol_occurrences'].append(dict(id=occ, element_id=eid, bbox_xyxy=box,
+                    canonical_graphical_symbol_id=code, status='ai_visual_provisional_match_v026'))
+                by_code[code]['samples'].append(dict(id=occ, image='/library/symbol-crops/v026/'+member,
+                    sourceKey=slug(pid), elementId=eid, bbox=box, sourceSymbolId=None))
+    check(not assignments and all(s['samples'] for s in by_code.values()), 'Unused v0.26 samples or classes')
+    shapes[:] = sorted(by_code.values(), key=lambda s: -len(s['samples'])) + pending
+
+
 def build_symbols(pages, source, check, png, slug, batch):
     shapes = {}
     assignments = {}
@@ -23,12 +64,7 @@ def build_symbols(pages, source, check, png, slug, batch):
                 check(element not in assignments, f"Duplicate assignment {ref}")
                 assignments[element] = code
 
-    for line in batch_lines('-shapes'):
-        number, en, sk = line.split('|')
-        code = f'SYM_{int(number):04d}'
-        check(code not in shapes, code)
-        shapes[code] = dict(id=slug(code), code=code, status='provisional', samples=[],
-                            title=dict(en=en, sk=sk), description=dict(en=en+'.', sk=sk+'.'))
+    add_classes(shapes, batch_lines('-shapes'), check, slug)
     check(not assignments.keys() & batch.keys(), 'Existing ID reassignment')
     assignments.update(batch)
     unidentified = []

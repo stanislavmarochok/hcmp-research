@@ -1,4 +1,4 @@
-"""Verify the full-leaf release against the native RGB scans and v0.23."""
+"""Verify ink edges, native RGB scans and the preserved historical releases."""
 import io
 import json
 import zipfile
@@ -9,7 +9,7 @@ import cv2
 import numpy as np
 from PIL import Image
 
-from tranchedino_batch import NEW_PAGES, PAGES, PIXELS
+from tranchedino_batch import NEW_PAGES, PAGES, PIXELS, leaves, union
 
 ROOT = Path(__file__).resolve().parents[1] / 'library/tranchedino'
 
@@ -54,20 +54,38 @@ def check_leaf(pid):
 
 def check_review(pid):
     path = f'annotations/{pid}.json'
-    page = read('v025', path)
-    prior = {e['id']: e for e in read('v024', path)['elements']}
+    page = read('v026', path)
+    fresh = pid in leaves.PAGES
+    if fresh:
+        number, folio, box, _ = leaves.PAGES[pid]
+        assert page['metadata']['folio'] == folio
+        meta = page['provenance']['source_annotation_metadata']
+        assert meta['pdf_page'] == number and meta['crop_xyxy'] == list(box)
+        assert page['image']['width'] == box[2]-box[0] and page['image']['height'] == box[3]-box[1]
+        extent = union([s['bbox_xyxy'] for s in page['sections']])
+        for space in (*extent[:2],page['image']['width']-extent[2],page['image']['height']-extent[3]):
+            assert 0 < space <= 18, (pid,space)
+    else:
+        assert page == dict(read('v025', path), dataset_version='0.26'), pid
+    prior = {} if fresh else {e['id']: e for e in read('v024', path)['elements']}
     archive = page['elements'][0]['crop_ref']['crop_archive']
     failures = []
     with Image.open(ROOT / page['image']['path']) as image, zipfile.ZipFile(ROOT / archive) as crops:
         gray = np.asarray(image.convert('L'))
         assert image.mode == 'RGB'
-        assert len(crops.infolist()) == len(prior)
+        if fresh:
+            assert sha256(image.tobytes()).hexdigest() == leaves.PIXELS[pid]
+        assert len(crops.infolist()) == len(page['elements'])
         for e in page['elements']:
             eid = e['id']
-            old = prior.pop(eid)
             x, y, r, b = box = e['bbox_xyxy']
-            l, t, right, bottom = old['bbox_xyxy']
-            assert x < right and y < bottom and r > l and b > t, eid
+            if fresh:
+                l,t,right,bottom = (2*v for v in e['reference_roi_xyxy'])
+                assert 0 <= l <= x < r <= right <= image.width, eid
+                assert 0 <= t <= y < b <= bottom <= image.height, eid
+            else:
+                l, t, right, bottom = prior.pop(eid)['bbox_xyxy']
+                assert x < right and y < bottom and r > l and b > t, eid
             ref = e['crop_ref']
             assert ref['crop_archive'] == archive
             with Image.open(io.BytesIO(crops.read(ref['crop_member']))) as saved:
@@ -90,7 +108,7 @@ def check_review(pid):
 if __name__ == '__main__':
     count = sum(check_leaf(pid) for pid in PAGES)
     print(f'Checked all four ink edges and RGB crop pixels for {count} elements on {len(PAGES)} leaves.')
-    dataset = read('v025', 'dataset.json')
+    dataset = read('v026', 'dataset.json')
     failures = [item for row in dataset['pages'] for item in check_review(row['page_id'])]
     assert not failures, (len(failures), failures[:30])
-    print(f"Checked ink edges and RGB pixels for all {dataset['counts']['elements']} v0.25 elements.")
+    print(f"Checked ink edges and RGB pixels for all {dataset['counts']['elements']} v0.26 elements.")

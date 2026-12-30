@@ -18,7 +18,7 @@ const store = {async put(data) {
 }};
 const tools = {hash,thumbnail:()=>({bytes:Buffer.of(1)}),summary:()=>({})};
 const manifest=decode(await read(releasePath("dataset.json")));
-assert.equal(manifest.dataset_version,"0.25");
+assert.equal(manifest.dataset_version,"0.26");
 const index=decode(await read(releasePath("files.json")));
 const catalog=decode(await read("../catalog.json"));
 assert(!("families" in catalog));
@@ -75,11 +75,18 @@ assert(catalog.symbols.some(s=>new Set(s.samples.map(x=>x.sourceKey)).size>1));
   await assert.rejects(validateReview(unlinked,null,row,false,true));
   assert.equal(occurrence(decode(bytes)).canonical_graphical_symbol_id,catalog.symbols[0].code);
 }
-const audit=decode(await read(releasePath("conversion_audit.json")));
+const audit=decode(await read("v025/conversion_audit.json"));
+const added=decode(await read(releasePath("conversion_audit.json")));
+assert.equal(added.new_classes.length,62);
+assert.equal(added.added_transcriptions,826);
+assert.equal(added.added_occurrences,244);
+assert.equal(added.added_pages.length,8);
+assert.equal(manifest.pages.length,30);
+assert.deepEqual(added.added_pages,manifest.pages.slice(22).map(r=>r.page_id));
 const byCode=new Map(catalog.symbols.map(s=>[s.code,s]));
 const library=decode(await read(releasePath("symbol_library.json")));
-assert.equal(library.classes.length,608);
-assert.equal(manifest.counts.assigned_symbol_occurrences,892);
+assert.equal(library.classes.length,670);
+assert.equal(manifest.counts.assigned_symbol_occurrences,1136);
 assert.equal(manifest.counts.unresolved_symbol_occurrences,1);
 const sitemap=(await read("../../sitemap.xml")).toString();
 for(const lang of ["","sk/"]){
@@ -128,12 +135,26 @@ assert(!shapes.has("s087_R_refined_element_0048"));
 }
 const state={pages:[],sources:[]};
 for(const row of manifest.pages) {
-  const raw=await read("v024/"+row.annotation);
+  const fresh=added.added_pages.includes(row.page_id);
+  const raw=await read(fresh?releasePath(row.annotation):"v024/"+row.annotation);
   await validateReview(decode(raw));
   const retightened=["s088_L","s088_R","s091_L"].includes(row.page_id);
   const newLeaf=retightened || ["s084_L","s085_L","s086_L","s086_R","s087_R"].includes(row.page_id);
   const oldElements=new Map();
-  if (newLeaf) {
+  if (fresh) {
+    const sheet=decode(raw);
+    assert.equal(row.split,"supplementary");
+    assert.equal(row.primary,false);
+    const src=sheet.provenance.source_annotation_metadata;
+    assert.equal(src.source,"merged_ordered.pdf");
+    assert.deepEqual(src.crop_xyxy,added.crop_bounds[row.page_id]);
+    assert.equal(sheet.local_key_groups.length,row.page_id==="s094_L"?2:0);
+    for(const element of sheet.elements) {
+      assert.match(element.crop_ref.crop_archive,/^refined_crops\/v026\//);
+      assert.equal(element.geometry_method,"visual_roi_ink_extrema_v026");
+      if(element.element_type==="symbol") assert(element.symbol_id);
+    }
+  } else if (newLeaf) {
     assert.equal(row.split,"supplementary");
     const sheet=decode(raw);
     const all=new Map([...sheet.sections,...sheet.entries,...sheet.elements].map(o=>[o.id,o]));
@@ -185,6 +206,11 @@ for(const row of manifest.pages) {
   const prior=decode(raw),current=await read(releasePath(row.annotation));
   const page=decode(current);
   assert.equal(hash(current),index[row.annotation]);
+  if(!fresh) {
+    const reviewed=decode(await read("v025/"+row.annotation));
+    await validateReview(reviewed);
+    assert.deepEqual(page,{...reviewed,dataset_version:"0.26"});
+  }
   assert.deepEqual(page.image,prior.image);
   assert.deepEqual(page.mappings,prior.mappings);
   assert.deepEqual(page.provenance,prior.provenance);
