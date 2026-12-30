@@ -1,0 +1,83 @@
+1023|Curved closing brace|Oblá pravá zložená zátvorka
+1024|S divided by a horizontal bar|Písmeno S s vodorovnou priečkou
+1025|Small wave joined to a rising diagonal loop|Malá vlnovka spojená so stúpajúcou šikmou slučkou
+1026|Crossed right loop followed by an upright|Prekrížená pravá slučka so zvislicou
+1027|Crossed right loop beside a short fork|Prekrížená pravá slučka vedľa krátkej vidlice
+1028|Crossed right loop beside two small cups|Prekrížená pravá slučka vedľa dvoch malých oblúkov
+1029|Crossed loop and small cups with a raised oval|Prekrížená slučka a malé oblúky s horným oválom
+1030|Crossed loop with a tall arch and a small right ring|Prekrížená slučka s vysokým oblúkom a malým pravým krúžkom
+1031|Loop and rising arch beside an upright|Slučka a vysoký oblúk vedľa zvislice
+1032|Loop and rising arch beside a small fork|Slučka a vysoký oblúk vedľa malej vidlice
+1033|Loop and rising arch beside two low cups|Slučka a vysoký oblúk vedľa dvoch nízkych oblúkov
+1034|Arch between cups and a loop with a raised oval|Oblúk medzi oblúčikmi a slučkou s horným oválom
+1035|Two crossed curls with a long connecting stroke|Dve prekrížené kučery s dlhým spojovacím ťahom
+1036|Two linked loops with an upright at the right|Dve spojené slučky so zvislicou vpravo
+1037|Three with a crossbar and a curved descender|Trojka s priečkou a zakriveným spodným ťahom
+1038|Open angle pointing left|Otvorený uhol smerujúci doľava
+1039|Ring on a vertical stroke with a small cap|Krúžok na zvislej čiare s krátkou hornou priečkou
+1040|Horizontal eight with a right arm|Vodorovná osmička s pravým ramenom
+1041|Crossed loop below a wave|Prekrížená slučka pod vlnovkou
+1042|Ring divided by a horizontal bar|Krúžok s vodorovnou priečkou
+1043|R with a looped stem across the leg|R so slučkovou stopkou cez nožičku
+1044|Left loop with a curling crossed tail|Ľavá slučka so skrúteným prekríženým chvostom
+1045|Loop on a stem with an upright at the arm tip|Slučka na stopke so zvislicou na konci ramena
+1046|Wave with a crossed rising arm|Vlnovka s prekríženým stúpajúcim ramenom
+1047|Two crossed uprights with a raised ring|Dve prekrížené zvislice s vyvýšeným krúžkom
+1048|Two crossed uprights below a wave|Dve prekrížené zvislice pod vlnovkou
+1049|Figure eight with a sweeping right arm|Osmička s dlhým oblým ramenom vpravo
+1050|Two rings joined by a bar between dots|Dva krúžky spojené priečkou medzi bodkami
+1051|Two rings on a bar over two splayed legs|Dva krúžky na priečke nad dvoma rozkročenými nožičkami
+1052|Two slashes across a bar ending in a right ring|Dve šikmé čiary cez priečku s pravým krúžkom
+1053|Two hanging cups and a right stem on a long bar|Dva visiace oblúky a pravá stopka na dlhej priečke
+1054|Upright through a triangular loop and a round foot|Zvislica cez trojuholníkovú slučku s okrúhlou pätou
+1055|Crossed descender with a small e above|Skrížený spodný ťah s malým e hore
+1056|Epsilon with a long descending stroke|Epsilon s dlhým spodným ťahom
+1057|Wave rising into a low double cup|Vlnovka prechádzajúca do nízkeho dvojitého oblúka
+1058|Tall loop above a second loop with a short tail|Vysoká slučka nad druhou slučkou s krátkym chvostom
+1059|Overlapping upright loops with a central cross|Prekrývajúce sa zvislé slučky so stredovým krížom
+1060|Rounded arch with two short legs|Zaoblený oblúk s dvoma krátkymi nožičkami
+1061|Two raised strokes on a curved base|Dve vyvýšené čiary na zakrivenej základni
+1062|Pointed hanging triangle with a peaked cap|Visiaci trojuholník so špicatou hornou časťou
+1063|Tall triangle with an oval foot|Vysoký trojuholník s oválnou pätou
+1064|Open hook with a top arm and a crossed foot|Otvorený háčik s horným ramenom a prekríženou pätou
+1065|Slanted bar with angular ends|Šikmá čiara s hranatými koncami
+1066|Lower left loop on a foot with a rising right stroke|Ľavá spodná slučka na päte s pravým stúpajúcim ťahom
+1067|Long hook with a small hanging loop on its arm|Dlhý hák s malou visiacou slučkou na ramene
+1068|Long hook with a short hanging tick|Dlhý hák s krátkou visiacou čiarkou
+1069|Tall loop on a rising stroke beside an o|Vysoká slučka na stúpajúcom ťahu pri písmene o
+1070|Tall loop on a rising stroke beside a two|Vysoká slučka na stúpajúcom ťahu pri číslici dva
+1071|Tall loop on a rising stroke beside an s|Vysoká slučka na stúpajúcom ťahu pri písmene s
+1072|Tall loop on a rising stroke beside an a|Vysoká slučka na stúpajúcom ťahu pri písmene a
+1073|Right angle below an S and a slanted cross|Pravý uhol pod písmenom S a šikmým krížom
+1074|Right angle with a ring and a looped rising stroke|Pravý uhol s krúžkom a slučkou na stúpajúcom ťahu
+1075|Figure eight with a long right foot|Osmička s dlhou pravou pätou
+1076|Figure eight with a loop on a crossed foot|Osmička so slučkou na prekríženej päte
+1077|Figure eight with a raised oval on the right|Osmička s vyvýšeným oválom vpravo
+1078|Four small lobes around a central point|Štyri malé laloky okolo stredu
+1079|Curved upright with two low crossings|Zakrivená zvislica s dvoma dolnými priečkami
+1080|A pointed left arch meeting a reversed three|Ľavý špicatý oblúk spojený s obrátenou trojkou
+1081|Left loop connected to a stem with two arms|Ľavá slučka napojená na stopku s dvoma ramenami
+1082|Long fork under a bar and two dots|Dlhá vidlica pod priečkou a dvoma bodkami
+1083|Two bars across a bent hanging stroke|Dve priečky cez ohnutý visiaci ťah
+1084|Upright beside two rising strokes on a foot|Zvislica vedľa dvoch stúpajúcich čiar na päte
+1085|Slanted upright with crossed spreading arms|Šikmá zvislica so skríženými ramenami
+1086|Two with three strokes across its foot|Dvojka s tromi čiarami cez pätu
+1087|Double loop with a sloping arm ending in a ring|Dvojitá slučka so šikmým ramenom zakončeným krúžkom
+1088|Small square at the top of a long left stem|Malý štvorec na vrchu dlhej ľavej stopky
+1089|Three strokes crossing at the centre|Tri čiary pretínajúce sa v strede
+1090|Open bowl divided by a cross|Otvorená miska rozdelená krížom
+1091|Long returning curve around two right loops|Dlhá spätná krivka okolo dvoch pravých slučiek
+1092|Hanging loop under a bar with a triangular foot|Visiaca slučka pod priečkou s trojuholníkovou pätou
+1093|Two vertical strokes joined at the top|Dve zvislé čiary spojené hore
+1094|Tall angular stroke crossed at the base|Vysoký lomený ťah prekrížený pri päte
+1095|Left fork joined to a small triangular right loop|Ľavá vidlica spojená s malou trojuholníkovou pravou slučkou
+1096|Bent left arm with a loop below a crossing|Ohnuté ľavé rameno so slučkou pod priesečníkom
+1097|Cross beside a loop over a wide foot|Kríž pri slučke nad širokou pätou
+1098|Long upright with a narrow loop in the centre|Dlhá zvislica s úzkou slučkou v strede
+1099|Large ring with a smaller upper right loop|Veľký krúžok s menšou slučkou vpravo hore
+1100|Figure eight with an extended lower stem|Osmička s predĺženou dolnou stopkou
+1101|Looped stem beside a crossed lower left loop|Stopka so slučkou vedľa prekríženej ľavej dolnej slučky
+1102|Tall looped stroke between two small end loops|Vysoká slučka medzi dvoma malými koncovými slučkami
+1103|Two linked rings with a descending left tail|Dva spojené krúžky s ľavým spodným chvostom
+1104|Three rings on a cross with a sloping foot|Tri krúžky na kríži so šikmou pätou
+1105|Long return loop with a ring at the left tip|Dlhá spätná slučka s krúžkom na ľavom konci

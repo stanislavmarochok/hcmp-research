@@ -10,11 +10,14 @@ import numpy as np
 if __package__:
     from .ink_bounds import ink_bounds
     from .tranchedino_guides import GUIDES
-    from . import tranchedino_026 as leaves
+    from . import tranchedino_026, tranchedino_027
 else:
     from ink_bounds import ink_bounds
     from tranchedino_guides import GUIDES
-    import tranchedino_026 as leaves
+    import tranchedino_026, tranchedino_027
+
+SUPPLEMENTS = {'026': tranchedino_026, '027': tranchedino_027}
+RELEASE = {pid: version for version, batch in SUPPLEMENTS.items() for pid in batch.PAGES}
 
 PDF_SHA = "b8c4d906f8834bd4e204c8588ef911651490fe4526ea887e7054ced391775152"
 # PDF page (one-based), leaf, folio, half-open full-resolution bounds after lossless CCW turn,
@@ -56,12 +59,16 @@ def extract(pdf, source):
         if sha256(data).hexdigest() != PDF_SHA:
             raise ValueError("Unexpected source PDF")
         streams = list(re.finditer(rb"/DCTDecode\n/Length (\d+)\n>>\nstream\n", data))
-        for pid, (number, _, box, _) in (PAGES | leaves.PAGES).items():
+        scans, pixels = PAGES.copy(), PIXELS.copy()
+        for batch in SUPPLEMENTS.values():
+            scans.update(batch.PAGES)
+            pixels.update(batch.PIXELS)
+        for pid, (number, _, box, _) in scans.items():
             stream = streams[number - 1]
             raw = data[stream.end():stream.end()+int(stream[1])]
             with Image.open(io.BytesIO(raw)) as image:
                 crop = image.transpose(Image.Transpose.ROTATE_90).crop(box)
-            if sha256(crop.tobytes()).hexdigest() != (PIXELS | leaves.PIXELS)[pid]:
+            if sha256(crop.tobytes()).hexdigest() != pixels[pid]:
                 raise ValueError(pid)
             dest = source / 'images' / (pid + '.png')
             if not dest.exists():
@@ -73,21 +80,22 @@ def union(boxes):
 
 
 def page_data(pid, lines, source, check, assignments):
-    fresh = pid in leaves.PAGES
-    number, folio, box, (dx, dy) = (leaves.PAGES if fresh else PAGES)[pid]
-    pixels = (leaves.PIXELS if fresh else PIXELS)[pid]
+    release = RELEASE.get(pid)
+    batch = SUPPLEMENTS.get(release)
+    number, folio, box, (dx, dy) = (batch.PAGES if batch else PAGES)[pid]
+    pixels = (batch.PIXELS if batch else PIXELS)[pid]
     image_path = 'images/' + pid + '.png'
     image = Image.open(source / image_path)
     check(image.mode == 'RGB' and sha256(image.tobytes()).hexdigest() == pixels, pid)
-    if fresh:
+    if batch:
         check(image.size == (box[2]-box[0], box[3]-box[1]), pid)
     gray = np.asarray(image.convert('L'))
-    version = '0.26' if fresh else '0.24' if pid in NEW_PAGES else '0.23'
+    version = '0.' + release[1:] if batch else '0.24' if pid in NEW_PAGES else '0.23'
     status = 'ai_preliminary_visual_v' + version.replace('.', '')
-    guides = (leaves.GUIDES if fresh else GUIDES).get(pid, {}).copy()
+    guides = (batch.GUIDES if batch else GUIDES).get(pid, {}).copy()
     order = []
     sections, entries, elements, mappings = [], [], [], []
-    subdir = 'v026' if fresh else 'v024'
+    subdir = 'v' + release if batch else 'v024'
     archive = f'refined_crops/{subdir}/{pid}_refined_crops.zip'
     buffer = io.BytesIO()
 
@@ -126,7 +134,7 @@ def page_data(pid, lines, source, check, assignments):
                 elif label.startswith('+'):
                     role = 'section_heading'
                     label = label[1:]
-                elif fresh and name == 'unassigned_standalone':
+                elif batch and name == 'unassigned_standalone':
                     role = 'unknown'
                 else:
                     role = 'null_symbol' if name == 'null_symbols' and (pid not in NEW_PAGES or label.startswith('@')) else 'metadata'
@@ -176,7 +184,7 @@ def page_data(pid, lines, source, check, assignments):
         notes=['Full facsimile leaf. Visible groups and associations are preliminary. Adjacent strokes may overlap.',
                'Separator dots and leaders excluded. Review marked readings and unclassified marks.'])
     groups = []
-    if fresh:
+    if batch:
         metadata['notes'] = [
             'Native scan cropped to the written key, including folio, headings and any marginal text.',
             'Visual labels and associations are preliminary. Check faded ink, abbreviations and overlapping strokes.',
@@ -199,17 +207,18 @@ def page_data(pid, lines, source, check, assignments):
                 crop_xyxy=list(box), status=status, folio=folio), source_object_order=order))
 
 
-def append_batch(ds, pages, source, check, slug, fresh=False):
+def append_batch(ds, pages, source, check, slug, release=None):
     assignments = {}
     groups = {}
-    for line in batch_lines(versions=('026',) if fresh else ('023','024')):
+    for line in batch_lines(versions=(release,) if release else ('023','024')):
         if line.startswith('!'):
             pid = line[1:]
             check(pid not in groups, pid)
             groups[pid] = []
         else:
             groups[pid].append(line)
-    check(groups.keys() == (leaves.PAGES if fresh else PAGES).keys(), 'Unexpected batch')
+    expected = SUPPLEMENTS[release].PAGES if release else PAGES
+    check(groups.keys() == expected.keys(), 'Unexpected batch')
     for pid, lines in groups.items():
         check(all(p['page_id'] != pid for p in pages), pid)
         page = page_data(pid, lines, source, check, assignments)

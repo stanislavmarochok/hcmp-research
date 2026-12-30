@@ -15,12 +15,13 @@ def add_classes(shapes, lines, check, slug):
                             title=dict(en=en, sk=sk), description=dict(en=en+'.', sk=sk+'.'))
 
 
-def append_samples(pages, shapes, assignments, source, check, slug, files):
+def append_samples(pages, shapes, assignments, source, check, slug, files, release):
     """Keep the original samples and reference drawings of the reviewed classes."""
     by_code = {s['code']: s for s in shapes if s['status'] != 'unidentified'}
     pending = [s for s in shapes if s['status'] == 'unidentified']
-    add_classes(by_code, batch_lines('-shapes', ('026',)), check, slug)
-    directory = source.parent / 'symbol-crops/v026'
+    add_classes(by_code, batch_lines('-shapes', (release,)), check, slug)
+    folder = 'symbol-crops/v' + release
+    directory = source.parent / folder
     directory.mkdir(exist_ok=True, parents=True)
     for page in pages:
         pid = page['page_id']
@@ -38,12 +39,13 @@ def append_samples(pages, shapes, assignments, source, check, slug, files):
                 (directory / member).write_bytes(crops.read(member))
                 box = element['bbox_xyxy']
                 occ = eid + '_occ'
-                element.update(symbol_id=code, visual_symbol_review_v026=dict(decision='provisional_match'))
+                element['symbol_id'] = code
+                element['visual_symbol_review_v'+release] = dict(decision='provisional_match')
                 page['symbol_occurrences'].append(dict(id=occ, element_id=eid, bbox_xyxy=box,
-                    canonical_graphical_symbol_id=code, status='ai_visual_provisional_match_v026'))
-                by_code[code]['samples'].append(dict(id=occ, image='/library/symbol-crops/v026/'+member,
+                    canonical_graphical_symbol_id=code, status='ai_visual_provisional_match_v'+release))
+                by_code[code]['samples'].append(dict(id=occ, image='/library/'+folder+'/'+member,
                     sourceKey=slug(pid), elementId=eid, bbox=box, sourceSymbolId=None))
-    check(not assignments and all(s['samples'] for s in by_code.values()), 'Unused v0.26 samples or classes')
+    check(not assignments and all(s['samples'] for s in by_code.values()), 'Unused samples or classes in v'+release)
     shapes[:] = sorted(by_code.values(), key=lambda s: -len(s['samples'])) + pending
 
 

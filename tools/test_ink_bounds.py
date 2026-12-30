@@ -9,7 +9,7 @@ import cv2
 import numpy as np
 from PIL import Image
 
-from tranchedino_batch import NEW_PAGES, PAGES, PIXELS, leaves, union
+from tranchedino_batch import NEW_PAGES, PAGES, PIXELS, RELEASE, SUPPLEMENTS, union
 
 ROOT = Path(__file__).resolve().parents[1] / 'library/tranchedino'
 
@@ -54,9 +54,12 @@ def check_leaf(pid):
 
 def check_review(pid):
     path = f'annotations/{pid}.json'
-    page = read('v026', path)
-    fresh = pid in leaves.PAGES
+    page = read('v027', path)
+    if RELEASE.get(pid) != '027':
+        assert page == dict(read('v026', path), dataset_version='0.27'), pid
+    fresh = pid in RELEASE
     if fresh:
+        leaves = SUPPLEMENTS[RELEASE[pid]]
         number, folio, box, _ = leaves.PAGES[pid]
         assert page['metadata']['folio'] == folio
         meta = page['provenance']['source_annotation_metadata']
@@ -66,7 +69,7 @@ def check_review(pid):
         for space in (*extent[:2],page['image']['width']-extent[2],page['image']['height']-extent[3]):
             assert 0 < space <= 18, (pid,space)
     else:
-        assert page == dict(read('v025', path), dataset_version='0.26'), pid
+        assert page == dict(read('v025', path), dataset_version='0.27'), pid
     prior = {} if fresh else {e['id']: e for e in read('v024', path)['elements']}
     archive = page['elements'][0]['crop_ref']['crop_archive']
     failures = []
@@ -108,7 +111,7 @@ def check_review(pid):
 if __name__ == '__main__':
     count = sum(check_leaf(pid) for pid in PAGES)
     print(f'Checked all four ink edges and RGB crop pixels for {count} elements on {len(PAGES)} leaves.')
-    dataset = read('v026', 'dataset.json')
+    dataset = read('v027', 'dataset.json')
     failures = [item for row in dataset['pages'] for item in check_review(row['page_id'])]
     assert not failures, (len(failures), failures[:30])
-    print(f"Checked ink edges and RGB pixels for all {dataset['counts']['elements']} v0.26 elements.")
+    print(f"Checked ink edges and RGB pixels for all {dataset['counts']['elements']} v0.27 elements.")
