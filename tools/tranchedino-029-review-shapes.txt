@@ -1,0 +1,21 @@
+1206|Fork above a crossed arm|Vidlica nad prekríženým ramenom
+1207|Cross with a hook at the left tip|Kríž s háčikom na ľavom konci
+1208|Right foot loop with a left arm|Pravá spodná slučka s ľavým ramenom
+1209|Left foot loop below a raised corner|Ľavá spodná slučka pod zvýšeným rohom
+1210|Left upright joined to a right ring|Ľavá zvislica spojená s pravým krúžkom
+1211|Cross with a ring at the right tip|Kríž s krúžkom na pravom konci
+1212|Two separate rings joined vertically|Dva samostatné krúžky spojené zvisle
+1213|Upper ring above an open curved foot|Horný krúžok nad otvoreným oblým spodkom
+1214|Crossed upright returning in a long lower loop|Prekrížená zvislica s dlhou spodnou slučkou
+1215|Upper right loop with an arm and raised ring|Horná pravá slučka s ramenom a vyvýšeným krúžkom
+1216|Low arch with two raised ticks on an arm|Nízky oblúk s dvoma vyvýšenými čiarkami na ramene
+1217|Hanging left loop with a raised point|Ľavá visiaca slučka s vyvýšeným hrotom
+1218|Slashed upright with a loop at its base|Šikmo preškrtnutá zvislica so slučkou pri päte
+1219|Upright with a middle right loop and short arm|Zvislica so strednou pravou slučkou a krátkym ramenom
+1220|Left top ring above a low right ring on a bar|Ľavý horný krúžok nad pravým spodným krúžkom na priečke
+1221|Double loop with two slashes across its foot|Dvojitá slučka s dvoma šikmými čiarami cez pätu
+1222|Open curl under a high curved stroke|Otvorená slučka pod vysokým oblúkom
+1223|Triangle at the lower end of a rising diagonal|Trojuholník pri dolnom konci stúpajúcej šikmy
+1224|Left sloping tail joining a right loop|Ľavý šikmý chvost spojený s pravou slučkou
+1225|Angular S with a lower dot|Hranaté S s dolnou bodkou
+1226|Arch with one dot on either side|Oblúk s jednou bodkou na každej strane

@@ -10,13 +10,13 @@ import numpy as np
 if __package__:
     from .ink_bounds import ink_bounds
     from .tranchedino_guides import GUIDES
-    from . import tranchedino_026, tranchedino_027, tranchedino_028
+    from . import tranchedino_026, tranchedino_027, tranchedino_028, tranchedino_029
 else:
     from ink_bounds import ink_bounds
     from tranchedino_guides import GUIDES
-    import tranchedino_026, tranchedino_027, tranchedino_028
+    import tranchedino_026, tranchedino_027, tranchedino_028, tranchedino_029
 
-SUPPLEMENTS = {'026': tranchedino_026, '027': tranchedino_027, '028': tranchedino_028}
+SUPPLEMENTS = {'026': tranchedino_026, '027': tranchedino_027, '028': tranchedino_028, '029': tranchedino_029}
 RELEASE = {pid: version for version, batch in SUPPLEMENTS.items() for pid in batch.PAGES}
 
 PDF_SHA = "b8c4d906f8834bd4e204c8588ef911651490fe4526ea887e7054ced391775152"
@@ -80,6 +80,9 @@ def extract(pdf, source):
         for pid, box in tranchedino_028.RESTORED.items():
             extract_leaf(pid, scans[pid][0], box, tranchedino_028.RESTORED_PIXELS[pid],
                          source / 'images/v028')
+        for pid, box in tranchedino_029.ADJUSTED.items():
+            extract_leaf(pid, int(pid[1:4]), box, tranchedino_029.ADJUSTED_PIXELS[pid],
+                         source / 'images/v029')
 
 
 def union(boxes):
@@ -191,7 +194,7 @@ def page_data(pid, lines, source, check, assignments):
         notes=['Full facsimile leaf. Visible groups and associations are preliminary. Adjacent strokes may overlap.',
                'Separator dots and leaders excluded. Review marked readings and unclassified marks.'])
     groups = []
-    if batch and release != '028':
+    if release in ('026', '027'):
         metadata['notes'] = [
             'Native scan cropped to the written key, including folio, headings and any marginal text.',
             'Visual labels and associations are preliminary. Check faded ink, abbreviations and overlapping strokes.',

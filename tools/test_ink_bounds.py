@@ -11,6 +11,7 @@ from PIL import Image
 
 from tranchedino_batch import NEW_PAGES, PAGES, PIXELS, RELEASE, SUPPLEMENTS, union
 from tranchedino_028 import RESTORED, RESTORED_PIXELS
+from tranchedino_029 import PREVIOUS_BOUNDS, ADJUSTED, ADJUSTED_PIXELS
 
 ROOT = Path(__file__).resolve().parents[1] / 'library/tranchedino'
 
@@ -55,18 +56,29 @@ def check_leaf(pid):
 
 def check_review(pid):
     path = f'annotations/{pid}.json'
-    page = read('v028', path)
-    if RELEASE.get(pid) != '028':
+    page = read('v029', path)
+    if RELEASE.get(pid) != '029':
+        archived = read('v028', path)
+        if pid not in ADJUSTED:
+            assert page['image'] == archived['image']
+        else:
+            x,y,r,b = PREVIOUS_BOUNDS[pid]
+            left,top,right,bottom = ADJUSTED[pid]
+            assert (left,right) == (x,r)
+            with Image.open(ROOT / archived['image']['path']) as old, Image.open(ROOT / page['image']['path']) as new:
+                assert old.size == (r-x,b-y) and new.size == (right-left,bottom-top)
+                assert new.crop((0,y-top,r-x,bottom-top)).tobytes() == old.crop((0,0,r-x,bottom-y)).tobytes()
+    if RELEASE.get(pid) not in ('028','029'):
         previous = read('v027', path)
         if RELEASE.get(pid) != '027':
             assert previous == dict(read('v026', path), dataset_version='0.27'), pid
         if pid not in RESTORED:
-            assert page['image'] == previous['image']
+            assert archived['image'] == previous['image']
     fresh = pid in RELEASE
     if fresh:
         leaves = SUPPLEMENTS[RELEASE[pid]]
         number, folio, original_box, _ = leaves.PAGES[pid]
-        box = RESTORED.get(pid, original_box)
+        box = ADJUSTED.get(pid, RESTORED.get(pid, original_box))
         assert page['metadata']['folio'] == folio
         meta = page['provenance']['source_annotation_metadata']
         assert meta['pdf_page'] == number and meta['crop_xyxy'] == list(box)
@@ -85,8 +97,12 @@ def check_review(pid):
         gray = np.asarray(image.convert('L'))
         assert image.mode == 'RGB'
         assert image.width > 2500 and image.height > 3700
+        pixels = sha256(image.tobytes()).hexdigest()
+        assert pixels == page['image']['rgb_pixel_sha256']
+        if pid in ADJUSTED:
+            assert pixels == ADJUSTED_PIXELS[pid]
         if fresh:
-            assert sha256(image.tobytes()).hexdigest() == RESTORED_PIXELS.get(pid,leaves.PIXELS[pid])
+            assert pixels == ADJUSTED_PIXELS.get(pid, RESTORED_PIXELS.get(pid,leaves.PIXELS[pid]))
             if pid in RESTORED:
                 region = tuple(v-box[i%2] for i,v in enumerate(original_box))
                 assert sha256(image.crop(region).tobytes()).hexdigest() == leaves.PIXELS[pid]
@@ -101,7 +117,12 @@ def check_review(pid):
                 assert 0 <= t <= y < b <= bottom <= image.height, eid
             else:
                 l, t, right, bottom = prior.pop(eid)['bbox_xyxy']
-                assert x < right and y < bottom and r > l and b > t, eid
+                shift = PREVIOUS_BOUNDS[pid][1]-ADJUSTED[pid][1] if pid in ADJUSTED else 0
+                if eid == 's097_R_refined_element_0104':
+                    # The prior rectangle duplicated the pp sample instead of covering nn.
+                    assert box == [1560,692,1620,775]
+                else:
+                    assert x < right and y < bottom+shift and r > l and b > t+shift, eid
             ref = e['crop_ref']
             assert ref['crop_archive'] == archive
             with Image.open(io.BytesIO(crops.read(ref['crop_member']))) as saved:
@@ -124,7 +145,7 @@ def check_review(pid):
 if __name__ == '__main__':
     count = sum(check_leaf(pid) for pid in PAGES)
     print(f'Checked all four ink edges and RGB crop pixels for {count} elements on {len(PAGES)} leaves.')
-    dataset = read('v028', 'dataset.json')
+    dataset = read('v029', 'dataset.json')
     failures = [item for row in dataset['pages'] for item in check_review(row['page_id'])]
     assert not failures, (len(failures), failures[:30])
-    print(f"Checked ink edges and RGB pixels for all {dataset['counts']['elements']} v0.28 elements.")
+    print(f"Checked ink edges and RGB pixels for all {dataset['counts']['elements']} v0.29 elements.")

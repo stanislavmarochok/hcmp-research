@@ -1,0 +1,6564 @@
+{
+  "schema_version": "hcmp.annotation.v1",
+  "dataset_id": "tranchedino",
+  "document_type": "cipher_key_page",
+  "page_id": "s015_L",
+  "metadata": {
+    "physical_key_id": null,
+    "source_spread": 15,
+    "folio": "10v",
+    "primary": false,
+    "split": "supplementary",
+    "conservative_group_id": "spread_15",
+    "visual_page_role": "single_page_key_candidate",
+    "review_status": "ai_preliminary_not_human_verified",
+    "notes": [
+      "Full facsimile leaf. Visible groups and associations are preliminary. Adjacent strokes may overlap.",
+      "Separator dots and leaders excluded. Review marked readings and unclassified marks."
+    ],
+    "acquisition_project": "23-03-12-A",
+    "acknowledgements": "This research was supported by the Early Stage Grant of the Faculty of Electrical Engineering and Information Technology, Slovak University of Technology in Bratislava, under project No. 23-03-12-A.",
+    "source_publication": "Francesco Tranchedino, Diplomatische Geheimschriften (Codex Vindobonensis 2398, Graz, 1970)",
+    "research_attribution": {
+      "author": "Stanislav Marochok",
+      "institution": "UIM FEI STU",
+      "concept_project": "VEGA 2/0054/24",
+      "concept": "The original idea of storing and managing historical cipher keys in a common system arose within VEGA 2/0054/24, “Digitalizácia, analýza, spracovanie a lúštenie historických šifrovaných dokumentov”.",
+      "doctoral_research": "Stanislav Marochok created HCMP for his doctoral research at UIM FEI STU in Bratislava as part of his work on VEGA 2/0054/24.",
+      "authorship": "Marochok independently designed and implemented the website and every step of its digitization process. He used his own software and resources to build HCMP and create the Tranchedino dataset. He used no VEGA project materials for either.",
+      "project_listing": "https://uim.fei.stuba.sk/vyskum/"
+    }
+  },
+  "sections": [
+    {
+      "id": "s015_L_refined_section_0001",
+      "kind": "section",
+      "status": "ai_preliminary_visual_v029",
+      "section_type": "heading",
+      "reading_order": 0,
+      "semantic_group": "metadata",
+      "child_ids": [
+        "s015_L_refined_entry_0002",
+        "s015_L_refined_entry_0004",
+        "s015_L_refined_entry_0006",
+        "s015_L_refined_entry_0008",
+        "s015_L_refined_entry_0010",
+        "s015_L_refined_entry_0012",
+        "s015_L_refined_entry_0014",
+        "s015_L_refined_entry_0016",
+        "s015_L_refined_entry_0018"
+      ],
+      "bbox_xyxy": [
+        147,
+        70,
+        1665,
+        286
+      ]
+    },
+    {
+      "id": "s015_L_refined_section_0020",
+      "kind": "section",
+      "status": "ai_preliminary_visual_v029",
+      "section_type": "alphabet",
+      "reading_order": 1,
+      "semantic_group": "alphabet",
+      "child_ids": [
+        "s015_L_refined_entry_0021",
+        "s015_L_refined_entry_0026",
+        "s015_L_refined_entry_0030",
+        "s015_L_refined_entry_0034",
+        "s015_L_refined_entry_0038",
+        "s015_L_refined_entry_0042",
+        "s015_L_refined_entry_0046",
+        "s015_L_refined_entry_0050",
+        "s015_L_refined_entry_0054",
+        "s015_L_refined_entry_0059",
+        "s015_L_refined_entry_0063",
+        "s015_L_refined_entry_0067",
+        "s015_L_refined_entry_0071",
+        "s015_L_refined_entry_0075",
+        "s015_L_refined_entry_0080",
+        "s015_L_refined_entry_0084",
+        "s015_L_refined_entry_0088",
+        "s015_L_refined_entry_0092",
+        "s015_L_refined_entry_0096",
+        "s015_L_refined_entry_0100",
+        "s015_L_refined_entry_0105",
+        "s015_L_refined_entry_0109",
+        "s015_L_refined_entry_0113"
+      ],
+      "bbox_xyxy": [
+        334,
+        286,
+        2406,
+        654
+      ]
+    },
+    {
+      "id": "s015_L_refined_section_0117",
+      "kind": "section",
+      "status": "ai_preliminary_visual_v029",
+      "section_type": "null_symbols",
+      "reading_order": 2,
+      "semantic_group": "null_symbols",
+      "child_ids": [
+        "s015_L_refined_entry_0118",
+        "s015_L_refined_entry_0120",
+        "s015_L_refined_entry_0122",
+        "s015_L_refined_entry_0124",
+        "s015_L_refined_entry_0126",
+        "s015_L_refined_entry_0128",
+        "s015_L_refined_entry_0130",
+        "s015_L_refined_entry_0132",
+        "s015_L_refined_entry_0134",
+        "s015_L_refined_entry_0136",
+        "s015_L_refined_entry_0138",
+        "s015_L_refined_entry_0140",
+        "s015_L_refined_entry_0142"
+      ],
+      "bbox_xyxy": [
+        383,
+        811,
+        2468,
+        949
+      ]
+    },
+    {
+      "id": "s015_L_refined_section_0144",
+      "kind": "section",
+      "status": "ai_preliminary_visual_v029",
+      "section_type": "nomenclator_column",
+      "reading_order": 3,
+      "semantic_group": "nomenclator_column",
+      "child_ids": [
+        "s015_L_refined_entry_0145",
+        "s015_L_refined_entry_0148",
+        "s015_L_refined_entry_0151",
+        "s015_L_refined_entry_0154",
+        "s015_L_refined_entry_0157"
+      ],
+      "bbox_xyxy": [
+        375,
+        1102,
+        954,
+        1503
+      ]
+    },
+    {
+      "id": "s015_L_refined_section_0160",
+      "kind": "section",
+      "status": "ai_preliminary_visual_v029",
+      "section_type": "nomenclator_column",
+      "reading_order": 4,
+      "semantic_group": "nomenclator_column",
+      "child_ids": [
+        "s015_L_refined_entry_0161",
+        "s015_L_refined_entry_0164",
+        "s015_L_refined_entry_0167",
+        "s015_L_refined_entry_0170",
+        "s015_L_refined_entry_0173"
+      ],
+      "bbox_xyxy": [
+        1329,
+        1134,
+        2079,
+        1541
+      ]
+    },
+    {
+      "id": "s015_L_refined_section_0176",
+      "kind": "section",
+      "status": "ai_preliminary_visual_v029",
+      "section_type": "heading",
+      "reading_order": 5,
+      "semantic_group": "metadata",
+      "child_ids": [
+        "s015_L_refined_entry_0177"
+      ],
+      "bbox_xyxy": [
+        2399,
+        3698,
+        2413,
+        3734
+      ]
+    }
+  ],
+  "entries": [
+    {
+      "id": "s015_L_refined_entry_0002",
+      "kind": "entry",
+      "status": "ai_preliminary_visual_v029",
+      "parent_id": "s015_L_refined_section_0001",
+      "child_ids": [
+        "s015_L_refined_element_0003"
+      ],
+      "entry_type": "single",
+      "bbox_xyxy": [
+        149,
+        71,
+        188,
+        117
+      ]
+    },
+    {
+      "id": "s015_L_refined_entry_0004",
+      "kind": "entry",
+      "status": "ai_preliminary_visual_v029",
+      "parent_id": "s015_L_refined_section_0001",
+      "child_ids": [
+        "s015_L_refined_element_0005"
+      ],
+      "entry_type": "single",
+      "bbox_xyxy": [
+        161,
+        70,
+        558,
+        163
+      ]
+    },
+    {
+      "id": "s015_L_refined_entry_0006",
+      "kind": "entry",
+      "status": "ai_preliminary_visual_v029",
+      "parent_id": "s015_L_refined_section_0001",
+      "child_ids": [
+        "s015_L_refined_element_0007"
+      ],
+      "entry_type": "single",
+      "bbox_xyxy": [
+        147,
+        179,
+        330,
+        286
+      ]
+    },
+    {
+      "id": "s015_L_refined_entry_0008",
+      "kind": "entry",
+      "status": "ai_preliminary_visual_v029",
+      "parent_id": "s015_L_refined_section_0001",
+      "child_ids": [
+        "s015_L_refined_element_0009"
+      ],
+      "entry_type": "single",
+      "bbox_xyxy": [
+        371,
+        185,
+        440,
+        250
+      ]
+    },
+    {
+      "id": "s015_L_refined_entry_0010",
+      "kind": "entry",
+      "status": "ai_preliminary_visual_v029",
+      "parent_id": "s015_L_refined_section_0001",
+      "child_ids": [
+        "s015_L_refined_element_0011"
+      ],
+      "entry_type": "single",
+      "bbox_xyxy": [
+        454,
+        177,
+        695,
+        253
+      ]
+    },
+    {
+      "id": "s015_L_refined_entry_0012",
+      "kind": "entry",
+      "status": "ai_preliminary_visual_v029",
+      "parent_id": "s015_L_refined_section_0001",
+      "child_ids": [
+        "s015_L_refined_element_0013"
+      ],
+      "entry_type": "single",
+      "bbox_xyxy": [
+        851,
+        135,
+        1068,
+        229
+      ]
+    },
+    {
+      "id": "s015_L_refined_entry_0014",
+      "kind": "entry",
+      "status": "ai_preliminary_visual_v029",
+      "parent_id": "s015_L_refined_section_0001",
+      "child_ids": [
+        "s015_L_refined_element_0015"
+      ],
+      "entry_type": "single",
+      "bbox_xyxy": [
+        1108,
+        123,
+        1315,
+        230
+      ]
+    },
+    {
+      "id": "s015_L_refined_entry_0016",
+      "kind": "entry",
+      "status": "ai_preliminary_visual_v029",
+      "parent_id": "s015_L_refined_section_0001",
+      "child_ids": [
+        "s015_L_refined_element_0017"
+      ],
+      "entry_type": "single",
+      "bbox_xyxy": [
+        1342,
+        125,
+        1412,
+        195
+      ]
+    },
+    {
+      "id": "s015_L_refined_entry_0018",
+      "kind": "entry",
+      "status": "ai_preliminary_visual_v029",
+      "parent_id": "s015_L_refined_section_0001",
+      "child_ids": [
+        "s015_L_refined_element_0019"
+      ],
+      "entry_type": "single",
+      "bbox_xyxy": [
+        1435,
+        156,
+        1665,
+        204
+      ]
+    },
+    {
+      "id": "s015_L_refined_entry_0021",
+      "kind": "entry",
+      "status": "ai_preliminary_visual_v029",
+      "parent_id": "s015_L_refined_section_0020",
+      "child_ids": [
+        "s015_L_refined_element_0022",
+        "s015_L_refined_element_0023",
+        "s015_L_refined_element_0024",
+        "s015_L_refined_element_0025"
+      ],
+      "entry_type": "mapping",
+      "bbox_xyxy": [
+        334,
+        286,
+        442,
+        618
+      ]
+    },
+    {
+      "id": "s015_L_refined_entry_0026",
+      "kind": "entry",
+      "status": "ai_preliminary_visual_v029",
+      "parent_id": "s015_L_refined_section_0020",
+      "child_ids": [
+        "s015_L_refined_element_0027",
+        "s015_L_refined_element_0028",
+        "s015_L_refined_element_0029"
+      ],
+      "entry_type": "mapping",
+      "bbox_xyxy": [
+        481,
+        306,
+        537,
+        545
+      ]
+    },
+    {
+      "id": "s015_L_refined_entry_0030",
+      "kind": "entry",
+      "status": "ai_preliminary_visual_v029",
+      "parent_id": "s015_L_refined_section_0020",
+      "child_ids": [
+        "s015_L_refined_element_0031",
+        "s015_L_refined_element_0032",
+        "s015_L_refined_element_0033"
+      ],
+      "entry_type": "mapping",
+      "bbox_xyxy": [
+        567,
+        345,
+        653,
+        530
+      ]
+    },
+    {
+      "id": "s015_L_refined_entry_0034",
+      "kind": "entry",
+      "status": "ai_preliminary_visual_v029",
+      "parent_id": "s015_L_refined_section_0020",
+      "child_ids": [
+        "s015_L_refined_element_0035",
+        "s015_L_refined_element_0036",
+        "s015_L_refined_element_0037"
+      ],
+      "entry_type": "mapping",
+      "bbox_xyxy": [
+        647,
+        314,
+        732,
+        582
+      ]
+    },
+    {
+      "id": "s015_L_refined_entry_0038",
+      "kind": "entry",
+      "status": "ai_preliminary_visual_v029",
+      "parent_id": "s015_L_refined_section_0020",
+      "child_ids": [
+        "s015_L_refined_element_0039",
+        "s015_L_refined_element_0040",
+        "s015_L_refined_element_0041"
+      ],
+      "entry_type": "mapping",
+      "bbox_xyxy": [
+        768,
+        353,
+        835,
+        570
+      ]
+    },
+    {
+      "id": "s015_L_refined_entry_0042",
+      "kind": "entry",
+      "status": "ai_preliminary_visual_v029",
+      "parent_id": "s015_L_refined_section_0020",
+      "child_ids": [
+        "s015_L_refined_element_0043",
+        "s015_L_refined_element_0044",
+        "s015_L_refined_element_0045"
+      ],
+      "entry_type": "mapping",
+      "bbox_xyxy": [
+        866,
+        331,
+        928,
+        539
+      ]
+    },
+    {
+      "id": "s015_L_refined_entry_0046",
+      "kind": "entry",
+      "status": "ai_preliminary_visual_v029",
+      "parent_id": "s015_L_refined_section_0020",
+      "child_ids": [
+        "s015_L_refined_element_0047",
+        "s015_L_refined_element_0048",
+        "s015_L_refined_element_0049"
+      ],
+      "entry_type": "mapping",
+      "bbox_xyxy": [
+        955,
+        359,
+        1010,
+        536
+      ]
+    },
+    {
+      "id": "s015_L_refined_entry_0050",
+      "kind": "entry",
+      "status": "ai_preliminary_visual_v029",
+      "parent_id": "s015_L_refined_section_0020",
+      "child_ids": [
+        "s015_L_refined_element_0051",
+        "s015_L_refined_element_0052",
+        "s015_L_refined_element_0053"
+      ],
+      "entry_type": "mapping",
+      "bbox_xyxy": [
+        1037,
+        328,
+        1091,
+        572
+      ]
+    },
+    {
+      "id": "s015_L_refined_entry_0054",
+      "kind": "entry",
+      "status": "ai_preliminary_visual_v029",
+      "parent_id": "s015_L_refined_section_0020",
+      "child_ids": [
+        "s015_L_refined_element_0055",
+        "s015_L_refined_element_0056",
+        "s015_L_refined_element_0057",
+        "s015_L_refined_element_0058"
+      ],
+      "entry_type": "mapping",
+      "bbox_xyxy": [
+        1112,
+        357,
+        1188,
+        624
+      ]
+    },
+    {
+      "id": "s015_L_refined_entry_0059",
+      "kind": "entry",
+      "status": "ai_preliminary_visual_v029",
+      "parent_id": "s015_L_refined_section_0020",
+      "child_ids": [
+        "s015_L_refined_element_0060",
+        "s015_L_refined_element_0061",
+        "s015_L_refined_element_0062"
+      ],
+      "entry_type": "mapping",
+      "bbox_xyxy": [
+        1172,
+        320,
+        1248,
+        543
+      ]
+    },
+    {
+      "id": "s015_L_refined_entry_0063",
+      "kind": "entry",
+      "status": "ai_preliminary_visual_v029",
+      "parent_id": "s015_L_refined_section_0020",
+      "child_ids": [
+        "s015_L_refined_element_0064",
+        "s015_L_refined_element_0065",
+        "s015_L_refined_element_0066"
+      ],
+      "entry_type": "mapping",
+      "bbox_xyxy": [
+        1259,
+        326,
+        1332,
+        539
+      ]
+    },
+    {
+      "id": "s015_L_refined_entry_0067",
+      "kind": "entry",
+      "status": "ai_preliminary_visual_v029",
+      "parent_id": "s015_L_refined_section_0020",
+      "child_ids": [
+        "s015_L_refined_element_0068",
+        "s015_L_refined_element_0069",
+        "s015_L_refined_element_0070"
+      ],
+      "entry_type": "mapping",
+      "bbox_xyxy": [
+        1348,
+        361,
+        1408,
+        539
+      ]
+    },
+    {
+      "id": "s015_L_refined_entry_0071",
+      "kind": "entry",
+      "status": "ai_preliminary_visual_v029",
+      "parent_id": "s015_L_refined_section_0020",
+      "child_ids": [
+        "s015_L_refined_element_0072",
+        "s015_L_refined_element_0073",
+        "s015_L_refined_element_0074"
+      ],
+      "entry_type": "mapping",
+      "bbox_xyxy": [
+        1429,
+        362,
+        1493,
+        547
+      ]
+    },
+    {
+      "id": "s015_L_refined_entry_0075",
+      "kind": "entry",
+      "status": "ai_preliminary_visual_v029",
+      "parent_id": "s015_L_refined_section_0020",
+      "child_ids": [
+        "s015_L_refined_element_0076",
+        "s015_L_refined_element_0077",
+        "s015_L_refined_element_0078",
+        "s015_L_refined_element_0079"
+      ],
+      "entry_type": "mapping",
+      "bbox_xyxy": [
+        1514,
+        362,
+        1608,
+        654
+      ]
+    },
+    {
+      "id": "s015_L_refined_entry_0080",
+      "kind": "entry",
+      "status": "ai_preliminary_visual_v029",
+      "parent_id": "s015_L_refined_section_0020",
+      "child_ids": [
+        "s015_L_refined_element_0081",
+        "s015_L_refined_element_0082",
+        "s015_L_refined_element_0083"
+      ],
+      "entry_type": "mapping",
+      "bbox_xyxy": [
+        1609,
+        357,
+        1712,
+        545
+      ]
+    },
+    {
+      "id": "s015_L_refined_entry_0084",
+      "kind": "entry",
+      "status": "ai_preliminary_visual_v029",
+      "parent_id": "s015_L_refined_section_0020",
+      "child_ids": [
+        "s015_L_refined_element_0085",
+        "s015_L_refined_element_0086",
+        "s015_L_refined_element_0087"
+      ],
+      "entry_type": "mapping",
+      "bbox_xyxy": [
+        1699,
+        361,
+        1775,
+        564
+      ]
+    },
+    {
+      "id": "s015_L_refined_entry_0088",
+      "kind": "entry",
+      "status": "ai_preliminary_visual_v029",
+      "parent_id": "s015_L_refined_section_0020",
+      "child_ids": [
+        "s015_L_refined_element_0089",
+        "s015_L_refined_element_0090",
+        "s015_L_refined_element_0091"
+      ],
+      "entry_type": "mapping",
+      "bbox_xyxy": [
+        1803,
+        364,
+        1854,
+        558
+      ]
+    },
+    {
+      "id": "s015_L_refined_entry_0092",
+      "kind": "entry",
+      "status": "ai_preliminary_visual_v029",
+      "parent_id": "s015_L_refined_section_0020",
+      "child_ids": [
+        "s015_L_refined_element_0093",
+        "s015_L_refined_element_0094",
+        "s015_L_refined_element_0095"
+      ],
+      "entry_type": "mapping",
+      "bbox_xyxy": [
+        1873,
+        364,
+        1943,
+        540
+      ]
+    },
+    {
+      "id": "s015_L_refined_entry_0096",
+      "kind": "entry",
+      "status": "ai_preliminary_visual_v029",
+      "parent_id": "s015_L_refined_section_0020",
+      "child_ids": [
+        "s015_L_refined_element_0097",
+        "s015_L_refined_element_0098",
+        "s015_L_refined_element_0099"
+      ],
+      "entry_type": "mapping",
+      "bbox_xyxy": [
+        1971,
+        360,
+        2041,
+        556
+      ]
+    },
+    {
+      "id": "s015_L_refined_entry_0100",
+      "kind": "entry",
+      "status": "ai_preliminary_visual_v029",
+      "parent_id": "s015_L_refined_section_0020",
+      "child_ids": [
+        "s015_L_refined_element_0101",
+        "s015_L_refined_element_0102",
+        "s015_L_refined_element_0103",
+        "s015_L_refined_element_0104"
+      ],
+      "entry_type": "mapping",
+      "bbox_xyxy": [
+        2068,
+        365,
+        2142,
+        621
+      ]
+    },
+    {
+      "id": "s015_L_refined_entry_0105",
+      "kind": "entry",
+      "status": "ai_preliminary_visual_v029",
+      "parent_id": "s015_L_refined_section_0020",
+      "child_ids": [
+        "s015_L_refined_element_0106",
+        "s015_L_refined_element_0107",
+        "s015_L_refined_element_0108"
+      ],
+      "entry_type": "mapping",
+      "bbox_xyxy": [
+        2161,
+        361,
+        2231,
+        550
+      ]
+    },
+    {
+      "id": "s015_L_refined_entry_0109",
+      "kind": "entry",
+      "status": "ai_preliminary_visual_v029",
+      "parent_id": "s015_L_refined_section_0020",
+      "child_ids": [
+        "s015_L_refined_element_0110",
+        "s015_L_refined_element_0111",
+        "s015_L_refined_element_0112"
+      ],
+      "entry_type": "mapping",
+      "bbox_xyxy": [
+        2238,
+        371,
+        2296,
+        550
+      ]
+    },
+    {
+      "id": "s015_L_refined_entry_0113",
+      "kind": "entry",
+      "status": "ai_preliminary_visual_v029",
+      "parent_id": "s015_L_refined_section_0020",
+      "child_ids": [
+        "s015_L_refined_element_0114",
+        "s015_L_refined_element_0115",
+        "s015_L_refined_element_0116"
+      ],
+      "entry_type": "mapping",
+      "bbox_xyxy": [
+        2355,
+        376,
+        2406,
+        573
+      ]
+    },
+    {
+      "id": "s015_L_refined_entry_0118",
+      "kind": "entry",
+      "status": "ai_preliminary_visual_v029",
+      "parent_id": "s015_L_refined_section_0117",
+      "child_ids": [
+        "s015_L_refined_element_0119"
+      ],
+      "entry_type": "single",
+      "bbox_xyxy": [
+        383,
+        811,
+        687,
+        897
+      ]
+    },
+    {
+      "id": "s015_L_refined_entry_0120",
+      "kind": "entry",
+      "status": "ai_preliminary_visual_v029",
+      "parent_id": "s015_L_refined_section_0117",
+      "child_ids": [
+        "s015_L_refined_element_0121"
+      ],
+      "entry_type": "single",
+      "bbox_xyxy": [
+        690,
+        865,
+        774,
+        949
+      ]
+    },
+    {
+      "id": "s015_L_refined_entry_0122",
+      "kind": "entry",
+      "status": "ai_preliminary_visual_v029",
+      "parent_id": "s015_L_refined_section_0117",
+      "child_ids": [
+        "s015_L_refined_element_0123"
+      ],
+      "entry_type": "single",
+      "bbox_xyxy": [
+        833,
+        842,
+        897,
+        908
+      ]
+    },
+    {
+      "id": "s015_L_refined_entry_0124",
+      "kind": "entry",
+      "status": "ai_preliminary_visual_v029",
+      "parent_id": "s015_L_refined_section_0117",
+      "child_ids": [
+        "s015_L_refined_element_0125"
+      ],
+      "entry_type": "single",
+      "bbox_xyxy": [
+        959,
+        840,
+        1036,
+        909
+      ]
+    },
+    {
+      "id": "s015_L_refined_entry_0126",
+      "kind": "entry",
+      "status": "ai_preliminary_visual_v029",
+      "parent_id": "s015_L_refined_section_0117",
+      "child_ids": [
+        "s015_L_refined_element_0127"
+      ],
+      "entry_type": "single",
+      "bbox_xyxy": [
+        1091,
+        848,
+        1139,
+        908
+      ]
+    },
+    {
+      "id": "s015_L_refined_entry_0128",
+      "kind": "entry",
+      "status": "ai_preliminary_visual_v029",
+      "parent_id": "s015_L_refined_section_0117",
+      "child_ids": [
+        "s015_L_refined_element_0129"
+      ],
+      "entry_type": "single",
+      "bbox_xyxy": [
+        1188,
+        879,
+        1251,
+        911
+      ]
+    },
+    {
+      "id": "s015_L_refined_entry_0130",
+      "kind": "entry",
+      "status": "ai_preliminary_visual_v029",
+      "parent_id": "s015_L_refined_section_0117",
+      "child_ids": [
+        "s015_L_refined_element_0131"
+      ],
+      "entry_type": "single",
+      "bbox_xyxy": [
+        1293,
+        845,
+        1365,
+        934
+      ]
+    },
+    {
+      "id": "s015_L_refined_entry_0132",
+      "kind": "entry",
+      "status": "ai_preliminary_visual_v029",
+      "parent_id": "s015_L_refined_section_0117",
+      "child_ids": [
+        "s015_L_refined_element_0133"
+      ],
+      "entry_type": "single",
+      "bbox_xyxy": [
+        1393,
+        879,
+        1448,
+        922
+      ]
+    },
+    {
+      "id": "s015_L_refined_entry_0134",
+      "kind": "entry",
+      "status": "ai_preliminary_visual_v029",
+      "parent_id": "s015_L_refined_section_0117",
+      "child_ids": [
+        "s015_L_refined_element_0135"
+      ],
+      "entry_type": "single",
+      "bbox_xyxy": [
+        1476,
+        873,
+        1575,
+        913
+      ]
+    },
+    {
+      "id": "s015_L_refined_entry_0136",
+      "kind": "entry",
+      "status": "ai_preliminary_visual_v029",
+      "parent_id": "s015_L_refined_section_0117",
+      "child_ids": [
+        "s015_L_refined_element_0137"
+      ],
+      "entry_type": "single",
+      "bbox_xyxy": [
+        1649,
+        853,
+        1821,
+        918
+      ]
+    },
+    {
+      "id": "s015_L_refined_entry_0138",
+      "kind": "entry",
+      "status": "ai_preliminary_visual_v029",
+      "parent_id": "s015_L_refined_section_0117",
+      "child_ids": [
+        "s015_L_refined_element_0139"
+      ],
+      "entry_type": "single",
+      "bbox_xyxy": [
+        1868,
+        854,
+        2008,
+        913
+      ]
+    },
+    {
+      "id": "s015_L_refined_entry_0140",
+      "kind": "entry",
+      "status": "ai_preliminary_visual_v029",
+      "parent_id": "s015_L_refined_section_0117",
+      "child_ids": [
+        "s015_L_refined_element_0141"
+      ],
+      "entry_type": "single",
+      "bbox_xyxy": [
+        2053,
+        863,
+        2163,
+        928
+      ]
+    },
+    {
+      "id": "s015_L_refined_entry_0142",
+      "kind": "entry",
+      "status": "ai_preliminary_visual_v029",
+      "parent_id": "s015_L_refined_section_0117",
+      "child_ids": [
+        "s015_L_refined_element_0143"
+      ],
+      "entry_type": "single",
+      "bbox_xyxy": [
+        2186,
+        858,
+        2468,
+        948
+      ]
+    },
+    {
+      "id": "s015_L_refined_entry_0145",
+      "kind": "entry",
+      "status": "ai_preliminary_visual_v029",
+      "parent_id": "s015_L_refined_section_0144",
+      "child_ids": [
+        "s015_L_refined_element_0146",
+        "s015_L_refined_element_0147"
+      ],
+      "entry_type": "mapping",
+      "bbox_xyxy": [
+        375,
+        1102,
+        954,
+        1239
+      ]
+    },
+    {
+      "id": "s015_L_refined_entry_0148",
+      "kind": "entry",
+      "status": "ai_preliminary_visual_v029",
+      "parent_id": "s015_L_refined_section_0144",
+      "child_ids": [
+        "s015_L_refined_element_0149",
+        "s015_L_refined_element_0150"
+      ],
+      "entry_type": "mapping",
+      "bbox_xyxy": [
+        388,
+        1202,
+        935,
+        1307
+      ]
+    },
+    {
+      "id": "s015_L_refined_entry_0151",
+      "kind": "entry",
+      "status": "ai_preliminary_visual_v029",
+      "parent_id": "s015_L_refined_section_0144",
+      "child_ids": [
+        "s015_L_refined_element_0152",
+        "s015_L_refined_element_0153"
+      ],
+      "entry_type": "mapping",
+      "bbox_xyxy": [
+        382,
+        1280,
+        933,
+        1358
+      ]
+    },
+    {
+      "id": "s015_L_refined_entry_0154",
+      "kind": "entry",
+      "status": "ai_preliminary_visual_v029",
+      "parent_id": "s015_L_refined_section_0144",
+      "child_ids": [
+        "s015_L_refined_element_0155",
+        "s015_L_refined_element_0156"
+      ],
+      "entry_type": "mapping",
+      "bbox_xyxy": [
+        379,
+        1344,
+        952,
+        1422
+      ]
+    },
+    {
+      "id": "s015_L_refined_entry_0157",
+      "kind": "entry",
+      "status": "ai_preliminary_visual_v029",
+      "parent_id": "s015_L_refined_section_0144",
+      "child_ids": [
+        "s015_L_refined_element_0158",
+        "s015_L_refined_element_0159"
+      ],
+      "entry_type": "mapping",
+      "bbox_xyxy": [
+        381,
+        1424,
+        933,
+        1503
+      ]
+    },
+    {
+      "id": "s015_L_refined_entry_0161",
+      "kind": "entry",
+      "status": "ai_preliminary_visual_v029",
+      "parent_id": "s015_L_refined_section_0160",
+      "child_ids": [
+        "s015_L_refined_element_0162",
+        "s015_L_refined_element_0163"
+      ],
+      "entry_type": "mapping",
+      "bbox_xyxy": [
+        1359,
+        1134,
+        2052,
+        1229
+      ]
+    },
+    {
+      "id": "s015_L_refined_entry_0164",
+      "kind": "entry",
+      "status": "ai_preliminary_visual_v029",
+      "parent_id": "s015_L_refined_section_0160",
+      "child_ids": [
+        "s015_L_refined_element_0165",
+        "s015_L_refined_element_0166"
+      ],
+      "entry_type": "mapping",
+      "bbox_xyxy": [
+        1359,
+        1219,
+        2042,
+        1302
+      ]
+    },
+    {
+      "id": "s015_L_refined_entry_0167",
+      "kind": "entry",
+      "status": "ai_preliminary_visual_v029",
+      "parent_id": "s015_L_refined_section_0160",
+      "child_ids": [
+        "s015_L_refined_element_0168",
+        "s015_L_refined_element_0169"
+      ],
+      "entry_type": "mapping",
+      "bbox_xyxy": [
+        1356,
+        1304,
+        2079,
+        1382
+      ]
+    },
+    {
+      "id": "s015_L_refined_entry_0170",
+      "kind": "entry",
+      "status": "ai_preliminary_visual_v029",
+      "parent_id": "s015_L_refined_section_0160",
+      "child_ids": [
+        "s015_L_refined_element_0171",
+        "s015_L_refined_element_0172"
+      ],
+      "entry_type": "mapping",
+      "bbox_xyxy": [
+        1329,
+        1356,
+        2039,
+        1454
+      ]
+    },
+    {
+      "id": "s015_L_refined_entry_0173",
+      "kind": "entry",
+      "status": "ai_preliminary_visual_v029",
+      "parent_id": "s015_L_refined_section_0160",
+      "child_ids": [
+        "s015_L_refined_element_0174",
+        "s015_L_refined_element_0175"
+      ],
+      "entry_type": "mapping",
+      "bbox_xyxy": [
+        1359,
+        1436,
+        2044,
+        1541
+      ]
+    },
+    {
+      "id": "s015_L_refined_entry_0177",
+      "kind": "entry",
+      "status": "ai_preliminary_visual_v029",
+      "parent_id": "s015_L_refined_section_0176",
+      "child_ids": [
+        "s015_L_refined_element_0178"
+      ],
+      "entry_type": "single",
+      "bbox_xyxy": [
+        2399,
+        3698,
+        2413,
+        3734
+      ]
+    }
+  ],
+  "elements": [
+    {
+      "id": "s015_L_refined_element_0003",
+      "kind": "element",
+      "status": "ai_preliminary_visual_v029",
+      "parent_id": "s015_L_refined_entry_0002",
+      "semantic_role": "metadata",
+      "element_type": "readable",
+      "representation": "handwritten_text",
+      "transcription": "10",
+      "symbol_id": null,
+      "review_flags": [
+        "reading_review"
+      ],
+      "bbox_xyxy": [
+        149,
+        71,
+        188,
+        117
+      ],
+      "semantic_annotation_status": "ai_preliminary_visual_v029",
+      "semantic_verification_status": "not_human_verified",
+      "geometry_method": "visual_roi_ink_extrema_v029",
+      "reference_roi_xyxy": [
+        73,
+        34,
+        95,
+        60
+      ],
+      "reference_view_width": 1329,
+      "crop_ref": {
+        "crop_archive": "refined_crops/v029/s015_L_refined_crops.zip",
+        "crop_member": "s015_L_refined_element_0003.png",
+        "pixel_sha256": "4e74ecd8abd48627ee5baced806d6e46fc358aaba832eb8e360c1ebe641fc7c5",
+        "width": 39,
+        "height": 46
+      }
+    },
+    {
+      "id": "s015_L_refined_element_0005",
+      "kind": "element",
+      "status": "ai_preliminary_visual_v029",
+      "parent_id": "s015_L_refined_entry_0004",
+      "semantic_role": "metadata",
+      "element_type": "readable",
+      "representation": "handwritten_text",
+      "transcription": "M°ccccLv°",
+      "symbol_id": null,
+      "review_flags": [],
+      "bbox_xyxy": [
+        161,
+        70,
+        558,
+        163
+      ],
+      "semantic_annotation_status": "ai_preliminary_visual_v029",
+      "semantic_verification_status": "not_human_verified",
+      "geometry_method": "visual_roi_ink_extrema_v029",
+      "reference_roi_xyxy": [
+        80,
+        32,
+        284,
+        85
+      ],
+      "reference_view_width": 1329,
+      "crop_ref": {
+        "crop_archive": "refined_crops/v029/s015_L_refined_crops.zip",
+        "crop_member": "s015_L_refined_element_0005.png",
+        "pixel_sha256": "43a7547b6044243c7a194582a4ec288ac3f3f813bd338a36301024d0a38e93fa",
+        "width": 397,
+        "height": 93
+      }
+    },
+    {
+      "id": "s015_L_refined_element_0007",
+      "kind": "element",
+      "status": "ai_preliminary_visual_v029",
+      "parent_id": "s015_L_refined_entry_0006",
+      "semantic_role": "metadata",
+      "element_type": "readable",
+      "representation": "handwritten_text",
+      "transcription": "Mſ",
+      "symbol_id": null,
+      "review_flags": [
+        "reading_review"
+      ],
+      "bbox_xyxy": [
+        147,
+        179,
+        330,
+        286
+      ],
+      "semantic_annotation_status": "ai_preliminary_visual_v029",
+      "semantic_verification_status": "not_human_verified",
+      "geometry_method": "visual_roi_ink_extrema_v029",
+      "reference_roi_xyxy": [
+        72,
+        88,
+        166,
+        144
+      ],
+      "reference_view_width": 1329,
+      "crop_ref": {
+        "crop_archive": "refined_crops/v029/s015_L_refined_crops.zip",
+        "crop_member": "s015_L_refined_element_0007.png",
+        "pixel_sha256": "36fbb6e5d93b97ab55396715e42a9ed1ef859b9e80206224bc5f46fbc39bbc4a",
+        "width": 183,
+        "height": 107
+      }
+    },
+    {
+      "id": "s015_L_refined_element_0009",
+      "kind": "element",
+      "status": "ai_preliminary_visual_v029",
+      "parent_id": "s015_L_refined_entry_0008",
+      "semantic_role": "metadata",
+      "element_type": "readable",
+      "representation": "handwritten_text",
+      "transcription": "vi°",
+      "symbol_id": null,
+      "review_flags": [],
+      "bbox_xyxy": [
+        371,
+        185,
+        440,
+        250
+      ],
+      "semantic_annotation_status": "ai_preliminary_visual_v029",
+      "semantic_verification_status": "not_human_verified",
+      "geometry_method": "visual_roi_ink_extrema_v029",
+      "reference_roi_xyxy": [
+        184,
+        91,
+        221,
+        127
+      ],
+      "reference_view_width": 1329,
+      "crop_ref": {
+        "crop_archive": "refined_crops/v029/s015_L_refined_crops.zip",
+        "crop_member": "s015_L_refined_element_0009.png",
+        "pixel_sha256": "c8615102062bb9e466f7586bce1708041948b7e4c88154fcdce3df78962aa494",
+        "width": 69,
+        "height": 65
+      }
+    },
+    {
+      "id": "s015_L_refined_element_0011",
+      "kind": "element",
+      "status": "ai_preliminary_visual_v029",
+      "parent_id": "s015_L_refined_entry_0010",
+      "semantic_role": "metadata",
+      "element_type": "readable",
+      "representation": "handwritten_text",
+      "transcription": "Nouembᵉ",
+      "symbol_id": null,
+      "review_flags": [
+        "reading_review"
+      ],
+      "bbox_xyxy": [
+        454,
+        177,
+        695,
+        253
+      ],
+      "semantic_annotation_status": "ai_preliminary_visual_v029",
+      "semantic_verification_status": "not_human_verified",
+      "geometry_method": "visual_roi_ink_extrema_v029",
+      "reference_roi_xyxy": [
+        222,
+        86,
+        350,
+        129
+      ],
+      "reference_view_width": 1329,
+      "crop_ref": {
+        "crop_archive": "refined_crops/v029/s015_L_refined_crops.zip",
+        "crop_member": "s015_L_refined_element_0011.png",
+        "pixel_sha256": "a2c6f53d9c16c7f4a864a7d8621a554a03429e2468da74a0716a2e30e231c9f8",
+        "width": 241,
+        "height": 76
+      }
+    },
+    {
+      "id": "s015_L_refined_element_0013",
+      "kind": "element",
+      "status": "ai_preliminary_visual_v029",
+      "parent_id": "s015_L_refined_entry_0012",
+      "semantic_role": "metadata",
+      "element_type": "readable",
+      "representation": "handwritten_text",
+      "transcription": "Cum",
+      "symbol_id": null,
+      "review_flags": [],
+      "bbox_xyxy": [
+        851,
+        135,
+        1068,
+        229
+      ],
+      "semantic_annotation_status": "ai_preliminary_visual_v029",
+      "semantic_verification_status": "not_human_verified",
+      "geometry_method": "visual_roi_ink_extrema_v029",
+      "reference_roi_xyxy": [
+        424,
+        66,
+        535,
+        116
+      ],
+      "reference_view_width": 1329,
+      "crop_ref": {
+        "crop_archive": "refined_crops/v029/s015_L_refined_crops.zip",
+        "crop_member": "s015_L_refined_element_0013.png",
+        "pixel_sha256": "3e3519c2d7c0def8227936abf1890a9c0c73283c7b89772a9050dc1b07ff331c",
+        "width": 217,
+        "height": 94
+      }
+    },
+    {
+      "id": "s015_L_refined_element_0015",
+      "kind": "element",
+      "status": "ai_preliminary_visual_v029",
+      "parent_id": "s015_L_refined_entry_0014",
+      "semantic_role": "metadata",
+      "element_type": "readable",
+      "representation": "handwritten_text",
+      "transcription": "Orpheo",
+      "symbol_id": null,
+      "review_flags": [],
+      "bbox_xyxy": [
+        1108,
+        123,
+        1315,
+        230
+      ],
+      "semantic_annotation_status": "ai_preliminary_visual_v029",
+      "semantic_verification_status": "not_human_verified",
+      "geometry_method": "visual_roi_ink_extrema_v029",
+      "reference_roi_xyxy": [
+        553,
+        60,
+        659,
+        116
+      ],
+      "reference_view_width": 1329,
+      "crop_ref": {
+        "crop_archive": "refined_crops/v029/s015_L_refined_crops.zip",
+        "crop_member": "s015_L_refined_element_0015.png",
+        "pixel_sha256": "33a685851f9a109c015a02fcdb1e7b98b0f72095333643060327d3bbecae9879",
+        "width": 207,
+        "height": 107
+      }
+    },
+    {
+      "id": "s015_L_refined_element_0017",
+      "kind": "element",
+      "status": "ai_preliminary_visual_v029",
+      "parent_id": "s015_L_refined_entry_0016",
+      "semantic_role": "metadata",
+      "element_type": "readable",
+      "representation": "handwritten_text",
+      "transcription": "de",
+      "symbol_id": null,
+      "review_flags": [],
+      "bbox_xyxy": [
+        1342,
+        125,
+        1412,
+        195
+      ],
+      "semantic_annotation_status": "ai_preliminary_visual_v029",
+      "semantic_verification_status": "not_human_verified",
+      "geometry_method": "visual_roi_ink_extrema_v029",
+      "reference_roi_xyxy": [
+        670,
+        61,
+        707,
+        99
+      ],
+      "reference_view_width": 1329,
+      "crop_ref": {
+        "crop_archive": "refined_crops/v029/s015_L_refined_crops.zip",
+        "crop_member": "s015_L_refined_element_0017.png",
+        "pixel_sha256": "a219e879b9340f330f31255e5f5de2542196f7df596f8d77f9c58bcf50436f20",
+        "width": 70,
+        "height": 70
+      }
+    },
+    {
+      "id": "s015_L_refined_element_0019",
+      "kind": "element",
+      "status": "ai_preliminary_visual_v029",
+      "parent_id": "s015_L_refined_entry_0018",
+      "semantic_role": "metadata",
+      "element_type": "readable",
+      "representation": "handwritten_text",
+      "transcription": "Rycauo",
+      "symbol_id": null,
+      "review_flags": [
+        "reading_review"
+      ],
+      "bbox_xyxy": [
+        1435,
+        156,
+        1665,
+        204
+      ],
+      "semantic_annotation_status": "ai_preliminary_visual_v029",
+      "semantic_verification_status": "not_human_verified",
+      "geometry_method": "visual_roi_ink_extrema_v029",
+      "reference_roi_xyxy": [
+        716,
+        77,
+        834,
+        106
+      ],
+      "reference_view_width": 1329,
+      "crop_ref": {
+        "crop_archive": "refined_crops/v029/s015_L_refined_crops.zip",
+        "crop_member": "s015_L_refined_element_0019.png",
+        "pixel_sha256": "59474eacadeea3f07a39f86db903cc8e354bac1154756b976c458613e5a17027",
+        "width": 230,
+        "height": 48
+      }
+    },
+    {
+      "id": "s015_L_refined_element_0022",
+      "kind": "element",
+      "status": "ai_preliminary_visual_v029",
+      "parent_id": "s015_L_refined_entry_0021",
+      "semantic_role": "plaintext",
+      "element_type": "readable",
+      "representation": "handwritten_text",
+      "transcription": "A",
+      "symbol_id": null,
+      "review_flags": [],
+      "bbox_xyxy": [
+        334,
+        286,
+        442,
+        389
+      ],
+      "semantic_annotation_status": "ai_preliminary_visual_v029",
+      "semantic_verification_status": "not_human_verified",
+      "geometry_method": "visual_roi_ink_extrema_v029",
+      "reference_roi_xyxy": [
+        166,
+        142,
+        222,
+        196
+      ],
+      "reference_view_width": 1329,
+      "crop_ref": {
+        "crop_archive": "refined_crops/v029/s015_L_refined_crops.zip",
+        "crop_member": "s015_L_refined_element_0022.png",
+        "pixel_sha256": "7c983e5118cdd677f1076c3c62d6e847df36b56578dddf67b41eeece5a3918d8",
+        "width": 108,
+        "height": 103
+      }
+    },
+    {
+      "id": "s015_L_refined_element_0023",
+      "kind": "element",
+      "status": "ai_preliminary_visual_v029",
+      "parent_id": "s015_L_refined_entry_0021",
+      "semantic_role": "ciphertext",
+      "element_type": "readable",
+      "representation": "handwritten_text",
+      "transcription": "8",
+      "symbol_id": null,
+      "review_flags": [],
+      "bbox_xyxy": [
+        390,
+        412,
+        421,
+        461
+      ],
+      "semantic_annotation_status": "ai_preliminary_visual_v029",
+      "semantic_verification_status": "not_human_verified",
+      "geometry_method": "visual_roi_ink_extrema_v029",
+      "reference_roi_xyxy": [
+        193,
+        205,
+        212,
+        232
+      ],
+      "reference_view_width": 1329,
+      "crop_ref": {
+        "crop_archive": "refined_crops/v029/s015_L_refined_crops.zip",
+        "crop_member": "s015_L_refined_element_0023.png",
+        "pixel_sha256": "819a7f3d57b96571a37ba6533524e036f7d2ab0ae503d1032fa6829507d3534e",
+        "width": 31,
+        "height": 49
+      }
+    },
+    {
+      "id": "s015_L_refined_element_0024",
+      "kind": "element",
+      "status": "ai_preliminary_visual_v029",
+      "parent_id": "s015_L_refined_entry_0021",
+      "semantic_role": "ciphertext",
+      "element_type": "readable",
+      "representation": "handwritten_text",
+      "transcription": "9",
+      "symbol_id": null,
+      "review_flags": [],
+      "bbox_xyxy": [
+        370,
+        494,
+        425,
+        558
+      ],
+      "semantic_annotation_status": "ai_preliminary_visual_v029",
+      "semantic_verification_status": "not_human_verified",
+      "geometry_method": "visual_roi_ink_extrema_v029",
+      "reference_roi_xyxy": [
+        184,
+        246,
+        214,
+        280
+      ],
+      "reference_view_width": 1329,
+      "crop_ref": {
+        "crop_archive": "refined_crops/v029/s015_L_refined_crops.zip",
+        "crop_member": "s015_L_refined_element_0024.png",
+        "pixel_sha256": "23f1ad764a91bc6ddf131a066147a3969439a3afc3c56acca3835802c752ba5d",
+        "width": 55,
+        "height": 64
+      }
+    },
+    {
+      "id": "s015_L_refined_element_0025",
+      "kind": "element",
+      "status": "ai_preliminary_visual_v029",
+      "parent_id": "s015_L_refined_entry_0021",
+      "semantic_role": "ciphertext",
+      "element_type": "readable",
+      "representation": "handwritten_text",
+      "transcription": "7",
+      "symbol_id": null,
+      "review_flags": [],
+      "bbox_xyxy": [
+        380,
+        572,
+        421,
+        618
+      ],
+      "semantic_annotation_status": "ai_preliminary_visual_v029",
+      "semantic_verification_status": "not_human_verified",
+      "geometry_method": "visual_roi_ink_extrema_v029",
+      "reference_roi_xyxy": [
+        189,
+        284,
+        212,
+        310
+      ],
+      "reference_view_width": 1329,
+      "crop_ref": {
+        "crop_archive": "refined_crops/v029/s015_L_refined_crops.zip",
+        "crop_member": "s015_L_refined_element_0025.png",
+        "pixel_sha256": "6e80451506a0d73a2ddc8fb600160fa679f00ab198918223be6c0d3b1dc211de",
+        "width": 41,
+        "height": 46
+      }
+    },
+    {
+      "id": "s015_L_refined_element_0027",
+      "kind": "element",
+      "status": "ai_preliminary_visual_v029",
+      "parent_id": "s015_L_refined_entry_0026",
+      "semantic_role": "plaintext",
+      "element_type": "readable",
+      "representation": "handwritten_text",
+      "transcription": "b",
+      "symbol_id": null,
+      "review_flags": [],
+      "bbox_xyxy": [
+        506,
+        306,
+        534,
+        368
+      ],
+      "semantic_annotation_status": "ai_preliminary_visual_v029",
+      "semantic_verification_status": "not_human_verified",
+      "geometry_method": "visual_roi_ink_extrema_v029",
+      "reference_roi_xyxy": [
+        251,
+        151,
+        268,
+        185
+      ],
+      "reference_view_width": 1329,
+      "crop_ref": {
+        "crop_archive": "refined_crops/v029/s015_L_refined_crops.zip",
+        "crop_member": "s015_L_refined_element_0027.png",
+        "pixel_sha256": "55f27bbae42119fbb782cc5129f0e8fda0858394af4b70ef081a65f7d48a040c",
+        "width": 28,
+        "height": 62
+      }
+    },
+    {
+      "id": "s015_L_refined_element_0028",
+      "kind": "element",
+      "status": "ai_preliminary_visual_v029",
+      "parent_id": "s015_L_refined_entry_0026",
+      "semantic_role": "ciphertext",
+      "element_type": "readable",
+      "representation": "handwritten_text",
+      "transcription": "4",
+      "symbol_id": null,
+      "review_flags": [],
+      "bbox_xyxy": [
+        481,
+        416,
+        537,
+        473
+      ],
+      "semantic_annotation_status": "ai_preliminary_visual_v029",
+      "semantic_verification_status": "not_human_verified",
+      "geometry_method": "visual_roi_ink_extrema_v029",
+      "reference_roi_xyxy": [
+        239,
+        207,
+        270,
+        238
+      ],
+      "reference_view_width": 1329,
+      "crop_ref": {
+        "crop_archive": "refined_crops/v029/s015_L_refined_crops.zip",
+        "crop_member": "s015_L_refined_element_0028.png",
+        "pixel_sha256": "d450d54a62819f923ef9492ca2d6aab0c3e4f32da15547223ae7ed91bdf970a6",
+        "width": 56,
+        "height": 57
+      }
+    },
+    {
+      "id": "s015_L_refined_element_0029",
+      "kind": "element",
+      "status": "ai_preliminary_visual_v029",
+      "parent_id": "s015_L_refined_entry_0026",
+      "semantic_role": "ciphertext",
+      "element_type": "readable",
+      "representation": "handwritten_text",
+      "transcription": "3",
+      "symbol_id": null,
+      "review_flags": [],
+      "bbox_xyxy": [
+        485,
+        490,
+        517,
+        545
+      ],
+      "semantic_annotation_status": "ai_preliminary_visual_v029",
+      "semantic_verification_status": "not_human_verified",
+      "geometry_method": "visual_roi_ink_extrema_v029",
+      "reference_roi_xyxy": [
+        241,
+        244,
+        260,
+        274
+      ],
+      "reference_view_width": 1329,
+      "crop_ref": {
+        "crop_archive": "refined_crops/v029/s015_L_refined_crops.zip",
+        "crop_member": "s015_L_refined_element_0029.png",
+        "pixel_sha256": "e286242b69434640b8e60c64f6260dcf204896969265dbfdcbd166a0ed6b1943",
+        "width": 32,
+        "height": 55
+      }
+    },
+    {
+      "id": "s015_L_refined_element_0031",
+      "kind": "element",
+      "status": "ai_preliminary_visual_v029",
+      "parent_id": "s015_L_refined_entry_0030",
+      "semantic_role": "plaintext",
+      "element_type": "readable",
+      "representation": "handwritten_text",
+      "transcription": "c",
+      "symbol_id": null,
+      "review_flags": [],
+      "bbox_xyxy": [
+        597,
+        345,
+        629,
+        374
+      ],
+      "semantic_annotation_status": "ai_preliminary_visual_v029",
+      "semantic_verification_status": "not_human_verified",
+      "geometry_method": "visual_roi_ink_extrema_v029",
+      "reference_roi_xyxy": [
+        295,
+        165,
+        321,
+        191
+      ],
+      "reference_view_width": 1329,
+      "crop_ref": {
+        "crop_archive": "refined_crops/v029/s015_L_refined_crops.zip",
+        "crop_member": "s015_L_refined_element_0031.png",
+        "pixel_sha256": "9a2c7287a7a281540067d2db32f525769b2ad150b6b09c5a0a1165dcb4fb4af0",
+        "width": 32,
+        "height": 29
+      }
+    },
+    {
+      "id": "s015_L_refined_element_0032",
+      "kind": "element",
+      "status": "ai_preliminary_visual_v029",
+      "parent_id": "s015_L_refined_entry_0030",
+      "semantic_role": "ciphertext",
+      "element_type": "symbol",
+      "representation": "special_symbol",
+      "transcription": null,
+      "symbol_id": "SYM_0461",
+      "review_flags": [],
+      "bbox_xyxy": [
+        580,
+        422,
+        653,
+        464
+      ],
+      "semantic_annotation_status": "ai_preliminary_visual_v029",
+      "semantic_verification_status": "not_human_verified",
+      "geometry_method": "visual_roi_ink_extrema_v029",
+      "reference_roi_xyxy": [
+        289,
+        210,
+        328,
+        233
+      ],
+      "reference_view_width": 1329,
+      "crop_ref": {
+        "crop_archive": "refined_crops/v029/s015_L_refined_crops.zip",
+        "crop_member": "s015_L_refined_element_0032.png",
+        "pixel_sha256": "6cd1e7b9e7e698c6d1697a8d3e3ab46de4565e97179bdf930b0a7b1586dd62d4",
+        "width": 73,
+        "height": 42
+      },
+      "visual_symbol_review_v029": {
+        "decision": "provisional_match"
+      }
+    },
+    {
+      "id": "s015_L_refined_element_0033",
+      "kind": "element",
+      "status": "ai_preliminary_visual_v029",
+      "parent_id": "s015_L_refined_entry_0030",
+      "semantic_role": "ciphertext",
+      "element_type": "symbol",
+      "representation": "special_symbol",
+      "transcription": null,
+      "symbol_id": "SYM_0041",
+      "review_flags": [],
+      "bbox_xyxy": [
+        567,
+        473,
+        621,
+        530
+      ],
+      "semantic_annotation_status": "ai_preliminary_visual_v029",
+      "semantic_verification_status": "not_human_verified",
+      "geometry_method": "visual_roi_ink_extrema_v029",
+      "reference_roi_xyxy": [
+        282,
+        235,
+        312,
+        266
+      ],
+      "reference_view_width": 1329,
+      "crop_ref": {
+        "crop_archive": "refined_crops/v029/s015_L_refined_crops.zip",
+        "crop_member": "s015_L_refined_element_0033.png",
+        "pixel_sha256": "5b661f95931392cd4d1d456d8c83f3be44207f13ba4f03f8f560a19231ed1660",
+        "width": 54,
+        "height": 57
+      },
+      "visual_symbol_review_v029": {
+        "decision": "provisional_match"
+      }
+    },
+    {
+      "id": "s015_L_refined_element_0035",
+      "kind": "element",
+      "status": "ai_preliminary_visual_v029",
+      "parent_id": "s015_L_refined_entry_0034",
+      "semantic_role": "plaintext",
+      "element_type": "readable",
+      "representation": "handwritten_text",
+      "transcription": "d",
+      "symbol_id": null,
+      "review_flags": [],
+      "bbox_xyxy": [
+        695,
+        314,
+        732,
+        376
+      ],
+      "semantic_annotation_status": "ai_preliminary_visual_v029",
+      "semantic_verification_status": "not_human_verified",
+      "geometry_method": "visual_roi_ink_extrema_v029",
+      "reference_roi_xyxy": [
+        346,
+        156,
+        367,
+        189
+      ],
+      "reference_view_width": 1329,
+      "crop_ref": {
+        "crop_archive": "refined_crops/v029/s015_L_refined_crops.zip",
+        "crop_member": "s015_L_refined_element_0035.png",
+        "pixel_sha256": "719ff81c142b912f4343541a300914b37d94253258f976b5262ea043f3d73eaf",
+        "width": 37,
+        "height": 62
+      }
+    },
+    {
+      "id": "s015_L_refined_element_0036",
+      "kind": "element",
+      "status": "ai_preliminary_visual_v029",
+      "parent_id": "s015_L_refined_entry_0034",
+      "semantic_role": "ciphertext",
+      "element_type": "readable",
+      "representation": "handwritten_text",
+      "transcription": "p",
+      "symbol_id": null,
+      "review_flags": [
+        "modified_letter_or_digit_review"
+      ],
+      "bbox_xyxy": [
+        660,
+        420,
+        719,
+        490
+      ],
+      "semantic_annotation_status": "ai_preliminary_visual_v029",
+      "semantic_verification_status": "not_human_verified",
+      "geometry_method": "visual_roi_ink_extrema_v029",
+      "reference_roi_xyxy": [
+        327,
+        204,
+        365,
+        250
+      ],
+      "reference_view_width": 1329,
+      "crop_ref": {
+        "crop_archive": "refined_crops/v029/s015_L_refined_crops.zip",
+        "crop_member": "s015_L_refined_element_0036.png",
+        "pixel_sha256": "5d888101b3575cd4af2a9532e65fe18159704bf23fef6a24df461aacbed7b6d0",
+        "width": 59,
+        "height": 70
+      }
+    },
+    {
+      "id": "s015_L_refined_element_0037",
+      "kind": "element",
+      "status": "ai_preliminary_visual_v029",
+      "parent_id": "s015_L_refined_entry_0034",
+      "semantic_role": "ciphertext",
+      "element_type": "symbol",
+      "representation": "special_symbol",
+      "transcription": null,
+      "symbol_id": "SYM_1107",
+      "review_flags": [],
+      "bbox_xyxy": [
+        647,
+        512,
+        719,
+        582
+      ],
+      "semantic_annotation_status": "ai_preliminary_visual_v029",
+      "semantic_verification_status": "not_human_verified",
+      "geometry_method": "visual_roi_ink_extrema_v029",
+      "reference_roi_xyxy": [
+        322,
+        255,
+        361,
+        292
+      ],
+      "reference_view_width": 1329,
+      "crop_ref": {
+        "crop_archive": "refined_crops/v029/s015_L_refined_crops.zip",
+        "crop_member": "s015_L_refined_element_0037.png",
+        "pixel_sha256": "3507cdeb6b938e237c6c984953db7dbda7313fce5904443f104c366ed8a02943",
+        "width": 72,
+        "height": 70
+      },
+      "visual_symbol_review_v029": {
+        "decision": "provisional_match"
+      }
+    },
+    {
+      "id": "s015_L_refined_element_0039",
+      "kind": "element",
+      "status": "ai_preliminary_visual_v029",
+      "parent_id": "s015_L_refined_entry_0038",
+      "semantic_role": "plaintext",
+      "element_type": "readable",
+      "representation": "handwritten_text",
+      "transcription": "e",
+      "symbol_id": null,
+      "review_flags": [],
+      "bbox_xyxy": [
+        787,
+        353,
+        835,
+        387
+      ],
+      "semantic_annotation_status": "ai_preliminary_visual_v029",
+      "semantic_verification_status": "not_human_verified",
+      "geometry_method": "visual_roi_ink_extrema_v029",
+      "reference_roi_xyxy": [
+        388,
+        173,
+        419,
+        195
+      ],
+      "reference_view_width": 1329,
+      "crop_ref": {
+        "crop_archive": "refined_crops/v029/s015_L_refined_crops.zip",
+        "crop_member": "s015_L_refined_element_0039.png",
+        "pixel_sha256": "101b105c59343c0d95b9c1536e742853fc32e61d4698410ab03343af267b14a9",
+        "width": 48,
+        "height": 34
+      }
+    },
+    {
+      "id": "s015_L_refined_element_0040",
+      "kind": "element",
+      "status": "ai_preliminary_visual_v029",
+      "parent_id": "s015_L_refined_entry_0038",
+      "semantic_role": "ciphertext",
+      "element_type": "symbol",
+      "representation": "special_symbol",
+      "transcription": null,
+      "symbol_id": "SYM_0737",
+      "review_flags": [],
+      "bbox_xyxy": [
+        781,
+        420,
+        810,
+        451
+      ],
+      "semantic_annotation_status": "ai_preliminary_visual_v029",
+      "semantic_verification_status": "not_human_verified",
+      "geometry_method": "visual_roi_ink_extrema_v029",
+      "reference_roi_xyxy": [
+        389,
+        209,
+        406,
+        233
+      ],
+      "reference_view_width": 1329,
+      "crop_ref": {
+        "crop_archive": "refined_crops/v029/s015_L_refined_crops.zip",
+        "crop_member": "s015_L_refined_element_0040.png",
+        "pixel_sha256": "2a4d8f0310f2c050bfeffcf4f9ce8212f9367bd6c2be86597148e4131e98aac8",
+        "width": 29,
+        "height": 31
+      },
+      "visual_symbol_review_v029": {
+        "decision": "provisional_match"
+      }
+    },
+    {
+      "id": "s015_L_refined_element_0041",
+      "kind": "element",
+      "status": "ai_preliminary_visual_v029",
+      "parent_id": "s015_L_refined_entry_0038",
+      "semantic_role": "ciphertext",
+      "element_type": "symbol",
+      "representation": "special_symbol",
+      "transcription": null,
+      "symbol_id": "SYM_0957",
+      "review_flags": [],
+      "bbox_xyxy": [
+        768,
+        497,
+        831,
+        570
+      ],
+      "semantic_annotation_status": "ai_preliminary_visual_v029",
+      "semantic_verification_status": "not_human_verified",
+      "geometry_method": "visual_roi_ink_extrema_v029",
+      "reference_roi_xyxy": [
+        383,
+        247,
+        417,
+        286
+      ],
+      "reference_view_width": 1329,
+      "crop_ref": {
+        "crop_archive": "refined_crops/v029/s015_L_refined_crops.zip",
+        "crop_member": "s015_L_refined_element_0041.png",
+        "pixel_sha256": "a55ff6c1efbd8414ef016c908706ec23652c8d92e540146f51a0521436443e17",
+        "width": 63,
+        "height": 73
+      },
+      "visual_symbol_review_v029": {
+        "decision": "provisional_match"
+      }
+    },
+    {
+      "id": "s015_L_refined_element_0043",
+      "kind": "element",
+      "status": "ai_preliminary_visual_v029",
+      "parent_id": "s015_L_refined_entry_0042",
+      "semantic_role": "plaintext",
+      "element_type": "readable",
+      "representation": "handwritten_text",
+      "transcription": "f",
+      "symbol_id": null,
+      "review_flags": [],
+      "bbox_xyxy": [
+        889,
+        331,
+        928,
+        392
+      ],
+      "semantic_annotation_status": "ai_preliminary_visual_v029",
+      "semantic_verification_status": "not_human_verified",
+      "geometry_method": "visual_roi_ink_extrema_v029",
+      "reference_roi_xyxy": [
+        443,
+        164,
+        465,
+        198
+      ],
+      "reference_view_width": 1329,
+      "crop_ref": {
+        "crop_archive": "refined_crops/v029/s015_L_refined_crops.zip",
+        "crop_member": "s015_L_refined_element_0043.png",
+        "pixel_sha256": "050ce30b947f7d830f22c6115f6b5b259efe977ff63a69555db5961937c748bb",
+        "width": 39,
+        "height": 61
+      }
+    },
+    {
+      "id": "s015_L_refined_element_0044",
+      "kind": "element",
+      "status": "ai_preliminary_visual_v029",
+      "parent_id": "s015_L_refined_entry_0042",
+      "semantic_role": "ciphertext",
+      "element_type": "symbol",
+      "representation": "special_symbol",
+      "transcription": null,
+      "symbol_id": "SYM_0334",
+      "review_flags": [],
+      "bbox_xyxy": [
+        869,
+        417,
+        913,
+        458
+      ],
+      "semantic_annotation_status": "ai_preliminary_visual_v029",
+      "semantic_verification_status": "not_human_verified",
+      "geometry_method": "visual_roi_ink_extrema_v029",
+      "reference_roi_xyxy": [
+        430,
+        206,
+        461,
+        229
+      ],
+      "reference_view_width": 1329,
+      "crop_ref": {
+        "crop_archive": "refined_crops/v029/s015_L_refined_crops.zip",
+        "crop_member": "s015_L_refined_element_0044.png",
+        "pixel_sha256": "bc2ea54f57cb9b345b26bddb894838b01a00cafc8294bea6e25a81c32661f691",
+        "width": 44,
+        "height": 41
+      },
+      "visual_symbol_review_v029": {
+        "decision": "provisional_match"
+      }
+    },
+    {
+      "id": "s015_L_refined_element_0045",
+      "kind": "element",
+      "status": "ai_preliminary_visual_v029",
+      "parent_id": "s015_L_refined_entry_0042",
+      "semantic_role": "ciphertext",
+      "element_type": "readable",
+      "representation": "handwritten_text",
+      "transcription": "z",
+      "symbol_id": null,
+      "review_flags": [],
+      "bbox_xyxy": [
+        866,
+        497,
+        914,
+        539
+      ],
+      "semantic_annotation_status": "ai_preliminary_visual_v029",
+      "semantic_verification_status": "not_human_verified",
+      "geometry_method": "visual_roi_ink_extrema_v029",
+      "reference_roi_xyxy": [
+        433,
+        240,
+        464,
+        271
+      ],
+      "reference_view_width": 1329,
+      "crop_ref": {
+        "crop_archive": "refined_crops/v029/s015_L_refined_crops.zip",
+        "crop_member": "s015_L_refined_element_0045.png",
+        "pixel_sha256": "baa5f3325321aa5184bca6f226f54197cc0d5835876024eb6d0297a932b22f25",
+        "width": 48,
+        "height": 42
+      }
+    },
+    {
+      "id": "s015_L_refined_element_0047",
+      "kind": "element",
+      "status": "ai_preliminary_visual_v029",
+      "parent_id": "s015_L_refined_entry_0046",
+      "semantic_role": "plaintext",
+      "element_type": "readable",
+      "representation": "handwritten_text",
+      "transcription": "g",
+      "symbol_id": null,
+      "review_flags": [],
+      "bbox_xyxy": [
+        964,
+        359,
+        1010,
+        411
+      ],
+      "semantic_annotation_status": "ai_preliminary_visual_v029",
+      "semantic_verification_status": "not_human_verified",
+      "geometry_method": "visual_roi_ink_extrema_v029",
+      "reference_roi_xyxy": [
+        481,
+        178,
+        506,
+        207
+      ],
+      "reference_view_width": 1329,
+      "crop_ref": {
+        "crop_archive": "refined_crops/v029/s015_L_refined_crops.zip",
+        "crop_member": "s015_L_refined_element_0047.png",
+        "pixel_sha256": "426fc930912d3544410ec6add3fc8cf2f1588670d821e0c03ada2d9c553a4fe1",
+        "width": 46,
+        "height": 52
+      }
+    },
+    {
+      "id": "s015_L_refined_element_0048",
+      "kind": "element",
+      "status": "ai_preliminary_visual_v029",
+      "parent_id": "s015_L_refined_entry_0046",
+      "semantic_role": "ciphertext",
+      "element_type": "readable",
+      "representation": "handwritten_text",
+      "transcription": "c",
+      "symbol_id": null,
+      "review_flags": [],
+      "bbox_xyxy": [
+        967,
+        432,
+        990,
+        459
+      ],
+      "semantic_annotation_status": "ai_preliminary_visual_v029",
+      "semantic_verification_status": "not_human_verified",
+      "geometry_method": "visual_roi_ink_extrema_v029",
+      "reference_roi_xyxy": [
+        482,
+        215,
+        497,
+        231
+      ],
+      "reference_view_width": 1329,
+      "crop_ref": {
+        "crop_archive": "refined_crops/v029/s015_L_refined_crops.zip",
+        "crop_member": "s015_L_refined_element_0048.png",
+        "pixel_sha256": "7fe04688e93769cc40d414867b33d6d63f2e21bfed39952d17c5c2b2423a5538",
+        "width": 23,
+        "height": 27
+      }
+    },
+    {
+      "id": "s015_L_refined_element_0049",
+      "kind": "element",
+      "status": "ai_preliminary_visual_v029",
+      "parent_id": "s015_L_refined_entry_0046",
+      "semantic_role": "ciphertext",
+      "element_type": "symbol",
+      "representation": "special_symbol",
+      "transcription": null,
+      "symbol_id": "SYM_0328",
+      "review_flags": [],
+      "bbox_xyxy": [
+        955,
+        502,
+        1000,
+        536
+      ],
+      "semantic_annotation_status": "ai_preliminary_visual_v029",
+      "semantic_verification_status": "not_human_verified",
+      "geometry_method": "visual_roi_ink_extrema_v029",
+      "reference_roi_xyxy": [
+        476,
+        248,
+        501,
+        270
+      ],
+      "reference_view_width": 1329,
+      "crop_ref": {
+        "crop_archive": "refined_crops/v029/s015_L_refined_crops.zip",
+        "crop_member": "s015_L_refined_element_0049.png",
+        "pixel_sha256": "d99bce38b714c96252f0ad2ed35e15edd9489e6e03178a7a18660492867b4f6b",
+        "width": 45,
+        "height": 34
+      },
+      "visual_symbol_review_v029": {
+        "decision": "provisional_match"
+      }
+    },
+    {
+      "id": "s015_L_refined_element_0051",
+      "kind": "element",
+      "status": "ai_preliminary_visual_v029",
+      "parent_id": "s015_L_refined_entry_0050",
+      "semantic_role": "plaintext",
+      "element_type": "readable",
+      "representation": "handwritten_text",
+      "transcription": "h",
+      "symbol_id": null,
+      "review_flags": [],
+      "bbox_xyxy": [
+        1054,
+        328,
+        1086,
+        388
+      ],
+      "semantic_annotation_status": "ai_preliminary_visual_v029",
+      "semantic_verification_status": "not_human_verified",
+      "geometry_method": "visual_roi_ink_extrema_v029",
+      "reference_roi_xyxy": [
+        526,
+        163,
+        544,
+        196
+      ],
+      "reference_view_width": 1329,
+      "crop_ref": {
+        "crop_archive": "refined_crops/v029/s015_L_refined_crops.zip",
+        "crop_member": "s015_L_refined_element_0051.png",
+        "pixel_sha256": "c5c2351e3698a1b2b7c4cdc457f1de8e17c44a60b648c9578e64b04d9627f6e2",
+        "width": 32,
+        "height": 60
+      }
+    },
+    {
+      "id": "s015_L_refined_element_0052",
+      "kind": "element",
+      "status": "ai_preliminary_visual_v029",
+      "parent_id": "s015_L_refined_entry_0050",
+      "semantic_role": "ciphertext",
+      "element_type": "symbol",
+      "representation": "special_symbol",
+      "transcription": null,
+      "symbol_id": "SYM_0330",
+      "review_flags": [],
+      "bbox_xyxy": [
+        1037,
+        398,
+        1091,
+        463
+      ],
+      "semantic_annotation_status": "ai_preliminary_visual_v029",
+      "semantic_verification_status": "not_human_verified",
+      "geometry_method": "visual_roi_ink_extrema_v029",
+      "reference_roi_xyxy": [
+        517,
+        198,
+        547,
+        233
+      ],
+      "reference_view_width": 1329,
+      "crop_ref": {
+        "crop_archive": "refined_crops/v029/s015_L_refined_crops.zip",
+        "crop_member": "s015_L_refined_element_0052.png",
+        "pixel_sha256": "4093c6af724401f0b0abf0a71762d559044b21756029c0282793da7acbcc1466",
+        "width": 54,
+        "height": 65
+      },
+      "visual_symbol_review_v029": {
+        "decision": "provisional_match"
+      }
+    },
+    {
+      "id": "s015_L_refined_element_0053",
+      "kind": "element",
+      "status": "ai_preliminary_visual_v029",
+      "parent_id": "s015_L_refined_entry_0050",
+      "semantic_role": "ciphertext",
+      "element_type": "symbol",
+      "representation": "special_symbol",
+      "transcription": null,
+      "symbol_id": "SYM_0310",
+      "review_flags": [],
+      "bbox_xyxy": [
+        1041,
+        504,
+        1091,
+        572
+      ],
+      "semantic_annotation_status": "ai_preliminary_visual_v029",
+      "semantic_verification_status": "not_human_verified",
+      "geometry_method": "visual_roi_ink_extrema_v029",
+      "reference_roi_xyxy": [
+        519,
+        251,
+        547,
+        287
+      ],
+      "reference_view_width": 1329,
+      "crop_ref": {
+        "crop_archive": "refined_crops/v029/s015_L_refined_crops.zip",
+        "crop_member": "s015_L_refined_element_0053.png",
+        "pixel_sha256": "af82b7ea7e71bbbd0d0ab7b7bc1af7c20857647139240cfeb53bf0e68799cfbe",
+        "width": 50,
+        "height": 68
+      },
+      "visual_symbol_review_v029": {
+        "decision": "provisional_match"
+      }
+    },
+    {
+      "id": "s015_L_refined_element_0055",
+      "kind": "element",
+      "status": "ai_preliminary_visual_v029",
+      "parent_id": "s015_L_refined_entry_0054",
+      "semantic_role": "plaintext",
+      "element_type": "readable",
+      "representation": "handwritten_text",
+      "transcription": "i",
+      "symbol_id": null,
+      "review_flags": [],
+      "bbox_xyxy": [
+        1133,
+        357,
+        1144,
+        388
+      ],
+      "semantic_annotation_status": "ai_preliminary_visual_v029",
+      "semantic_verification_status": "not_human_verified",
+      "geometry_method": "visual_roi_ink_extrema_v029",
+      "reference_roi_xyxy": [
+        565,
+        177,
+        574,
+        196
+      ],
+      "reference_view_width": 1329,
+      "crop_ref": {
+        "crop_archive": "refined_crops/v029/s015_L_refined_crops.zip",
+        "crop_member": "s015_L_refined_element_0055.png",
+        "pixel_sha256": "e217d2cd797e1d09dff4a0ead54b4144d1a5bd275316d1fe90e3f9ea9ad7bb26",
+        "width": 11,
+        "height": 31
+      }
+    },
+    {
+      "id": "s015_L_refined_element_0056",
+      "kind": "element",
+      "status": "ai_preliminary_visual_v029",
+      "parent_id": "s015_L_refined_entry_0054",
+      "semantic_role": "ciphertext",
+      "element_type": "symbol",
+      "representation": "special_symbol",
+      "transcription": null,
+      "symbol_id": "SYM_0228",
+      "review_flags": [],
+      "bbox_xyxy": [
+        1112,
+        430,
+        1161,
+        458
+      ],
+      "semantic_annotation_status": "ai_preliminary_visual_v029",
+      "semantic_verification_status": "not_human_verified",
+      "geometry_method": "visual_roi_ink_extrema_v029",
+      "reference_roi_xyxy": [
+        555,
+        214,
+        582,
+        230
+      ],
+      "reference_view_width": 1329,
+      "crop_ref": {
+        "crop_archive": "refined_crops/v029/s015_L_refined_crops.zip",
+        "crop_member": "s015_L_refined_element_0056.png",
+        "pixel_sha256": "1d089e967dd335bc90a6c3d7fa04cd5408a97ca46e0ba3873ff07e6da9de3a73",
+        "width": 49,
+        "height": 28
+      },
+      "visual_symbol_review_v029": {
+        "decision": "provisional_match"
+      }
+    },
+    {
+      "id": "s015_L_refined_element_0057",
+      "kind": "element",
+      "status": "ai_preliminary_visual_v029",
+      "parent_id": "s015_L_refined_entry_0054",
+      "semantic_role": "ciphertext",
+      "element_type": "symbol",
+      "representation": "special_symbol",
+      "transcription": null,
+      "symbol_id": "SYM_0346",
+      "review_flags": [],
+      "bbox_xyxy": [
+        1122,
+        507,
+        1172,
+        553
+      ],
+      "semantic_annotation_status": "ai_preliminary_visual_v029",
+      "semantic_verification_status": "not_human_verified",
+      "geometry_method": "visual_roi_ink_extrema_v029",
+      "reference_roi_xyxy": [
+        560,
+        252,
+        587,
+        278
+      ],
+      "reference_view_width": 1329,
+      "crop_ref": {
+        "crop_archive": "refined_crops/v029/s015_L_refined_crops.zip",
+        "crop_member": "s015_L_refined_element_0057.png",
+        "pixel_sha256": "2702c068e7c603ecf9a486d77f6fe47541be22555c4fcdcf1138f38c87ef0418",
+        "width": 50,
+        "height": 46
+      },
+      "visual_symbol_review_v029": {
+        "decision": "provisional_match"
+      }
+    },
+    {
+      "id": "s015_L_refined_element_0058",
+      "kind": "element",
+      "status": "ai_preliminary_visual_v029",
+      "parent_id": "s015_L_refined_entry_0054",
+      "semantic_role": "ciphertext",
+      "element_type": "readable",
+      "representation": "handwritten_text",
+      "transcription": "R",
+      "symbol_id": null,
+      "review_flags": [],
+      "bbox_xyxy": [
+        1129,
+        567,
+        1188,
+        624
+      ],
+      "semantic_annotation_status": "ai_preliminary_visual_v029",
+      "semantic_verification_status": "not_human_verified",
+      "geometry_method": "visual_roi_ink_extrema_v029",
+      "reference_roi_xyxy": [
+        563,
+        282,
+        595,
+        313
+      ],
+      "reference_view_width": 1329,
+      "crop_ref": {
+        "crop_archive": "refined_crops/v029/s015_L_refined_crops.zip",
+        "crop_member": "s015_L_refined_element_0058.png",
+        "pixel_sha256": "f9b7b79b2f8aefa16c07831c3835122ebd17cb062cbe53de1b3c3f909ab3d6d7",
+        "width": 59,
+        "height": 57
+      }
+    },
+    {
+      "id": "s015_L_refined_element_0060",
+      "kind": "element",
+      "status": "ai_preliminary_visual_v029",
+      "parent_id": "s015_L_refined_entry_0059",
+      "semantic_role": "plaintext",
+      "element_type": "readable",
+      "representation": "handwritten_text",
+      "transcription": "k",
+      "symbol_id": null,
+      "review_flags": [],
+      "bbox_xyxy": [
+        1194,
+        320,
+        1248,
+        389
+      ],
+      "semantic_annotation_status": "ai_preliminary_visual_v029",
+      "semantic_verification_status": "not_human_verified",
+      "geometry_method": "visual_roi_ink_extrema_v029",
+      "reference_roi_xyxy": [
+        595,
+        159,
+        626,
+        196
+      ],
+      "reference_view_width": 1329,
+      "crop_ref": {
+        "crop_archive": "refined_crops/v029/s015_L_refined_crops.zip",
+        "crop_member": "s015_L_refined_element_0060.png",
+        "pixel_sha256": "e363fe83e30a279fd1f10010e9817655dc1df4efc534c4d5c986887e6055c254",
+        "width": 54,
+        "height": 69
+      }
+    },
+    {
+      "id": "s015_L_refined_element_0061",
+      "kind": "element",
+      "status": "ai_preliminary_visual_v029",
+      "parent_id": "s015_L_refined_entry_0059",
+      "semantic_role": "ciphertext",
+      "element_type": "readable",
+      "representation": "handwritten_text",
+      "transcription": "b",
+      "symbol_id": null,
+      "review_flags": [],
+      "bbox_xyxy": [
+        1199,
+        398,
+        1225,
+        460
+      ],
+      "semantic_annotation_status": "ai_preliminary_visual_v029",
+      "semantic_verification_status": "not_human_verified",
+      "geometry_method": "visual_roi_ink_extrema_v029",
+      "reference_roi_xyxy": [
+        598,
+        198,
+        614,
+        232
+      ],
+      "reference_view_width": 1329,
+      "crop_ref": {
+        "crop_archive": "refined_crops/v029/s015_L_refined_crops.zip",
+        "crop_member": "s015_L_refined_element_0061.png",
+        "pixel_sha256": "386f91bdde2896ef858e5a51b293c174b992f46cd570cce4daa56fa1514ddb3c",
+        "width": 26,
+        "height": 62
+      }
+    },
+    {
+      "id": "s015_L_refined_element_0062",
+      "kind": "element",
+      "status": "ai_preliminary_visual_v029",
+      "parent_id": "s015_L_refined_entry_0059",
+      "semantic_role": "ciphertext",
+      "element_type": "symbol",
+      "representation": "special_symbol",
+      "transcription": null,
+      "symbol_id": "SYM_0315",
+      "review_flags": [],
+      "bbox_xyxy": [
+        1172,
+        480,
+        1238,
+        543
+      ],
+      "semantic_annotation_status": "ai_preliminary_visual_v029",
+      "semantic_verification_status": "not_human_verified",
+      "geometry_method": "visual_roi_ink_extrema_v029",
+      "reference_roi_xyxy": [
+        585,
+        239,
+        620,
+        273
+      ],
+      "reference_view_width": 1329,
+      "crop_ref": {
+        "crop_archive": "refined_crops/v029/s015_L_refined_crops.zip",
+        "crop_member": "s015_L_refined_element_0062.png",
+        "pixel_sha256": "cd51839083b7b875dfd8dfebe419d3721417a2ee0943d64577f46700277fbe05",
+        "width": 66,
+        "height": 63
+      },
+      "visual_symbol_review_v029": {
+        "decision": "provisional_match"
+      }
+    },
+    {
+      "id": "s015_L_refined_element_0064",
+      "kind": "element",
+      "status": "ai_preliminary_visual_v029",
+      "parent_id": "s015_L_refined_entry_0063",
+      "semantic_role": "plaintext",
+      "element_type": "readable",
+      "representation": "handwritten_text",
+      "transcription": "L",
+      "symbol_id": null,
+      "review_flags": [],
+      "bbox_xyxy": [
+        1282,
+        326,
+        1317,
+        386
+      ],
+      "semantic_annotation_status": "ai_preliminary_visual_v029",
+      "semantic_verification_status": "not_human_verified",
+      "geometry_method": "visual_roi_ink_extrema_v029",
+      "reference_roi_xyxy": [
+        640,
+        162,
+        660,
+        194
+      ],
+      "reference_view_width": 1329,
+      "crop_ref": {
+        "crop_archive": "refined_crops/v029/s015_L_refined_crops.zip",
+        "crop_member": "s015_L_refined_element_0064.png",
+        "pixel_sha256": "8a9c17da9d9c254049db238475731c9a50b4fa4104413253b5be5b308506b4cf",
+        "width": 35,
+        "height": 60
+      }
+    },
+    {
+      "id": "s015_L_refined_element_0065",
+      "kind": "element",
+      "status": "ai_preliminary_visual_v029",
+      "parent_id": "s015_L_refined_entry_0063",
+      "semantic_role": "ciphertext",
+      "element_type": "symbol",
+      "representation": "special_symbol",
+      "transcription": null,
+      "symbol_id": "SYM_1109",
+      "review_flags": [],
+      "bbox_xyxy": [
+        1269,
+        420,
+        1332,
+        466
+      ],
+      "semantic_annotation_status": "ai_preliminary_visual_v029",
+      "semantic_verification_status": "not_human_verified",
+      "geometry_method": "visual_roi_ink_extrema_v029",
+      "reference_roi_xyxy": [
+        633,
+        209,
+        667,
+        234
+      ],
+      "reference_view_width": 1329,
+      "crop_ref": {
+        "crop_archive": "refined_crops/v029/s015_L_refined_crops.zip",
+        "crop_member": "s015_L_refined_element_0065.png",
+        "pixel_sha256": "f4aea343aa807886dd96432e1ec6f9354cec955ffbf4e6fd0da2eddd3f735284",
+        "width": 63,
+        "height": 46
+      },
+      "visual_symbol_review_v029": {
+        "decision": "provisional_match"
+      }
+    },
+    {
+      "id": "s015_L_refined_element_0066",
+      "kind": "element",
+      "status": "ai_preliminary_visual_v029",
+      "parent_id": "s015_L_refined_entry_0063",
+      "semantic_role": "ciphertext",
+      "element_type": "symbol",
+      "representation": "special_symbol",
+      "transcription": null,
+      "symbol_id": "SYM_1236",
+      "review_flags": [],
+      "bbox_xyxy": [
+        1259,
+        500,
+        1322,
+        539
+      ],
+      "semantic_annotation_status": "ai_preliminary_visual_v029",
+      "semantic_verification_status": "not_human_verified",
+      "geometry_method": "visual_roi_ink_extrema_v029",
+      "reference_roi_xyxy": [
+        628,
+        248,
+        663,
+        271
+      ],
+      "reference_view_width": 1329,
+      "crop_ref": {
+        "crop_archive": "refined_crops/v029/s015_L_refined_crops.zip",
+        "crop_member": "s015_L_refined_element_0066.png",
+        "pixel_sha256": "c501532a89e7762ed027e6807aa2135bfc6e8a62787334fe6731242b5e50e58b",
+        "width": 63,
+        "height": 39
+      },
+      "visual_symbol_review_v029": {
+        "decision": "provisional_match"
+      }
+    },
+    {
+      "id": "s015_L_refined_element_0068",
+      "kind": "element",
+      "status": "ai_preliminary_visual_v029",
+      "parent_id": "s015_L_refined_entry_0067",
+      "semantic_role": "plaintext",
+      "element_type": "readable",
+      "representation": "handwritten_text",
+      "transcription": "m",
+      "symbol_id": null,
+      "review_flags": [],
+      "bbox_xyxy": [
+        1354,
+        361,
+        1404,
+        387
+      ],
+      "semantic_annotation_status": "ai_preliminary_visual_v029",
+      "semantic_verification_status": "not_human_verified",
+      "geometry_method": "visual_roi_ink_extrema_v029",
+      "reference_roi_xyxy": [
+        676,
+        179,
+        703,
+        195
+      ],
+      "reference_view_width": 1329,
+      "crop_ref": {
+        "crop_archive": "refined_crops/v029/s015_L_refined_crops.zip",
+        "crop_member": "s015_L_refined_element_0068.png",
+        "pixel_sha256": "96ab9973fc35ed343b4278d6980c408fc5b077778b4a4d7f7288a39d24a0cd58",
+        "width": 50,
+        "height": 26
+      }
+    },
+    {
+      "id": "s015_L_refined_element_0069",
+      "kind": "element",
+      "status": "ai_preliminary_visual_v029",
+      "parent_id": "s015_L_refined_entry_0067",
+      "semantic_role": "ciphertext",
+      "element_type": "symbol",
+      "representation": "special_symbol",
+      "transcription": null,
+      "symbol_id": "SYM_1237",
+      "review_flags": [],
+      "bbox_xyxy": [
+        1355,
+        430,
+        1408,
+        463
+      ],
+      "semantic_annotation_status": "ai_preliminary_visual_v029",
+      "semantic_verification_status": "not_human_verified",
+      "geometry_method": "visual_roi_ink_extrema_v029",
+      "reference_roi_xyxy": [
+        676,
+        214,
+        705,
+        233
+      ],
+      "reference_view_width": 1329,
+      "crop_ref": {
+        "crop_archive": "refined_crops/v029/s015_L_refined_crops.zip",
+        "crop_member": "s015_L_refined_element_0069.png",
+        "pixel_sha256": "bb7f52f698b97ad4fcec8da74a6ceaffcec9a1d22f5fedfe6b8b45118d3fa422",
+        "width": 53,
+        "height": 33
+      },
+      "visual_symbol_review_v029": {
+        "decision": "provisional_match"
+      }
+    },
+    {
+      "id": "s015_L_refined_element_0070",
+      "kind": "element",
+      "status": "ai_preliminary_visual_v029",
+      "parent_id": "s015_L_refined_entry_0067",
+      "semantic_role": "ciphertext",
+      "element_type": "symbol",
+      "representation": "special_symbol",
+      "transcription": null,
+      "symbol_id": "SYM_0353",
+      "review_flags": [],
+      "bbox_xyxy": [
+        1348,
+        504,
+        1403,
+        539
+      ],
+      "semantic_annotation_status": "ai_preliminary_visual_v029",
+      "semantic_verification_status": "not_human_verified",
+      "geometry_method": "visual_roi_ink_extrema_v029",
+      "reference_roi_xyxy": [
+        673,
+        251,
+        703,
+        271
+      ],
+      "reference_view_width": 1329,
+      "crop_ref": {
+        "crop_archive": "refined_crops/v029/s015_L_refined_crops.zip",
+        "crop_member": "s015_L_refined_element_0070.png",
+        "pixel_sha256": "cc62e2ed92d57170b824102d84e1cc8242812685d0078cb1a5a81d747d84e51d",
+        "width": 55,
+        "height": 35
+      },
+      "visual_symbol_review_v029": {
+        "decision": "provisional_match"
+      }
+    },
+    {
+      "id": "s015_L_refined_element_0072",
+      "kind": "element",
+      "status": "ai_preliminary_visual_v029",
+      "parent_id": "s015_L_refined_entry_0071",
+      "semantic_role": "plaintext",
+      "element_type": "readable",
+      "representation": "handwritten_text",
+      "transcription": "n",
+      "symbol_id": null,
+      "review_flags": [],
+      "bbox_xyxy": [
+        1454,
+        362,
+        1488,
+        389
+      ],
+      "semantic_annotation_status": "ai_preliminary_visual_v029",
+      "semantic_verification_status": "not_human_verified",
+      "geometry_method": "visual_roi_ink_extrema_v029",
+      "reference_roi_xyxy": [
+        725,
+        180,
+        745,
+        196
+      ],
+      "reference_view_width": 1329,
+      "crop_ref": {
+        "crop_archive": "refined_crops/v029/s015_L_refined_crops.zip",
+        "crop_member": "s015_L_refined_element_0072.png",
+        "pixel_sha256": "c7d7a130f826559df70dd727684bf434679386de1e0eb3679b971da0a1581ad1",
+        "width": 34,
+        "height": 27
+      }
+    },
+    {
+      "id": "s015_L_refined_element_0073",
+      "kind": "element",
+      "status": "ai_preliminary_visual_v029",
+      "parent_id": "s015_L_refined_entry_0071",
+      "semantic_role": "ciphertext",
+      "element_type": "symbol",
+      "representation": "special_symbol",
+      "transcription": null,
+      "symbol_id": "SYM_0301",
+      "review_flags": [],
+      "bbox_xyxy": [
+        1435,
+        420,
+        1493,
+        471
+      ],
+      "semantic_annotation_status": "ai_preliminary_visual_v029",
+      "semantic_verification_status": "not_human_verified",
+      "geometry_method": "visual_roi_ink_extrema_v029",
+      "reference_roi_xyxy": [
+        716,
+        209,
+        748,
+        237
+      ],
+      "reference_view_width": 1329,
+      "crop_ref": {
+        "crop_archive": "refined_crops/v029/s015_L_refined_crops.zip",
+        "crop_member": "s015_L_refined_element_0073.png",
+        "pixel_sha256": "bab718b561a7a7616a39b297e2205e1c1fe042b8e43b61bd679c97da12808d5e",
+        "width": 58,
+        "height": 51
+      },
+      "visual_symbol_review_v029": {
+        "decision": "provisional_match"
+      }
+    },
+    {
+      "id": "s015_L_refined_element_0074",
+      "kind": "element",
+      "status": "ai_preliminary_visual_v029",
+      "parent_id": "s015_L_refined_entry_0071",
+      "semantic_role": "ciphertext",
+      "element_type": "symbol",
+      "representation": "special_symbol",
+      "transcription": null,
+      "symbol_id": "SYM_0980",
+      "review_flags": [],
+      "bbox_xyxy": [
+        1429,
+        499,
+        1485,
+        547
+      ],
+      "semantic_annotation_status": "ai_preliminary_visual_v029",
+      "semantic_verification_status": "not_human_verified",
+      "geometry_method": "visual_roi_ink_extrema_v029",
+      "reference_roi_xyxy": [
+        713,
+        248,
+        744,
+        275
+      ],
+      "reference_view_width": 1329,
+      "crop_ref": {
+        "crop_archive": "refined_crops/v029/s015_L_refined_crops.zip",
+        "crop_member": "s015_L_refined_element_0074.png",
+        "pixel_sha256": "d47a83217848469e6f947220c0cd1afc7c8c4ab2ed653410ff7c49fb326e4301",
+        "width": 56,
+        "height": 48
+      },
+      "visual_symbol_review_v029": {
+        "decision": "provisional_match"
+      }
+    },
+    {
+      "id": "s015_L_refined_element_0076",
+      "kind": "element",
+      "status": "ai_preliminary_visual_v029",
+      "parent_id": "s015_L_refined_entry_0075",
+      "semantic_role": "plaintext",
+      "element_type": "readable",
+      "representation": "handwritten_text",
+      "transcription": "o",
+      "symbol_id": null,
+      "review_flags": [],
+      "bbox_xyxy": [
+        1542,
+        362,
+        1568,
+        388
+      ],
+      "semantic_annotation_status": "ai_preliminary_visual_v029",
+      "semantic_verification_status": "not_human_verified",
+      "geometry_method": "visual_roi_ink_extrema_v029",
+      "reference_roi_xyxy": [
+        769,
+        179,
+        786,
+        195
+      ],
+      "reference_view_width": 1329,
+      "crop_ref": {
+        "crop_archive": "refined_crops/v029/s015_L_refined_crops.zip",
+        "crop_member": "s015_L_refined_element_0076.png",
+        "pixel_sha256": "a46f23fbb1e45539d4b011041c63f322b3cf50ab28795bb194222a78fbab9755",
+        "width": 26,
+        "height": 26
+      }
+    },
+    {
+      "id": "s015_L_refined_element_0077",
+      "kind": "element",
+      "status": "ai_preliminary_visual_v029",
+      "parent_id": "s015_L_refined_entry_0075",
+      "semantic_role": "ciphertext",
+      "element_type": "symbol",
+      "representation": "special_symbol",
+      "transcription": null,
+      "symbol_id": "SYM_0481",
+      "review_flags": [],
+      "bbox_xyxy": [
+        1514,
+        416,
+        1608,
+        498
+      ],
+      "semantic_annotation_status": "ai_preliminary_visual_v029",
+      "semantic_verification_status": "not_human_verified",
+      "geometry_method": "visual_roi_ink_extrema_v029",
+      "reference_roi_xyxy": [
+        756,
+        207,
+        805,
+        250
+      ],
+      "reference_view_width": 1329,
+      "crop_ref": {
+        "crop_archive": "refined_crops/v029/s015_L_refined_crops.zip",
+        "crop_member": "s015_L_refined_element_0077.png",
+        "pixel_sha256": "79232848f73235ccf23cdf51ee893c4c8bbc07b0f262594027c94d2a66737319",
+        "width": 94,
+        "height": 82
+      },
+      "visual_symbol_review_v029": {
+        "decision": "provisional_match"
+      }
+    },
+    {
+      "id": "s015_L_refined_element_0078",
+      "kind": "element",
+      "status": "ai_preliminary_visual_v029",
+      "parent_id": "s015_L_refined_entry_0075",
+      "semantic_role": "ciphertext",
+      "element_type": "symbol",
+      "representation": "special_symbol",
+      "transcription": null,
+      "symbol_id": "SYM_0990",
+      "review_flags": [],
+      "bbox_xyxy": [
+        1527,
+        495,
+        1604,
+        577
+      ],
+      "semantic_annotation_status": "ai_preliminary_visual_v029",
+      "semantic_verification_status": "not_human_verified",
+      "geometry_method": "visual_roi_ink_extrema_v029",
+      "reference_roi_xyxy": [
+        762,
+        246,
+        803,
+        290
+      ],
+      "reference_view_width": 1329,
+      "crop_ref": {
+        "crop_archive": "refined_crops/v029/s015_L_refined_crops.zip",
+        "crop_member": "s015_L_refined_element_0078.png",
+        "pixel_sha256": "7a11a62387ed584385a5c64a5ec6f6ced35ca340ee794d14e21dc50780253c34",
+        "width": 77,
+        "height": 82
+      },
+      "visual_symbol_review_v029": {
+        "decision": "provisional_match"
+      }
+    },
+    {
+      "id": "s015_L_refined_element_0079",
+      "kind": "element",
+      "status": "ai_preliminary_visual_v029",
+      "parent_id": "s015_L_refined_entry_0075",
+      "semantic_role": "ciphertext",
+      "element_type": "symbol",
+      "representation": "special_symbol",
+      "transcription": null,
+      "symbol_id": "SYM_1335",
+      "review_flags": [],
+      "bbox_xyxy": [
+        1527,
+        578,
+        1598,
+        654
+      ],
+      "semantic_annotation_status": "ai_preliminary_visual_v029",
+      "semantic_verification_status": "not_human_verified",
+      "geometry_method": "visual_roi_ink_extrema_v029",
+      "reference_roi_xyxy": [
+        761,
+        288,
+        804,
+        330
+      ],
+      "reference_view_width": 1329,
+      "crop_ref": {
+        "crop_archive": "refined_crops/v029/s015_L_refined_crops.zip",
+        "crop_member": "s015_L_refined_element_0079.png",
+        "pixel_sha256": "4930605e32d744791dd0bfa7da2c50a88eca20f4705e0263e347d6b5d9e870c2",
+        "width": 71,
+        "height": 76
+      },
+      "visual_symbol_review_v029": {
+        "decision": "provisional_match"
+      }
+    },
+    {
+      "id": "s015_L_refined_element_0081",
+      "kind": "element",
+      "status": "ai_preliminary_visual_v029",
+      "parent_id": "s015_L_refined_entry_0080",
+      "semantic_role": "plaintext",
+      "element_type": "readable",
+      "representation": "handwritten_text",
+      "transcription": "p",
+      "symbol_id": null,
+      "review_flags": [],
+      "bbox_xyxy": [
+        1620,
+        357,
+        1659,
+        429
+      ],
+      "semantic_annotation_status": "ai_preliminary_visual_v029",
+      "semantic_verification_status": "not_human_verified",
+      "geometry_method": "visual_roi_ink_extrema_v029",
+      "reference_roi_xyxy": [
+        809,
+        177,
+        831,
+        216
+      ],
+      "reference_view_width": 1329,
+      "crop_ref": {
+        "crop_archive": "refined_crops/v029/s015_L_refined_crops.zip",
+        "crop_member": "s015_L_refined_element_0081.png",
+        "pixel_sha256": "afddecc38a0f32c7b4058f4ba2e7e714a96632b083af3df3b5cc0a76623dc9b1",
+        "width": 39,
+        "height": 72
+      }
+    },
+    {
+      "id": "s015_L_refined_element_0082",
+      "kind": "element",
+      "status": "ai_preliminary_visual_v029",
+      "parent_id": "s015_L_refined_entry_0080",
+      "semantic_role": "ciphertext",
+      "element_type": "symbol",
+      "representation": "special_symbol",
+      "transcription": null,
+      "symbol_id": "SYM_0409",
+      "review_flags": [],
+      "bbox_xyxy": [
+        1609,
+        434,
+        1670,
+        478
+      ],
+      "semantic_annotation_status": "ai_preliminary_visual_v029",
+      "semantic_verification_status": "not_human_verified",
+      "geometry_method": "visual_roi_ink_extrema_v029",
+      "reference_roi_xyxy": [
+        803,
+        216,
+        837,
+        240
+      ],
+      "reference_view_width": 1329,
+      "crop_ref": {
+        "crop_archive": "refined_crops/v029/s015_L_refined_crops.zip",
+        "crop_member": "s015_L_refined_element_0082.png",
+        "pixel_sha256": "79f190d5d03a7fbe65c42820558c2e98e29eaa80851822afea87bef8942c518d",
+        "width": 61,
+        "height": 44
+      },
+      "visual_symbol_review_v029": {
+        "decision": "provisional_match"
+      }
+    },
+    {
+      "id": "s015_L_refined_element_0083",
+      "kind": "element",
+      "status": "ai_preliminary_visual_v029",
+      "parent_id": "s015_L_refined_entry_0080",
+      "semantic_role": "ciphertext",
+      "element_type": "symbol",
+      "representation": "special_symbol",
+      "transcription": null,
+      "symbol_id": "SYM_1242",
+      "review_flags": [],
+      "bbox_xyxy": [
+        1628,
+        503,
+        1712,
+        545
+      ],
+      "semantic_annotation_status": "ai_preliminary_visual_v029",
+      "semantic_verification_status": "not_human_verified",
+      "geometry_method": "visual_roi_ink_extrema_v029",
+      "reference_roi_xyxy": [
+        806,
+        246,
+        856,
+        276
+      ],
+      "reference_view_width": 1329,
+      "crop_ref": {
+        "crop_archive": "refined_crops/v029/s015_L_refined_crops.zip",
+        "crop_member": "s015_L_refined_element_0083.png",
+        "pixel_sha256": "54694b62815e2d699f83742f420db04e0378e72bfa0e08349a978d260a9ac019",
+        "width": 84,
+        "height": 42
+      },
+      "visual_symbol_review_v029": {
+        "decision": "provisional_match"
+      }
+    },
+    {
+      "id": "s015_L_refined_element_0085",
+      "kind": "element",
+      "status": "ai_preliminary_visual_v029",
+      "parent_id": "s015_L_refined_entry_0084",
+      "semantic_role": "plaintext",
+      "element_type": "readable",
+      "representation": "handwritten_text",
+      "transcription": "q",
+      "symbol_id": null,
+      "review_flags": [],
+      "bbox_xyxy": [
+        1714,
+        361,
+        1743,
+        432
+      ],
+      "semantic_annotation_status": "ai_preliminary_visual_v029",
+      "semantic_verification_status": "not_human_verified",
+      "geometry_method": "visual_roi_ink_extrema_v029",
+      "reference_roi_xyxy": [
+        856,
+        179,
+        873,
+        217
+      ],
+      "reference_view_width": 1329,
+      "crop_ref": {
+        "crop_archive": "refined_crops/v029/s015_L_refined_crops.zip",
+        "crop_member": "s015_L_refined_element_0085.png",
+        "pixel_sha256": "c7c7ef510f5b4d0f311db927eb4bd0e84163c23b99130570076e92df7aac1192",
+        "width": 29,
+        "height": 71
+      }
+    },
+    {
+      "id": "s015_L_refined_element_0086",
+      "kind": "element",
+      "status": "ai_preliminary_visual_v029",
+      "parent_id": "s015_L_refined_entry_0084",
+      "semantic_role": "ciphertext",
+      "element_type": "readable",
+      "representation": "handwritten_text",
+      "transcription": "20",
+      "symbol_id": null,
+      "review_flags": [],
+      "bbox_xyxy": [
+        1699,
+        441,
+        1769,
+        472
+      ],
+      "semantic_annotation_status": "ai_preliminary_visual_v029",
+      "semantic_verification_status": "not_human_verified",
+      "geometry_method": "visual_roi_ink_extrema_v029",
+      "reference_roi_xyxy": [
+        848,
+        219,
+        886,
+        237
+      ],
+      "reference_view_width": 1329,
+      "crop_ref": {
+        "crop_archive": "refined_crops/v029/s015_L_refined_crops.zip",
+        "crop_member": "s015_L_refined_element_0086.png",
+        "pixel_sha256": "78b560083e1d5ab5c3028ace9eccee51d96c217f8826c0274ee3f824e52c72d1",
+        "width": 70,
+        "height": 31
+      }
+    },
+    {
+      "id": "s015_L_refined_element_0087",
+      "kind": "element",
+      "status": "ai_preliminary_visual_v029",
+      "parent_id": "s015_L_refined_entry_0084",
+      "semantic_role": "ciphertext",
+      "element_type": "readable",
+      "representation": "handwritten_text",
+      "transcription": "23",
+      "symbol_id": null,
+      "review_flags": [],
+      "bbox_xyxy": [
+        1710,
+        507,
+        1775,
+        564
+      ],
+      "semantic_annotation_status": "ai_preliminary_visual_v029",
+      "semantic_verification_status": "not_human_verified",
+      "geometry_method": "visual_roi_ink_extrema_v029",
+      "reference_roi_xyxy": [
+        854,
+        252,
+        889,
+        283
+      ],
+      "reference_view_width": 1329,
+      "crop_ref": {
+        "crop_archive": "refined_crops/v029/s015_L_refined_crops.zip",
+        "crop_member": "s015_L_refined_element_0087.png",
+        "pixel_sha256": "32b9788ea53444d6cd43ee15433ee72cb2add45f98145e89cc4673344d6587f9",
+        "width": 65,
+        "height": 57
+      }
+    },
+    {
+      "id": "s015_L_refined_element_0089",
+      "kind": "element",
+      "status": "ai_preliminary_visual_v029",
+      "parent_id": "s015_L_refined_entry_0088",
+      "semantic_role": "plaintext",
+      "element_type": "readable",
+      "representation": "handwritten_text",
+      "transcription": "r",
+      "symbol_id": null,
+      "review_flags": [],
+      "bbox_xyxy": [
+        1803,
+        364,
+        1835,
+        393
+      ],
+      "semantic_annotation_status": "ai_preliminary_visual_v029",
+      "semantic_verification_status": "not_human_verified",
+      "geometry_method": "visual_roi_ink_extrema_v029",
+      "reference_roi_xyxy": [
+        900,
+        181,
+        920,
+        198
+      ],
+      "reference_view_width": 1329,
+      "crop_ref": {
+        "crop_archive": "refined_crops/v029/s015_L_refined_crops.zip",
+        "crop_member": "s015_L_refined_element_0089.png",
+        "pixel_sha256": "22e6f2275905ca90bca93981e5034a572c84f65ea013c7e4b0f222ca9e4740c1",
+        "width": 32,
+        "height": 29
+      }
+    },
+    {
+      "id": "s015_L_refined_element_0090",
+      "kind": "element",
+      "status": "ai_preliminary_visual_v029",
+      "parent_id": "s015_L_refined_entry_0088",
+      "semantic_role": "ciphertext",
+      "element_type": "readable",
+      "representation": "handwritten_text",
+      "transcription": "L",
+      "symbol_id": null,
+      "review_flags": [],
+      "bbox_xyxy": [
+        1805,
+        408,
+        1837,
+        464
+      ],
+      "semantic_annotation_status": "ai_preliminary_visual_v029",
+      "semantic_verification_status": "not_human_verified",
+      "geometry_method": "visual_roi_ink_extrema_v029",
+      "reference_roi_xyxy": [
+        901,
+        203,
+        920,
+        233
+      ],
+      "reference_view_width": 1329,
+      "crop_ref": {
+        "crop_archive": "refined_crops/v029/s015_L_refined_crops.zip",
+        "crop_member": "s015_L_refined_element_0090.png",
+        "pixel_sha256": "d44037f50bb04de84cdba6219e5647365deb4b8672d2d1d3bf75318c890fe064",
+        "width": 32,
+        "height": 56
+      }
+    },
+    {
+      "id": "s015_L_refined_element_0091",
+      "kind": "element",
+      "status": "ai_preliminary_visual_v029",
+      "parent_id": "s015_L_refined_entry_0088",
+      "semantic_role": "ciphertext",
+      "element_type": "symbol",
+      "representation": "special_symbol",
+      "transcription": null,
+      "symbol_id": "SYM_0397",
+      "review_flags": [],
+      "bbox_xyxy": [
+        1806,
+        488,
+        1854,
+        558
+      ],
+      "semantic_annotation_status": "ai_preliminary_visual_v029",
+      "semantic_verification_status": "not_human_verified",
+      "geometry_method": "visual_roi_ink_extrema_v029",
+      "reference_roi_xyxy": [
+        902,
+        243,
+        929,
+        280
+      ],
+      "reference_view_width": 1329,
+      "crop_ref": {
+        "crop_archive": "refined_crops/v029/s015_L_refined_crops.zip",
+        "crop_member": "s015_L_refined_element_0091.png",
+        "pixel_sha256": "4dde783a79c477f792ba98e2d3af4124c531be827d7ad3cc5daf1cbdcd9e14da",
+        "width": 48,
+        "height": 70
+      },
+      "visual_symbol_review_v029": {
+        "decision": "provisional_match"
+      }
+    },
+    {
+      "id": "s015_L_refined_element_0093",
+      "kind": "element",
+      "status": "ai_preliminary_visual_v029",
+      "parent_id": "s015_L_refined_entry_0092",
+      "semantic_role": "plaintext",
+      "element_type": "readable",
+      "representation": "handwritten_text",
+      "transcription": "s",
+      "symbol_id": null,
+      "review_flags": [],
+      "bbox_xyxy": [
+        1891,
+        364,
+        1922,
+        400
+      ],
+      "semantic_annotation_status": "ai_preliminary_visual_v029",
+      "semantic_verification_status": "not_human_verified",
+      "geometry_method": "visual_roi_ink_extrema_v029",
+      "reference_roi_xyxy": [
+        944,
+        181,
+        962,
+        202
+      ],
+      "reference_view_width": 1329,
+      "crop_ref": {
+        "crop_archive": "refined_crops/v029/s015_L_refined_crops.zip",
+        "crop_member": "s015_L_refined_element_0093.png",
+        "pixel_sha256": "b60675f392019dd1fe2f1385cdb4b226c7673f472106638c8cd4e521fa1ed256",
+        "width": 31,
+        "height": 36
+      }
+    },
+    {
+      "id": "s015_L_refined_element_0094",
+      "kind": "element",
+      "status": "ai_preliminary_visual_v029",
+      "parent_id": "s015_L_refined_entry_0092",
+      "semantic_role": "ciphertext",
+      "element_type": "symbol",
+      "representation": "special_symbol",
+      "transcription": null,
+      "symbol_id": "SYM_0007",
+      "review_flags": [],
+      "bbox_xyxy": [
+        1883,
+        440,
+        1943,
+        468
+      ],
+      "semantic_annotation_status": "ai_preliminary_visual_v029",
+      "semantic_verification_status": "not_human_verified",
+      "geometry_method": "visual_roi_ink_extrema_v029",
+      "reference_roi_xyxy": [
+        940,
+        219,
+        973,
+        235
+      ],
+      "reference_view_width": 1329,
+      "crop_ref": {
+        "crop_archive": "refined_crops/v029/s015_L_refined_crops.zip",
+        "crop_member": "s015_L_refined_element_0094.png",
+        "pixel_sha256": "de591ef54a9a18034e38e318f63ef8a695f5e6a2adc5ab86c8e89921c1b6599a",
+        "width": 60,
+        "height": 28
+      },
+      "visual_symbol_review_v029": {
+        "decision": "provisional_match"
+      }
+    },
+    {
+      "id": "s015_L_refined_element_0095",
+      "kind": "element",
+      "status": "ai_preliminary_visual_v029",
+      "parent_id": "s015_L_refined_entry_0092",
+      "semantic_role": "ciphertext",
+      "element_type": "symbol",
+      "representation": "special_symbol",
+      "transcription": null,
+      "symbol_id": "SYM_0008",
+      "review_flags": [],
+      "bbox_xyxy": [
+        1873,
+        513,
+        1930,
+        540
+      ],
+      "semantic_annotation_status": "ai_preliminary_visual_v029",
+      "semantic_verification_status": "not_human_verified",
+      "geometry_method": "visual_roi_ink_extrema_v029",
+      "reference_roi_xyxy": [
+        935,
+        255,
+        966,
+        271
+      ],
+      "reference_view_width": 1329,
+      "crop_ref": {
+        "crop_archive": "refined_crops/v029/s015_L_refined_crops.zip",
+        "crop_member": "s015_L_refined_element_0095.png",
+        "pixel_sha256": "2f0c88bbb8c13a5eab1d859449d23e8c9ad2be68bc4372918eaec8562a2f165d",
+        "width": 57,
+        "height": 27
+      },
+      "visual_symbol_review_v029": {
+        "decision": "provisional_match"
+      }
+    },
+    {
+      "id": "s015_L_refined_element_0097",
+      "kind": "element",
+      "status": "ai_preliminary_visual_v029",
+      "parent_id": "s015_L_refined_entry_0096",
+      "semantic_role": "plaintext",
+      "element_type": "readable",
+      "representation": "handwritten_text",
+      "transcription": "t",
+      "symbol_id": null,
+      "review_flags": [],
+      "bbox_xyxy": [
+        1990,
+        360,
+        2016,
+        394
+      ],
+      "semantic_annotation_status": "ai_preliminary_visual_v029",
+      "semantic_verification_status": "not_human_verified",
+      "geometry_method": "visual_roi_ink_extrema_v029",
+      "reference_roi_xyxy": [
+        993,
+        179,
+        1009,
+        198
+      ],
+      "reference_view_width": 1329,
+      "crop_ref": {
+        "crop_archive": "refined_crops/v029/s015_L_refined_crops.zip",
+        "crop_member": "s015_L_refined_element_0097.png",
+        "pixel_sha256": "77fbf4be607f305a4140bac9d67ceabd140a2c2b4974f635c75695d2d89f4ee6",
+        "width": 26,
+        "height": 34
+      }
+    },
+    {
+      "id": "s015_L_refined_element_0098",
+      "kind": "element",
+      "status": "ai_preliminary_visual_v029",
+      "parent_id": "s015_L_refined_entry_0096",
+      "semantic_role": "ciphertext",
+      "element_type": "symbol",
+      "representation": "special_symbol",
+      "transcription": null,
+      "symbol_id": "SYM_0520",
+      "review_flags": [],
+      "bbox_xyxy": [
+        1979,
+        416,
+        2041,
+        479
+      ],
+      "semantic_annotation_status": "ai_preliminary_visual_v029",
+      "semantic_verification_status": "not_human_verified",
+      "geometry_method": "visual_roi_ink_extrema_v029",
+      "reference_roi_xyxy": [
+        988,
+        207,
+        1022,
+        241
+      ],
+      "reference_view_width": 1329,
+      "crop_ref": {
+        "crop_archive": "refined_crops/v029/s015_L_refined_crops.zip",
+        "crop_member": "s015_L_refined_element_0098.png",
+        "pixel_sha256": "d38849530321999d3ffaa17c98cf066cfed6ae4d855ba86fe531940219884bec",
+        "width": 62,
+        "height": 63
+      },
+      "visual_symbol_review_v029": {
+        "decision": "provisional_match"
+      }
+    },
+    {
+      "id": "s015_L_refined_element_0099",
+      "kind": "element",
+      "status": "ai_preliminary_visual_v029",
+      "parent_id": "s015_L_refined_entry_0096",
+      "semantic_role": "ciphertext",
+      "element_type": "symbol",
+      "representation": "special_symbol",
+      "transcription": null,
+      "symbol_id": "SYM_1230",
+      "review_flags": [],
+      "bbox_xyxy": [
+        1971,
+        489,
+        2029,
+        556
+      ],
+      "semantic_annotation_status": "ai_preliminary_visual_v029",
+      "semantic_verification_status": "not_human_verified",
+      "geometry_method": "visual_roi_ink_extrema_v029",
+      "reference_roi_xyxy": [
+        984,
+        243,
+        1016,
+        279
+      ],
+      "reference_view_width": 1329,
+      "crop_ref": {
+        "crop_archive": "refined_crops/v029/s015_L_refined_crops.zip",
+        "crop_member": "s015_L_refined_element_0099.png",
+        "pixel_sha256": "15cc067e0c37b4791fb95c410fac644efa6023988d042a9a8eea3d88ec43bf94",
+        "width": 58,
+        "height": 67
+      },
+      "visual_symbol_review_v029": {
+        "decision": "provisional_match"
+      }
+    },
+    {
+      "id": "s015_L_refined_element_0101",
+      "kind": "element",
+      "status": "ai_preliminary_visual_v029",
+      "parent_id": "s015_L_refined_entry_0100",
+      "semantic_role": "plaintext",
+      "element_type": "readable",
+      "representation": "handwritten_text",
+      "transcription": "u",
+      "symbol_id": null,
+      "review_flags": [],
+      "bbox_xyxy": [
+        2078,
+        365,
+        2109,
+        396
+      ],
+      "semantic_annotation_status": "ai_preliminary_visual_v029",
+      "semantic_verification_status": "not_human_verified",
+      "geometry_method": "visual_roi_ink_extrema_v029",
+      "reference_roi_xyxy": [
+        1037,
+        181,
+        1056,
+        199
+      ],
+      "reference_view_width": 1329,
+      "crop_ref": {
+        "crop_archive": "refined_crops/v029/s015_L_refined_crops.zip",
+        "crop_member": "s015_L_refined_element_0101.png",
+        "pixel_sha256": "fa604ff90f80839d93481a4a8e227566efda65d5cf9fe3491e350c558e2b1a51",
+        "width": 31,
+        "height": 31
+      }
+    },
+    {
+      "id": "s015_L_refined_element_0102",
+      "kind": "element",
+      "status": "ai_preliminary_visual_v029",
+      "parent_id": "s015_L_refined_entry_0100",
+      "semantic_role": "ciphertext",
+      "element_type": "symbol",
+      "representation": "special_symbol",
+      "transcription": null,
+      "symbol_id": "SYM_1227",
+      "review_flags": [],
+      "bbox_xyxy": [
+        2068,
+        436,
+        2135,
+        489
+      ],
+      "semantic_annotation_status": "ai_preliminary_visual_v029",
+      "semantic_verification_status": "not_human_verified",
+      "geometry_method": "visual_roi_ink_extrema_v029",
+      "reference_roi_xyxy": [
+        1033,
+        217,
+        1069,
+        246
+      ],
+      "reference_view_width": 1329,
+      "crop_ref": {
+        "crop_archive": "refined_crops/v029/s015_L_refined_crops.zip",
+        "crop_member": "s015_L_refined_element_0102.png",
+        "pixel_sha256": "502951f8b0f640a23f771bb34dc1e475a0c041186bd98fd12d0ac906fa9ba5b3",
+        "width": 67,
+        "height": 53
+      },
+      "visual_symbol_review_v029": {
+        "decision": "provisional_match"
+      }
+    },
+    {
+      "id": "s015_L_refined_element_0103",
+      "kind": "element",
+      "status": "ai_preliminary_visual_v029",
+      "parent_id": "s015_L_refined_entry_0100",
+      "semantic_role": "ciphertext",
+      "element_type": "readable",
+      "representation": "handwritten_text",
+      "transcription": "40",
+      "symbol_id": null,
+      "review_flags": [],
+      "bbox_xyxy": [
+        2081,
+        498,
+        2138,
+        571
+      ],
+      "semantic_annotation_status": "ai_preliminary_visual_v029",
+      "semantic_verification_status": "not_human_verified",
+      "geometry_method": "visual_roi_ink_extrema_v029",
+      "reference_roi_xyxy": [
+        1039,
+        248,
+        1070,
+        287
+      ],
+      "reference_view_width": 1329,
+      "crop_ref": {
+        "crop_archive": "refined_crops/v029/s015_L_refined_crops.zip",
+        "crop_member": "s015_L_refined_element_0103.png",
+        "pixel_sha256": "a3f6ec6a9038e9ea9440e8efc82e2a241a59c3f6b22c4164685837d4faf4bc29",
+        "width": 57,
+        "height": 73
+      }
+    },
+    {
+      "id": "s015_L_refined_element_0104",
+      "kind": "element",
+      "status": "ai_preliminary_visual_v029",
+      "parent_id": "s015_L_refined_entry_0100",
+      "semantic_role": "ciphertext",
+      "element_type": "readable",
+      "representation": "handwritten_text",
+      "transcription": "60",
+      "symbol_id": null,
+      "review_flags": [],
+      "bbox_xyxy": [
+        2083,
+        572,
+        2142,
+        621
+      ],
+      "semantic_annotation_status": "ai_preliminary_visual_v029",
+      "semantic_verification_status": "not_human_verified",
+      "geometry_method": "visual_roi_ink_extrema_v029",
+      "reference_roi_xyxy": [
+        1040,
+        285,
+        1072,
+        312
+      ],
+      "reference_view_width": 1329,
+      "crop_ref": {
+        "crop_archive": "refined_crops/v029/s015_L_refined_crops.zip",
+        "crop_member": "s015_L_refined_element_0104.png",
+        "pixel_sha256": "7a50c5a7e14838d3003d88f9db43d5fe2ff789dcc8f8f102f06c929537065e4a",
+        "width": 59,
+        "height": 49
+      }
+    },
+    {
+      "id": "s015_L_refined_element_0106",
+      "kind": "element",
+      "status": "ai_preliminary_visual_v029",
+      "parent_id": "s015_L_refined_entry_0105",
+      "semantic_role": "plaintext",
+      "element_type": "readable",
+      "representation": "handwritten_text",
+      "transcription": "x",
+      "symbol_id": null,
+      "review_flags": [],
+      "bbox_xyxy": [
+        2161,
+        361,
+        2206,
+        396
+      ],
+      "semantic_annotation_status": "ai_preliminary_visual_v029",
+      "semantic_verification_status": "not_human_verified",
+      "geometry_method": "visual_roi_ink_extrema_v029",
+      "reference_roi_xyxy": [
+        1079,
+        179,
+        1105,
+        200
+      ],
+      "reference_view_width": 1329,
+      "crop_ref": {
+        "crop_archive": "refined_crops/v029/s015_L_refined_crops.zip",
+        "crop_member": "s015_L_refined_element_0106.png",
+        "pixel_sha256": "96741fee21a92f12d0b00deaf0fbc233fb9c7a6fc0400e6c48954a7ed852643d",
+        "width": 45,
+        "height": 35
+      }
+    },
+    {
+      "id": "s015_L_refined_element_0107",
+      "kind": "element",
+      "status": "ai_preliminary_visual_v029",
+      "parent_id": "s015_L_refined_entry_0105",
+      "semantic_role": "ciphertext",
+      "element_type": "symbol",
+      "representation": "special_symbol",
+      "transcription": null,
+      "symbol_id": "SYM_0569",
+      "review_flags": [],
+      "bbox_xyxy": [
+        2161,
+        439,
+        2231,
+        493
+      ],
+      "semantic_annotation_status": "ai_preliminary_visual_v029",
+      "semantic_verification_status": "not_human_verified",
+      "geometry_method": "visual_roi_ink_extrema_v029",
+      "reference_roi_xyxy": [
+        1079,
+        218,
+        1117,
+        248
+      ],
+      "reference_view_width": 1329,
+      "crop_ref": {
+        "crop_archive": "refined_crops/v029/s015_L_refined_crops.zip",
+        "crop_member": "s015_L_refined_element_0107.png",
+        "pixel_sha256": "1d832dc46004f2e5f73bc8c24fcc88aed5b002376ba8384f0a06fa2610d928ae",
+        "width": 70,
+        "height": 54
+      },
+      "visual_symbol_review_v029": {
+        "decision": "provisional_match"
+      }
+    },
+    {
+      "id": "s015_L_refined_element_0108",
+      "kind": "element",
+      "status": "ai_preliminary_visual_v029",
+      "parent_id": "s015_L_refined_entry_0105",
+      "semantic_role": "ciphertext",
+      "element_type": "readable",
+      "representation": "handwritten_text",
+      "transcription": "21",
+      "symbol_id": null,
+      "review_flags": [],
+      "bbox_xyxy": [
+        2166,
+        517,
+        2222,
+        550
+      ],
+      "semantic_annotation_status": "ai_preliminary_visual_v029",
+      "semantic_verification_status": "not_human_verified",
+      "geometry_method": "visual_roi_ink_extrema_v029",
+      "reference_roi_xyxy": [
+        1082,
+        257,
+        1113,
+        277
+      ],
+      "reference_view_width": 1329,
+      "crop_ref": {
+        "crop_archive": "refined_crops/v029/s015_L_refined_crops.zip",
+        "crop_member": "s015_L_refined_element_0108.png",
+        "pixel_sha256": "9d34bd70df8cdddeb0f96f537c03625391fbc03a5a9782a5f2e682a5317d9da7",
+        "width": 56,
+        "height": 33
+      }
+    },
+    {
+      "id": "s015_L_refined_element_0110",
+      "kind": "element",
+      "status": "ai_preliminary_visual_v029",
+      "parent_id": "s015_L_refined_entry_0109",
+      "semantic_role": "plaintext",
+      "element_type": "readable",
+      "representation": "handwritten_text",
+      "transcription": "y",
+      "symbol_id": null,
+      "review_flags": [],
+      "bbox_xyxy": [
+        2238,
+        371,
+        2296,
+        438
+      ],
+      "semantic_annotation_status": "ai_preliminary_visual_v029",
+      "semantic_verification_status": "not_human_verified",
+      "geometry_method": "visual_roi_ink_extrema_v029",
+      "reference_roi_xyxy": [
+        1117,
+        184,
+        1149,
+        220
+      ],
+      "reference_view_width": 1329,
+      "crop_ref": {
+        "crop_archive": "refined_crops/v029/s015_L_refined_crops.zip",
+        "crop_member": "s015_L_refined_element_0110.png",
+        "pixel_sha256": "60023d851b35b36f3b576c37f9c6c1d902ee1bdb6771b0c38db37bad0743baf1",
+        "width": 58,
+        "height": 67
+      }
+    },
+    {
+      "id": "s015_L_refined_element_0111",
+      "kind": "element",
+      "status": "ai_preliminary_visual_v029",
+      "parent_id": "s015_L_refined_entry_0109",
+      "semantic_role": "ciphertext",
+      "element_type": "symbol",
+      "representation": "special_symbol",
+      "transcription": null,
+      "symbol_id": "SYM_1228",
+      "review_flags": [],
+      "bbox_xyxy": [
+        2262,
+        432,
+        2273,
+        482
+      ],
+      "semantic_annotation_status": "ai_preliminary_visual_v029",
+      "semantic_verification_status": "not_human_verified",
+      "geometry_method": "visual_roi_ink_extrema_v029",
+      "reference_roi_xyxy": [
+        1130,
+        215,
+        1138,
+        242
+      ],
+      "reference_view_width": 1329,
+      "crop_ref": {
+        "crop_archive": "refined_crops/v029/s015_L_refined_crops.zip",
+        "crop_member": "s015_L_refined_element_0111.png",
+        "pixel_sha256": "06b3ea76094d544346ecc6417560e1699c59c9fd1648ac03a8e6766436a632a2",
+        "width": 11,
+        "height": 50
+      },
+      "visual_symbol_review_v029": {
+        "decision": "provisional_match"
+      }
+    },
+    {
+      "id": "s015_L_refined_element_0112",
+      "kind": "element",
+      "status": "ai_preliminary_visual_v029",
+      "parent_id": "s015_L_refined_entry_0109",
+      "semantic_role": "ciphertext",
+      "element_type": "symbol",
+      "representation": "special_symbol",
+      "transcription": null,
+      "symbol_id": "SYM_1231",
+      "review_flags": [],
+      "bbox_xyxy": [
+        2253,
+        510,
+        2293,
+        550
+      ],
+      "semantic_annotation_status": "ai_preliminary_visual_v029",
+      "semantic_verification_status": "not_human_verified",
+      "geometry_method": "visual_roi_ink_extrema_v029",
+      "reference_roi_xyxy": [
+        1125,
+        254,
+        1148,
+        276
+      ],
+      "reference_view_width": 1329,
+      "crop_ref": {
+        "crop_archive": "refined_crops/v029/s015_L_refined_crops.zip",
+        "crop_member": "s015_L_refined_element_0112.png",
+        "pixel_sha256": "aa34bb17bbb4945bdfec687d778e90c00b72cf5771de4ffd90848f59ee55e306",
+        "width": 40,
+        "height": 40
+      },
+      "visual_symbol_review_v029": {
+        "decision": "provisional_match"
+      }
+    },
+    {
+      "id": "s015_L_refined_element_0114",
+      "kind": "element",
+      "status": "ai_preliminary_visual_v029",
+      "parent_id": "s015_L_refined_entry_0113",
+      "semantic_role": "plaintext",
+      "element_type": "readable",
+      "representation": "handwritten_text",
+      "transcription": "z",
+      "symbol_id": null,
+      "review_flags": [],
+      "bbox_xyxy": [
+        2356,
+        376,
+        2404,
+        425
+      ],
+      "semantic_annotation_status": "ai_preliminary_visual_v029",
+      "semantic_verification_status": "not_human_verified",
+      "geometry_method": "visual_roi_ink_extrema_v029",
+      "reference_roi_xyxy": [
+        1177,
+        186,
+        1203,
+        214
+      ],
+      "reference_view_width": 1329,
+      "crop_ref": {
+        "crop_archive": "refined_crops/v029/s015_L_refined_crops.zip",
+        "crop_member": "s015_L_refined_element_0114.png",
+        "pixel_sha256": "70091d30f90aa46bc2c5b4053beca7112d12b6b242589dfb5eed34d41b2f96b4",
+        "width": 48,
+        "height": 49
+      }
+    },
+    {
+      "id": "s015_L_refined_element_0115",
+      "kind": "element",
+      "status": "ai_preliminary_visual_v029",
+      "parent_id": "s015_L_refined_entry_0113",
+      "semantic_role": "ciphertext",
+      "element_type": "symbol",
+      "representation": "special_symbol",
+      "transcription": null,
+      "symbol_id": "SYM_1229",
+      "review_flags": [],
+      "bbox_xyxy": [
+        2355,
+        434,
+        2406,
+        505
+      ],
+      "semantic_annotation_status": "ai_preliminary_visual_v029",
+      "semantic_verification_status": "not_human_verified",
+      "geometry_method": "visual_roi_ink_extrema_v029",
+      "reference_roi_xyxy": [
+        1176,
+        216,
+        1204,
+        254
+      ],
+      "reference_view_width": 1329,
+      "crop_ref": {
+        "crop_archive": "refined_crops/v029/s015_L_refined_crops.zip",
+        "crop_member": "s015_L_refined_element_0115.png",
+        "pixel_sha256": "806dfa4e043a31283695e2323da4e7bc2d9bcb539975b421b60f9be89a3cf5f2",
+        "width": 51,
+        "height": 71
+      },
+      "visual_symbol_review_v029": {
+        "decision": "provisional_match"
+      }
+    },
+    {
+      "id": "s015_L_refined_element_0116",
+      "kind": "element",
+      "status": "ai_preliminary_visual_v029",
+      "parent_id": "s015_L_refined_entry_0113",
+      "semantic_role": "ciphertext",
+      "element_type": "symbol",
+      "representation": "special_symbol",
+      "transcription": null,
+      "symbol_id": "SYM_1232",
+      "review_flags": [],
+      "bbox_xyxy": [
+        2355,
+        516,
+        2399,
+        573
+      ],
+      "semantic_annotation_status": "ai_preliminary_visual_v029",
+      "semantic_verification_status": "not_human_verified",
+      "geometry_method": "visual_roi_ink_extrema_v029",
+      "reference_roi_xyxy": [
+        1176,
+        257,
+        1201,
+        288
+      ],
+      "reference_view_width": 1329,
+      "crop_ref": {
+        "crop_archive": "refined_crops/v029/s015_L_refined_crops.zip",
+        "crop_member": "s015_L_refined_element_0116.png",
+        "pixel_sha256": "4345a132504a2a3e881b4eded2f55e98a6d7f2f6704f9e24a9e1f924da5dfda7",
+        "width": 44,
+        "height": 57
+      },
+      "visual_symbol_review_v029": {
+        "decision": "provisional_match"
+      }
+    },
+    {
+      "id": "s015_L_refined_element_0119",
+      "kind": "element",
+      "status": "ai_preliminary_visual_v029",
+      "parent_id": "s015_L_refined_entry_0118",
+      "semantic_role": "section_heading",
+      "element_type": "readable",
+      "representation": "handwritten_text",
+      "transcription": "Nulle",
+      "symbol_id": null,
+      "review_flags": [],
+      "bbox_xyxy": [
+        383,
+        811,
+        687,
+        897
+      ],
+      "semantic_annotation_status": "ai_preliminary_visual_v029",
+      "semantic_verification_status": "not_human_verified",
+      "geometry_method": "visual_roi_ink_extrema_v029",
+      "reference_roi_xyxy": [
+        190,
+        404,
+        345,
+        450
+      ],
+      "reference_view_width": 1329,
+      "crop_ref": {
+        "crop_archive": "refined_crops/v029/s015_L_refined_crops.zip",
+        "crop_member": "s015_L_refined_element_0119.png",
+        "pixel_sha256": "c954d8cc1f4aa9cb41a0aa2c125abf8fdc037032351755139002389a21bcc165",
+        "width": 304,
+        "height": 86
+      }
+    },
+    {
+      "id": "s015_L_refined_element_0121",
+      "kind": "element",
+      "status": "ai_preliminary_visual_v029",
+      "parent_id": "s015_L_refined_entry_0120",
+      "semantic_role": "null_symbol",
+      "element_type": "readable",
+      "representation": "handwritten_text",
+      "transcription": "pa",
+      "symbol_id": null,
+      "review_flags": [],
+      "bbox_xyxy": [
+        690,
+        865,
+        774,
+        949
+      ],
+      "semantic_annotation_status": "ai_preliminary_visual_v029",
+      "semantic_verification_status": "not_human_verified",
+      "geometry_method": "visual_roi_ink_extrema_v029",
+      "reference_roi_xyxy": [
+        344,
+        431,
+        388,
+        476
+      ],
+      "reference_view_width": 1329,
+      "crop_ref": {
+        "crop_archive": "refined_crops/v029/s015_L_refined_crops.zip",
+        "crop_member": "s015_L_refined_element_0121.png",
+        "pixel_sha256": "dd4dbaa1ab5281395f704b60e04336e8b67f79cbf0d8732b513b646cfe4bcd75",
+        "width": 84,
+        "height": 84
+      }
+    },
+    {
+      "id": "s015_L_refined_element_0123",
+      "kind": "element",
+      "status": "ai_preliminary_visual_v029",
+      "parent_id": "s015_L_refined_entry_0122",
+      "semantic_role": "null_symbol",
+      "element_type": "readable",
+      "representation": "handwritten_text",
+      "transcription": "da",
+      "symbol_id": null,
+      "review_flags": [],
+      "bbox_xyxy": [
+        833,
+        842,
+        897,
+        908
+      ],
+      "semantic_annotation_status": "ai_preliminary_visual_v029",
+      "semantic_verification_status": "not_human_verified",
+      "geometry_method": "visual_roi_ink_extrema_v029",
+      "reference_roi_xyxy": [
+        415,
+        420,
+        450,
+        455
+      ],
+      "reference_view_width": 1329,
+      "crop_ref": {
+        "crop_archive": "refined_crops/v029/s015_L_refined_crops.zip",
+        "crop_member": "s015_L_refined_element_0123.png",
+        "pixel_sha256": "bb7df163c7f923ca5d1343ced128bf10a0e1be66c9ff4016a77ab112afbe93d9",
+        "width": 64,
+        "height": 66
+      }
+    },
+    {
+      "id": "s015_L_refined_element_0125",
+      "kind": "element",
+      "status": "ai_preliminary_visual_v029",
+      "parent_id": "s015_L_refined_entry_0124",
+      "semantic_role": "null_symbol",
+      "element_type": "readable",
+      "representation": "handwritten_text",
+      "transcription": "al",
+      "symbol_id": null,
+      "review_flags": [],
+      "bbox_xyxy": [
+        959,
+        840,
+        1036,
+        909
+      ],
+      "semantic_annotation_status": "ai_preliminary_visual_v029",
+      "semantic_verification_status": "not_human_verified",
+      "geometry_method": "visual_roi_ink_extrema_v029",
+      "reference_roi_xyxy": [
+        478,
+        418,
+        519,
+        456
+      ],
+      "reference_view_width": 1329,
+      "crop_ref": {
+        "crop_archive": "refined_crops/v029/s015_L_refined_crops.zip",
+        "crop_member": "s015_L_refined_element_0125.png",
+        "pixel_sha256": "27c2bd92c71209adb80b42fdba82b5cc78b10aa0139517698e5f7c39fe597370",
+        "width": 77,
+        "height": 69
+      }
+    },
+    {
+      "id": "s015_L_refined_element_0127",
+      "kind": "element",
+      "status": "ai_preliminary_visual_v029",
+      "parent_id": "s015_L_refined_entry_0126",
+      "semantic_role": "null_symbol",
+      "element_type": "readable",
+      "representation": "handwritten_text",
+      "transcription": "il",
+      "symbol_id": null,
+      "review_flags": [],
+      "bbox_xyxy": [
+        1091,
+        848,
+        1139,
+        908
+      ],
+      "semantic_annotation_status": "ai_preliminary_visual_v029",
+      "semantic_verification_status": "not_human_verified",
+      "geometry_method": "visual_roi_ink_extrema_v029",
+      "reference_roi_xyxy": [
+        544,
+        423,
+        571,
+        455
+      ],
+      "reference_view_width": 1329,
+      "crop_ref": {
+        "crop_archive": "refined_crops/v029/s015_L_refined_crops.zip",
+        "crop_member": "s015_L_refined_element_0127.png",
+        "pixel_sha256": "20548ddc48bf7606694ee55207993d3cc5d5c8cdf38521592deb0dcab2556df1",
+        "width": 48,
+        "height": 60
+      }
+    },
+    {
+      "id": "s015_L_refined_element_0129",
+      "kind": "element",
+      "status": "ai_preliminary_visual_v029",
+      "parent_id": "s015_L_refined_entry_0128",
+      "semantic_role": "null_symbol",
+      "element_type": "readable",
+      "representation": "handwritten_text",
+      "transcription": "ca",
+      "symbol_id": null,
+      "review_flags": [],
+      "bbox_xyxy": [
+        1188,
+        879,
+        1251,
+        911
+      ],
+      "semantic_annotation_status": "ai_preliminary_visual_v029",
+      "semantic_verification_status": "not_human_verified",
+      "geometry_method": "visual_roi_ink_extrema_v029",
+      "reference_roi_xyxy": [
+        592,
+        438,
+        628,
+        457
+      ],
+      "reference_view_width": 1329,
+      "crop_ref": {
+        "crop_archive": "refined_crops/v029/s015_L_refined_crops.zip",
+        "crop_member": "s015_L_refined_element_0129.png",
+        "pixel_sha256": "dfae2dd91165a9a597bba2ac4b7f3f506f393af7c75254a62223d99b4645beab",
+        "width": 63,
+        "height": 32
+      }
+    },
+    {
+      "id": "s015_L_refined_element_0131",
+      "kind": "element",
+      "status": "ai_preliminary_visual_v029",
+      "parent_id": "s015_L_refined_entry_0130",
+      "semantic_role": "null_symbol",
+      "element_type": "readable",
+      "representation": "handwritten_text",
+      "transcription": "ss",
+      "symbol_id": null,
+      "review_flags": [
+        "reading_review"
+      ],
+      "bbox_xyxy": [
+        1293,
+        845,
+        1365,
+        934
+      ],
+      "semantic_annotation_status": "ai_preliminary_visual_v029",
+      "semantic_verification_status": "not_human_verified",
+      "geometry_method": "visual_roi_ink_extrema_v029",
+      "reference_roi_xyxy": [
+        645,
+        421,
+        684,
+        468
+      ],
+      "reference_view_width": 1329,
+      "crop_ref": {
+        "crop_archive": "refined_crops/v029/s015_L_refined_crops.zip",
+        "crop_member": "s015_L_refined_element_0131.png",
+        "pixel_sha256": "b8a0dfdcef18ac506558b4d5784b2405b0e5823169f8b9ebf1478a38978f87e4",
+        "width": 72,
+        "height": 89
+      }
+    },
+    {
+      "id": "s015_L_refined_element_0133",
+      "kind": "element",
+      "status": "ai_preliminary_visual_v029",
+      "parent_id": "s015_L_refined_entry_0132",
+      "semantic_role": "null_symbol",
+      "element_type": "readable",
+      "representation": "handwritten_text",
+      "transcription": "az",
+      "symbol_id": null,
+      "review_flags": [
+        "reading_review"
+      ],
+      "bbox_xyxy": [
+        1393,
+        879,
+        1448,
+        922
+      ],
+      "semantic_annotation_status": "ai_preliminary_visual_v029",
+      "semantic_verification_status": "not_human_verified",
+      "geometry_method": "visual_roi_ink_extrema_v029",
+      "reference_roi_xyxy": [
+        695,
+        438,
+        725,
+        462
+      ],
+      "reference_view_width": 1329,
+      "crop_ref": {
+        "crop_archive": "refined_crops/v029/s015_L_refined_crops.zip",
+        "crop_member": "s015_L_refined_element_0133.png",
+        "pixel_sha256": "c903e72100154d2a8895355e396ebeec8e8c9af91f663c24091cc2e13f9cdf06",
+        "width": 55,
+        "height": 43
+      }
+    },
+    {
+      "id": "s015_L_refined_element_0135",
+      "kind": "element",
+      "status": "ai_preliminary_visual_v029",
+      "parent_id": "s015_L_refined_entry_0134",
+      "semantic_role": "null_symbol",
+      "element_type": "readable",
+      "representation": "handwritten_text",
+      "transcription": "aa",
+      "symbol_id": null,
+      "review_flags": [],
+      "bbox_xyxy": [
+        1476,
+        873,
+        1575,
+        913
+      ],
+      "semantic_annotation_status": "ai_preliminary_visual_v029",
+      "semantic_verification_status": "not_human_verified",
+      "geometry_method": "visual_roi_ink_extrema_v029",
+      "reference_roi_xyxy": [
+        737,
+        435,
+        789,
+        458
+      ],
+      "reference_view_width": 1329,
+      "crop_ref": {
+        "crop_archive": "refined_crops/v029/s015_L_refined_crops.zip",
+        "crop_member": "s015_L_refined_element_0135.png",
+        "pixel_sha256": "7ed8645e19606042f781435a6db2fcb3abb2617086cc716d2b89c34616c82bd4",
+        "width": 99,
+        "height": 40
+      }
+    },
+    {
+      "id": "s015_L_refined_element_0137",
+      "kind": "element",
+      "status": "ai_preliminary_visual_v029",
+      "parent_id": "s015_L_refined_entry_0136",
+      "semantic_role": "null_symbol",
+      "element_type": "readable",
+      "representation": "handwritten_text",
+      "transcription": "caualli",
+      "symbol_id": null,
+      "review_flags": [],
+      "bbox_xyxy": [
+        1649,
+        853,
+        1821,
+        918
+      ],
+      "semantic_annotation_status": "ai_preliminary_visual_v029",
+      "semantic_verification_status": "not_human_verified",
+      "geometry_method": "visual_roi_ink_extrema_v029",
+      "reference_roi_xyxy": [
+        823,
+        425,
+        912,
+        460
+      ],
+      "reference_view_width": 1329,
+      "crop_ref": {
+        "crop_archive": "refined_crops/v029/s015_L_refined_crops.zip",
+        "crop_member": "s015_L_refined_element_0137.png",
+        "pixel_sha256": "8b7b2f1e1318ec38da7319c65dbd59094041be5a1d0975ad6ee55fdaf6e0d700",
+        "width": 172,
+        "height": 65
+      }
+    },
+    {
+      "id": "s015_L_refined_element_0139",
+      "kind": "element",
+      "status": "ai_preliminary_visual_v029",
+      "parent_id": "s015_L_refined_entry_0138",
+      "semantic_role": "null_symbol",
+      "element_type": "readable",
+      "representation": "handwritten_text",
+      "transcription": "denari",
+      "symbol_id": null,
+      "review_flags": [],
+      "bbox_xyxy": [
+        1868,
+        854,
+        2008,
+        913
+      ],
+      "semantic_annotation_status": "ai_preliminary_visual_v029",
+      "semantic_verification_status": "not_human_verified",
+      "geometry_method": "visual_roi_ink_extrema_v029",
+      "reference_roi_xyxy": [
+        933,
+        426,
+        1005,
+        458
+      ],
+      "reference_view_width": 1329,
+      "crop_ref": {
+        "crop_archive": "refined_crops/v029/s015_L_refined_crops.zip",
+        "crop_member": "s015_L_refined_element_0139.png",
+        "pixel_sha256": "cec486c001c665cbdf0d4b0e03dfd27ea77b892bac018b85b265b7c8c35c3cba",
+        "width": 140,
+        "height": 59
+      }
+    },
+    {
+      "id": "s015_L_refined_element_0141",
+      "kind": "element",
+      "status": "ai_preliminary_visual_v029",
+      "parent_id": "s015_L_refined_entry_0140",
+      "semantic_role": "null_symbol",
+      "element_type": "readable",
+      "representation": "handwritten_text",
+      "transcription": "fanti",
+      "symbol_id": null,
+      "review_flags": [],
+      "bbox_xyxy": [
+        2053,
+        863,
+        2163,
+        928
+      ],
+      "semantic_annotation_status": "ai_preliminary_visual_v029",
+      "semantic_verification_status": "not_human_verified",
+      "geometry_method": "visual_roi_ink_extrema_v029",
+      "reference_roi_xyxy": [
+        1025,
+        430,
+        1083,
+        465
+      ],
+      "reference_view_width": 1329,
+      "crop_ref": {
+        "crop_archive": "refined_crops/v029/s015_L_refined_crops.zip",
+        "crop_member": "s015_L_refined_element_0141.png",
+        "pixel_sha256": "103260c7798b8429766d58b2db248c411742ec147986391056cc7075438f61e3",
+        "width": 110,
+        "height": 65
+      }
+    },
+    {
+      "id": "s015_L_refined_element_0143",
+      "kind": "element",
+      "status": "ai_preliminary_visual_v029",
+      "parent_id": "s015_L_refined_entry_0142",
+      "semantic_role": "null_symbol",
+      "element_type": "readable",
+      "representation": "handwritten_text",
+      "transcription": "gẽtedarme",
+      "symbol_id": null,
+      "review_flags": [
+        "reading_review"
+      ],
+      "bbox_xyxy": [
+        2186,
+        858,
+        2468,
+        948
+      ],
+      "semantic_annotation_status": "ai_preliminary_visual_v029",
+      "semantic_verification_status": "not_human_verified",
+      "geometry_method": "visual_roi_ink_extrema_v029",
+      "reference_roi_xyxy": [
+        1090,
+        422,
+        1234,
+        477
+      ],
+      "reference_view_width": 1329,
+      "crop_ref": {
+        "crop_archive": "refined_crops/v029/s015_L_refined_crops.zip",
+        "crop_member": "s015_L_refined_element_0143.png",
+        "pixel_sha256": "02a7854c9147eaea5c402004ca2700ba28603fedaec15db26f748c4634c2b6a0",
+        "width": 282,
+        "height": 90
+      }
+    },
+    {
+      "id": "s015_L_refined_element_0146",
+      "kind": "element",
+      "status": "ai_preliminary_visual_v029",
+      "parent_id": "s015_L_refined_entry_0145",
+      "semantic_role": "plaintext",
+      "element_type": "readable",
+      "representation": "handwritten_text",
+      "transcription": "Papa",
+      "symbol_id": null,
+      "review_flags": [],
+      "bbox_xyxy": [
+        375,
+        1102,
+        561,
+        1239
+      ],
+      "semantic_annotation_status": "ai_preliminary_visual_v029",
+      "semantic_verification_status": "not_human_verified",
+      "geometry_method": "visual_roi_ink_extrema_v029",
+      "reference_roi_xyxy": [
+        186,
+        550,
+        282,
+        621
+      ],
+      "reference_view_width": 1329,
+      "crop_ref": {
+        "crop_archive": "refined_crops/v029/s015_L_refined_crops.zip",
+        "crop_member": "s015_L_refined_element_0146.png",
+        "pixel_sha256": "756ba8866c581d0e585c1bd7288abcc64bf3d89fa959d55ce14ebb28f0afe2b0",
+        "width": 186,
+        "height": 137
+      }
+    },
+    {
+      "id": "s015_L_refined_element_0147",
+      "kind": "element",
+      "status": "ai_preliminary_visual_v029",
+      "parent_id": "s015_L_refined_entry_0145",
+      "semantic_role": "ciphertext",
+      "element_type": "symbol",
+      "representation": "special_symbol",
+      "transcription": null,
+      "symbol_id": "SYM_1233",
+      "review_flags": [],
+      "bbox_xyxy": [
+        869,
+        1119,
+        954,
+        1206
+      ],
+      "semantic_annotation_status": "ai_preliminary_visual_v029",
+      "semantic_verification_status": "not_human_verified",
+      "geometry_method": "visual_roi_ink_extrema_v029",
+      "reference_roi_xyxy": [
+        433,
+        555,
+        477,
+        603
+      ],
+      "reference_view_width": 1329,
+      "crop_ref": {
+        "crop_archive": "refined_crops/v029/s015_L_refined_crops.zip",
+        "crop_member": "s015_L_refined_element_0147.png",
+        "pixel_sha256": "e99e466f202fc060cf9769da1e84700c9e45744301d9a6a5708d2ecca0edb25e",
+        "width": 85,
+        "height": 87
+      },
+      "visual_symbol_review_v029": {
+        "decision": "provisional_match"
+      }
+    },
+    {
+      "id": "s015_L_refined_element_0149",
+      "kind": "element",
+      "status": "ai_preliminary_visual_v029",
+      "parent_id": "s015_L_refined_entry_0148",
+      "semantic_role": "plaintext",
+      "element_type": "readable",
+      "representation": "handwritten_text",
+      "transcription": "Imperator",
+      "symbol_id": null,
+      "review_flags": [],
+      "bbox_xyxy": [
+        388,
+        1202,
+        634,
+        1307
+      ],
+      "semantic_annotation_status": "ai_preliminary_visual_v029",
+      "semantic_verification_status": "not_human_verified",
+      "geometry_method": "visual_roi_ink_extrema_v029",
+      "reference_roi_xyxy": [
+        182,
+        594,
+        325,
+        658
+      ],
+      "reference_view_width": 1329,
+      "crop_ref": {
+        "crop_archive": "refined_crops/v029/s015_L_refined_crops.zip",
+        "crop_member": "s015_L_refined_element_0149.png",
+        "pixel_sha256": "cdc17d7c0d684826e5e81377a0f33cf50566e4b2863fc78a90f04fc4f9313b43",
+        "width": 246,
+        "height": 105
+      }
+    },
+    {
+      "id": "s015_L_refined_element_0150",
+      "kind": "element",
+      "status": "ai_preliminary_visual_v029",
+      "parent_id": "s015_L_refined_entry_0148",
+      "semantic_role": "ciphertext",
+      "element_type": "readable",
+      "representation": "handwritten_text",
+      "transcription": "ch",
+      "symbol_id": null,
+      "review_flags": [
+        "modified_letter_or_digit_review"
+      ],
+      "bbox_xyxy": [
+        870,
+        1204,
+        935,
+        1282
+      ],
+      "semantic_annotation_status": "ai_preliminary_visual_v029",
+      "semantic_verification_status": "not_human_verified",
+      "geometry_method": "visual_roi_ink_extrema_v029",
+      "reference_roi_xyxy": [
+        429,
+        602,
+        474,
+        641
+      ],
+      "reference_view_width": 1329,
+      "crop_ref": {
+        "crop_archive": "refined_crops/v029/s015_L_refined_crops.zip",
+        "crop_member": "s015_L_refined_element_0150.png",
+        "pixel_sha256": "d819406fe465dac81f3dafa7a89e9ccc5c4b67dcd4a6b53910a2c4f7d4e4779e",
+        "width": 65,
+        "height": 78
+      }
+    },
+    {
+      "id": "s015_L_refined_element_0152",
+      "kind": "element",
+      "status": "ai_preliminary_visual_v029",
+      "parent_id": "s015_L_refined_entry_0151",
+      "semantic_role": "plaintext",
+      "element_type": "readable",
+      "representation": "handwritten_text",
+      "transcription": "Rex Aragonum",
+      "symbol_id": null,
+      "review_flags": [],
+      "bbox_xyxy": [
+        382,
+        1282,
+        789,
+        1355
+      ],
+      "semantic_annotation_status": "ai_preliminary_visual_v029",
+      "semantic_verification_status": "not_human_verified",
+      "geometry_method": "visual_roi_ink_extrema_v029",
+      "reference_roi_xyxy": [
+        185,
+        641,
+        397,
+        682
+      ],
+      "reference_view_width": 1329,
+      "crop_ref": {
+        "crop_archive": "refined_crops/v029/s015_L_refined_crops.zip",
+        "crop_member": "s015_L_refined_element_0152.png",
+        "pixel_sha256": "58605c6cab0e44994d33113f306060297b04c749517177dd8d4c07b6c8b1e1ef",
+        "width": 407,
+        "height": 73
+      }
+    },
+    {
+      "id": "s015_L_refined_element_0153",
+      "kind": "element",
+      "status": "ai_preliminary_visual_v029",
+      "parent_id": "s015_L_refined_entry_0151",
+      "semantic_role": "ciphertext",
+      "element_type": "readable",
+      "representation": "handwritten_text",
+      "transcription": "ah",
+      "symbol_id": null,
+      "review_flags": [
+        "modified_letter_or_digit_review"
+      ],
+      "bbox_xyxy": [
+        864,
+        1280,
+        933,
+        1358
+      ],
+      "semantic_annotation_status": "ai_preliminary_visual_v029",
+      "semantic_verification_status": "not_human_verified",
+      "geometry_method": "visual_roi_ink_extrema_v029",
+      "reference_roi_xyxy": [
+        428,
+        640,
+        473,
+        679
+      ],
+      "reference_view_width": 1329,
+      "crop_ref": {
+        "crop_archive": "refined_crops/v029/s015_L_refined_crops.zip",
+        "crop_member": "s015_L_refined_element_0153.png",
+        "pixel_sha256": "8f31b795b1726a09e99ec73c6a09adbc6592911f6791f00d08933aaab8b6d389",
+        "width": 69,
+        "height": 78
+      }
+    },
+    {
+      "id": "s015_L_refined_element_0155",
+      "kind": "element",
+      "status": "ai_preliminary_visual_v029",
+      "parent_id": "s015_L_refined_entry_0154",
+      "semantic_role": "plaintext",
+      "element_type": "readable",
+      "representation": "handwritten_text",
+      "transcription": "Cardinales",
+      "symbol_id": null,
+      "review_flags": [],
+      "bbox_xyxy": [
+        379,
+        1344,
+        669,
+        1409
+      ],
+      "semantic_annotation_status": "ai_preliminary_visual_v029",
+      "semantic_verification_status": "not_human_verified",
+      "geometry_method": "visual_roi_ink_extrema_v029",
+      "reference_roi_xyxy": [
+        185,
+        672,
+        337,
+        710
+      ],
+      "reference_view_width": 1329,
+      "crop_ref": {
+        "crop_archive": "refined_crops/v029/s015_L_refined_crops.zip",
+        "crop_member": "s015_L_refined_element_0155.png",
+        "pixel_sha256": "738f8f060b14e64893e869bb0150c4be5a0514181598f5c69b69b248a0d87566",
+        "width": 290,
+        "height": 65
+      }
+    },
+    {
+      "id": "s015_L_refined_element_0156",
+      "kind": "element",
+      "status": "ai_preliminary_visual_v029",
+      "parent_id": "s015_L_refined_entry_0154",
+      "semantic_role": "ciphertext",
+      "element_type": "symbol",
+      "representation": "special_symbol",
+      "transcription": null,
+      "symbol_id": "SYM_1234",
+      "review_flags": [],
+      "bbox_xyxy": [
+        864,
+        1352,
+        952,
+        1422
+      ],
+      "semantic_annotation_status": "ai_preliminary_visual_v029",
+      "semantic_verification_status": "not_human_verified",
+      "geometry_method": "visual_roi_ink_extrema_v029",
+      "reference_roi_xyxy": [
+        432,
+        676,
+        478,
+        711
+      ],
+      "reference_view_width": 1329,
+      "crop_ref": {
+        "crop_archive": "refined_crops/v029/s015_L_refined_crops.zip",
+        "crop_member": "s015_L_refined_element_0156.png",
+        "pixel_sha256": "253408c021ffbd6c62657d5d0021e8f22c9985ed80a08243457068473514f6e6",
+        "width": 88,
+        "height": 70
+      },
+      "visual_symbol_review_v029": {
+        "decision": "provisional_match"
+      }
+    },
+    {
+      "id": "s015_L_refined_element_0158",
+      "kind": "element",
+      "status": "ai_preliminary_visual_v029",
+      "parent_id": "s015_L_refined_entry_0157",
+      "semantic_role": "plaintext",
+      "element_type": "readable",
+      "representation": "handwritten_text",
+      "transcription": "Oratores",
+      "symbol_id": null,
+      "review_flags": [],
+      "bbox_xyxy": [
+        381,
+        1438,
+        617,
+        1488
+      ],
+      "semantic_annotation_status": "ai_preliminary_visual_v029",
+      "semantic_verification_status": "not_human_verified",
+      "geometry_method": "visual_roi_ink_extrema_v029",
+      "reference_roi_xyxy": [
+        189,
+        718,
+        310,
+        745
+      ],
+      "reference_view_width": 1329,
+      "crop_ref": {
+        "crop_archive": "refined_crops/v029/s015_L_refined_crops.zip",
+        "crop_member": "s015_L_refined_element_0158.png",
+        "pixel_sha256": "5dcf0a99c85acfe39a8d83608c533c025a6c3e811d1909f84ec07ec3b24d299a",
+        "width": 236,
+        "height": 50
+      }
+    },
+    {
+      "id": "s015_L_refined_element_0159",
+      "kind": "element",
+      "status": "ai_preliminary_visual_v029",
+      "parent_id": "s015_L_refined_entry_0157",
+      "semantic_role": "ciphertext",
+      "element_type": "readable",
+      "representation": "handwritten_text",
+      "transcription": "bh",
+      "symbol_id": null,
+      "review_flags": [
+        "modified_letter_or_digit_review"
+      ],
+      "bbox_xyxy": [
+        873,
+        1424,
+        933,
+        1503
+      ],
+      "semantic_annotation_status": "ai_preliminary_visual_v029",
+      "semantic_verification_status": "not_human_verified",
+      "geometry_method": "visual_roi_ink_extrema_v029",
+      "reference_roi_xyxy": [
+        435,
+        711,
+        468,
+        753
+      ],
+      "reference_view_width": 1329,
+      "crop_ref": {
+        "crop_archive": "refined_crops/v029/s015_L_refined_crops.zip",
+        "crop_member": "s015_L_refined_element_0159.png",
+        "pixel_sha256": "9d0a0d07c7b79b7a886f312c3dc490dc0d1cb6bca841b90b3e9865b6925fb14b",
+        "width": 60,
+        "height": 79
+      }
+    },
+    {
+      "id": "s015_L_refined_element_0162",
+      "kind": "element",
+      "status": "ai_preliminary_visual_v029",
+      "parent_id": "s015_L_refined_entry_0161",
+      "semantic_role": "plaintext",
+      "element_type": "readable",
+      "representation": "handwritten_text",
+      "transcription": "Rex Francie",
+      "symbol_id": null,
+      "review_flags": [
+        "reading_review"
+      ],
+      "bbox_xyxy": [
+        1359,
+        1147,
+        1767,
+        1229
+      ],
+      "semantic_annotation_status": "ai_preliminary_visual_v029",
+      "semantic_verification_status": "not_human_verified",
+      "geometry_method": "visual_roi_ink_extrema_v029",
+      "reference_roi_xyxy": [
+        675,
+        568,
+        886,
+        615
+      ],
+      "reference_view_width": 1329,
+      "crop_ref": {
+        "crop_archive": "refined_crops/v029/s015_L_refined_crops.zip",
+        "crop_member": "s015_L_refined_element_0162.png",
+        "pixel_sha256": "dd536316dc713587d5c2f8f96988cca24d54e9c64c504976ecc3ff914808cb10",
+        "width": 408,
+        "height": 82
+      }
+    },
+    {
+      "id": "s015_L_refined_element_0163",
+      "kind": "element",
+      "status": "ai_preliminary_visual_v029",
+      "parent_id": "s015_L_refined_entry_0161",
+      "semantic_role": "ciphertext",
+      "element_type": "symbol",
+      "representation": "special_symbol",
+      "transcription": null,
+      "symbol_id": "SYM_0465",
+      "review_flags": [],
+      "bbox_xyxy": [
+        1933,
+        1134,
+        2052,
+        1217
+      ],
+      "semantic_annotation_status": "ai_preliminary_visual_v029",
+      "semantic_verification_status": "not_human_verified",
+      "geometry_method": "visual_roi_ink_extrema_v029",
+      "reference_roi_xyxy": [
+        965,
+        566,
+        1027,
+        610
+      ],
+      "reference_view_width": 1329,
+      "crop_ref": {
+        "crop_archive": "refined_crops/v029/s015_L_refined_crops.zip",
+        "crop_member": "s015_L_refined_element_0163.png",
+        "pixel_sha256": "0521473389422982b7446782e2e8e4bb15bba9a95795b971c9c620acbab64bc3",
+        "width": 119,
+        "height": 83
+      },
+      "visual_symbol_review_v029": {
+        "decision": "provisional_match"
+      }
+    },
+    {
+      "id": "s015_L_refined_element_0165",
+      "kind": "element",
+      "status": "ai_preliminary_visual_v029",
+      "parent_id": "s015_L_refined_entry_0164",
+      "semantic_role": "plaintext",
+      "element_type": "readable",
+      "representation": "handwritten_text",
+      "transcription": "Rex Renatus",
+      "symbol_id": null,
+      "review_flags": [],
+      "bbox_xyxy": [
+        1359,
+        1228,
+        1776,
+        1291
+      ],
+      "semantic_annotation_status": "ai_preliminary_visual_v029",
+      "semantic_verification_status": "not_human_verified",
+      "geometry_method": "visual_roi_ink_extrema_v029",
+      "reference_roi_xyxy": [
+        678,
+        613,
+        889,
+        647
+      ],
+      "reference_view_width": 1329,
+      "crop_ref": {
+        "crop_archive": "refined_crops/v029/s015_L_refined_crops.zip",
+        "crop_member": "s015_L_refined_element_0165.png",
+        "pixel_sha256": "ad2a3e846c20594918996a2bbfa3a59132ed097c49d4e136c84b231d7178657a",
+        "width": 417,
+        "height": 63
+      }
+    },
+    {
+      "id": "s015_L_refined_element_0166",
+      "kind": "element",
+      "status": "ai_preliminary_visual_v029",
+      "parent_id": "s015_L_refined_entry_0164",
+      "semantic_role": "ciphertext",
+      "element_type": "readable",
+      "representation": "handwritten_text",
+      "transcription": "bhᵒ",
+      "symbol_id": null,
+      "review_flags": [
+        "modified_letter_or_digit_review"
+      ],
+      "bbox_xyxy": [
+        1962,
+        1219,
+        2042,
+        1302
+      ],
+      "semantic_annotation_status": "ai_preliminary_visual_v029",
+      "semantic_verification_status": "not_human_verified",
+      "geometry_method": "visual_roi_ink_extrema_v029",
+      "reference_roi_xyxy": [
+        976,
+        606,
+        1026,
+        651
+      ],
+      "reference_view_width": 1329,
+      "crop_ref": {
+        "crop_archive": "refined_crops/v029/s015_L_refined_crops.zip",
+        "crop_member": "s015_L_refined_element_0166.png",
+        "pixel_sha256": "b2bcf0ca6c7aad4b647b415239479c332c559296940eccacd362262e8a325c86",
+        "width": 80,
+        "height": 83
+      }
+    },
+    {
+      "id": "s015_L_refined_element_0168",
+      "kind": "element",
+      "status": "ai_preliminary_visual_v029",
+      "parent_id": "s015_L_refined_entry_0167",
+      "semantic_role": "plaintext",
+      "element_type": "readable",
+      "representation": "handwritten_text",
+      "transcription": "Veneti",
+      "symbol_id": null,
+      "review_flags": [],
+      "bbox_xyxy": [
+        1356,
+        1304,
+        1542,
+        1347
+      ],
+      "semantic_annotation_status": "ai_preliminary_visual_v029",
+      "semantic_verification_status": "not_human_verified",
+      "geometry_method": "visual_roi_ink_extrema_v029",
+      "reference_roi_xyxy": [
+        677,
+        651,
+        772,
+        675
+      ],
+      "reference_view_width": 1329,
+      "crop_ref": {
+        "crop_archive": "refined_crops/v029/s015_L_refined_crops.zip",
+        "crop_member": "s015_L_refined_element_0168.png",
+        "pixel_sha256": "ac31f15d943574340479e94890972bc68d5b9bbf5136d6c2cca716d723790d00",
+        "width": 186,
+        "height": 43
+      }
+    },
+    {
+      "id": "s015_L_refined_element_0169",
+      "kind": "element",
+      "status": "ai_preliminary_visual_v029",
+      "parent_id": "s015_L_refined_entry_0167",
+      "semantic_role": "ciphertext",
+      "element_type": "readable",
+      "representation": "handwritten_text",
+      "transcription": "mp",
+      "symbol_id": null,
+      "review_flags": [
+        "modified_letter_or_digit_review"
+      ],
+      "bbox_xyxy": [
+        1962,
+        1318,
+        2079,
+        1382
+      ],
+      "semantic_annotation_status": "ai_preliminary_visual_v029",
+      "semantic_verification_status": "not_human_verified",
+      "geometry_method": "visual_roi_ink_extrema_v029",
+      "reference_roi_xyxy": [
+        976,
+        650,
+        1046,
+        691
+      ],
+      "reference_view_width": 1329,
+      "crop_ref": {
+        "crop_archive": "refined_crops/v029/s015_L_refined_crops.zip",
+        "crop_member": "s015_L_refined_element_0169.png",
+        "pixel_sha256": "07dd1391e76a21c223ee8f899f37206214eeaaed3d8f1445d018932b9af66148",
+        "width": 117,
+        "height": 64
+      }
+    },
+    {
+      "id": "s015_L_refined_element_0171",
+      "kind": "element",
+      "status": "ai_preliminary_visual_v029",
+      "parent_id": "s015_L_refined_entry_0170",
+      "semantic_role": "plaintext",
+      "element_type": "readable",
+      "representation": "handwritten_text",
+      "transcription": "Florentini",
+      "symbol_id": null,
+      "review_flags": [],
+      "bbox_xyxy": [
+        1329,
+        1356,
+        1640,
+        1422
+      ],
+      "semantic_annotation_status": "ai_preliminary_visual_v029",
+      "semantic_verification_status": "not_human_verified",
+      "geometry_method": "visual_roi_ink_extrema_v029",
+      "reference_roi_xyxy": [
+        663,
+        677,
+        821,
+        712
+      ],
+      "reference_view_width": 1329,
+      "crop_ref": {
+        "crop_archive": "refined_crops/v029/s015_L_refined_crops.zip",
+        "crop_member": "s015_L_refined_element_0171.png",
+        "pixel_sha256": "b7a0b6ac4d3458e3681eb74bf111622555124f949570ea11bf975f57da05e9c6",
+        "width": 311,
+        "height": 66
+      }
+    },
+    {
+      "id": "s015_L_refined_element_0172",
+      "kind": "element",
+      "status": "ai_preliminary_visual_v029",
+      "parent_id": "s015_L_refined_entry_0170",
+      "semantic_role": "ciphertext",
+      "element_type": "readable",
+      "representation": "handwritten_text",
+      "transcription": "mh",
+      "symbol_id": null,
+      "review_flags": [
+        "modified_letter_or_digit_review"
+      ],
+      "bbox_xyxy": [
+        1957,
+        1364,
+        2039,
+        1454
+      ],
+      "semantic_annotation_status": "ai_preliminary_visual_v029",
+      "semantic_verification_status": "not_human_verified",
+      "geometry_method": "visual_roi_ink_extrema_v029",
+      "reference_roi_xyxy": [
+        976,
+        682,
+        1025,
+        727
+      ],
+      "reference_view_width": 1329,
+      "crop_ref": {
+        "crop_archive": "refined_crops/v029/s015_L_refined_crops.zip",
+        "crop_member": "s015_L_refined_element_0172.png",
+        "pixel_sha256": "620fc20935e44eedec9473b192dfc4f460e86795fa5876f593de4cfbae38364a",
+        "width": 82,
+        "height": 90
+      }
+    },
+    {
+      "id": "s015_L_refined_element_0174",
+      "kind": "element",
+      "status": "ai_preliminary_visual_v029",
+      "parent_id": "s015_L_refined_entry_0173",
+      "semantic_role": "plaintext",
+      "element_type": "readable",
+      "representation": "handwritten_text",
+      "transcription": "Januenses",
+      "symbol_id": null,
+      "review_flags": [],
+      "bbox_xyxy": [
+        1359,
+        1436,
+        1640,
+        1525
+      ],
+      "semantic_annotation_status": "ai_preliminary_visual_v029",
+      "semantic_verification_status": "not_human_verified",
+      "geometry_method": "visual_roi_ink_extrema_v029",
+      "reference_roi_xyxy": [
+        678,
+        717,
+        821,
+        764
+      ],
+      "reference_view_width": 1329,
+      "crop_ref": {
+        "crop_archive": "refined_crops/v029/s015_L_refined_crops.zip",
+        "crop_member": "s015_L_refined_element_0174.png",
+        "pixel_sha256": "6a82efb2abdadc1a27cf29e9e6f0b4984062ddd244a5a04362cd9e893e1684d2",
+        "width": 281,
+        "height": 89
+      }
+    },
+    {
+      "id": "s015_L_refined_element_0175",
+      "kind": "element",
+      "status": "ai_preliminary_visual_v029",
+      "parent_id": "s015_L_refined_entry_0173",
+      "semantic_role": "ciphertext",
+      "element_type": "symbol",
+      "representation": "special_symbol",
+      "transcription": null,
+      "symbol_id": "SYM_1235",
+      "review_flags": [],
+      "bbox_xyxy": [
+        1951,
+        1440,
+        2044,
+        1541
+      ],
+      "semantic_annotation_status": "ai_preliminary_visual_v029",
+      "semantic_verification_status": "not_human_verified",
+      "geometry_method": "visual_roi_ink_extrema_v029",
+      "reference_roi_xyxy": [
+        969,
+        720,
+        1029,
+        774
+      ],
+      "reference_view_width": 1329,
+      "crop_ref": {
+        "crop_archive": "refined_crops/v029/s015_L_refined_crops.zip",
+        "crop_member": "s015_L_refined_element_0175.png",
+        "pixel_sha256": "97c25ee7b9d08b919f8f9ef18c306948a6e038d0239c90597b4f1e917649ef82",
+        "width": 93,
+        "height": 101
+      },
+      "visual_symbol_review_v029": {
+        "decision": "provisional_match"
+      }
+    },
+    {
+      "id": "s015_L_refined_element_0178",
+      "kind": "element",
+      "status": "ai_preliminary_visual_v029",
+      "parent_id": "s015_L_refined_entry_0177",
+      "semantic_role": "metadata",
+      "element_type": "readable",
+      "representation": "handwritten_text",
+      "transcription": "I",
+      "symbol_id": null,
+      "review_flags": [],
+      "bbox_xyxy": [
+        2399,
+        3698,
+        2413,
+        3734
+      ],
+      "semantic_annotation_status": "ai_preliminary_visual_v029",
+      "semantic_verification_status": "not_human_verified",
+      "geometry_method": "visual_roi_ink_extrema_v029",
+      "reference_roi_xyxy": [
+        1194,
+        1845,
+        1214,
+        1870
+      ],
+      "reference_view_width": 1329,
+      "crop_ref": {
+        "crop_archive": "refined_crops/v029/s015_L_refined_crops.zip",
+        "crop_member": "s015_L_refined_element_0178.png",
+        "pixel_sha256": "10c703d515fcf5692c663a2b593b6a6791aac44f6b6c5c11063fff8b344aa938",
+        "width": 14,
+        "height": 36
+      }
+    }
+  ],
+  "symbol_occurrences": [
+    {
+      "id": "s015_L_refined_element_0032_occ",
+      "element_id": "s015_L_refined_element_0032",
+      "bbox_xyxy": [
+        580,
+        422,
+        653,
+        464
+      ],
+      "canonical_graphical_symbol_id": "SYM_0461",
+      "status": "ai_visual_provisional_match_v029"
+    },
+    {
+      "id": "s015_L_refined_element_0033_occ",
+      "element_id": "s015_L_refined_element_0033",
+      "bbox_xyxy": [
+        567,
+        473,
+        621,
+        530
+      ],
+      "canonical_graphical_symbol_id": "SYM_0041",
+      "status": "ai_visual_provisional_match_v029"
+    },
+    {
+      "id": "s015_L_refined_element_0037_occ",
+      "element_id": "s015_L_refined_element_0037",
+      "bbox_xyxy": [
+        647,
+        512,
+        719,
+        582
+      ],
+      "canonical_graphical_symbol_id": "SYM_1107",
+      "status": "ai_visual_provisional_match_v029"
+    },
+    {
+      "id": "s015_L_refined_element_0040_occ",
+      "element_id": "s015_L_refined_element_0040",
+      "bbox_xyxy": [
+        781,
+        420,
+        810,
+        451
+      ],
+      "canonical_graphical_symbol_id": "SYM_0737",
+      "status": "ai_visual_provisional_match_v029"
+    },
+    {
+      "id": "s015_L_refined_element_0041_occ",
+      "element_id": "s015_L_refined_element_0041",
+      "bbox_xyxy": [
+        768,
+        497,
+        831,
+        570
+      ],
+      "canonical_graphical_symbol_id": "SYM_0957",
+      "status": "ai_visual_provisional_match_v029"
+    },
+    {
+      "id": "s015_L_refined_element_0044_occ",
+      "element_id": "s015_L_refined_element_0044",
+      "bbox_xyxy": [
+        869,
+        417,
+        913,
+        458
+      ],
+      "canonical_graphical_symbol_id": "SYM_0334",
+      "status": "ai_visual_provisional_match_v029"
+    },
+    {
+      "id": "s015_L_refined_element_0049_occ",
+      "element_id": "s015_L_refined_element_0049",
+      "bbox_xyxy": [
+        955,
+        502,
+        1000,
+        536
+      ],
+      "canonical_graphical_symbol_id": "SYM_0328",
+      "status": "ai_visual_provisional_match_v029"
+    },
+    {
+      "id": "s015_L_refined_element_0052_occ",
+      "element_id": "s015_L_refined_element_0052",
+      "bbox_xyxy": [
+        1037,
+        398,
+        1091,
+        463
+      ],
+      "canonical_graphical_symbol_id": "SYM_0330",
+      "status": "ai_visual_provisional_match_v029"
+    },
+    {
+      "id": "s015_L_refined_element_0053_occ",
+      "element_id": "s015_L_refined_element_0053",
+      "bbox_xyxy": [
+        1041,
+        504,
+        1091,
+        572
+      ],
+      "canonical_graphical_symbol_id": "SYM_0310",
+      "status": "ai_visual_provisional_match_v029"
+    },
+    {
+      "id": "s015_L_refined_element_0056_occ",
+      "element_id": "s015_L_refined_element_0056",
+      "bbox_xyxy": [
+        1112,
+        430,
+        1161,
+        458
+      ],
+      "canonical_graphical_symbol_id": "SYM_0228",
+      "status": "ai_visual_provisional_match_v029"
+    },
+    {
+      "id": "s015_L_refined_element_0057_occ",
+      "element_id": "s015_L_refined_element_0057",
+      "bbox_xyxy": [
+        1122,
+        507,
+        1172,
+        553
+      ],
+      "canonical_graphical_symbol_id": "SYM_0346",
+      "status": "ai_visual_provisional_match_v029"
+    },
+    {
+      "id": "s015_L_refined_element_0062_occ",
+      "element_id": "s015_L_refined_element_0062",
+      "bbox_xyxy": [
+        1172,
+        480,
+        1238,
+        543
+      ],
+      "canonical_graphical_symbol_id": "SYM_0315",
+      "status": "ai_visual_provisional_match_v029"
+    },
+    {
+      "id": "s015_L_refined_element_0065_occ",
+      "element_id": "s015_L_refined_element_0065",
+      "bbox_xyxy": [
+        1269,
+        420,
+        1332,
+        466
+      ],
+      "canonical_graphical_symbol_id": "SYM_1109",
+      "status": "ai_visual_provisional_match_v029"
+    },
+    {
+      "id": "s015_L_refined_element_0066_occ",
+      "element_id": "s015_L_refined_element_0066",
+      "bbox_xyxy": [
+        1259,
+        500,
+        1322,
+        539
+      ],
+      "canonical_graphical_symbol_id": "SYM_1236",
+      "status": "ai_visual_provisional_match_v029"
+    },
+    {
+      "id": "s015_L_refined_element_0069_occ",
+      "element_id": "s015_L_refined_element_0069",
+      "bbox_xyxy": [
+        1355,
+        430,
+        1408,
+        463
+      ],
+      "canonical_graphical_symbol_id": "SYM_1237",
+      "status": "ai_visual_provisional_match_v029"
+    },
+    {
+      "id": "s015_L_refined_element_0070_occ",
+      "element_id": "s015_L_refined_element_0070",
+      "bbox_xyxy": [
+        1348,
+        504,
+        1403,
+        539
+      ],
+      "canonical_graphical_symbol_id": "SYM_0353",
+      "status": "ai_visual_provisional_match_v029"
+    },
+    {
+      "id": "s015_L_refined_element_0073_occ",
+      "element_id": "s015_L_refined_element_0073",
+      "bbox_xyxy": [
+        1435,
+        420,
+        1493,
+        471
+      ],
+      "canonical_graphical_symbol_id": "SYM_0301",
+      "status": "ai_visual_provisional_match_v029"
+    },
+    {
+      "id": "s015_L_refined_element_0074_occ",
+      "element_id": "s015_L_refined_element_0074",
+      "bbox_xyxy": [
+        1429,
+        499,
+        1485,
+        547
+      ],
+      "canonical_graphical_symbol_id": "SYM_0980",
+      "status": "ai_visual_provisional_match_v029"
+    },
+    {
+      "id": "s015_L_refined_element_0077_occ",
+      "element_id": "s015_L_refined_element_0077",
+      "bbox_xyxy": [
+        1514,
+        416,
+        1608,
+        498
+      ],
+      "canonical_graphical_symbol_id": "SYM_0481",
+      "status": "ai_visual_provisional_match_v029"
+    },
+    {
+      "id": "s015_L_refined_element_0078_occ",
+      "element_id": "s015_L_refined_element_0078",
+      "bbox_xyxy": [
+        1527,
+        495,
+        1604,
+        577
+      ],
+      "canonical_graphical_symbol_id": "SYM_0990",
+      "status": "ai_visual_provisional_match_v029"
+    },
+    {
+      "id": "s015_L_refined_element_0079_occ",
+      "element_id": "s015_L_refined_element_0079",
+      "bbox_xyxy": [
+        1527,
+        578,
+        1598,
+        654
+      ],
+      "canonical_graphical_symbol_id": "SYM_1335",
+      "status": "ai_visual_provisional_match_v029"
+    },
+    {
+      "id": "s015_L_refined_element_0082_occ",
+      "element_id": "s015_L_refined_element_0082",
+      "bbox_xyxy": [
+        1609,
+        434,
+        1670,
+        478
+      ],
+      "canonical_graphical_symbol_id": "SYM_0409",
+      "status": "ai_visual_provisional_match_v029"
+    },
+    {
+      "id": "s015_L_refined_element_0083_occ",
+      "element_id": "s015_L_refined_element_0083",
+      "bbox_xyxy": [
+        1628,
+        503,
+        1712,
+        545
+      ],
+      "canonical_graphical_symbol_id": "SYM_1242",
+      "status": "ai_visual_provisional_match_v029"
+    },
+    {
+      "id": "s015_L_refined_element_0091_occ",
+      "element_id": "s015_L_refined_element_0091",
+      "bbox_xyxy": [
+        1806,
+        488,
+        1854,
+        558
+      ],
+      "canonical_graphical_symbol_id": "SYM_0397",
+      "status": "ai_visual_provisional_match_v029"
+    },
+    {
+      "id": "s015_L_refined_element_0094_occ",
+      "element_id": "s015_L_refined_element_0094",
+      "bbox_xyxy": [
+        1883,
+        440,
+        1943,
+        468
+      ],
+      "canonical_graphical_symbol_id": "SYM_0007",
+      "status": "ai_visual_provisional_match_v029"
+    },
+    {
+      "id": "s015_L_refined_element_0095_occ",
+      "element_id": "s015_L_refined_element_0095",
+      "bbox_xyxy": [
+        1873,
+        513,
+        1930,
+        540
+      ],
+      "canonical_graphical_symbol_id": "SYM_0008",
+      "status": "ai_visual_provisional_match_v029"
+    },
+    {
+      "id": "s015_L_refined_element_0098_occ",
+      "element_id": "s015_L_refined_element_0098",
+      "bbox_xyxy": [
+        1979,
+        416,
+        2041,
+        479
+      ],
+      "canonical_graphical_symbol_id": "SYM_0520",
+      "status": "ai_visual_provisional_match_v029"
+    },
+    {
+      "id": "s015_L_refined_element_0099_occ",
+      "element_id": "s015_L_refined_element_0099",
+      "bbox_xyxy": [
+        1971,
+        489,
+        2029,
+        556
+      ],
+      "canonical_graphical_symbol_id": "SYM_1230",
+      "status": "ai_visual_provisional_match_v029"
+    },
+    {
+      "id": "s015_L_refined_element_0102_occ",
+      "element_id": "s015_L_refined_element_0102",
+      "bbox_xyxy": [
+        2068,
+        436,
+        2135,
+        489
+      ],
+      "canonical_graphical_symbol_id": "SYM_1227",
+      "status": "ai_visual_provisional_match_v029"
+    },
+    {
+      "id": "s015_L_refined_element_0107_occ",
+      "element_id": "s015_L_refined_element_0107",
+      "bbox_xyxy": [
+        2161,
+        439,
+        2231,
+        493
+      ],
+      "canonical_graphical_symbol_id": "SYM_0569",
+      "status": "ai_visual_provisional_match_v029"
+    },
+    {
+      "id": "s015_L_refined_element_0111_occ",
+      "element_id": "s015_L_refined_element_0111",
+      "bbox_xyxy": [
+        2262,
+        432,
+        2273,
+        482
+      ],
+      "canonical_graphical_symbol_id": "SYM_1228",
+      "status": "ai_visual_provisional_match_v029"
+    },
+    {
+      "id": "s015_L_refined_element_0112_occ",
+      "element_id": "s015_L_refined_element_0112",
+      "bbox_xyxy": [
+        2253,
+        510,
+        2293,
+        550
+      ],
+      "canonical_graphical_symbol_id": "SYM_1231",
+      "status": "ai_visual_provisional_match_v029"
+    },
+    {
+      "id": "s015_L_refined_element_0115_occ",
+      "element_id": "s015_L_refined_element_0115",
+      "bbox_xyxy": [
+        2355,
+        434,
+        2406,
+        505
+      ],
+      "canonical_graphical_symbol_id": "SYM_1229",
+      "status": "ai_visual_provisional_match_v029"
+    },
+    {
+      "id": "s015_L_refined_element_0116_occ",
+      "element_id": "s015_L_refined_element_0116",
+      "bbox_xyxy": [
+        2355,
+        516,
+        2399,
+        573
+      ],
+      "canonical_graphical_symbol_id": "SYM_1232",
+      "status": "ai_visual_provisional_match_v029"
+    },
+    {
+      "id": "s015_L_refined_element_0147_occ",
+      "element_id": "s015_L_refined_element_0147",
+      "bbox_xyxy": [
+        869,
+        1119,
+        954,
+        1206
+      ],
+      "canonical_graphical_symbol_id": "SYM_1233",
+      "status": "ai_visual_provisional_match_v029"
+    },
+    {
+      "id": "s015_L_refined_element_0156_occ",
+      "element_id": "s015_L_refined_element_0156",
+      "bbox_xyxy": [
+        864,
+        1352,
+        952,
+        1422
+      ],
+      "canonical_graphical_symbol_id": "SYM_1234",
+      "status": "ai_visual_provisional_match_v029"
+    },
+    {
+      "id": "s015_L_refined_element_0163_occ",
+      "element_id": "s015_L_refined_element_0163",
+      "bbox_xyxy": [
+        1933,
+        1134,
+        2052,
+        1217
+      ],
+      "canonical_graphical_symbol_id": "SYM_0465",
+      "status": "ai_visual_provisional_match_v029"
+    },
+    {
+      "id": "s015_L_refined_element_0175_occ",
+      "element_id": "s015_L_refined_element_0175",
+      "bbox_xyxy": [
+        1951,
+        1440,
+        2044,
+        1541
+      ],
+      "canonical_graphical_symbol_id": "SYM_1235",
+      "status": "ai_visual_provisional_match_v029"
+    }
+  ],
+  "mappings": [
+    {
+      "id": "s015_L_refined_entry_0021_mapping",
+      "entry_id": "s015_L_refined_entry_0021",
+      "status": "ai_preliminary_visual_v029",
+      "plaintext_element_ids": [
+        "s015_L_refined_element_0022"
+      ],
+      "ciphertext_alternatives": [
+        [
+          "s015_L_refined_element_0023"
+        ],
+        [
+          "s015_L_refined_element_0024"
+        ],
+        [
+          "s015_L_refined_element_0025"
+        ]
+      ],
+      "mapping_type": "one_to_many"
+    },
+    {
+      "id": "s015_L_refined_entry_0026_mapping",
+      "entry_id": "s015_L_refined_entry_0026",
+      "status": "ai_preliminary_visual_v029",
+      "plaintext_element_ids": [
+        "s015_L_refined_element_0027"
+      ],
+      "ciphertext_alternatives": [
+        [
+          "s015_L_refined_element_0028"
+        ],
+        [
+          "s015_L_refined_element_0029"
+        ]
+      ],
+      "mapping_type": "one_to_many"
+    },
+    {
+      "id": "s015_L_refined_entry_0030_mapping",
+      "entry_id": "s015_L_refined_entry_0030",
+      "status": "ai_preliminary_visual_v029",
+      "plaintext_element_ids": [
+        "s015_L_refined_element_0031"
+      ],
+      "ciphertext_alternatives": [
+        [
+          "s015_L_refined_element_0032"
+        ],
+        [
+          "s015_L_refined_element_0033"
+        ]
+      ],
+      "mapping_type": "one_to_many"
+    },
+    {
+      "id": "s015_L_refined_entry_0034_mapping",
+      "entry_id": "s015_L_refined_entry_0034",
+      "status": "ai_preliminary_visual_v029",
+      "plaintext_element_ids": [
+        "s015_L_refined_element_0035"
+      ],
+      "ciphertext_alternatives": [
+        [
+          "s015_L_refined_element_0036"
+        ],
+        [
+          "s015_L_refined_element_0037"
+        ]
+      ],
+      "mapping_type": "one_to_many"
+    },
+    {
+      "id": "s015_L_refined_entry_0038_mapping",
+      "entry_id": "s015_L_refined_entry_0038",
+      "status": "ai_preliminary_visual_v029",
+      "plaintext_element_ids": [
+        "s015_L_refined_element_0039"
+      ],
+      "ciphertext_alternatives": [
+        [
+          "s015_L_refined_element_0040"
+        ],
+        [
+          "s015_L_refined_element_0041"
+        ]
+      ],
+      "mapping_type": "one_to_many"
+    },
+    {
+      "id": "s015_L_refined_entry_0042_mapping",
+      "entry_id": "s015_L_refined_entry_0042",
+      "status": "ai_preliminary_visual_v029",
+      "plaintext_element_ids": [
+        "s015_L_refined_element_0043"
+      ],
+      "ciphertext_alternatives": [
+        [
+          "s015_L_refined_element_0044"
+        ],
+        [
+          "s015_L_refined_element_0045"
+        ]
+      ],
+      "mapping_type": "one_to_many"
+    },
+    {
+      "id": "s015_L_refined_entry_0046_mapping",
+      "entry_id": "s015_L_refined_entry_0046",
+      "status": "ai_preliminary_visual_v029",
+      "plaintext_element_ids": [
+        "s015_L_refined_element_0047"
+      ],
+      "ciphertext_alternatives": [
+        [
+          "s015_L_refined_element_0048"
+        ],
+        [
+          "s015_L_refined_element_0049"
+        ]
+      ],
+      "mapping_type": "one_to_many"
+    },
+    {
+      "id": "s015_L_refined_entry_0050_mapping",
+      "entry_id": "s015_L_refined_entry_0050",
+      "status": "ai_preliminary_visual_v029",
+      "plaintext_element_ids": [
+        "s015_L_refined_element_0051"
+      ],
+      "ciphertext_alternatives": [
+        [
+          "s015_L_refined_element_0052"
+        ],
+        [
+          "s015_L_refined_element_0053"
+        ]
+      ],
+      "mapping_type": "one_to_many"
+    },
+    {
+      "id": "s015_L_refined_entry_0054_mapping",
+      "entry_id": "s015_L_refined_entry_0054",
+      "status": "ai_preliminary_visual_v029",
+      "plaintext_element_ids": [
+        "s015_L_refined_element_0055"
+      ],
+      "ciphertext_alternatives": [
+        [
+          "s015_L_refined_element_0056"
+        ],
+        [
+          "s015_L_refined_element_0057"
+        ],
+        [
+          "s015_L_refined_element_0058"
+        ]
+      ],
+      "mapping_type": "one_to_many"
+    },
+    {
+      "id": "s015_L_refined_entry_0059_mapping",
+      "entry_id": "s015_L_refined_entry_0059",
+      "status": "ai_preliminary_visual_v029",
+      "plaintext_element_ids": [
+        "s015_L_refined_element_0060"
+      ],
+      "ciphertext_alternatives": [
+        [
+          "s015_L_refined_element_0061"
+        ],
+        [
+          "s015_L_refined_element_0062"
+        ]
+      ],
+      "mapping_type": "one_to_many"
+    },
+    {
+      "id": "s015_L_refined_entry_0063_mapping",
+      "entry_id": "s015_L_refined_entry_0063",
+      "status": "ai_preliminary_visual_v029",
+      "plaintext_element_ids": [
+        "s015_L_refined_element_0064"
+      ],
+      "ciphertext_alternatives": [
+        [
+          "s015_L_refined_element_0065"
+        ],
+        [
+          "s015_L_refined_element_0066"
+        ]
+      ],
+      "mapping_type": "one_to_many"
+    },
+    {
+      "id": "s015_L_refined_entry_0067_mapping",
+      "entry_id": "s015_L_refined_entry_0067",
+      "status": "ai_preliminary_visual_v029",
+      "plaintext_element_ids": [
+        "s015_L_refined_element_0068"
+      ],
+      "ciphertext_alternatives": [
+        [
+          "s015_L_refined_element_0069"
+        ],
+        [
+          "s015_L_refined_element_0070"
+        ]
+      ],
+      "mapping_type": "one_to_many"
+    },
+    {
+      "id": "s015_L_refined_entry_0071_mapping",
+      "entry_id": "s015_L_refined_entry_0071",
+      "status": "ai_preliminary_visual_v029",
+      "plaintext_element_ids": [
+        "s015_L_refined_element_0072"
+      ],
+      "ciphertext_alternatives": [
+        [
+          "s015_L_refined_element_0073"
+        ],
+        [
+          "s015_L_refined_element_0074"
+        ]
+      ],
+      "mapping_type": "one_to_many"
+    },
+    {
+      "id": "s015_L_refined_entry_0075_mapping",
+      "entry_id": "s015_L_refined_entry_0075",
+      "status": "ai_preliminary_visual_v029",
+      "plaintext_element_ids": [
+        "s015_L_refined_element_0076"
+      ],
+      "ciphertext_alternatives": [
+        [
+          "s015_L_refined_element_0077"
+        ],
+        [
+          "s015_L_refined_element_0078"
+        ],
+        [
+          "s015_L_refined_element_0079"
+        ]
+      ],
+      "mapping_type": "one_to_many"
+    },
+    {
+      "id": "s015_L_refined_entry_0080_mapping",
+      "entry_id": "s015_L_refined_entry_0080",
+      "status": "ai_preliminary_visual_v029",
+      "plaintext_element_ids": [
+        "s015_L_refined_element_0081"
+      ],
+      "ciphertext_alternatives": [
+        [
+          "s015_L_refined_element_0082"
+        ],
+        [
+          "s015_L_refined_element_0083"
+        ]
+      ],
+      "mapping_type": "one_to_many"
+    },
+    {
+      "id": "s015_L_refined_entry_0084_mapping",
+      "entry_id": "s015_L_refined_entry_0084",
+      "status": "ai_preliminary_visual_v029",
+      "plaintext_element_ids": [
+        "s015_L_refined_element_0085"
+      ],
+      "ciphertext_alternatives": [
+        [
+          "s015_L_refined_element_0086"
+        ],
+        [
+          "s015_L_refined_element_0087"
+        ]
+      ],
+      "mapping_type": "one_to_many"
+    },
+    {
+      "id": "s015_L_refined_entry_0088_mapping",
+      "entry_id": "s015_L_refined_entry_0088",
+      "status": "ai_preliminary_visual_v029",
+      "plaintext_element_ids": [
+        "s015_L_refined_element_0089"
+      ],
+      "ciphertext_alternatives": [
+        [
+          "s015_L_refined_element_0090"
+        ],
+        [
+          "s015_L_refined_element_0091"
+        ]
+      ],
+      "mapping_type": "one_to_many"
+    },
+    {
+      "id": "s015_L_refined_entry_0092_mapping",
+      "entry_id": "s015_L_refined_entry_0092",
+      "status": "ai_preliminary_visual_v029",
+      "plaintext_element_ids": [
+        "s015_L_refined_element_0093"
+      ],
+      "ciphertext_alternatives": [
+        [
+          "s015_L_refined_element_0094"
+        ],
+        [
+          "s015_L_refined_element_0095"
+        ]
+      ],
+      "mapping_type": "one_to_many"
+    },
+    {
+      "id": "s015_L_refined_entry_0096_mapping",
+      "entry_id": "s015_L_refined_entry_0096",
+      "status": "ai_preliminary_visual_v029",
+      "plaintext_element_ids": [
+        "s015_L_refined_element_0097"
+      ],
+      "ciphertext_alternatives": [
+        [
+          "s015_L_refined_element_0098"
+        ],
+        [
+          "s015_L_refined_element_0099"
+        ]
+      ],
+      "mapping_type": "one_to_many"
+    },
+    {
+      "id": "s015_L_refined_entry_0100_mapping",
+      "entry_id": "s015_L_refined_entry_0100",
+      "status": "ai_preliminary_visual_v029",
+      "plaintext_element_ids": [
+        "s015_L_refined_element_0101"
+      ],
+      "ciphertext_alternatives": [
+        [
+          "s015_L_refined_element_0102"
+        ],
+        [
+          "s015_L_refined_element_0103"
+        ],
+        [
+          "s015_L_refined_element_0104"
+        ]
+      ],
+      "mapping_type": "one_to_many"
+    },
+    {
+      "id": "s015_L_refined_entry_0105_mapping",
+      "entry_id": "s015_L_refined_entry_0105",
+      "status": "ai_preliminary_visual_v029",
+      "plaintext_element_ids": [
+        "s015_L_refined_element_0106"
+      ],
+      "ciphertext_alternatives": [
+        [
+          "s015_L_refined_element_0107"
+        ],
+        [
+          "s015_L_refined_element_0108"
+        ]
+      ],
+      "mapping_type": "one_to_many"
+    },
+    {
+      "id": "s015_L_refined_entry_0109_mapping",
+      "entry_id": "s015_L_refined_entry_0109",
+      "status": "ai_preliminary_visual_v029",
+      "plaintext_element_ids": [
+        "s015_L_refined_element_0110"
+      ],
+      "ciphertext_alternatives": [
+        [
+          "s015_L_refined_element_0111"
+        ],
+        [
+          "s015_L_refined_element_0112"
+        ]
+      ],
+      "mapping_type": "one_to_many"
+    },
+    {
+      "id": "s015_L_refined_entry_0113_mapping",
+      "entry_id": "s015_L_refined_entry_0113",
+      "status": "ai_preliminary_visual_v029",
+      "plaintext_element_ids": [
+        "s015_L_refined_element_0114"
+      ],
+      "ciphertext_alternatives": [
+        [
+          "s015_L_refined_element_0115"
+        ],
+        [
+          "s015_L_refined_element_0116"
+        ]
+      ],
+      "mapping_type": "one_to_many"
+    },
+    {
+      "id": "s015_L_refined_entry_0145_mapping",
+      "entry_id": "s015_L_refined_entry_0145",
+      "status": "ai_preliminary_visual_v029",
+      "plaintext_element_ids": [
+        "s015_L_refined_element_0146"
+      ],
+      "ciphertext_alternatives": [
+        [
+          "s015_L_refined_element_0147"
+        ]
+      ],
+      "mapping_type": "one_to_one"
+    },
+    {
+      "id": "s015_L_refined_entry_0148_mapping",
+      "entry_id": "s015_L_refined_entry_0148",
+      "status": "ai_preliminary_visual_v029",
+      "plaintext_element_ids": [
+        "s015_L_refined_element_0149"
+      ],
+      "ciphertext_alternatives": [
+        [
+          "s015_L_refined_element_0150"
+        ]
+      ],
+      "mapping_type": "one_to_one"
+    },
+    {
+      "id": "s015_L_refined_entry_0151_mapping",
+      "entry_id": "s015_L_refined_entry_0151",
+      "status": "ai_preliminary_visual_v029",
+      "plaintext_element_ids": [
+        "s015_L_refined_element_0152"
+      ],
+      "ciphertext_alternatives": [
+        [
+          "s015_L_refined_element_0153"
+        ]
+      ],
+      "mapping_type": "one_to_one"
+    },
+    {
+      "id": "s015_L_refined_entry_0154_mapping",
+      "entry_id": "s015_L_refined_entry_0154",
+      "status": "ai_preliminary_visual_v029",
+      "plaintext_element_ids": [
+        "s015_L_refined_element_0155"
+      ],
+      "ciphertext_alternatives": [
+        [
+          "s015_L_refined_element_0156"
+        ]
+      ],
+      "mapping_type": "one_to_one"
+    },
+    {
+      "id": "s015_L_refined_entry_0157_mapping",
+      "entry_id": "s015_L_refined_entry_0157",
+      "status": "ai_preliminary_visual_v029",
+      "plaintext_element_ids": [
+        "s015_L_refined_element_0158"
+      ],
+      "ciphertext_alternatives": [
+        [
+          "s015_L_refined_element_0159"
+        ]
+      ],
+      "mapping_type": "one_to_one"
+    },
+    {
+      "id": "s015_L_refined_entry_0161_mapping",
+      "entry_id": "s015_L_refined_entry_0161",
+      "status": "ai_preliminary_visual_v029",
+      "plaintext_element_ids": [
+        "s015_L_refined_element_0162"
+      ],
+      "ciphertext_alternatives": [
+        [
+          "s015_L_refined_element_0163"
+        ]
+      ],
+      "mapping_type": "one_to_one"
+    },
+    {
+      "id": "s015_L_refined_entry_0164_mapping",
+      "entry_id": "s015_L_refined_entry_0164",
+      "status": "ai_preliminary_visual_v029",
+      "plaintext_element_ids": [
+        "s015_L_refined_element_0165"
+      ],
+      "ciphertext_alternatives": [
+        [
+          "s015_L_refined_element_0166"
+        ]
+      ],
+      "mapping_type": "one_to_one"
+    },
+    {
+      "id": "s015_L_refined_entry_0167_mapping",
+      "entry_id": "s015_L_refined_entry_0167",
+      "status": "ai_preliminary_visual_v029",
+      "plaintext_element_ids": [
+        "s015_L_refined_element_0168"
+      ],
+      "ciphertext_alternatives": [
+        [
+          "s015_L_refined_element_0169"
+        ]
+      ],
+      "mapping_type": "one_to_one"
+    },
+    {
+      "id": "s015_L_refined_entry_0170_mapping",
+      "entry_id": "s015_L_refined_entry_0170",
+      "status": "ai_preliminary_visual_v029",
+      "plaintext_element_ids": [
+        "s015_L_refined_element_0171"
+      ],
+      "ciphertext_alternatives": [
+        [
+          "s015_L_refined_element_0172"
+        ]
+      ],
+      "mapping_type": "one_to_one"
+    },
+    {
+      "id": "s015_L_refined_entry_0173_mapping",
+      "entry_id": "s015_L_refined_entry_0173",
+      "status": "ai_preliminary_visual_v029",
+      "plaintext_element_ids": [
+        "s015_L_refined_element_0174"
+      ],
+      "ciphertext_alternatives": [
+        [
+          "s015_L_refined_element_0175"
+        ]
+      ],
+      "mapping_type": "one_to_one"
+    }
+  ],
+  "local_key_groups": [],
+  "image": {
+    "path": "images/s015_L.png",
+    "width": 2658,
+    "height": 3748,
+    "coordinate_system": "pixel_xyxy_half_open",
+    "rgb_pixel_sha256": "9066ce6603451ef012880b0fb604d3c3b8c1ff87102c9092c924cff11b39ff8b"
+  },
+  "provenance": {
+    "source_schema_version": "hcmp.annotation.v1",
+    "source_dataset_version": "0.29",
+    "source_annotation_metadata": {
+      "source": "merged_ordered.pdf",
+      "pdf_sha256": "b8c4d906f8834bd4e204c8588ef911651490fe4526ea887e7054ced391775152",
+      "pdf_page": 15,
+      "orientation": "90 degrees counterclockwise",
+      "spread_size": [
+        6800,
+        4400
+      ],
+      "crop_xyxy": [
+        520,
+        158,
+        3178,
+        3906
+      ],
+      "status": "ai_preliminary_visual_v029",
+      "folio": "10v"
+    },
+    "source_object_order": [
+      "s015_L_refined_section_0001",
+      "s015_L_refined_entry_0002",
+      "s015_L_refined_element_0003",
+      "s015_L_refined_entry_0004",
+      "s015_L_refined_element_0005",
+      "s015_L_refined_entry_0006",
+      "s015_L_refined_element_0007",
+      "s015_L_refined_entry_0008",
+      "s015_L_refined_element_0009",
+      "s015_L_refined_entry_0010",
+      "s015_L_refined_element_0011",
+      "s015_L_refined_entry_0012",
+      "s015_L_refined_element_0013",
+      "s015_L_refined_entry_0014",
+      "s015_L_refined_element_0015",
+      "s015_L_refined_entry_0016",
+      "s015_L_refined_element_0017",
+      "s015_L_refined_entry_0018",
+      "s015_L_refined_element_0019",
+      "s015_L_refined_section_0020",
+      "s015_L_refined_entry_0021",
+      "s015_L_refined_element_0022",
+      "s015_L_refined_element_0023",
+      "s015_L_refined_element_0024",
+      "s015_L_refined_element_0025",
+      "s015_L_refined_entry_0026",
+      "s015_L_refined_element_0027",
+      "s015_L_refined_element_0028",
+      "s015_L_refined_element_0029",
+      "s015_L_refined_entry_0030",
+      "s015_L_refined_element_0031",
+      "s015_L_refined_element_0032",
+      "s015_L_refined_element_0033",
+      "s015_L_refined_entry_0034",
+      "s015_L_refined_element_0035",
+      "s015_L_refined_element_0036",
+      "s015_L_refined_element_0037",
+      "s015_L_refined_entry_0038",
+      "s015_L_refined_element_0039",
+      "s015_L_refined_element_0040",
+      "s015_L_refined_element_0041",
+      "s015_L_refined_entry_0042",
+      "s015_L_refined_element_0043",
+      "s015_L_refined_element_0044",
+      "s015_L_refined_element_0045",
+      "s015_L_refined_entry_0046",
+      "s015_L_refined_element_0047",
+      "s015_L_refined_element_0048",
+      "s015_L_refined_element_0049",
+      "s015_L_refined_entry_0050",
+      "s015_L_refined_element_0051",
+      "s015_L_refined_element_0052",
+      "s015_L_refined_element_0053",
+      "s015_L_refined_entry_0054",
+      "s015_L_refined_element_0055",
+      "s015_L_refined_element_0056",
+      "s015_L_refined_element_0057",
+      "s015_L_refined_element_0058",
+      "s015_L_refined_entry_0059",
+      "s015_L_refined_element_0060",
+      "s015_L_refined_element_0061",
+      "s015_L_refined_element_0062",
+      "s015_L_refined_entry_0063",
+      "s015_L_refined_element_0064",
+      "s015_L_refined_element_0065",
+      "s015_L_refined_element_0066",
+      "s015_L_refined_entry_0067",
+      "s015_L_refined_element_0068",
+      "s015_L_refined_element_0069",
+      "s015_L_refined_element_0070",
+      "s015_L_refined_entry_0071",
+      "s015_L_refined_element_0072",
+      "s015_L_refined_element_0073",
+      "s015_L_refined_element_0074",
+      "s015_L_refined_entry_0075",
+      "s015_L_refined_element_0076",
+      "s015_L_refined_element_0077",
+      "s015_L_refined_element_0078",
+      "s015_L_refined_element_0079",
+      "s015_L_refined_entry_0080",
+      "s015_L_refined_element_0081",
+      "s015_L_refined_element_0082",
+      "s015_L_refined_element_0083",
+      "s015_L_refined_entry_0084",
+      "s015_L_refined_element_0085",
+      "s015_L_refined_element_0086",
+      "s015_L_refined_element_0087",
+      "s015_L_refined_entry_0088",
+      "s015_L_refined_element_0089",
+      "s015_L_refined_element_0090",
+      "s015_L_refined_element_0091",
+      "s015_L_refined_entry_0092",
+      "s015_L_refined_element_0093",
+      "s015_L_refined_element_0094",
+      "s015_L_refined_element_0095",
+      "s015_L_refined_entry_0096",
+      "s015_L_refined_element_0097",
+      "s015_L_refined_element_0098",
+      "s015_L_refined_element_0099",
+      "s015_L_refined_entry_0100",
+      "s015_L_refined_element_0101",
+      "s015_L_refined_element_0102",
+      "s015_L_refined_element_0103",
+      "s015_L_refined_element_0104",
+      "s015_L_refined_entry_0105",
+      "s015_L_refined_element_0106",
+      "s015_L_refined_element_0107",
+      "s015_L_refined_element_0108",
+      "s015_L_refined_entry_0109",
+      "s015_L_refined_element_0110",
+      "s015_L_refined_element_0111",
+      "s015_L_refined_element_0112",
+      "s015_L_refined_entry_0113",
+      "s015_L_refined_element_0114",
+      "s015_L_refined_element_0115",
+      "s015_L_refined_element_0116",
+      "s015_L_refined_section_0117",
+      "s015_L_refined_entry_0118",
+      "s015_L_refined_element_0119",
+      "s015_L_refined_entry_0120",
+      "s015_L_refined_element_0121",
+      "s015_L_refined_entry_0122",
+      "s015_L_refined_element_0123",
+      "s015_L_refined_entry_0124",
+      "s015_L_refined_element_0125",
+      "s015_L_refined_entry_0126",
+      "s015_L_refined_element_0127",
+      "s015_L_refined_entry_0128",
+      "s015_L_refined_element_0129",
+      "s015_L_refined_entry_0130",
+      "s015_L_refined_element_0131",
+      "s015_L_refined_entry_0132",
+      "s015_L_refined_element_0133",
+      "s015_L_refined_entry_0134",
+      "s015_L_refined_element_0135",
+      "s015_L_refined_entry_0136",
+      "s015_L_refined_element_0137",
+      "s015_L_refined_entry_0138",
+      "s015_L_refined_element_0139",
+      "s015_L_refined_entry_0140",
+      "s015_L_refined_element_0141",
+      "s015_L_refined_entry_0142",
+      "s015_L_refined_element_0143",
+      "s015_L_refined_section_0144",
+      "s015_L_refined_entry_0145",
+      "s015_L_refined_element_0146",
+      "s015_L_refined_element_0147",
+      "s015_L_refined_entry_0148",
+      "s015_L_refined_element_0149",
+      "s015_L_refined_element_0150",
+      "s015_L_refined_entry_0151",
+      "s015_L_refined_element_0152",
+      "s015_L_refined_element_0153",
+      "s015_L_refined_entry_0154",
+      "s015_L_refined_element_0155",
+      "s015_L_refined_element_0156",
+      "s015_L_refined_entry_0157",
+      "s015_L_refined_element_0158",
+      "s015_L_refined_element_0159",
+      "s015_L_refined_section_0160",
+      "s015_L_refined_entry_0161",
+      "s015_L_refined_element_0162",
+      "s015_L_refined_element_0163",
+      "s015_L_refined_entry_0164",
+      "s015_L_refined_element_0165",
+      "s015_L_refined_element_0166",
+      "s015_L_refined_entry_0167",
+      "s015_L_refined_element_0168",
+      "s015_L_refined_element_0169",
+      "s015_L_refined_entry_0170",
+      "s015_L_refined_element_0171",
+      "s015_L_refined_element_0172",
+      "s015_L_refined_entry_0173",
+      "s015_L_refined_element_0174",
+      "s015_L_refined_element_0175",
+      "s015_L_refined_section_0176",
+      "s015_L_refined_entry_0177",
+      "s015_L_refined_element_0178"
+    ]
+  },
+  "dataset_version": "0.29"
+}

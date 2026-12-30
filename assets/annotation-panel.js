@@ -1,11 +1,11 @@
-import {r as React, S as Link} from "./index-CWRCWwTA.js?rev=7e7613a605e0";
-import {SymbolPicker} from "./shape-editor.js?rev=7e7613a605e0";
-import {isV1} from "./annotation-v1.js?rev=7e7613a605e0";
-import {Transcription,warning} from "./key-transcription.js?rev=7e7613a605e0";
-import {readingIssue} from "./key-readings.js?rev=7e7613a605e0";
-import {ObjectTree} from "./annotation-tree.js?rev=7e7613a605e0";
-import {hierarchy} from "./annotation-order.js?rev=7e7613a605e0";
-import {KeyPreview,useReadingHover} from "./key-preview.js?rev=7e7613a605e0";
+import {r as React, S as Link} from "./index-CWRCWwTA.js?rev=2464deb2123a";
+import {SymbolPicker} from "./shape-editor.js?rev=2464deb2123a";
+import {isV1} from "./annotation-v1.js?rev=2464deb2123a";
+import {Transcription,warning} from "./key-transcription.js?rev=2464deb2123a";
+import {readingIssue} from "./key-readings.js?rev=2464deb2123a";
+import {ObjectTree} from "./annotation-tree.js?rev=2464deb2123a";
+import {hierarchy} from "./annotation-order.js?rev=2464deb2123a";
+import {KeyPreview,useReadingHover} from "./key-preview.js?rev=2464deb2123a";
 
 const el = React.createElement;
 const choices = {
@@ -66,7 +66,7 @@ export function AnnotationPanel({tree,data,symbols,selected,libraryShapes,change
   const related = selected && list.filter(o => o.id===selected.parent_id || selected.child_ids?.includes(o.id));
   function field(key) {
     const value = selected[key] ?? "";
-    const assignable=!source||["0.25","0.26","0.27","0.28"].includes(data.dataset_version)||data.dataset_id!=="tranchedino";
+    const assignable=!source||["0.25","0.26","0.27","0.28","0.29"].includes(data.dataset_version)||data.dataset_id!=="tranchedino";
     if(key==="symbol_id"&&editable&&assignable){
       if(selected.element_type!=="symbol"&&!value)return null;
       return el("div",{key},labels[key][Number(sk)],el(SymbolPicker,{documentMode:true,language,symbols,value,

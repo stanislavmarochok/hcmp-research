@@ -215,7 +215,7 @@ tranchedino-sym-0495 r4822 2256 6898
 tranchedino-sym-0497 r4322 2429 6469
 tranchedino-sym-0498 l2422 3239 a628619 1393
 tranchedino-sym-0499 m:3522 6595 8349
-tranchedino-sym-0501 [{"type":"CURVE","points":[[6.3,1.5],[-0.5,6.5],[6.3,9],[5,0.3]]}]
+tranchedino-sym-0501 a824241 4149 1595
 tranchedino-sym-0502 [{"type":"LINE","points":[[4.4,6.52],[6.89,6.49]]},{"type":"LETTER","value":"b","points":[[2.56,6.01],[2.28,2.62]]}]
 tranchedino-sym-0503 b:3524 4595 7369
 tranchedino-sym-0505 2129 6169 l7422
@@ -263,7 +263,7 @@ tranchedino-sym-0550 1392 l6722 1267
 tranchedino-sym-0551 7:5623 1191
 tranchedino-sym-0552 l2422 l8411 2394 3339 7259
 tranchedino-sym-0553 S:5522 1191 1999
-tranchedino-sym-0554 p71155539 d23 d78
+tranchedino-sym-0554 p821536485968 d24 d86
 tranchedino-sym-0555 p185188 d82 d86
 tranchedino-sym-0556 r3322 4588
 tranchedino-sym-0557 p71149539
@@ -620,7 +620,7 @@ tranchedino-sym-0892 r1622 3666 r8622 4642 6662
 tranchedino-sym-0893 r1622 3666 r8622 5651
 tranchedino-sym-0894 r2411 r6411 1383 8389
 tranchedino-sym-0895 a:2422 4494 5458
-tranchedino-sym-0896 a:2522 4696 5159 7673
+tranchedino-sym-0896 a:2522 u:5522 4696 8289
 tranchedino-sym-0897 a:2522 4686 9259
 tranchedino-sym-0898 a:2522 4575 l8411 7458
 tranchedino-sym-0899 a:2422 3494 6168 l7811
@@ -930,3 +930,148 @@ tranchedino-sym-1202 a811444 l3712 4494 i:8411
 tranchedino-sym-1203 a811444 l3712 4494 o:8411
 tranchedino-sym-1204 a811444 l3712 4494 u:8411
 tranchedino-sym-1205 p7121243547284979
+tranchedino-s125-r-element-206 l4422 l4722 4595 a:8511
+tranchedino-s125-r-element-209 l4422 l4722 4595 e:8511
+tranchedino-s125-r-element-212 l4422 l4722 4595 i:8511
+tranchedino-s114-r-element-95 p219751 p4972 6992
+tranchedino-s114-r-element-58 2129 p257479
+tranchedino-s046-l-element-156 p51165729 5696
+tranchedino-sym-1206 p122535 2551 2595 6158
+tranchedino-sym-1207 5159 a171435 3595
+tranchedino-sym-1208 5158 1555 r7722
+tranchedino-sym-1209 r3722 p35555373 5595
+tranchedino-sym-1210 2228 2565 r8522
+tranchedino-sym-1211 4149 1565 r8522
+tranchedino-sym-1212 r5212 r5812 5456
+tranchedino-sym-1213 r5322 c554626386988
+tranchedino-sym-1214 l6322 c6559281784
+tranchedino-sym-1215 2229 l4312 2595 r8211
+tranchedino-sym-1216 a182338 3898 5255 7275
+tranchedino-sym-1217 r2722 2595 p436284
+tranchedino-sym-1218 5157 l3722 1882
+tranchedino-sym-1219 3139 l5412 3696
+tranchedino-sym-1220 r2322 4149 1766 r8612
+tranchedino-sym-1221 l3312 l3612 3797 5965 7985
+tranchedino-sym-1222 c292744352211528697
+tranchedino-sym-1223 1981 p19364919
+tranchedino-sym-1224 a132357 l7612
+tranchedino-sym-1225 p71327437 d59
+tranchedino-sym-1226 a285288 d16 d96
+tranchedino-sym-1227 p145159 1474 r8411
+tranchedino-sym-1228 d52 d55 d58
+tranchedino-sym-1229 r6211 c15456693671748
+tranchedino-sym-1230 2923 l4312 2595 r8211
+tranchedino-sym-1231 d22 d82 d28 d88
+tranchedino-sym-1232 d52 a143545 r6512 a454968
+tranchedino-sym-1233 c:2722 h:6534 3393
+tranchedino-sym-1234 a:2722 h:6534 3393
+tranchedino-sym-1235 r2611 p414676 l8411 7659
+tranchedino-sym-1236 2327 2595 6248 9278
+tranchedino-sym-1237 1783 d33
+tranchedino-sym-1238 1797 3733 6763
+tranchedino-sym-1239 1881 1278 3298
+tranchedino-sym-1240 c1232456686 l8711 1661 3883
+tranchedino-sym-1241 a132445 2448 r5411 6494 8187
+tranchedino-sym-1242 a122346 r5611 6696
+tranchedino-sym-1243 5157 2383 r3722 r7722
+tranchedino-sym-1244 1188 1761 2882 4994
+tranchedino-sym-1245 a123246 r4611 5696 7379
+tranchedino-sym-1246 r2512 r4512 5595 7179
+tranchedino-sym-1247 p158529 2383 5155
+tranchedino-sym-1248 p:3434 p:6434 1796
+tranchedino-sym-1249 a143154 l6611 7595 7797
+tranchedino-sym-1250 a143356 r7611 r7211
+tranchedino-sym-1251 c14356453633418295976 a:8522
+tranchedino-sym-1252 c14356453633418295976 e:8522
+tranchedino-sym-1253 c14356453633418295976 d:8423
+tranchedino-sym-1254 c14354443232418293946 m:5522 6686 l8411 8659
+tranchedino-sym-1255 c14355443232418293965 6165 r7511
+tranchedino-sym-1256 c14354443232418293955 5155 r6511 7595
+tranchedino-sym-1257 c14354443232418293955 5155 r6511 7595 9298
+tranchedino-sym-1258 c14354443232418293965 6165 r7511 4393
+tranchedino-sym-1259 c14354443232418293955 5155 r6511 7595 d83 d87
+tranchedino-sym-1260 c14356453633418295965 6165 4393
+tranchedino-sym-1261 a133555 2955 l6412 6668 3898
+tranchedino-sym-1262 c14354443232418293955 5155 r6511 7595 d83
+tranchedino-sym-1263 a155185 5459
+tranchedino-sym-1264 2328 2595 6562
+tranchedino-sym-1265 r2422 2629 4494 6157 8177
+tranchedino-sym-1266 7156 1656 r7622
+tranchedino-sym-1267 r3312 4383 r8311 c434728192758
+tranchedino-sym-1268 5156 1393 1595 r5822
+tranchedino-sym-1269 r5211 6292 5357 r5811 1848
+tranchedino-sym-1270 2228 2494 6468
+tranchedino-sym-1271 a135183 r5511 5659
+tranchedino-sym-1272 a135183 3439 3696
+tranchedino-sym-1273 4149 l6312 1595 1696 1797
+tranchedino-sym-1274 l5411 c5567381979 r5211
+tranchedino-sym-1275 l3411 c354627192958 r5411 r7411
+tranchedino-sym-1276 2229 l3311 2494 7358 9378
+tranchedino-sym-1277 5159 l6312 1454 3137
+tranchedino-sym-1278 3139 l5312 3686
+tranchedino-sym-1279 2328 2595 d62
+tranchedino-sym-1280 p21257579
+tranchedino-sym-1281 p128288
+tranchedino-sym-1282 p212888 2575
+tranchedino-sym-1283 1797 d52
+tranchedino-sym-1284 r3322 r7322 5357 c5727681876
+tranchedino-sym-1285 r2612 r5612 r8612 c13316291
+tranchedino-sym-1286 p128288 d45
+tranchedino-sym-1287 p125892
+tranchedino-sym-1288 p185298
+tranchedino-sym-1289 r5211 1595 5559
+tranchedino-sym-1290 a123518 3585 l8312 7559
+tranchedino-sym-1291 d52 c173556688795
+tranchedino-sym-1292 2228 2595 7258
+tranchedino-sym-1293 2228 8288 2585
+tranchedino-sym-1294 1292 5258 1898
+tranchedino-sym-1295 r6311 5319 7379
+tranchedino-sym-1296 p125692 r5812
+tranchedino-sym-1297 1292 p285288
+tranchedino-sym-1298 2228 2595 d67
+tranchedino-sym-1299 r2611 r8611 3676 r5211
+tranchedino-sym-1300 r2411 r8411 3474 r5811
+tranchedino-sym-1301 a133618 3696 a:7212
+tranchedino-sym-1302 a133618 3696 e:7212
+tranchedino-sym-1303 a133618 3696 7173
+tranchedino-sym-1304 a133618 3696 r7211
+tranchedino-sym-1305 a133618 3696 u:7212
+tranchedino-sym-1306 c123344371925 4575 r8511
+tranchedino-sym-1307 c123344371925 4585 8288
+tranchedino-sym-1308 a123518 3595 6568
+tranchedino-sym-1309 a123518 3595 6562
+tranchedino-sym-1310 c123344371925 4595 6158 8178
+tranchedino-sym-1311 a133618 3696 r6211 r8211
+tranchedino-sym-1312 a123518 3595 6568 8588
+tranchedino-sym-1313 a327538
+tranchedino-sym-1314 2762 4577
+tranchedino-sym-1315 3238 7278 3476
+tranchedino-sym-1316 3139 3682
+tranchedino-sym-1317 4149 d75
+tranchedino-sym-1318 p722578
+tranchedino-sym-1319 1575 r8511 6238
+tranchedino-sym-1320 a335173 3339 7379 1595
+tranchedino-sym-1321 c8243455739
+tranchedino-sym-1322 p71436439
+tranchedino-sym-1323 1895 d33 d62
+tranchedino-sym-1324 r5622 d52
+tranchedino-sym-1325 1393 3137 6167 a365559 a668589
+tranchedino-sym-1326 P:3534 2878 l7711 6659
+tranchedino-sym-1327 A:3534 4898 d75
+tranchedino-sym-1328 1288 1882 d25 d75
+tranchedino-sym-1329 p22752822 7595
+tranchedino-sym-1330 2127 4147 2777 l7512 7759
+tranchedino-sym-1331 c824112194987845446
+tranchedino-sym-1332 5159 1353 r6411 5868
+tranchedino-sym-1333 m:4632 6797 d32 d62
+tranchedino-sym-1334 5159 1454 1656 r6521
+tranchedino-sym-1335 r4422 6494 c546618283759 d71
+tranchedino-sym-1336 2328 2696 r7211
+tranchedino-sym-1337 r3322 r3722 5393
+tranchedino-sym-1338 p17254755677695
+tranchedino-sym-1339 1454 5459 l7412
+tranchedino-sym-1340 3139 l5312 3676 r8611
+tranchedino-sym-1341 a123518 3575 a927598
+tranchedino-sym-1342 c123344371925 4595 7168
+tranchedino-sym-1343 p28248488 5158
+tranchedino-sym-1344 S:5546 1585

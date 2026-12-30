@@ -1,6 +1,26 @@
-# Tranchedino v0.28
+# Tranchedino v0.29
 
 Select **Complete dataset** for the current HCMP v1 release. The original ZIP button and CLI export still provide v0.20. Earlier releases remain available at their original paths.
+
+The six supplementary pages retain the full manuscript margins. All 50 scans match their recorded regions in the rotated source spreads. The [release record](../library/tranchedino/v029/conversion_audit.json) lists the earlier 44 regions under `reviewed_source_bounds` and the six additions under `crop_bounds`.
+
+| Page | Folio | Sections | Entries | Mappings | Elements | Readings | Symbol samples | Flagged readings |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| s015_L | 10v | 6 | 56 | 33 | 116 | 78 | 38 | 15 |
+| s016_L | 11v | 6 | 64 | 46 | 137 | 78 | 59 | 18 |
+| s029_R | 25r | 5 | 62 | 51 | 138 | 80 | 58 | 13 |
+| s030_L | 25v | 6 | 66 | 46 | 136 | 56 | 80 | 4 |
+| s099_R | 95r | 4 | 59 | 43 | 130 | 77 | 53 | 18 |
+| s155_L | 150v | 5 | 57 | 41 | 124 | 101 | 23 | 17 |
+| Total | | 32 | 364 | 260 | 781 | 470 | 311 | 85 |
+
+In `tranchedino-029.txt`, 47 tentative readings end in `~` and 38 modified letters or digits end in `*`. A number prefixed with `@` identifies a provisional graphical class. Each page has an annotation JSON, a full PNG, a thumbnail and an archive of native element crops. The class labels and geometric traces are visual interpretations pending expert review.
+
+The visual review of earlier pages changed 16 boxes, moved 52 samples and withdrew six uncertain matches. A dash in `tranchedino-029-symbols.tsv` keeps the sample in an individual unidentified record. Five former class links resolve to the merged classes. The review introduced 21 classes for distinct forms in older pages. A further 118 classes describe new forms on the six additions.
+
+Apply `tranchedino-029-bounds.tsv` in v0.28 coordinates before translating the annotations. Four scans gained 12 pixels along the top. On s159_R the crop ends above the printed caption. Only those five images use `images/v029/`. The page offsets appear in `adjusted_pages`. Native bounds, pixel checksums and polygons separating adjacent strokes are in `tranchedino_029.py`.
+
+## Earlier additions in v0.28
 
 The four new supplementary scans and the 18 restored scans show the full facsimile leaf, including its blank margins. The previous 22 scans and all existing page splits, element IDs and transcriptions are preserved. The [release record](../library/tranchedino/v028/conversion_audit.json) lists source bounds, translations, reviewed boxes, symbol moves and former class IDs.
 
@@ -117,7 +137,7 @@ Anyone can search the library by drawing. Creating and saving sample drawings re
 
 The idea of storing historical cipher keys in a common management system originated in [VEGA 2/0054/24](https://uim.fei.stuba.sk/vyskum/). Stanislav Marochok built HCMP for his doctoral research at UIM FEI STU. He independently designed and implemented every step of digitization and used his own software and resources to build HCMP and the Tranchedino dataset. He used no VEGA project materials for either.
 
-The acquisition project for all 44 Tranchedino pages is 23-03-12-A. The public copy and export metadata are defined in `tools/research_credits.py`. Release v0.22 added project metadata and acknowledgements to v0.21 without changing its annotations or splits. The complete package includes the credit in its README. Every task ZIP includes page credits in the manifest.
+The acquisition project for all 50 Tranchedino pages is 23-03-12-A. The public copy and export metadata are defined in `tools/research_credits.py`. Release v0.22 added project metadata and acknowledgements to v0.21 without changing its annotations or splits. The complete package includes the credit in its README. Every task ZIP includes page credits in the manifest.
 
 Account documents use the existing moderated notes field to persist optional credits. The editor separates it into notes, acquisition project and acknowledgements and displays the remaining character budget. Archival and editor JSON use `metadata.acquisition_project` and `metadata.acknowledgements`.
 
@@ -153,7 +173,7 @@ Run `python tools/tranchedino.py rebuild-symbols` to rebuild the public catalog 
 
 The public index covers every annotated symbol occurrence. The bilingual visual identifications live in `tools/tranchedino-shapes.tsv`. Each sample reference gives the source page and element number, e.g. `s052_L:0097`. Review the original ink, including orientation, loops, dots and crossings, before adding a sample to a group. Keep existing group codes stable. A distinctive shape may have one sample. Omitted occurrences appear individually as unidentified with a page reference. All groups are provisional and describe handwriting only.
 
-The public catalog records the source document, element, box and original ID for each crop. The v0.28 annotations, viewer, task exports and `library/catalog.json` share the same codes. Existing links to formerly unidentified symbols resolve to the corresponding shape.
+The public catalog records the source document, element, box and original ID for each crop. The v0.29 annotations, viewer, task exports and `library/catalog.json` share the same codes. Existing links to formerly unidentified symbols resolve to the corresponding shape.
 
 ## Source release
 

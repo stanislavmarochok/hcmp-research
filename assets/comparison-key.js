@@ -1,8 +1,8 @@
-import {r as React} from "./index-CWRCWwTA.js?rev=7e7613a605e0";
-import {editorView,fetchBytes,decode,reviewBytes,releasePath} from "./annotation-v1.js?rev=7e7613a605e0";
-import {KeyPreview} from "./key-preview.js?rev=7e7613a605e0";
-import {hierarchy} from "./annotation-order.js?rev=7e7613a605e0";
-import {objectsOf} from "./document-data.js?rev=7e7613a605e0";
+import {r as React} from "./index-CWRCWwTA.js?rev=2464deb2123a";
+import {editorView,fetchBytes,decode,reviewBytes,releasePath} from "./annotation-v1.js?rev=2464deb2123a";
+import {KeyPreview} from "./key-preview.js?rev=2464deb2123a";
+import {hierarchy} from "./annotation-order.js?rev=2464deb2123a";
+import {objectsOf} from "./document-data.js?rev=2464deb2123a";
 
 const el=React.createElement;
 export function ComparisonKey({record,symbols,language}) {

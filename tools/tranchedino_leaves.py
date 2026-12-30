@@ -1,4 +1,4 @@
-"""Rebase v0.27 annotations onto native leaves and apply the v0.28 visual review."""
+"""Apply versioned visual reviews without resampling the original scans."""
 import io
 import zipfile
 from collections import Counter
@@ -9,13 +9,14 @@ from PIL import Image
 
 from symbol_catalog import add_classes
 from tranchedino_028 import RESTORED, RESTORED_PIXELS
+from tranchedino_029 import PREVIOUS_BOUNDS, ADJUSTED, ADJUSTED_PIXELS
 from tranchedino_batch import batch_lines
 from tranchedino_review import tighten_parents
 
 
-def decisions(field, parse):
+def decisions(field, parse, release):
     rows = {}
-    path = Path(__file__).with_name(f'tranchedino-028-{field}.tsv')
+    path = Path(__file__).with_name(f'tranchedino-{release}-{field}.tsv')
     for line in path.read_text(encoding='utf8').splitlines():
         name, *values = line.split('\t')
         eid = name.replace(':', '_refined_element_')
@@ -52,10 +53,35 @@ def restore(page, row, source, files, check, slug):
     return dx, dy
 
 
-def recrop(page, changed, samples, files, source):
+def adjust_border(page, row, source, files, check, slug):
+    """Keep the ink intact when extending the top or trimming the printed caption."""
+    pid = row['page_id']
+    left, top, right, bottom = ADJUSTED[pid]
+    x, y, r, b = PREVIOUS_BOUNDS[pid]
+    dy = y-top
+    check((left, right) == (x, r) and dy in (0, 12) and bottom <= b, pid)
+    path = f'images/v029/{pid}.png'
+    files[path] = (source / path).read_bytes()
+    with Image.open(io.BytesIO(files.pop(row['image']))) as before, Image.open(source / path) as after:
+        check(after.mode == 'RGB' and after.size == (right-left, bottom-top), pid)
+        check(after.crop((0, dy, after.width, after.height)).tobytes() ==
+              before.crop((0, 0, before.width, bottom-y)).tobytes(), pid)
+        page['image'].update(path=path, width=after.width, height=after.height,
+                             rgb_pixel_sha256=ADJUSTED_PIXELS[pid])
+        after.thumbnail((400, 540))
+        after.save(source.parent / (slug(pid)+'.webp'), quality=82)
+    row['image'] = path
+    meta = page['provenance']['source_annotation_metadata']
+    if 'crop_xyxy' in meta:
+        check(meta['crop_xyxy'] == list(PREVIOUS_BOUNDS[pid]), pid)
+        meta['crop_xyxy'] = list(ADJUSTED[pid])
+    return 0, dy
+
+
+def recrop(page, changed, samples, files, source, release):
     """Copy unchanged PNGs exactly. Encode only the reviewed, resized rectangles."""
     pid = page['page_id']
-    name = f'refined_crops/v028/{pid}_refined_crops.zip'
+    name = f'refined_crops/v{release}/{pid}_refined_crops.zip'
     old = page['elements'][0]['crop_ref']['crop_archive']
     archive = io.BytesIO()
     with Image.open(source / page['image']['path']) as image, \
@@ -72,7 +98,7 @@ def recrop(page, changed, samples, files, source):
                 data = buf.getvalue()
                 ref.update(width=crop.width, height=crop.height, pixel_sha256=sha256(crop.tobytes()).hexdigest())
                 if eid in samples:
-                    path = 'symbol-crops/v028/' + member
+                    path = f'symbol-crops/v{release}/' + member
                     target = source.parent / path
                     target.parent.mkdir(exist_ok=True, parents=True)
                     target.write_bytes(data)
@@ -85,37 +111,47 @@ def recrop(page, changed, samples, files, source):
     (source / name).write_bytes(files[name])
 
 
-def review_leaves(ds, pages, shapes, files, source, check, slug):
+def review_leaves(ds, pages, shapes, files, source, check, slug, release):
     codes = {s['code']:s for s in shapes if s['status'] != 'unidentified'}
     new = set(codes)
-    add_classes(codes, batch_lines('-review-shapes', ('028',)), check, slug)
+    add_classes(codes, batch_lines('-review-shapes', (release,)), check, slug)
     samples = {s['elementId']:s for shape in shapes for s in shape['samples']}
-    boxes = decisions('bounds', lambda *v: list(map(int, v)))
-    targets = decisions('symbols', lambda code: code)
+    boxes = decisions('bounds', lambda *v: list(map(int, v)), release)
+    targets = decisions('symbols', lambda code: None if code == '-' else code, release)
     audit = dict(restored_pages={}, adjusted_boxes=dict(boxes), reassignments={}, retired_codes={},
                  new_review_classes=sorted(codes.keys()-new))
+    if release == '029':
+        check(set(PREVIOUS_BOUNDS) == {p['page_id'] for p in pages}, 'Incomplete source review')
+        audit['reviewed_source_bounds'] = {**PREVIOUS_BOUNDS, **ADJUSTED}
+        audit['adjusted_pages'] = {}
+        title = dict(en='Small a and u on a crossed arm', sk='Malé a a u na prekríženom ramene')
+        codes['SYM_0896'].update(title=title, description={k:v+'.' for k,v in title.items()})
     for page, row in zip(pages, ds['pages'], strict=True):
         pid = page['page_id']
-        dx, dy = restore(page, row, source, files, check, slug)
-        if pid in RESTORED:
+        dx = dy = 0
+        if release == '028' and pid in RESTORED:
+            dx, dy = restore(page, row, source, files, check, slug)
             audit['restored_pages'][pid] = dict(crop_xyxy=RESTORED[pid], offset_xy=[dx,dy])
+        if release == '029' and pid in ADJUSTED:
+            dx, dy = adjust_border(page, row, source, files, check, slug)
+            audit['adjusted_pages'][pid] = dict(crop_xyxy=ADJUSTED[pid], offset_xy=[dx,dy])
         changed = set()
         occurrences = {o['element_id']:o for o in page['symbol_occurrences']}
         for e in page['elements']:
             eid = e['id']
-            # The review table uses v0.27 image coordinates, before restoration.
+            # Review tables are in the preceding release's native coordinates.
             box = e['bbox_xyxy']
             if eid in boxes:
                 reviewed = boxes.pop(eid)
                 check(reviewed != box and len(reviewed) == 4, eid)
                 box = reviewed
                 changed.add(eid)
-                e['geometry_method'] = 'reviewed_native_ink_extrema_v028'
+                e['geometry_method'] = 'reviewed_native_ink_extrema_v'+release
             e['bbox_xyxy'] = [v+k for v,k in zip(box, (dx,dy,dx,dy))]
-            if pid in RESTORED:
+            if release == '028' and pid in RESTORED:
                 e['reference_view_width'] = page['image']['width']//2
                 e['reference_roi_xyxy'] = [v+k//2 for v,k in zip(e['reference_roi_xyxy'], (dx,dy,dx,dy))]
-            if eid in changed and 'reference_roi_xyxy' in e:
+            if (eid in changed or (dy and release == '029')) and 'reference_roi_xyxy' in e:
                 x,y,r,b = e['bbox_xyxy']
                 e['reference_roi_xyxy'] = [x//2, y//2, (r+1)//2, (b+1)//2]
                 e['reference_view_width'] = page['image']['width']//2
@@ -127,17 +163,27 @@ def review_leaves(ds, pages, shapes, files, source, check, slug):
             if eid in targets:
                 previous = e['symbol_id']
                 code = targets.pop(eid)
-                check(previous in codes and code in codes and previous != code, eid)
+                check(previous in codes and (code is None or code in codes) and previous != code, eid)
                 codes[previous]['samples'].remove(sample)
-                codes[code]['samples'].append(sample)
                 e['symbol_id'] = occ['canonical_graphical_symbol_id'] = code
-                e['visual_symbol_review_v028'] = dict(decision='provisional_match')
-                occ['status'] = 'ai_visual_provisional_match_v028'
+                if code is not None:
+                    codes[code]['samples'].append(sample)
+                    e['visual_symbol_review_v'+release] = dict(decision='provisional_match')
+                    occ['status'] = 'ai_visual_provisional_match_v'+release
+                else:
+                    number = int(eid.rsplit('_', 1)[1])
+                    e.setdefault('review_flags', []).append('unresolved_visual_identity')
+                    e['visual_symbol_review_v'+release] = dict(decision='unresolved')
+                    occ['status'] = 'ai_preliminary_unresolved_v'+release
+                    shapes.append(dict(id=slug(f'{pid}-element-{number}'), code=f'{pid} #{number}',
+                        status='unidentified', samples=[sample], title=dict(en='Unidentified', sk='Neurčený znak'),
+                        description=dict(en=f'Element {number} on page {pid}. Check faint or overlapping ink.',
+                                         sk=f'Prvok {number} na strane {pid}. Skontrolujte slabé alebo prekrývajúce sa ťahy.')))
                 audit['reassignments'][eid] = dict(previous=previous, symbol_id=code)
         if changed:
-            recrop(page, changed, samples, files, source)
+            recrop(page, changed, samples, files, source, release)
         tighten_parents(page, Counter())
-    check(not boxes and not targets, 'Unused v0.28 decisions')
+    check(not boxes and not targets, 'Unused decisions for v'+release)
     for code, shape in codes.items():
         if not shape['samples']:
             destinations = {m['symbol_id'] for m in audit['reassignments'].values() if m['previous'] == code}

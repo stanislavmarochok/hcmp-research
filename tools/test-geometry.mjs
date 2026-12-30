@@ -7,7 +7,7 @@ const read=async file=>JSON.parse(await readFile(new URL("../library/"+file+".js
 const {symbols}=await read("catalog");
 const archived=(await read("legacy-references")).symbols;
 const all=[...symbols,...archived];
-assert.equal(symbols.length,852);
+assert.equal(symbols.length,992);
 assert.equal(archived.length,78);
 for(const code of ["SYM_0742","SYM_0743"]) {
   const graph=symbols.find(s=>s.code===code).composition;
