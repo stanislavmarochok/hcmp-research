@@ -1,4 +1,4 @@
-import {r as React} from "./index-CWRCWwTA.js?rev=3acda9015129";
+import {r as React} from "./index-CWRCWwTA.js?rev=7e7613a605e0";
 const el=(...args)=>React.createElement(...args);
 const tr=language=>(en,sk)=>language==="sk"?sk:en;
 const clamp=(v,max)=>Math.max(1,Math.min(max,v));

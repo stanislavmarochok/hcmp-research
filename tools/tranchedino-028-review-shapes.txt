@@ -1,0 +1,11 @@
+1106|Cross with a single upper left dot|Kríž s jednou bodkou vľavo hore
+1107|Right upper loop on a stem with two crossbars|Pravá horná slučka na stopke s dvoma priečkami
+1108|Straight stem hanging from one bar|Priama zvislica pod jednou priečkou
+1109|Short upright with a looped right extension|Krátka zvislica so slučkou na pravom ramene
+1110|Hooked upright and cross topped by a ring|Zahnutá zvislica a kríž s krúžkom navrchu
+1111|Three rings on a T with a low central ring|Tri krúžky na písmene T so spodným stredným krúžkom
+1112|Hanging left loop on a high right arm|Ľavá visiaca slučka s vysokým pravým ramenom
+1113|Open low hook turned up into a straight arm|Otvorený spodný háčik s priamym pravým ramenom
+1114|Low ring and arm with a raised curl|Spodný krúžok s ramenom a zdvihnutým oblúčikom
+1115|Wave with a short spur on the falling stroke|Vlnovka s krátkym výbežkom na klesajúcom ťahu
+1116|Small looped upright on a slanting loop|Malá zvislica so slučkou na šikmom oku

@@ -1,0 +1,289 @@
+{
+  "schema_version": "hcmp.annotation.v1",
+  "dataset_id": "tranchedino",
+  "dataset_version": "0.28",
+  "document_type": "cipher_key_page",
+  "page_id": "s159_R",
+  "image": {
+    "path": "images/s159_R.png",
+    "width": 2708,
+    "height": 3880,
+    "coordinate_system": "pixel_xyxy_half_open",
+    "rgb_pixel_sha256": "d883d11fba2c883dba9e34ad02171dd3cfa02d94d688410442d00dd7e4399722"
+  },
+  "metadata": {
+    "physical_key_id": null,
+    "source_spread": 159,
+    "split": "supplementary",
+    "conservative_group_id": "spread_159",
+    "visual_page_role": "cross_reference_only",
+    "primary": false,
+    "review_status": "ai_preliminary_not_human_verified",
+    "notes": [
+      "Refined alternative to same-page proposal; do not combine layers in a sample or split.",
+      "Page margins and obvious separator dots and leader lines excluded; visually ambiguous signs left unresolved.",
+      "Cross-reference page; reverse-side show-through excluded from mapping annotations.",
+      "Cross-reference page; reverse-side show-through excluded from mapping annotations."
+    ],
+    "acquisition_project": "23-03-12-A",
+    "acknowledgements": "This research was supported by the Early Stage Grant of the Faculty of Electrical Engineering and Information Technology, Slovak University of Technology in Bratislava, under project No. 23-03-12-A.",
+    "source_publication": "Francesco Tranchedino, Diplomatische Geheimschriften (Codex Vindobonensis 2398, Graz, 1970)",
+    "research_attribution": {
+      "author": "Stanislav Marochok",
+      "institution": "UIM FEI STU",
+      "concept_project": "VEGA 2/0054/24",
+      "concept": "The original idea of storing and managing historical cipher keys in a common system arose within VEGA 2/0054/24, “Digitalizácia, analýza, spracovanie a lúštenie historických šifrovaných dokumentov”.",
+      "doctoral_research": "Stanislav Marochok created HCMP for his doctoral research at UIM FEI STU in Bratislava as part of his work on VEGA 2/0054/24.",
+      "authorship": "Marochok independently designed and implemented the website and every step of its digitization process. He used his own software and resources to build HCMP and create the Tranchedino dataset. He used no VEGA project materials for either.",
+      "project_listing": "https://uim.fei.stuba.sk/vyskum/"
+    }
+  },
+  "sections": [
+    {
+      "id": "s159_R_refined_section_0001",
+      "kind": "section",
+      "status": "ai_preliminary_visual_v013",
+      "section_type": "heading",
+      "semantic_group": "metadata",
+      "reading_order": 0,
+      "child_ids": [
+        "s159_R_refined_entry_0002"
+      ],
+      "bbox_xyxy": [
+        701,
+        105,
+        1542,
+        223
+      ]
+    },
+    {
+      "id": "s159_R_refined_section_0004",
+      "kind": "section",
+      "status": "ai_preliminary_visual_v013",
+      "section_type": "cross_reference_note",
+      "semantic_group": "metadata",
+      "reading_order": 1,
+      "child_ids": [
+        "s159_R_refined_entry_0005",
+        "s159_R_refined_entry_0007"
+      ],
+      "bbox_xyxy": [
+        153,
+        325,
+        2219,
+        592
+      ]
+    }
+  ],
+  "entries": [
+    {
+      "id": "s159_R_refined_entry_0002",
+      "kind": "entry",
+      "status": "ai_preliminary_visual_v013",
+      "parent_id": "s159_R_refined_section_0001",
+      "entry_type": "single",
+      "child_ids": [
+        "s159_R_refined_element_0003"
+      ],
+      "bbox_xyxy": [
+        701,
+        105,
+        1542,
+        223
+      ]
+    },
+    {
+      "id": "s159_R_refined_entry_0005",
+      "kind": "entry",
+      "status": "ai_preliminary_visual_v013",
+      "parent_id": "s159_R_refined_section_0004",
+      "entry_type": "single",
+      "child_ids": [
+        "s159_R_refined_element_0006"
+      ],
+      "bbox_xyxy": [
+        153,
+        325,
+        2219,
+        491
+      ]
+    },
+    {
+      "id": "s159_R_refined_entry_0007",
+      "kind": "entry",
+      "status": "ai_preliminary_visual_v013",
+      "parent_id": "s159_R_refined_section_0004",
+      "entry_type": "single",
+      "child_ids": [
+        "s159_R_refined_element_0008"
+      ],
+      "bbox_xyxy": [
+        213,
+        472,
+        774,
+        592
+      ]
+    }
+  ],
+  "elements": [
+    {
+      "id": "s159_R_refined_element_0003",
+      "kind": "element",
+      "status": "ai_preliminary_visual_v013",
+      "bbox_xyxy": [
+        701,
+        105,
+        1542,
+        223
+      ],
+      "parent_id": "s159_R_refined_entry_0002",
+      "semantic_role": "metadata",
+      "element_type": "readable",
+      "representation": "handwritten_text",
+      "symbol_id": null,
+      "transcription": "Cum D. Bapta Sfondrato",
+      "semantic_annotation_status": "ai_visual_v021",
+      "semantic_verification_status": "not_human_verified",
+      "geometry_method": "native_ink_extrema_v025",
+      "reference_roi_xyxy": [
+        218,
+        27,
+        487,
+        73
+      ],
+      "reference_view_width": 850,
+      "review_flags": [],
+      "crop_ref": {
+        "crop_archive": "refined_crops/v028/s159_R_refined_crops.zip",
+        "crop_member": "s159_R_refined_element_0003.png",
+        "width": 841,
+        "height": 118,
+        "pixel_sha256": "18bb44b83e1468d077bfaa4f7a561929090d4579dd018055095e914a2b893a58"
+      }
+    },
+    {
+      "id": "s159_R_refined_element_0006",
+      "kind": "element",
+      "status": "ai_preliminary_visual_v013",
+      "bbox_xyxy": [
+        153,
+        325,
+        2219,
+        491
+      ],
+      "parent_id": "s159_R_refined_entry_0005",
+      "semantic_role": "metadata",
+      "element_type": "readable",
+      "representation": "handwritten_text",
+      "symbol_id": null,
+      "transcription": null,
+      "semantic_annotation_status": "ai_preliminary_visual_v013",
+      "semantic_verification_status": "not_human_verified",
+      "geometry_method": "native_ink_extrema_v025",
+      "reference_roi_xyxy": [
+        46,
+        99,
+        700,
+        154
+      ],
+      "reference_view_width": 850,
+      "review_flags": [
+        "foreground_near_roi_boundary"
+      ],
+      "crop_ref": {
+        "crop_archive": "refined_crops/v028/s159_R_refined_crops.zip",
+        "crop_member": "s159_R_refined_element_0006.png",
+        "width": 2066,
+        "height": 166,
+        "pixel_sha256": "7d54b412d7dbadd348c7501cf7487c8e9b09811ff7b602d68f917b4f5b336ed1"
+      }
+    },
+    {
+      "id": "s159_R_refined_element_0008",
+      "kind": "element",
+      "status": "ai_preliminary_visual_v013",
+      "bbox_xyxy": [
+        213,
+        472,
+        774,
+        592
+      ],
+      "parent_id": "s159_R_refined_entry_0007",
+      "semantic_role": "metadata",
+      "element_type": "readable",
+      "representation": "handwritten_text",
+      "symbol_id": null,
+      "transcription": "die xi Junij 1494",
+      "semantic_annotation_status": "ai_visual_v021",
+      "semantic_verification_status": "not_human_verified",
+      "geometry_method": "reviewed_native_ink_extrema_v028",
+      "reference_roi_xyxy": [
+        106,
+        236,
+        387,
+        296
+      ],
+      "reference_view_width": 1354,
+      "review_flags": [
+        "foreground_near_roi_boundary"
+      ],
+      "crop_ref": {
+        "crop_archive": "refined_crops/v028/s159_R_refined_crops.zip",
+        "crop_member": "s159_R_refined_element_0008.png",
+        "width": 561,
+        "height": 120,
+        "pixel_sha256": "1ec0d1fab9340c5e40a0240a38bff9d19fe75007f152eb8f458555effc563d8e"
+      }
+    }
+  ],
+  "mappings": [],
+  "symbol_occurrences": [],
+  "local_key_groups": [],
+  "provenance": {
+    "source_schema_version": "0.13",
+    "source_dataset_version": "0.20",
+    "source_annotation_metadata": {
+      "schema_version": "0.13",
+      "page_id": "s159_R",
+      "layer": "refined",
+      "image_size": [
+        2708,
+        3880
+      ],
+      "coordinate_system": "canonical cropped page, pixel xyxy half-open",
+      "source_rgb_sha256": "d883d11fba2c883dba9e34ad02171dd3cfa02d94d688410442d00dd7e4399722",
+      "status": "ai_preliminary_visual_v013",
+      "completeness": "visible_heading_and_cross_reference_proposed_not_human_verified",
+      "semantic_status": "preliminary_not_ground_truth",
+      "semantic_revision": "0.18",
+      "notes": [
+        "Refined alternative to same-page proposal; do not combine layers in a sample or split.",
+        "Page margins and obvious separator dots and leader lines excluded; visually ambiguous signs left unresolved.",
+        "Cross-reference page; reverse-side show-through excluded from mapping annotations.",
+        "Cross-reference page; reverse-side show-through excluded from mapping annotations."
+      ],
+      "page_role_review": {
+        "page_id": "s159_R",
+        "previous_page_role": "partial_or_key_beginning",
+        "source_view": "canonical_rgb_hash_verified",
+        "visual_page_role": "cross_reference_only",
+        "observation": "Heading and a short handwritten referral, faint background table appears mirrored from the reverse; no recto substitution table.",
+        "mapping_task_disposition": "metadata_only_not_key_mapping",
+        "review_status": "ai_visual_preliminary",
+        "visual_confidence": "full_resolution_review",
+        "document_group_status": "unresolved"
+      },
+      "local_key_groups": []
+    },
+    "source_object_order": [
+      "s159_R_refined_section_0001",
+      "s159_R_refined_entry_0002",
+      "s159_R_refined_element_0003",
+      "s159_R_refined_section_0004",
+      "s159_R_refined_entry_0005",
+      "s159_R_refined_element_0006",
+      "s159_R_refined_entry_0007",
+      "s159_R_refined_element_0008"
+    ]
+  }
+}

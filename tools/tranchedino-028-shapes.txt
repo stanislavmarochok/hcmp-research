@@ -1,0 +1,89 @@
+1117|Low arch joined to a right ring|Nízky oblúk spojený s pravým krúžkom
+1118|Low arch with “o” above the foot|Nízky oblúk so znakom „o“ nad pätkou
+1119|Low arch and a crossed arm ending in a ring|Nízky oblúk s prekríženým ramenom a koncovým krúžkom
+1120|Low arch with a dot above a downturned foot|Nízky oblúk s bodkou nad zahnutou pätkou
+1121|Low arch with “e” above the foot|Nízky oblúk so znakom „e“ nad pätkou
+1122|Low arch with “a” above the foot|Nízky oblúk so znakom „a“ nad pätkou
+1123|Low arch with “u” above the foot|Nízky oblúk so znakom „u“ nad pätkou
+1124|Low arch with a wave below the foot|Nízky oblúk s vlnovkou pod pätkou
+1125|Low arch with a ring directly above its peak|Nízky oblúk s krúžkom nad vrcholom
+1126|Low arch with a twice-crossed foot|Nízky oblúk s dvakrát prekríženou pätkou
+1127|Low arch with a ring in the middle of the foot|Nízky oblúk s krúžkom uprostred pätky
+1128|Low arch with an upright and a terminal ring|Nízky oblúk so zvislicou a krúžkom na konci
+1129|Low arch with a crossed left arm|Nízky oblúk s priečkou na ľavom ramene
+1130|Low arch and a low ring below the crossed foot|Nízky oblúk s krúžkom pod prekríženou pätkou
+1131|Two small rings on the head of a stem with a right arm|Dva krúžky na vrchole stopky s pravým ramenom
+1132|High right loop and a slashed arm|Vysoká pravá slučka so šikmo prekríženým ramenom
+1133|Upper loop and middle arm with “a” at upper right|Horná slučka a stredné rameno so znakom „a“ vpravo hore
+1134|Upper loop and middle arm with “e” at upper right|Horná slučka a stredné rameno so znakom „e“ vpravo hore
+1135|Upper loop with a dot under the high arm|Horná slučka s bodkou pod vysokým ramenom
+1136|Upper loop with a dot above the middle arm|Horná slučka s bodkou nad stredným ramenom
+1137|Upper loop with a little hook above the arm|Horná slučka s háčikom nad ramenom
+1138|Upper loop with a wave beneath its arm|Horná slučka s vlnovkou pod ramenom
+1139|Bent leg with two slashes on its arm|Zalomená nožička s dvoma šikmými priečkami
+1140|Bent leg with one tooth below the arm|Zalomená nožička so zubom pod ramenom
+1141|Bent leg with one tooth above the arm|Zalomená nožička so zubom nad ramenom
+1142|Bent leg with two teeth below the arm|Zalomená nožička s dvoma zubmi pod ramenom
+1143|Bent leg with two teeth above the arm|Zalomená nožička s dvoma zubmi nad ramenom
+1144|Bent leg joined to a terminal ring|Zalomená nožička s koncovým krúžkom
+1145|Bent leg with a hanging tooth before a ring|Zalomená nožička so zubom nadol pred krúžkom
+1146|Bent leg with a rising tooth before a ring|Zalomená nožička so zubom nahor pred krúžkom
+1147|Bent leg with an oblique stroke at the end of the arm|Zalomená nožička so šikmým ťahom na konci ramena
+1148|Bent leg below two crossbars|Zalomená nožička pod dvoma priečkami
+1149|Bent leg with a ring on its high right arm|Zalomená nožička s krúžkom na vysokom pravom ramene
+1150|Bent leg with a ring on its high left arm|Zalomená nožička s krúžkom na vysokom ľavom ramene
+1151|Bent leg joined to a falling right tip|Zalomená nožička s klesajúcim pravým koncom
+1152|Left lower loop with two slashes on its arm|Ľavá dolná slučka s dvoma šikmými priečkami na ramene
+1153|Right lower loop with “i” at upper right|Pravá dolná slučka so znakom „i“ vpravo hore
+1154|Right lower loop with “o” at upper right|Pravá dolná slučka so znakom „o“ vpravo hore
+1155|Right lower loop with “2” at upper right|Pravá dolná slučka so znakom „2“ vpravo hore
+1156|Left lower loop and foot with “e” at upper right|Ľavá dolná slučka a pätka so znakom „e“ vpravo hore
+1157|Right lower loop with “t” at upper right|Pravá dolná slučka so znakom „t“ vpravo hore
+1158|Left lower loop and foot with “i” at upper right|Ľavá dolná slučka a pätka so znakom „i“ vpravo hore
+1159|Right lower loop with “s” at upper right|Pravá dolná slučka so znakom „s“ vpravo hore
+1160|Left lower loop with a raised two|Ľavá dolná slučka so zdvihnutou dvojkou
+1161|Left lower loop and foot with “s” at upper right|Ľavá dolná slučka a pätka so znakom „s“ vpravo hore
+1162|Right lower loop with two slashes on its arm|Pravá dolná slučka s dvoma šikmými priečkami na ramene
+1163|Left lower loop and foot with “m” at upper right|Ľavá dolná slučka a pätka so znakom „m“ vpravo hore
+1164|Left lower loop and foot with “n” at upper right|Ľavá dolná slučka a pätka so znakom „n“ vpravo hore
+1165|Left lower loop and foot with “t” at upper right|Ľavá dolná slučka a pätka so znakom „t“ vpravo hore
+1166|Three with a cross on the upper arm|Trojka s krížom na hornom ramene
+1167|Three with “o” at upper right|Trojka so znakom „o“ vpravo hore
+1168|Low wave with a raised ring|Nízka vlna so zdvihnutým krúžkom
+1169|Three with two slashes on the upper arm|Trojka s dvoma šikmými priečkami na hornom ramene
+1170|Three with “a” at upper right|Trojka so znakom „a“ vpravo hore
+1171|Three with “e” at upper right|Trojka so znakom „e“ vpravo hore
+1172|Three with “i” at upper right|Trojka so znakom „i“ vpravo hore
+1173|Three with “u” at upper right|Trojka so znakom „u“ vpravo hore
+1174|Three curled teeth descending from a long bar|Tri zahnuté zuby pod dlhou priečkou
+1175|Bisected oval with a rising right loop|Preťatý ovál so stúpajúcou pravou slučkou
+1176|Two crests with a turned up right tip|Dva vrcholy so zdvihnutým pravým koncom
+1177|Tall right loop with an S curl at the foot|Vysoká pravá slučka s esovitým oblúčikom pri päte
+1178|Looped right angle with “a” inside|Pravý uhol so slučkou a znakom „a“ vnútri
+1179|Looped right angle with “e” inside|Pravý uhol so slučkou a znakom „e“ vnútri
+1180|Looped right angle with “i” inside|Pravý uhol so slučkou a znakom „i“ vnútri
+1181|Looped right angle with “u” inside|Pravý uhol so slučkou a znakom „u“ vnútri
+1182|Looped right angle with “2” inside|Pravý uhol so slučkou a znakom „2“ vnútri
+1183|Looped right angle with “s” inside|Pravý uhol so slučkou a znakom „s“ vnútri
+1184|Looped right angle with “t” inside|Pravý uhol so slučkou a znakom „t“ vnútri
+1185|Looped right angle with “x” inside|Pravý uhol so slučkou a znakom „x“ vnútri
+1186|Two slashes across the foot of a right angle|Dve šikmé priečky cez pätku pravého uhla
+1187|Looped right angle with “p” inside|Pravý uhol so slučkou a znakom „p“ vnútri
+1188|Looped right angle with “q” inside|Pravý uhol so slučkou a znakom „q“ vnútri
+1189|Looped right angle with “3” inside|Pravý uhol so slučkou a znakom „3“ vnútri
+1190|Looped right angle with “9” inside|Pravý uhol so slučkou a znakom „9“ vnútri
+1191|Looped right angle with “b” inside|Pravý uhol so slučkou a znakom „b“ vnútri
+1192|Left loop on a cross with a small ring above|Ľavá slučka na kríži s malým krúžkom navrchu
+1193|Small S below a short wave|Malé S pod krátkou vlnovkou
+1194|Two legs under a long bar ending in a ring|Dve nožičky pod dlhou čiarou s koncovým krúžkom
+1195|Three with a raised ring and a looped arm|Trojka so zdvihnutým krúžkom a slučkou na ramene
+1196|Cross with three rings and a straight foot|Kríž s troma krúžkami a rovnou pätkou
+1197|Cross with small caps at the top and right|Kríž s krátkymi zakončeniami hore a vpravo
+1198|Left-pointing triangle on a vertical stroke|Trojuholník smerujúci doľava na zvislici
+1199|Curved downstroke with a loop and a short arm|Oblý ťah nadol so slučkou a krátkym ramenom
+1200|Looped downstroke with “a” on the arm|Slučka so znakom „a“ na ramene
+1201|Looped downstroke with “e” on the arm|Slučka so znakom „e“ na ramene
+1202|Looped downstroke with “i” on the arm|Slučka so znakom „i“ na ramene
+1203|Looped downstroke with “o” on the arm|Slučka so znakom „o“ na ramene
+1204|Looped downstroke with “u” on the arm|Slučka so znakom „u“ na ramene
+1205|Tall stepped bracket opening to the right|Vysoká stupňovitá zátvorka otvorená doprava

@@ -20,8 +20,8 @@ const files=await run(["types","symbols","htr","yolo","coco"]);
 const classes=decode(files["symbols/compositions.json"]).classes;
 assert(classes.some(s=>s.symbol_id==="SYM_0821"&&s.composition.characters.a===1));
 const manifest=decode(files["manifest.json"]);
-assert.equal(manifest.dataset_version,"0.27");
-assert.equal(closed,40);
+assert.equal(manifest.dataset_version,"0.28");
+assert.equal(closed,44);
 for (const page of manifest.pages) {
   assert.equal(page.acquisition_project,"23-03-12-A");
   assert.match(page.acknowledgements,/Early Stage Grant.*23-03-12-A/);
@@ -41,7 +41,7 @@ for (const p of source.pages) {
   assert.equal(workspaceInput(boxes,"key").categories[1].name,"pair");
   const id=boxes.images.find(x=>x.file_name===p.image).id;
   const detections=boxes.annotations.filter(x=>x.image_id===id);
-  const labels=new TextDecoder().decode(files["labels/"+p.page_id+".txt"]).trim().split("\n");
+  const labels=new TextDecoder().decode(files[p.image.replace("images/","labels/").replace(".png",".txt")]).trim().split("\n");
   assert.equal(labels.length,page.annotations.length);
   assert.equal(detections.length,labels.length);
   for (const [i,line] of labels.entries()) {
@@ -54,8 +54,8 @@ for (const p of source.pages) {
   }
   count+=labels.length;
 }
-assert.equal(count,8011);
-for (const [task,expected] of [["symbols",1512],["types",5287],["htr",3680]]) {
+assert.equal(count,8858);
+for (const [task,expected] of [["symbols",1679],["types",5845],["htr",4071]]) {
   const {items}=decode(files[task+"/labels.json"]);
   assert.equal(items.length,expected);
   for (const row of items) {
