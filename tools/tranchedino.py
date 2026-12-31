@@ -174,7 +174,7 @@ def slug(value):
 
 def digitize(ds, pages, shapes):
     """Check the previous visual baseline before publishing the reviewed release."""
-    version = "0.31"
+    version = "0.32"
     ds["dataset_version"] = version
     files = {path:(SOURCE / path).read_bytes() for path in json.loads(INDEX.read_bytes())
              if path.startswith("images/")}
@@ -219,6 +219,7 @@ def digitize(ds, pages, shapes):
         first = len(pages)
         assignments = append_batch(ds, pages, SOURCE, check, slug, release)
         added = pages[first:]
+        previous_classes = {s['code'] for s in shapes}
         append_samples(added, shapes, assignments, SOURCE, check, slug, files, release)
         for page in added:
             page['metadata'].update(attribution())
@@ -229,29 +230,28 @@ def digitize(ds, pages, shapes):
                 page['dataset_version'] = batch_version
                 archived = SOURCE / ('v' + release) / row['annotation']
                 check(page == json.loads(archived.read_bytes()), row['annotation'])
-    check(batch_version == '0.30', 'Unexpected source release')
+    check(batch_version == version, 'Unexpected latest batch')
     # All manuscript leaves are primary sources. Pilot membership is independent
     # of page role, annotation status and when a leaf was digitized.
-    splits = json.loads((SOURCE / 'v030' / ds['split_manifest']).read_bytes())
+    splits = json.loads((SOURCE / 'v031' / ds['split_manifest']).read_bytes())
     splits['version'] = version
-    splits['split_policy'] = (
-        'All manuscript pages are primary. The original pilot retains its train, validation and test '
-        'pages and cross-validation folds. Other pages are unassigned to a pilot split. '
-        'Spreads 96 and 97 remain grouped. Historical cross-page key memberships remain unresolved.')
-    partitions = splits['splits']
-    partitions['unassigned'] = partitions.pop('supplementary')
-    reclassified = []
+    batch = SUPPLEMENTS[release]
+    for page in added:
+        pid = page['page_id']
+        splits['splits']['unassigned'].append(pid)
+        splits['page_group'][pid] = page['metadata']['conservative_group_id']
     for page, row in zip(pages, ds['pages'], strict=True):
         meta = page['metadata']
         if not meta['primary']:
             check(meta['split'] == 'supplementary', page['page_id'])
-            reclassified.append(page['page_id'])
             meta.update(primary=True, split='unassigned')
         row.update(primary=meta['primary'], split=meta['split'])
+        if page['page_id'] not in batch.PAGES:
+            previous = json.loads((SOURCE / 'v031' / row['annotation']).read_bytes())
+            check(dict(page, dataset_version='0.31') == previous, row['annotation'])
         page['dataset_version'] = version
         row['counts']['symbol_occurrences'] = len(page['symbol_occurrences'])
         delta[row['annotation']] = dump(page)
-    check(reclassified == partitions['unassigned'], 'Unexpected pilot change')
     library = json.loads((SOURCE / "symbol_library.json").read_bytes())
     library.update(dataset_version=version, classes=[])
     for shape in shapes:
@@ -279,8 +279,12 @@ def digitize(ds, pages, shapes):
     delta[ds["split_manifest"]] = dump(splits)
     delta[ds["symbol_library"]] = dump(library)
     delta["dataset.json"] = dump(ds)
-    delta["conversion_audit.json"] = dump(dict(source_version=batch_version, dataset_version=version,
-        status=ds["status"], counts=ds["counts"], reclassified_pages=reclassified,
+    delta["conversion_audit.json"] = dump(dict(source_version="0.31", dataset_version=version,
+        status=ds["status"], counts=ds["counts"], added_pages=[p['page_id'] for p in added],
+        new_classes=sorted(s['code'] for s in shapes if s['code'] not in previous_classes),
+        added_transcriptions=sum(bool(e['transcription']) for p in added for e in p['elements']),
+        added_occurrences=sum(len(p['symbol_occurrences']) for p in added),
+        crop_bounds={pid:list(info[2]) for pid,info in batch.PAGES.items()},
         split_policy=splits["split_policy"], **attribution()))
     report = io.StringIO(newline="")
     writer = csv.writer(report, lineterminator="\n")
@@ -297,12 +301,13 @@ def digitize(ds, pages, shapes):
                              f"https://stanislavmarochok.github.io/hcmp-research/library/documents/{slug(pid)}/?element={element['id']}"])
     delta["missing-readings.csv"] = report.getvalue().encode()
     delta["README.md"] = (f"# Tranchedino v{version}\n\n"
-        "All 53 manuscript pages belong to the primary collection. The 41 pages outside the "
+        "All 56 manuscript pages belong to the primary collection. The 44 pages outside the "
         "original pilot use the unassigned split. The eight training pages, two validation pages, "
         "two test pages and all cross-validation folds retain their original assignments. "
         "The visual page role records what appears on each leaf. For example, s121_R contains "
-        "a table of 22 pairs and s159_R contains a cross-reference. The scans, annotations, "
-        "readings and symbol assignments are unchanged from v0.30.\n\n"
+        "a table of 22 pairs and s159_R contains a cross-reference. This release adds full "
+        "folios 48r, 66v and 124r with 191 pairs, 362 readings and 170 symbol samples. "
+        "Earlier page annotations are unchanged from v0.31.\n\n"
         "Every entry and section uses the "
         "union of its children. The right and bottom "
         "coordinates are exclusive. Crops preserve the original pixels, including overlapping ink. "
@@ -380,8 +385,8 @@ def static_pages(catalog, ds):
 <html lang="{lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#fdfcf7"><meta name="hcmp-base" content="/hcmp-research/"><title>{title} — HCMP</title>
 <link data-hcmp-seo rel="canonical" href="{url}">
-<link rel="stylesheet" href="/hcmp-research/assets/index-D90Pf1XW.css?rev=2a8b0bfdb09e">
-<script type="module" src="/hcmp-research/assets/index-CWRCWwTA.js?rev=2a8b0bfdb09e"></script></head>
+<link rel="stylesheet" href="/hcmp-research/assets/index-D90Pf1XW.css?rev=4bdd95643ca4">
+<script type="module" src="/hcmp-research/assets/index-CWRCWwTA.js?rev=4bdd95643ca4"></script></head>
 <body><div id="root"><main class="site-wrap"><h1>{title}</h1>{body}</main></div></body></html>
 """, encoding="utf8")
 

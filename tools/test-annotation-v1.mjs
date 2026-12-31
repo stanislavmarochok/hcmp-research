@@ -18,18 +18,25 @@ const store = {async put(data) {
 }};
 const tools = {hash,thumbnail:()=>({bytes:Buffer.of(1)}),summary:()=>({})};
 const manifest=decode(await read(releasePath("dataset.json")));
-assert.equal(manifest.dataset_version,"0.31");
+assert.equal(manifest.dataset_version,"0.32");
 const index=decode(await read(releasePath("files.json")));
 const catalog=decode(await read("../catalog.json"));
 const pilot=decode(await read("v030/splits.json"));
 const partitions=decode(await read(releasePath("splits.json")));
-const classification=decode(await read(releasePath("conversion_audit.json")));
+const classification=decode(await read("v031/conversion_audit.json"));
+const extension=decode(await read(releasePath("conversion_audit.json")));
+assert.equal(extension.source_version,"0.31");
+assert.deepEqual(extension.added_pages,["s052_R","s071_L","s128_R"]);
+assert.equal(extension.added_occurrences,170);
+assert.equal(extension.added_transcriptions,362);
+assert.equal(extension.new_classes.length,62);
 assert.equal(classification.source_version,"0.30");
 assert.equal(classification.reclassified_pages.length,41);
 assert.deepEqual(classification.reclassified_pages,pilot.splits.supplementary);
 assert.deepEqual(partitions.splits,{train:pilot.splits.train,val:pilot.splits.val,
-  test:pilot.splits.test,unassigned:pilot.splits.supplementary});
-assert.deepEqual(partitions.page_group,pilot.page_group);
+  test:pilot.splits.test,unassigned:[...pilot.splits.supplementary,...extension.added_pages]});
+assert.deepEqual(partitions.page_group,{...pilot.page_group,
+  ...Object.fromEntries(manifest.pages.slice(53).map(p=>[p.page_id,"spread_"+p.source_spread]))});
 assert.deepEqual(partitions.optional_cross_validation_folds,pilot.optional_cross_validation_folds);
 assert.deepEqual(Object.values(partitions.splits).flat().sort(),manifest.pages.map(p=>p.page_id).sort());
 assert.equal(catalog.documents.filter(d=>d.annotationV1).length,manifest.pages.length);
@@ -111,7 +118,7 @@ const latest=decode(await read("v029/conversion_audit.json"));
 const review=decode(await read("v030/conversion_audit.json"));
 assert.equal(review.source_version,"0.29");
 assert.deepEqual(review.added_pages,["s010_R","s116_L","s142_L"]);
-assert.deepEqual(review.added_pages,manifest.pages.slice(50).map(p=>p.page_id));
+assert.deepEqual(review.added_pages,manifest.pages.slice(50,53).map(p=>p.page_id));
 assert.equal(review.added_occurrences,148);
 assert.equal(review.added_transcriptions,298);
 assert.equal(review.new_classes.length,55);
@@ -139,7 +146,7 @@ assert.equal(added.new_classes.length,83);
 assert.equal(added.added_transcriptions,1054);
 assert.equal(added.added_occurrences,375);
 assert.equal(added.added_pages.length,10);
-assert.equal(manifest.pages.length,53);
+assert.equal(manifest.pages.length,56);
 assert.deepEqual(added.added_pages,manifest.pages.slice(30,40).map(r=>r.page_id));
 assert.deepEqual(full.added_pages,manifest.pages.slice(40,44).map(r=>r.page_id));
 assert.deepEqual(Object.keys(full.restored_pages).sort(),[...previous.added_pages,...added.added_pages].sort());
@@ -149,9 +156,12 @@ assert.equal(Object.keys(full.reassignments).length,34);
 assert.equal(Object.keys(full.adjusted_boxes).length,416);
 const byCode=new Map(catalog.symbols.map(s=>[s.code,s]));
 const library=decode(await read(releasePath("symbol_library.json")));
-assert.deepEqual(library,{...decode(await read("v030/symbol_library.json")),dataset_version:"0.31"});
-assert.equal(library.classes.length,1040);
-assert.equal(manifest.counts.assigned_symbol_occurrences,2131);
+const oldLibrary=decode(await read("v031/symbol_library.json"));
+assert.deepEqual(oldLibrary,{...decode(await read("v030/symbol_library.json")),dataset_version:"0.31"});
+const byId=new Map(library.classes.map(s=>[s.symbol_id,s]));
+for(const c of oldLibrary.classes)assert.deepEqual(byId.get(c.symbol_id).samples.slice(0,c.samples.length),c.samples);
+assert.equal(library.classes.length,1102);
+assert.equal(manifest.counts.assigned_symbol_occurrences,2301);
 assert.equal(manifest.counts.unresolved_symbol_occurrences,7);
 const sitemap=(await read("../../sitemap.xml")).toString();
 for(const lang of ["","sk/"]){
@@ -221,24 +231,25 @@ assert(!shapes.has("s087_R_refined_element_0048"));
 }
 const state={pages:[],sources:[]};
 for(const row of manifest.pages) {
-  const newest=review.added_pages.includes(row.page_id);
+  const extra=extension.added_pages.includes(row.page_id);
+  const newest=extra||review.added_pages.includes(row.page_id);
   const currentLeaf=newest||latest.added_pages.includes(row.page_id);
   const fresh=currentLeaf||full.added_pages.includes(row.page_id);
   const last=added.added_pages.includes(row.page_id);
   const priorSupplement=previous.added_pages.includes(row.page_id);
-  const raw=await read((newest?"v030/":currentLeaf?"v029/":fresh?"v028/":last?"v027/":priorSupplement?"v026/":"v024/")+row.annotation);
+  const raw=await read((extra?"v032/":newest?"v030/":currentLeaf?"v029/":fresh?"v028/":last?"v027/":priorSupplement?"v026/":"v024/")+row.annotation);
   await validateReview(decode(raw));
   const retightened=["s088_L","s088_R","s091_L"].includes(row.page_id);
   const newLeaf=retightened || ["s084_L","s085_L","s086_L","s086_R","s087_R"].includes(row.page_id);
   const oldElements=new Map();
   if (fresh || last || priorSupplement) {
-    const release=newest?"v030":currentLeaf?"v029":fresh?"v028":last?"v027":"v026";
+    const release=extra?"v032":newest?"v030":currentLeaf?"v029":fresh?"v028":last?"v027":"v026";
     const sheet=decode(raw);
-    assert.equal(sheet.metadata.split,"supplementary");
-    assert.equal(sheet.metadata.primary,false);
+    assert.equal(sheet.metadata.split,extra?"unassigned":"supplementary");
+    assert.equal(sheet.metadata.primary,extra);
     const src=sheet.provenance.source_annotation_metadata;
     assert.equal(src.source,"merged_ordered.pdf");
-    assert.deepEqual(src.crop_xyxy,(newest?review:currentLeaf?latest:fresh?full:last?added:previous).crop_bounds[row.page_id]);
+    assert.deepEqual(src.crop_xyxy,(extra?extension:newest?review:currentLeaf?latest:fresh?full:last?added:previous).crop_bounds[row.page_id]);
     assert.equal(sheet.local_key_groups.length,row.page_id==="s094_L"?2:0);
     for(const element of sheet.elements) {
       assert.equal(element.crop_ref.crop_archive,`refined_crops/${release}/${row.page_id}_refined_crops.zip`);
@@ -297,12 +308,13 @@ for(const row of manifest.pages) {
   const prior=decode(raw),current=await read(releasePath(row.annotation));
   const page=decode(current);
   assert.equal(hash(current),index[row.annotation]);
-  const previousPage=decode(await read("v030/"+row.annotation));
-  await validateReview(previousPage);
   assert.equal(row.primary,true);
   assert(partitions.splits[row.split].includes(row.page_id));
-  assert.deepEqual(page,{...previousPage,dataset_version:"0.31",
-    metadata:{...previousPage.metadata,primary:true,split:row.split}});
+  if(!extra){
+    const previousPage=decode(await read("v031/"+row.annotation));
+    await validateReview(previousPage);
+    assert.deepEqual(page,{...previousPage,dataset_version:"0.32"});
+  }
   if(!fresh && !last) {
     const reviewed=decode(await read("v026/"+row.annotation));
     await validateReview(reviewed);

@@ -1,7 +1,7 @@
 // The immutable release index is generated only after full schema and pixel validation.
 export const root = new URL("../library/tranchedino/", import.meta.url);
 export const url = path => new URL(path, root).href;
-const versions = ["0.21","0.22","0.23","0.24","0.25","0.26","0.27","0.28","0.29","0.30","0.31"];
+const versions = ["0.21","0.22","0.23","0.24","0.25","0.26","0.27","0.28","0.29","0.30","0.31","0.32"];
 export const activeVersion = versions.at(-1);
 export function releaseSince(version,first="0.21") {
   const start = versions.indexOf(first);

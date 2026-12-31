@@ -1,9 +1,9 @@
-import {Verification} from "./verification.js?rev=2a8b0bfdb09e";
-import {isAdmin,publishPage} from "./library-review.js?rev=2a8b0bfdb09e";
-import {activeVersion,reviewBytes,releasePath,fetchBytes,url,decode,importV1} from "./annotation-v1.js?rev=2a8b0bfdb09e";
-import {DocumentCredits} from "./research-credits.js?rev=2a8b0bfdb09e";
-import {r as React, S as Link} from "./index-CWRCWwTA.js?rev=2a8b0bfdb09e";
-import {DatasetExport} from "./dataset-export.js?rev=2a8b0bfdb09e";
+import {Verification} from "./verification.js?rev=4bdd95643ca4";
+import {isAdmin,publishPage} from "./library-review.js?rev=4bdd95643ca4";
+import {activeVersion,reviewBytes,releasePath,fetchBytes,url,decode,importV1} from "./annotation-v1.js?rev=4bdd95643ca4";
+import {DocumentCredits} from "./research-credits.js?rev=4bdd95643ca4";
+import {r as React, S as Link} from "./index-CWRCWwTA.js?rev=4bdd95643ca4";
+import {DatasetExport} from "./dataset-export.js?rev=4bdd95643ca4";
 
 const el = React.createElement;
 const {useState,useMemo,useEffect} = React;
@@ -122,12 +122,12 @@ export function Tranchedino({account,record,catalog,language,tools,symbols,eleme
           onClick:()=>showMatches(!matching)},matching?copy.closeMatchSearch:copy.runLetterSearch))) :
     el("header",null,el(Link,{className:"text-link",href:"#/datasets"},t("← All datasets","← Všetky dátové súbory")),
       el("h1",null,"Francesco Tranchedino Nomenclator Keys"),
-      el("p",null,t("Version ","Verzia "),activeVersion,t(" · 53 pages · 2,138 symbol occurrences",
-        " · 53 strán · 2 138 výskytov symbolov")));
+      el("p",null,t("Version ","Verzia "),activeVersion,t(" · 56 pages · 2,308 symbol occurrences",
+        " · 56 strán · 2 308 výskytov symbolov")));
   return el("article",{className:record?"tr-page tr-record":"tr-page"},header,
     record && el(DocumentCredits,{record,language}),
-    !record && el("p",null,t("4,866 transcriptions · 2,131 samples in 1,040 provisional classes · 7 unidentified marks. All 53 primary pages appear in manuscript order. The original 12-page pilot keeps its training, validation and test sets. Faint or overlapping strokes and uncertain readings still need human review.",
-      "4 866 prepisov · 2 131 vzoriek v 1 040 predbežných triedach · 7 neurčených znakov. Všetkých 53 hlavných strán je zoradených podľa poradia v rukopise. Pôvodných 12 strán pilotného súboru si zachováva rozdelenie na tréningovú, validačnú a testovaciu množinu. Slabé alebo prekrývajúce sa ťahy a neisté čítania si ešte vyžadujú ľudskú kontrolu.")),
+    !record && el("p",null,t("5,228 transcriptions · 2,301 samples in 1,102 provisional classes · 7 unidentified marks. All 56 primary pages appear in manuscript order. The original 12-page pilot keeps its training, validation and test sets. Faint or overlapping strokes and uncertain readings still need human review.",
+      "5 228 prepisov · 2 301 vzoriek v 1 102 predbežných triedach · 7 neurčených znakov. Všetkých 56 hlavných strán je zoradených podľa poradia v rukopise. Pôvodných 12 strán pilotného súboru si zachováva rozdelenie na tréningovú, validačnú a testovaciu množinu. Slabé alebo prekrývajúce sa ťahy a neisté čítania si ešte vyžadujú ľudskú kontrolu.")),
     record ? matching && el(React.Suspense,{fallback:el("p",null,copy.loading)},
       el(MatchPanel,{copy:record.transcription.mappings.length ? copy : {...copy,exampleMatching:t(
         "The example letters use earlier keys. This page has no comparison codes in the letter catalog.",

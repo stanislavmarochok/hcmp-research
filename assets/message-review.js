@@ -1,5 +1,5 @@
-import {r as React} from "./index-CWRCWwTA.js?rev=2a8b0bfdb09e";
-import {publishMessage} from "./library-review.js?rev=2a8b0bfdb09e";
+import {r as React} from "./index-CWRCWwTA.js?rev=4bdd95643ca4";
+import {publishMessage} from "./library-review.js?rev=4bdd95643ca4";
 const el=(...args)=>React.createElement(...args);
 
 // Retain the originally recorded row and ordering when a box has no explicit parent.

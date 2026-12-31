@@ -1,6 +1,18 @@
-# Tranchedino v0.31
+# Tranchedino v0.32
 
 Select **Complete dataset** for the current HCMP v1 release. The original ZIP button and CLI export still provide v0.20. Earlier releases remain available at their original paths.
+
+All 56 pages are primary. The three new full leaves retain the manuscript margins. Their [release record](../library/tranchedino/v032/conversion_audit.json) lists the source bounds and new class IDs. Pages outside the 12-page pilot remain unassigned to a split.
+
+| Page | Folio | Sections | Entries | Mappings | Elements | Readings | Symbol samples | Flagged readings |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| s052_R | 48r | 6 | 77 | 71 | 198 | 151 | 47 | 11 |
+| s071_L | 66v | 7 | 77 | 57 | 161 | 89 | 72 | 9 |
+| s128_R | 124r | 6 | 83 | 63 | 173 | 122 | 51 | 15 |
+
+In `tranchedino-032.txt`, `~` marks a tentative reading and `*` marks a modified letter or digit. Of the 170 symbol samples, 106 join earlier classes and 64 belong to 62 new provisional classes. Each new class has English and Slovak names and a geometric trace. All 53 previous pages retain their annotations.
+
+## Earlier changes in v0.31
 
 All 53 manuscript pages belong to the primary collection. The [release record](../library/tranchedino/v031/conversion_audit.json) lists the 41 reclassified pages. The original 12 pilot pages keep their training, validation and test assignments. The remaining pages use `split: "unassigned"` in the current export. The [split manifest](../library/tranchedino/v031/splits.json) preserves the pilot folds and spread groups. The versioned schemas accept the new split while the archived ZIPs retain their original schemas.
 
@@ -193,7 +205,7 @@ Run `python tools/tranchedino.py rebuild-symbols` to rebuild the public catalog 
 
 The public index covers every annotated symbol occurrence. The bilingual visual identifications live in `tools/tranchedino-shapes.tsv`. Each sample reference gives the source page and element number, e.g. `s052_L:0097`. Review the original ink, including orientation, loops, dots and crossings, before adding a sample to a group. Keep existing group codes stable. A distinctive shape may have one sample. Omitted occurrences appear individually as unidentified with a page reference. All groups are provisional and describe handwriting only.
 
-The public catalog records the source document, element, box and original ID for each crop. The v0.31 annotations, viewer, task exports and `library/catalog.json` share the same codes. Existing links to formerly unidentified symbols resolve to the corresponding shape.
+The public catalog records the source document, element, box and original ID for each crop. The v0.32 annotations, viewer, task exports and `library/catalog.json` share the same codes. Existing links to formerly unidentified symbols resolve to the corresponding shape.
 
 ## Source release
 
