@@ -9,9 +9,9 @@
         "en": "Tranchedino · s011_L",
         "sk": "Tranchedino · s011_L"
       },
-      "archiveReference": "Tranchedino 0.30 · train",
+      "archiveReference": "Tranchedino 0.31",
       "image": "/library/tranchedino/images/s011_L.png",
-      "annotationV1": "/library/tranchedino/v030/annotations/s011_L.json",
+      "annotationV1": "/library/tranchedino/v031/annotations/s011_L.json",
       "primary": true,
       "split": "train",
       "transcription": {
@@ -23,6 +23,7 @@
         "collection": "Francesco Tranchedino Nomenclator Keys",
         "scan": "s011_L",
         "folio": null,
+        "visualPageRole": "key_beginning_candidate",
         "sourceSize": [
           2657,
           3863
@@ -56,9 +57,9 @@
         "en": "Tranchedino · s039_R",
         "sk": "Tranchedino · s039_R"
       },
-      "archiveReference": "Tranchedino 0.30 · test",
+      "archiveReference": "Tranchedino 0.31",
       "image": "/library/tranchedino/images/s039_R.png",
-      "annotationV1": "/library/tranchedino/v030/annotations/s039_R.json",
+      "annotationV1": "/library/tranchedino/v031/annotations/s039_R.json",
       "primary": true,
       "split": "test",
       "transcription": {
@@ -70,6 +71,7 @@
         "collection": "Francesco Tranchedino Nomenclator Keys",
         "scan": "s039_R",
         "folio": null,
+        "visualPageRole": "alphabet_plus_nomenclator_page",
         "sourceSize": [
           2640,
           3846
@@ -103,9 +105,9 @@
         "en": "Tranchedino · s052_L",
         "sk": "Tranchedino · s052_L"
       },
-      "archiveReference": "Tranchedino 0.30 · train",
+      "archiveReference": "Tranchedino 0.31",
       "image": "/library/tranchedino/images/s052_L.png",
-      "annotationV1": "/library/tranchedino/v030/annotations/s052_L.json",
+      "annotationV1": "/library/tranchedino/v031/annotations/s052_L.json",
       "primary": true,
       "split": "train",
       "transcription": {
@@ -117,6 +119,7 @@
         "collection": "Francesco Tranchedino Nomenclator Keys",
         "scan": "s052_L",
         "folio": null,
+        "visualPageRole": "key_beginning_candidate",
         "sourceSize": [
           2640,
           3812
@@ -150,9 +153,9 @@
         "en": "Tranchedino · s064_R",
         "sk": "Tranchedino · s064_R"
       },
-      "archiveReference": "Tranchedino 0.30 · val",
+      "archiveReference": "Tranchedino 0.31",
       "image": "/library/tranchedino/images/v029/s064_R.png",
-      "annotationV1": "/library/tranchedino/v030/annotations/s064_R.json",
+      "annotationV1": "/library/tranchedino/v031/annotations/s064_R.json",
       "primary": true,
       "split": "val",
       "transcription": {
@@ -164,6 +167,7 @@
         "collection": "Francesco Tranchedino Nomenclator Keys",
         "scan": "s064_R",
         "folio": null,
+        "visualPageRole": "key_beginning_candidate",
         "sourceSize": [
           2674,
           3824
@@ -197,9 +201,9 @@
         "en": "Tranchedino · s076_L",
         "sk": "Tranchedino · s076_L"
       },
-      "archiveReference": "Tranchedino 0.30 · train",
+      "archiveReference": "Tranchedino 0.31",
       "image": "/library/tranchedino/images/s076_L.png",
-      "annotationV1": "/library/tranchedino/v030/annotations/s076_L.json",
+      "annotationV1": "/library/tranchedino/v031/annotations/s076_L.json",
       "primary": true,
       "split": "train",
       "transcription": {
@@ -211,6 +215,7 @@
         "collection": "Francesco Tranchedino Nomenclator Keys",
         "scan": "s076_L",
         "folio": null,
+        "visualPageRole": "key_beginning_candidate",
         "sourceSize": [
           2674,
           3812
@@ -244,9 +249,9 @@
         "en": "Tranchedino · s082_R",
         "sk": "Tranchedino · s082_R"
       },
-      "archiveReference": "Tranchedino 0.30 · test",
+      "archiveReference": "Tranchedino 0.31",
       "image": "/library/tranchedino/images/v029/s082_R.png",
-      "annotationV1": "/library/tranchedino/v030/annotations/s082_R.json",
+      "annotationV1": "/library/tranchedino/v031/annotations/s082_R.json",
       "primary": true,
       "split": "test",
       "transcription": {
@@ -258,6 +263,7 @@
         "collection": "Francesco Tranchedino Nomenclator Keys",
         "scan": "s082_R",
         "folio": null,
+        "visualPageRole": "alphabet_plus_nomenclator_page",
         "sourceSize": [
           2674,
           3807
@@ -291,9 +297,9 @@
         "en": "Tranchedino · s085_R",
         "sk": "Tranchedino · s085_R"
       },
-      "archiveReference": "Tranchedino 0.30 · train",
+      "archiveReference": "Tranchedino 0.31",
       "image": "/library/tranchedino/images/v029/s085_R.png",
-      "annotationV1": "/library/tranchedino/v030/annotations/s085_R.json",
+      "annotationV1": "/library/tranchedino/v031/annotations/s085_R.json",
       "primary": true,
       "split": "train",
       "transcription": {
@@ -305,6 +311,7 @@
         "collection": "Francesco Tranchedino Nomenclator Keys",
         "scan": "s085_R",
         "folio": null,
+        "visualPageRole": "alphabet_only_key_page",
         "sourceSize": [
           2657,
           3824
@@ -338,9 +345,9 @@
         "en": "Tranchedino · s090_L",
         "sk": "Tranchedino · s090_L"
       },
-      "archiveReference": "Tranchedino 0.30 · val",
+      "archiveReference": "Tranchedino 0.31",
       "image": "/library/tranchedino/images/s090_L.png",
-      "annotationV1": "/library/tranchedino/v030/annotations/s090_L.json",
+      "annotationV1": "/library/tranchedino/v031/annotations/s090_L.json",
       "primary": true,
       "split": "val",
       "transcription": {
@@ -352,6 +359,7 @@
         "collection": "Francesco Tranchedino Nomenclator Keys",
         "scan": "s090_L",
         "folio": null,
+        "visualPageRole": "key_beginning_candidate",
         "sourceSize": [
           2657,
           3812
@@ -385,9 +393,9 @@
         "en": "Tranchedino · s096_R",
         "sk": "Tranchedino · s096_R"
       },
-      "archiveReference": "Tranchedino 0.30 · train",
+      "archiveReference": "Tranchedino 0.31",
       "image": "/library/tranchedino/images/s096_R.png",
-      "annotationV1": "/library/tranchedino/v030/annotations/s096_R.json",
+      "annotationV1": "/library/tranchedino/v031/annotations/s096_R.json",
       "primary": true,
       "split": "train",
       "transcription": {
@@ -399,6 +407,7 @@
         "collection": "Francesco Tranchedino Nomenclator Keys",
         "scan": "s096_R",
         "folio": null,
+        "visualPageRole": "multiple_visible_key_blocks",
         "sourceSize": [
           2640,
           3829
@@ -432,9 +441,9 @@
         "en": "Tranchedino · s097_R",
         "sk": "Tranchedino · s097_R"
       },
-      "archiveReference": "Tranchedino 0.30 · train",
+      "archiveReference": "Tranchedino 0.31",
       "image": "/library/tranchedino/images/s097_R.png",
-      "annotationV1": "/library/tranchedino/v030/annotations/s097_R.json",
+      "annotationV1": "/library/tranchedino/v031/annotations/s097_R.json",
       "primary": true,
       "split": "train",
       "transcription": {
@@ -446,6 +455,7 @@
         "collection": "Francesco Tranchedino Nomenclator Keys",
         "scan": "s097_R",
         "folio": null,
+        "visualPageRole": "key_beginning_candidate",
         "sourceSize": [
           2640,
           3812
@@ -479,9 +489,9 @@
         "en": "Tranchedino · s101_L",
         "sk": "Tranchedino · s101_L"
       },
-      "archiveReference": "Tranchedino 0.30 · train",
+      "archiveReference": "Tranchedino 0.31",
       "image": "/library/tranchedino/images/s101_L.png",
-      "annotationV1": "/library/tranchedino/v030/annotations/s101_L.json",
+      "annotationV1": "/library/tranchedino/v031/annotations/s101_L.json",
       "primary": true,
       "split": "train",
       "transcription": {
@@ -493,6 +503,7 @@
         "collection": "Francesco Tranchedino Nomenclator Keys",
         "scan": "s101_L",
         "folio": null,
+        "visualPageRole": "key_beginning_candidate",
         "sourceSize": [
           2589,
           3829
@@ -526,9 +537,9 @@
         "en": "Tranchedino · s108_L",
         "sk": "Tranchedino · s108_L"
       },
-      "archiveReference": "Tranchedino 0.30 · train",
+      "archiveReference": "Tranchedino 0.31",
       "image": "/library/tranchedino/images/s108_L.png",
-      "annotationV1": "/library/tranchedino/v030/annotations/s108_L.json",
+      "annotationV1": "/library/tranchedino/v031/annotations/s108_L.json",
       "primary": true,
       "split": "train",
       "transcription": {
@@ -540,6 +551,7 @@
         "collection": "Francesco Tranchedino Nomenclator Keys",
         "scan": "s108_L",
         "folio": null,
+        "visualPageRole": "key_beginning_candidate",
         "sourceSize": [
           2606,
           3812
@@ -573,11 +585,11 @@
         "en": "Tranchedino · s121_R",
         "sk": "Tranchedino · s121_R"
       },
-      "archiveReference": "Tranchedino 0.30 · supplementary",
+      "archiveReference": "Tranchedino 0.31",
       "image": "/library/tranchedino/images/s121_R.png",
-      "annotationV1": "/library/tranchedino/v030/annotations/s121_R.json",
-      "primary": false,
-      "split": "supplementary",
+      "annotationV1": "/library/tranchedino/v031/annotations/s121_R.json",
+      "primary": true,
+      "split": "unassigned",
       "transcription": {
         "status": "ai_preliminary_not_human_verified",
         "mappings": []
@@ -587,6 +599,7 @@
         "collection": "Francesco Tranchedino Nomenclator Keys",
         "scan": "s121_R",
         "folio": null,
+        "visualPageRole": "mapping_table_without_visible_alphabet",
         "sourceSize": [
           2674,
           3812
@@ -620,11 +633,11 @@
         "en": "Tranchedino · s159_R",
         "sk": "Tranchedino · s159_R"
       },
-      "archiveReference": "Tranchedino 0.30 · supplementary",
+      "archiveReference": "Tranchedino 0.31",
       "image": "/library/tranchedino/images/v029/s159_R.png",
-      "annotationV1": "/library/tranchedino/v030/annotations/s159_R.json",
-      "primary": false,
-      "split": "supplementary",
+      "annotationV1": "/library/tranchedino/v031/annotations/s159_R.json",
+      "primary": true,
+      "split": "unassigned",
       "transcription": {
         "status": "ai_preliminary_not_human_verified",
         "mappings": []
@@ -634,6 +647,7 @@
         "collection": "Francesco Tranchedino Nomenclator Keys",
         "scan": "s159_R",
         "folio": null,
+        "visualPageRole": "cross_reference_only",
         "sourceSize": [
           2708,
           3832
@@ -667,11 +681,11 @@
         "en": "Tranchedino · s088_L",
         "sk": "Tranchedino · s088_L"
       },
-      "archiveReference": "Tranchedino 0.30 · supplementary",
+      "archiveReference": "Tranchedino 0.31",
       "image": "/library/tranchedino/images/s088_L.png",
-      "annotationV1": "/library/tranchedino/v030/annotations/s088_L.json",
-      "primary": false,
-      "split": "supplementary",
+      "annotationV1": "/library/tranchedino/v031/annotations/s088_L.json",
+      "primary": true,
+      "split": "unassigned",
       "transcription": {
         "status": "ai_preliminary_not_human_verified",
         "mappings": []
@@ -681,6 +695,7 @@
         "collection": "Francesco Tranchedino Nomenclator Keys",
         "scan": "s088_L",
         "folio": "83v",
+        "visualPageRole": "single_page_key_candidate",
         "sourceSize": [
           2608,
           3768
@@ -714,11 +729,11 @@
         "en": "Tranchedino · s088_R",
         "sk": "Tranchedino · s088_R"
       },
-      "archiveReference": "Tranchedino 0.30 · supplementary",
+      "archiveReference": "Tranchedino 0.31",
       "image": "/library/tranchedino/images/s088_R.png",
-      "annotationV1": "/library/tranchedino/v030/annotations/s088_R.json",
-      "primary": false,
-      "split": "supplementary",
+      "annotationV1": "/library/tranchedino/v031/annotations/s088_R.json",
+      "primary": true,
+      "split": "unassigned",
       "transcription": {
         "status": "ai_preliminary_not_human_verified",
         "mappings": []
@@ -728,6 +743,7 @@
         "collection": "Francesco Tranchedino Nomenclator Keys",
         "scan": "s088_R",
         "folio": "84r",
+        "visualPageRole": "single_page_key_candidate",
         "sourceSize": [
           2640,
           3784
@@ -761,11 +777,11 @@
         "en": "Tranchedino · s091_L",
         "sk": "Tranchedino · s091_L"
       },
-      "archiveReference": "Tranchedino 0.30 · supplementary",
+      "archiveReference": "Tranchedino 0.31",
       "image": "/library/tranchedino/images/s091_L.png",
-      "annotationV1": "/library/tranchedino/v030/annotations/s091_L.json",
-      "primary": false,
-      "split": "supplementary",
+      "annotationV1": "/library/tranchedino/v031/annotations/s091_L.json",
+      "primary": true,
+      "split": "unassigned",
       "transcription": {
         "status": "ai_preliminary_not_human_verified",
         "mappings": []
@@ -775,6 +791,7 @@
         "collection": "Francesco Tranchedino Nomenclator Keys",
         "scan": "s091_L",
         "folio": "86v",
+        "visualPageRole": "single_page_key_candidate",
         "sourceSize": [
           2596,
           3772
@@ -808,11 +825,11 @@
         "en": "Tranchedino · s084_L",
         "sk": "Tranchedino · s084_L"
       },
-      "archiveReference": "Tranchedino 0.30 · supplementary",
+      "archiveReference": "Tranchedino 0.31",
       "image": "/library/tranchedino/images/s084_L.png",
-      "annotationV1": "/library/tranchedino/v030/annotations/s084_L.json",
-      "primary": false,
-      "split": "supplementary",
+      "annotationV1": "/library/tranchedino/v031/annotations/s084_L.json",
+      "primary": true,
+      "split": "unassigned",
       "transcription": {
         "status": "ai_preliminary_not_human_verified",
         "mappings": []
@@ -822,6 +839,7 @@
         "collection": "Francesco Tranchedino Nomenclator Keys",
         "scan": "s084_L",
         "folio": "79v",
+        "visualPageRole": "single_page_key_candidate",
         "sourceSize": [
           2572,
           3784
@@ -855,11 +873,11 @@
         "en": "Tranchedino · s085_L",
         "sk": "Tranchedino · s085_L"
       },
-      "archiveReference": "Tranchedino 0.30 · supplementary",
+      "archiveReference": "Tranchedino 0.31",
       "image": "/library/tranchedino/images/s085_L.png",
-      "annotationV1": "/library/tranchedino/v030/annotations/s085_L.json",
-      "primary": false,
-      "split": "supplementary",
+      "annotationV1": "/library/tranchedino/v031/annotations/s085_L.json",
+      "primary": true,
+      "split": "unassigned",
       "transcription": {
         "status": "ai_preliminary_not_human_verified",
         "mappings": []
@@ -869,6 +887,7 @@
         "collection": "Francesco Tranchedino Nomenclator Keys",
         "scan": "s085_L",
         "folio": "80v",
+        "visualPageRole": "single_page_key_candidate",
         "sourceSize": [
           2588,
           3784
@@ -902,11 +921,11 @@
         "en": "Tranchedino · s086_L",
         "sk": "Tranchedino · s086_L"
       },
-      "archiveReference": "Tranchedino 0.30 · supplementary",
+      "archiveReference": "Tranchedino 0.31",
       "image": "/library/tranchedino/images/s086_L.png",
-      "annotationV1": "/library/tranchedino/v030/annotations/s086_L.json",
-      "primary": false,
-      "split": "supplementary",
+      "annotationV1": "/library/tranchedino/v031/annotations/s086_L.json",
+      "primary": true,
+      "split": "unassigned",
       "transcription": {
         "status": "ai_preliminary_not_human_verified",
         "mappings": []
@@ -916,6 +935,7 @@
         "collection": "Francesco Tranchedino Nomenclator Keys",
         "scan": "s086_L",
         "folio": "81v",
+        "visualPageRole": "single_page_key_candidate",
         "sourceSize": [
           2616,
           3784
@@ -949,11 +969,11 @@
         "en": "Tranchedino · s086_R",
         "sk": "Tranchedino · s086_R"
       },
-      "archiveReference": "Tranchedino 0.30 · supplementary",
+      "archiveReference": "Tranchedino 0.31",
       "image": "/library/tranchedino/images/s086_R.png",
-      "annotationV1": "/library/tranchedino/v030/annotations/s086_R.json",
-      "primary": false,
-      "split": "supplementary",
+      "annotationV1": "/library/tranchedino/v031/annotations/s086_R.json",
+      "primary": true,
+      "split": "unassigned",
       "transcription": {
         "status": "ai_preliminary_not_human_verified",
         "mappings": []
@@ -963,6 +983,7 @@
         "collection": "Francesco Tranchedino Nomenclator Keys",
         "scan": "s086_R",
         "folio": "82r",
+        "visualPageRole": "single_page_key_candidate",
         "sourceSize": [
           2628,
           3784
@@ -996,11 +1017,11 @@
         "en": "Tranchedino · s087_R",
         "sk": "Tranchedino · s087_R"
       },
-      "archiveReference": "Tranchedino 0.30 · supplementary",
+      "archiveReference": "Tranchedino 0.31",
       "image": "/library/tranchedino/images/s087_R.png",
-      "annotationV1": "/library/tranchedino/v030/annotations/s087_R.json",
-      "primary": false,
-      "split": "supplementary",
+      "annotationV1": "/library/tranchedino/v031/annotations/s087_R.json",
+      "primary": true,
+      "split": "unassigned",
       "transcription": {
         "status": "ai_preliminary_not_human_verified",
         "mappings": []
@@ -1010,6 +1031,7 @@
         "collection": "Francesco Tranchedino Nomenclator Keys",
         "scan": "s087_R",
         "folio": "83r",
+        "visualPageRole": "single_page_key_candidate",
         "sourceSize": [
           2656,
           3800
@@ -1043,11 +1065,11 @@
         "en": "Tranchedino · s036_R",
         "sk": "Tranchedino · s036_R"
       },
-      "archiveReference": "Tranchedino 0.30 · supplementary",
+      "archiveReference": "Tranchedino 0.31",
       "image": "/library/tranchedino/images/v028/s036_R.png",
-      "annotationV1": "/library/tranchedino/v030/annotations/s036_R.json",
-      "primary": false,
-      "split": "supplementary",
+      "annotationV1": "/library/tranchedino/v031/annotations/s036_R.json",
+      "primary": true,
+      "split": "unassigned",
       "transcription": {
         "status": "ai_preliminary_not_human_verified",
         "mappings": []
@@ -1057,6 +1079,7 @@
         "collection": "Francesco Tranchedino Nomenclator Keys",
         "scan": "s036_R",
         "folio": "32r",
+        "visualPageRole": "single_page_key_candidate",
         "sourceSize": [
           2628,
           3774
@@ -1090,11 +1113,11 @@
         "en": "Tranchedino · s053_L",
         "sk": "Tranchedino · s053_L"
       },
-      "archiveReference": "Tranchedino 0.30 · supplementary",
+      "archiveReference": "Tranchedino 0.31",
       "image": "/library/tranchedino/images/v028/s053_L.png",
-      "annotationV1": "/library/tranchedino/v030/annotations/s053_L.json",
-      "primary": false,
-      "split": "supplementary",
+      "annotationV1": "/library/tranchedino/v031/annotations/s053_L.json",
+      "primary": true,
+      "split": "unassigned",
       "transcription": {
         "status": "ai_preliminary_not_human_verified",
         "mappings": []
@@ -1104,6 +1127,7 @@
         "collection": "Francesco Tranchedino Nomenclator Keys",
         "scan": "s053_L",
         "folio": "48v",
+        "visualPageRole": "single_page_key_candidate",
         "sourceSize": [
           2616,
           3770
@@ -1137,11 +1161,11 @@
         "en": "Tranchedino · s056_L",
         "sk": "Tranchedino · s056_L"
       },
-      "archiveReference": "Tranchedino 0.30 · supplementary",
+      "archiveReference": "Tranchedino 0.31",
       "image": "/library/tranchedino/images/v028/s056_L.png",
-      "annotationV1": "/library/tranchedino/v030/annotations/s056_L.json",
-      "primary": false,
-      "split": "supplementary",
+      "annotationV1": "/library/tranchedino/v031/annotations/s056_L.json",
+      "primary": true,
+      "split": "unassigned",
       "transcription": {
         "status": "ai_preliminary_not_human_verified",
         "mappings": []
@@ -1151,6 +1175,7 @@
         "collection": "Francesco Tranchedino Nomenclator Keys",
         "scan": "s056_L",
         "folio": "51v",
+        "visualPageRole": "single_page_key_candidate",
         "sourceSize": [
           2594,
           3766
@@ -1184,11 +1209,11 @@
         "en": "Tranchedino · s057_L",
         "sk": "Tranchedino · s057_L"
       },
-      "archiveReference": "Tranchedino 0.30 · supplementary",
+      "archiveReference": "Tranchedino 0.31",
       "image": "/library/tranchedino/images/v028/s057_L.png",
-      "annotationV1": "/library/tranchedino/v030/annotations/s057_L.json",
-      "primary": false,
-      "split": "supplementary",
+      "annotationV1": "/library/tranchedino/v031/annotations/s057_L.json",
+      "primary": true,
+      "split": "unassigned",
       "transcription": {
         "status": "ai_preliminary_not_human_verified",
         "mappings": []
@@ -1198,6 +1223,7 @@
         "collection": "Francesco Tranchedino Nomenclator Keys",
         "scan": "s057_L",
         "folio": "52v",
+        "visualPageRole": "single_page_key_candidate",
         "sourceSize": [
           2582,
           3784
@@ -1231,11 +1257,11 @@
         "en": "Tranchedino · s094_L",
         "sk": "Tranchedino · s094_L"
       },
-      "archiveReference": "Tranchedino 0.30 · supplementary",
+      "archiveReference": "Tranchedino 0.31",
       "image": "/library/tranchedino/images/v028/s094_L.png",
-      "annotationV1": "/library/tranchedino/v030/annotations/s094_L.json",
-      "primary": false,
-      "split": "supplementary",
+      "annotationV1": "/library/tranchedino/v031/annotations/s094_L.json",
+      "primary": true,
+      "split": "unassigned",
       "transcription": {
         "status": "ai_preliminary_not_human_verified",
         "mappings": []
@@ -1245,6 +1271,7 @@
         "collection": "Francesco Tranchedino Nomenclator Keys",
         "scan": "s094_L",
         "folio": "89v",
+        "visualPageRole": "multiple_local_keys_candidate",
         "sourceSize": [
           2606,
           3764
@@ -1278,11 +1305,11 @@
         "en": "Tranchedino · s100_R",
         "sk": "Tranchedino · s100_R"
       },
-      "archiveReference": "Tranchedino 0.30 · supplementary",
+      "archiveReference": "Tranchedino 0.31",
       "image": "/library/tranchedino/images/v028/s100_R.png",
-      "annotationV1": "/library/tranchedino/v030/annotations/s100_R.json",
-      "primary": false,
-      "split": "supplementary",
+      "annotationV1": "/library/tranchedino/v031/annotations/s100_R.json",
+      "primary": true,
+      "split": "unassigned",
       "transcription": {
         "status": "ai_preliminary_not_human_verified",
         "mappings": []
@@ -1292,6 +1319,7 @@
         "collection": "Francesco Tranchedino Nomenclator Keys",
         "scan": "s100_R",
         "folio": "96r",
+        "visualPageRole": "single_page_key_candidate",
         "sourceSize": [
           2646,
           3772
@@ -1325,11 +1353,11 @@
         "en": "Tranchedino · s102_L",
         "sk": "Tranchedino · s102_L"
       },
-      "archiveReference": "Tranchedino 0.30 · supplementary",
+      "archiveReference": "Tranchedino 0.31",
       "image": "/library/tranchedino/images/v028/s102_L.png",
-      "annotationV1": "/library/tranchedino/v030/annotations/s102_L.json",
-      "primary": false,
-      "split": "supplementary",
+      "annotationV1": "/library/tranchedino/v031/annotations/s102_L.json",
+      "primary": true,
+      "split": "unassigned",
       "transcription": {
         "status": "ai_preliminary_not_human_verified",
         "mappings": []
@@ -1339,6 +1367,7 @@
         "collection": "Francesco Tranchedino Nomenclator Keys",
         "scan": "s102_L",
         "folio": "97v",
+        "visualPageRole": "single_page_key_candidate",
         "sourceSize": [
           2610,
           3756
@@ -1372,11 +1401,11 @@
         "en": "Tranchedino · s124_L",
         "sk": "Tranchedino · s124_L"
       },
-      "archiveReference": "Tranchedino 0.30 · supplementary",
+      "archiveReference": "Tranchedino 0.31",
       "image": "/library/tranchedino/images/v028/s124_L.png",
-      "annotationV1": "/library/tranchedino/v030/annotations/s124_L.json",
-      "primary": false,
-      "split": "supplementary",
+      "annotationV1": "/library/tranchedino/v031/annotations/s124_L.json",
+      "primary": true,
+      "split": "unassigned",
       "transcription": {
         "status": "ai_preliminary_not_human_verified",
         "mappings": []
@@ -1386,6 +1415,7 @@
         "collection": "Francesco Tranchedino Nomenclator Keys",
         "scan": "s124_L",
         "folio": "119v",
+        "visualPageRole": "single_page_key_candidate",
         "sourceSize": [
           2634,
           3780
@@ -1419,11 +1449,11 @@
         "en": "Tranchedino · s055_R",
         "sk": "Tranchedino · s055_R"
       },
-      "archiveReference": "Tranchedino 0.30 · supplementary",
+      "archiveReference": "Tranchedino 0.31",
       "image": "/library/tranchedino/images/v028/s055_R.png",
-      "annotationV1": "/library/tranchedino/v030/annotations/s055_R.json",
-      "primary": false,
-      "split": "supplementary",
+      "annotationV1": "/library/tranchedino/v031/annotations/s055_R.json",
+      "primary": true,
+      "split": "unassigned",
       "transcription": {
         "status": "ai_preliminary_not_human_verified",
         "mappings": []
@@ -1433,6 +1463,7 @@
         "collection": "Francesco Tranchedino Nomenclator Keys",
         "scan": "s055_R",
         "folio": "51r",
+        "visualPageRole": "single_page_key_candidate",
         "sourceSize": [
           2642,
           3780
@@ -1466,11 +1497,11 @@
         "en": "Tranchedino · s072_R",
         "sk": "Tranchedino · s072_R"
       },
-      "archiveReference": "Tranchedino 0.30 · supplementary",
+      "archiveReference": "Tranchedino 0.31",
       "image": "/library/tranchedino/images/v028/s072_R.png",
-      "annotationV1": "/library/tranchedino/v030/annotations/s072_R.json",
-      "primary": false,
-      "split": "supplementary",
+      "annotationV1": "/library/tranchedino/v031/annotations/s072_R.json",
+      "primary": true,
+      "split": "unassigned",
       "transcription": {
         "status": "ai_preliminary_not_human_verified",
         "mappings": []
@@ -1480,6 +1511,7 @@
         "collection": "Francesco Tranchedino Nomenclator Keys",
         "scan": "s072_R",
         "folio": "68r",
+        "visualPageRole": "single_page_key_candidate",
         "sourceSize": [
           2626,
           3784
@@ -1513,11 +1545,11 @@
         "en": "Tranchedino · s076_R",
         "sk": "Tranchedino · s076_R"
       },
-      "archiveReference": "Tranchedino 0.30 · supplementary",
+      "archiveReference": "Tranchedino 0.31",
       "image": "/library/tranchedino/images/v028/s076_R.png",
-      "annotationV1": "/library/tranchedino/v030/annotations/s076_R.json",
-      "primary": false,
-      "split": "supplementary",
+      "annotationV1": "/library/tranchedino/v031/annotations/s076_R.json",
+      "primary": true,
+      "split": "unassigned",
       "transcription": {
         "status": "ai_preliminary_not_human_verified",
         "mappings": []
@@ -1527,6 +1559,7 @@
         "collection": "Francesco Tranchedino Nomenclator Keys",
         "scan": "s076_R",
         "folio": "72r",
+        "visualPageRole": "single_page_key_candidate",
         "sourceSize": [
           2660,
           3784
@@ -1560,11 +1593,11 @@
         "en": "Tranchedino · s078_L",
         "sk": "Tranchedino · s078_L"
       },
-      "archiveReference": "Tranchedino 0.30 · supplementary",
+      "archiveReference": "Tranchedino 0.31",
       "image": "/library/tranchedino/images/v028/s078_L.png",
-      "annotationV1": "/library/tranchedino/v030/annotations/s078_L.json",
-      "primary": false,
-      "split": "supplementary",
+      "annotationV1": "/library/tranchedino/v031/annotations/s078_L.json",
+      "primary": true,
+      "split": "unassigned",
       "transcription": {
         "status": "ai_preliminary_not_human_verified",
         "mappings": []
@@ -1574,6 +1607,7 @@
         "collection": "Francesco Tranchedino Nomenclator Keys",
         "scan": "s078_L",
         "folio": "73v",
+        "visualPageRole": "single_page_key_candidate",
         "sourceSize": [
           2612,
           3760
@@ -1607,11 +1641,11 @@
         "en": "Tranchedino · s090_R",
         "sk": "Tranchedino · s090_R"
       },
-      "archiveReference": "Tranchedino 0.30 · supplementary",
+      "archiveReference": "Tranchedino 0.31",
       "image": "/library/tranchedino/images/v028/s090_R.png",
-      "annotationV1": "/library/tranchedino/v030/annotations/s090_R.json",
-      "primary": false,
-      "split": "supplementary",
+      "annotationV1": "/library/tranchedino/v031/annotations/s090_R.json",
+      "primary": true,
+      "split": "unassigned",
       "transcription": {
         "status": "ai_preliminary_not_human_verified",
         "mappings": []
@@ -1621,6 +1655,7 @@
         "collection": "Francesco Tranchedino Nomenclator Keys",
         "scan": "s090_R",
         "folio": "86r",
+        "visualPageRole": "single_page_key_candidate",
         "sourceSize": [
           2638,
           3784
@@ -1654,11 +1689,11 @@
         "en": "Tranchedino · s101_R",
         "sk": "Tranchedino · s101_R"
       },
-      "archiveReference": "Tranchedino 0.30 · supplementary",
+      "archiveReference": "Tranchedino 0.31",
       "image": "/library/tranchedino/images/v028/s101_R.png",
-      "annotationV1": "/library/tranchedino/v030/annotations/s101_R.json",
-      "primary": false,
-      "split": "supplementary",
+      "annotationV1": "/library/tranchedino/v031/annotations/s101_R.json",
+      "primary": true,
+      "split": "unassigned",
       "transcription": {
         "status": "ai_preliminary_not_human_verified",
         "mappings": []
@@ -1668,6 +1703,7 @@
         "collection": "Francesco Tranchedino Nomenclator Keys",
         "scan": "s101_R",
         "folio": "97r",
+        "visualPageRole": "single_page_key_candidate",
         "sourceSize": [
           2640,
           3768
@@ -1701,11 +1737,11 @@
         "en": "Tranchedino · s110_R",
         "sk": "Tranchedino · s110_R"
       },
-      "archiveReference": "Tranchedino 0.30 · supplementary",
+      "archiveReference": "Tranchedino 0.31",
       "image": "/library/tranchedino/images/v028/s110_R.png",
-      "annotationV1": "/library/tranchedino/v030/annotations/s110_R.json",
-      "primary": false,
-      "split": "supplementary",
+      "annotationV1": "/library/tranchedino/v031/annotations/s110_R.json",
+      "primary": true,
+      "split": "unassigned",
       "transcription": {
         "status": "ai_preliminary_not_human_verified",
         "mappings": []
@@ -1715,6 +1751,7 @@
         "collection": "Francesco Tranchedino Nomenclator Keys",
         "scan": "s110_R",
         "folio": "106r",
+        "visualPageRole": "single_page_key_candidate",
         "sourceSize": [
           2622,
           3788
@@ -1748,11 +1785,11 @@
         "en": "Tranchedino · s114_R",
         "sk": "Tranchedino · s114_R"
       },
-      "archiveReference": "Tranchedino 0.30 · supplementary",
+      "archiveReference": "Tranchedino 0.31",
       "image": "/library/tranchedino/images/v028/s114_R.png",
-      "annotationV1": "/library/tranchedino/v030/annotations/s114_R.json",
-      "primary": false,
-      "split": "supplementary",
+      "annotationV1": "/library/tranchedino/v031/annotations/s114_R.json",
+      "primary": true,
+      "split": "unassigned",
       "transcription": {
         "status": "ai_preliminary_not_human_verified",
         "mappings": []
@@ -1762,6 +1799,7 @@
         "collection": "Francesco Tranchedino Nomenclator Keys",
         "scan": "s114_R",
         "folio": "110r",
+        "visualPageRole": "single_page_key_candidate",
         "sourceSize": [
           2650,
           3788
@@ -1795,11 +1833,11 @@
         "en": "Tranchedino · s125_R",
         "sk": "Tranchedino · s125_R"
       },
-      "archiveReference": "Tranchedino 0.30 · supplementary",
+      "archiveReference": "Tranchedino 0.31",
       "image": "/library/tranchedino/images/v029/s125_R.png",
-      "annotationV1": "/library/tranchedino/v030/annotations/s125_R.json",
-      "primary": false,
-      "split": "supplementary",
+      "annotationV1": "/library/tranchedino/v031/annotations/s125_R.json",
+      "primary": true,
+      "split": "unassigned",
       "transcription": {
         "status": "ai_preliminary_not_human_verified",
         "mappings": []
@@ -1809,6 +1847,7 @@
         "collection": "Francesco Tranchedino Nomenclator Keys",
         "scan": "s125_R",
         "folio": "121r",
+        "visualPageRole": "single_page_key_candidate",
         "sourceSize": [
           2676,
           3812
@@ -1842,11 +1881,11 @@
         "en": "Tranchedino · s126_L",
         "sk": "Tranchedino · s126_L"
       },
-      "archiveReference": "Tranchedino 0.30 · supplementary",
+      "archiveReference": "Tranchedino 0.31",
       "image": "/library/tranchedino/images/v028/s126_L.png",
-      "annotationV1": "/library/tranchedino/v030/annotations/s126_L.json",
-      "primary": false,
-      "split": "supplementary",
+      "annotationV1": "/library/tranchedino/v031/annotations/s126_L.json",
+      "primary": true,
+      "split": "unassigned",
       "transcription": {
         "status": "ai_preliminary_not_human_verified",
         "mappings": []
@@ -1856,6 +1895,7 @@
         "collection": "Francesco Tranchedino Nomenclator Keys",
         "scan": "s126_L",
         "folio": "121v",
+        "visualPageRole": "single_page_key_candidate",
         "sourceSize": [
           2618,
           3784
@@ -1889,11 +1929,11 @@
         "en": "Tranchedino · s046_L",
         "sk": "Tranchedino · s046_L"
       },
-      "archiveReference": "Tranchedino 0.30 · supplementary",
+      "archiveReference": "Tranchedino 0.31",
       "image": "/library/tranchedino/images/s046_L.png",
-      "annotationV1": "/library/tranchedino/v030/annotations/s046_L.json",
-      "primary": false,
-      "split": "supplementary",
+      "annotationV1": "/library/tranchedino/v031/annotations/s046_L.json",
+      "primary": true,
+      "split": "unassigned",
       "transcription": {
         "status": "ai_preliminary_not_human_verified",
         "mappings": []
@@ -1903,6 +1943,7 @@
         "collection": "Francesco Tranchedino Nomenclator Keys",
         "scan": "s046_L",
         "folio": "41v",
+        "visualPageRole": "single_page_key_candidate",
         "sourceSize": [
           2658,
           3768
@@ -1936,11 +1977,11 @@
         "en": "Tranchedino · s073_R",
         "sk": "Tranchedino · s073_R"
       },
-      "archiveReference": "Tranchedino 0.30 · supplementary",
+      "archiveReference": "Tranchedino 0.31",
       "image": "/library/tranchedino/images/s073_R.png",
-      "annotationV1": "/library/tranchedino/v030/annotations/s073_R.json",
-      "primary": false,
-      "split": "supplementary",
+      "annotationV1": "/library/tranchedino/v031/annotations/s073_R.json",
+      "primary": true,
+      "split": "unassigned",
       "transcription": {
         "status": "ai_preliminary_not_human_verified",
         "mappings": []
@@ -1950,6 +1991,7 @@
         "collection": "Francesco Tranchedino Nomenclator Keys",
         "scan": "s073_R",
         "folio": "69r",
+        "visualPageRole": "single_page_key_candidate",
         "sourceSize": [
           2646,
           3782
@@ -1983,11 +2025,11 @@
         "en": "Tranchedino · s074_R",
         "sk": "Tranchedino · s074_R"
       },
-      "archiveReference": "Tranchedino 0.30 · supplementary",
+      "archiveReference": "Tranchedino 0.31",
       "image": "/library/tranchedino/images/s074_R.png",
-      "annotationV1": "/library/tranchedino/v030/annotations/s074_R.json",
-      "primary": false,
-      "split": "supplementary",
+      "annotationV1": "/library/tranchedino/v031/annotations/s074_R.json",
+      "primary": true,
+      "split": "unassigned",
       "transcription": {
         "status": "ai_preliminary_not_human_verified",
         "mappings": []
@@ -1997,6 +2039,7 @@
         "collection": "Francesco Tranchedino Nomenclator Keys",
         "scan": "s074_R",
         "folio": "70r",
+        "visualPageRole": "single_page_key_candidate",
         "sourceSize": [
           2662,
           3782
@@ -2030,11 +2073,11 @@
         "en": "Tranchedino · s075_L",
         "sk": "Tranchedino · s075_L"
       },
-      "archiveReference": "Tranchedino 0.30 · supplementary",
+      "archiveReference": "Tranchedino 0.31",
       "image": "/library/tranchedino/images/s075_L.png",
-      "annotationV1": "/library/tranchedino/v030/annotations/s075_L.json",
-      "primary": false,
-      "split": "supplementary",
+      "annotationV1": "/library/tranchedino/v031/annotations/s075_L.json",
+      "primary": true,
+      "split": "unassigned",
       "transcription": {
         "status": "ai_preliminary_not_human_verified",
         "mappings": []
@@ -2044,6 +2087,7 @@
         "collection": "Francesco Tranchedino Nomenclator Keys",
         "scan": "s075_L",
         "folio": "70v",
+        "visualPageRole": "single_page_key_candidate",
         "sourceSize": [
           2606,
           3766
@@ -2077,11 +2121,11 @@
         "en": "Tranchedino · s015_L",
         "sk": "Tranchedino · s015_L"
       },
-      "archiveReference": "Tranchedino 0.30 · supplementary",
+      "archiveReference": "Tranchedino 0.31",
       "image": "/library/tranchedino/images/s015_L.png",
-      "annotationV1": "/library/tranchedino/v030/annotations/s015_L.json",
-      "primary": false,
-      "split": "supplementary",
+      "annotationV1": "/library/tranchedino/v031/annotations/s015_L.json",
+      "primary": true,
+      "split": "unassigned",
       "transcription": {
         "status": "ai_preliminary_not_human_verified",
         "mappings": []
@@ -2091,6 +2135,7 @@
         "collection": "Francesco Tranchedino Nomenclator Keys",
         "scan": "s015_L",
         "folio": "10v",
+        "visualPageRole": "single_page_key_candidate",
         "sourceSize": [
           2658,
           3748
@@ -2124,11 +2169,11 @@
         "en": "Tranchedino · s016_L",
         "sk": "Tranchedino · s016_L"
       },
-      "archiveReference": "Tranchedino 0.30 · supplementary",
+      "archiveReference": "Tranchedino 0.31",
       "image": "/library/tranchedino/images/s016_L.png",
-      "annotationV1": "/library/tranchedino/v030/annotations/s016_L.json",
-      "primary": false,
-      "split": "supplementary",
+      "annotationV1": "/library/tranchedino/v031/annotations/s016_L.json",
+      "primary": true,
+      "split": "unassigned",
       "transcription": {
         "status": "ai_preliminary_not_human_verified",
         "mappings": []
@@ -2138,6 +2183,7 @@
         "collection": "Francesco Tranchedino Nomenclator Keys",
         "scan": "s016_L",
         "folio": "11v",
+        "visualPageRole": "single_page_key_candidate",
         "sourceSize": [
           2658,
           3758
@@ -2171,11 +2217,11 @@
         "en": "Tranchedino · s029_R",
         "sk": "Tranchedino · s029_R"
       },
-      "archiveReference": "Tranchedino 0.30 · supplementary",
+      "archiveReference": "Tranchedino 0.31",
       "image": "/library/tranchedino/images/s029_R.png",
-      "annotationV1": "/library/tranchedino/v030/annotations/s029_R.json",
-      "primary": false,
-      "split": "supplementary",
+      "annotationV1": "/library/tranchedino/v031/annotations/s029_R.json",
+      "primary": true,
+      "split": "unassigned",
       "transcription": {
         "status": "ai_preliminary_not_human_verified",
         "mappings": []
@@ -2185,6 +2231,7 @@
         "collection": "Francesco Tranchedino Nomenclator Keys",
         "scan": "s029_R",
         "folio": "25r",
+        "visualPageRole": "single_page_key_candidate",
         "sourceSize": [
           2604,
           3792
@@ -2218,11 +2265,11 @@
         "en": "Tranchedino · s030_L",
         "sk": "Tranchedino · s030_L"
       },
-      "archiveReference": "Tranchedino 0.30 · supplementary",
+      "archiveReference": "Tranchedino 0.31",
       "image": "/library/tranchedino/images/s030_L.png",
-      "annotationV1": "/library/tranchedino/v030/annotations/s030_L.json",
-      "primary": false,
-      "split": "supplementary",
+      "annotationV1": "/library/tranchedino/v031/annotations/s030_L.json",
+      "primary": true,
+      "split": "unassigned",
       "transcription": {
         "status": "ai_preliminary_not_human_verified",
         "mappings": []
@@ -2232,6 +2279,7 @@
         "collection": "Francesco Tranchedino Nomenclator Keys",
         "scan": "s030_L",
         "folio": "25v",
+        "visualPageRole": "single_page_key_candidate",
         "sourceSize": [
           2652,
           3790
@@ -2265,11 +2313,11 @@
         "en": "Tranchedino · s099_R",
         "sk": "Tranchedino · s099_R"
       },
-      "archiveReference": "Tranchedino 0.30 · supplementary",
+      "archiveReference": "Tranchedino 0.31",
       "image": "/library/tranchedino/images/s099_R.png",
-      "annotationV1": "/library/tranchedino/v030/annotations/s099_R.json",
-      "primary": false,
-      "split": "supplementary",
+      "annotationV1": "/library/tranchedino/v031/annotations/s099_R.json",
+      "primary": true,
+      "split": "unassigned",
       "transcription": {
         "status": "ai_preliminary_not_human_verified",
         "mappings": []
@@ -2279,6 +2327,7 @@
         "collection": "Francesco Tranchedino Nomenclator Keys",
         "scan": "s099_R",
         "folio": "95r",
+        "visualPageRole": "single_page_key_candidate",
         "sourceSize": [
           2646,
           3780
@@ -2312,11 +2361,11 @@
         "en": "Tranchedino · s155_L",
         "sk": "Tranchedino · s155_L"
       },
-      "archiveReference": "Tranchedino 0.30 · supplementary",
+      "archiveReference": "Tranchedino 0.31",
       "image": "/library/tranchedino/images/s155_L.png",
-      "annotationV1": "/library/tranchedino/v030/annotations/s155_L.json",
-      "primary": false,
-      "split": "supplementary",
+      "annotationV1": "/library/tranchedino/v031/annotations/s155_L.json",
+      "primary": true,
+      "split": "unassigned",
       "transcription": {
         "status": "ai_preliminary_not_human_verified",
         "mappings": []
@@ -2326,6 +2375,7 @@
         "collection": "Francesco Tranchedino Nomenclator Keys",
         "scan": "s155_L",
         "folio": "150v",
+        "visualPageRole": "single_page_key_candidate",
         "sourceSize": [
           2624,
           3784
@@ -2359,11 +2409,11 @@
         "en": "Tranchedino · s010_R",
         "sk": "Tranchedino · s010_R"
       },
-      "archiveReference": "Tranchedino 0.30 · supplementary",
+      "archiveReference": "Tranchedino 0.31",
       "image": "/library/tranchedino/images/s010_R.png",
-      "annotationV1": "/library/tranchedino/v030/annotations/s010_R.json",
-      "primary": false,
-      "split": "supplementary",
+      "annotationV1": "/library/tranchedino/v031/annotations/s010_R.json",
+      "primary": true,
+      "split": "unassigned",
       "transcription": {
         "status": "ai_preliminary_not_human_verified",
         "mappings": []
@@ -2373,6 +2423,7 @@
         "collection": "Francesco Tranchedino Nomenclator Keys",
         "scan": "s010_R",
         "folio": "6r",
+        "visualPageRole": "single_page_key_candidate",
         "sourceSize": [
           2596,
           3784
@@ -2406,11 +2457,11 @@
         "en": "Tranchedino · s116_L",
         "sk": "Tranchedino · s116_L"
       },
-      "archiveReference": "Tranchedino 0.30 · supplementary",
+      "archiveReference": "Tranchedino 0.31",
       "image": "/library/tranchedino/images/s116_L.png",
-      "annotationV1": "/library/tranchedino/v030/annotations/s116_L.json",
-      "primary": false,
-      "split": "supplementary",
+      "annotationV1": "/library/tranchedino/v031/annotations/s116_L.json",
+      "primary": true,
+      "split": "unassigned",
       "transcription": {
         "status": "ai_preliminary_not_human_verified",
         "mappings": []
@@ -2420,6 +2471,7 @@
         "collection": "Francesco Tranchedino Nomenclator Keys",
         "scan": "s116_L",
         "folio": "111v",
+        "visualPageRole": "single_page_key_candidate",
         "sourceSize": [
           2600,
           3776
@@ -2453,11 +2505,11 @@
         "en": "Tranchedino · s142_L",
         "sk": "Tranchedino · s142_L"
       },
-      "archiveReference": "Tranchedino 0.30 · supplementary",
+      "archiveReference": "Tranchedino 0.31",
       "image": "/library/tranchedino/images/s142_L.png",
-      "annotationV1": "/library/tranchedino/v030/annotations/s142_L.json",
-      "primary": false,
-      "split": "supplementary",
+      "annotationV1": "/library/tranchedino/v031/annotations/s142_L.json",
+      "primary": true,
+      "split": "unassigned",
       "transcription": {
         "status": "ai_preliminary_not_human_verified",
         "mappings": []
@@ -2467,6 +2519,7 @@
         "collection": "Francesco Tranchedino Nomenclator Keys",
         "scan": "s142_L",
         "folio": "137v",
+        "visualPageRole": "single_page_key_candidate",
         "sourceSize": [
           2630,
           3768

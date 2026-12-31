@@ -56,7 +56,7 @@ def check_leaf(pid):
 
 def check_review(pid):
     path = f'annotations/{pid}.json'
-    page = read('v030', path)
+    page = read('v031', path)
     if RELEASE.get(pid) != '030':
         assert page['image'] == read('v029', path)['image']
     if RELEASE.get(pid) not in ('029','030'):
@@ -147,7 +147,7 @@ def check_review(pid):
 if __name__ == '__main__':
     count = sum(check_leaf(pid) for pid in PAGES)
     print(f'Checked all four ink edges and RGB crop pixels for {count} elements on {len(PAGES)} leaves.')
-    dataset = read('v030', 'dataset.json')
+    dataset = read('v031', 'dataset.json')
     failures = [item for row in dataset['pages'] for item in check_review(row['page_id'])]
     assert not failures, (len(failures), failures[:30])
-    print(f"Checked ink edges and RGB pixels for all {dataset['counts']['elements']} v0.30 elements.")
+    print(f"Checked ink edges and RGB pixels for all {dataset['counts']['elements']} v{dataset['dataset_version']} elements.")

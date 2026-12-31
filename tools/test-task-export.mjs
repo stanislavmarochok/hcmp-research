@@ -20,9 +20,13 @@ const files=await run(["types","symbols","htr","yolo","coco"]);
 const classes=decode(files["symbols/compositions.json"]).classes;
 assert(classes.some(s=>s.symbol_id==="SYM_0821"&&s.composition.characters.a===1));
 const manifest=decode(files["manifest.json"]);
-assert.equal(manifest.dataset_version,"0.30");
+assert.equal(manifest.dataset_version,"0.31");
+assert.equal(manifest.pages.filter(p=>p.split==="unassigned").length,41);
+assert(!files["supplementary.txt"]);
+assert.equal(new TextDecoder().decode(files["unassigned.txt"]).trim().split("\n").length,41);
 assert.equal(closed,53);
 for (const page of manifest.pages) {
+  assert.equal(page.primary,true);
   assert.equal(page.acquisition_project,"23-03-12-A");
   assert.match(page.acknowledgements,/Early Stage Grant.*23-03-12-A/);
   assert.equal(page.research_attribution.concept_project,"VEGA 2/0054/24");

@@ -1,9 +1,15 @@
 // The immutable release index is generated only after full schema and pixel validation.
 export const root = new URL("../library/tranchedino/", import.meta.url);
 export const url = path => new URL(path, root).href;
-export const activeVersion = "0.30";
+const versions = ["0.21","0.22","0.23","0.24","0.25","0.26","0.27","0.28","0.29","0.30","0.31"];
+export const activeVersion = versions.at(-1);
+export function releaseSince(version,first="0.21") {
+  const start = versions.indexOf(first);
+  return start >= 0 && versions.includes(version,start);
+}
 export const releasePath = (path,version=activeVersion) => {
-  if (!["0.21","0.22","0.23","0.24","0.25","0.26","0.27","0.28","0.29",activeVersion].includes(version) || /^(images|schemas|symbols|refined_crops)\//.test(path)) return path;
+  if (!releaseSince(version) || /^(images|symbols|refined_crops)\//.test(path)) return path;
+  if (path.startsWith("schemas/") && !releaseSince(version,"0.31")) return path;
   return path.startsWith("symbol-crops/")?"../"+path:"v"+version.replace(".","")+"/"+path;
 };
 export const decode = bytes => JSON.parse(new TextDecoder().decode(bytes));
@@ -31,7 +37,11 @@ export function editorView(page, libraryShapes) {
 export function reviewBytes(bytes,edits) {
   if(!edits)return bytes;
   const page=editorView(decode(bytes));
-  if(edits.metadata)page.metadata=edits.metadata;
+  // Older reviews saved the entire metadata object, including release-owned fields.
+  if(edits.metadata) {
+    const {primary,split}=page.metadata;
+    page.metadata={...page.metadata,...edits.metadata,primary,split};
+  }
   page.objects=page.objects.map(item=>({...item,...edits[item.id]}));
   return new TextEncoder().encode(editorText(page));
 }
@@ -257,7 +267,7 @@ export async function importV1(state, inputs, store, tools, progress = () => {})
     const image = files[row.image], bytes = files[row.annotation];
     check(await hash(image) === info.index[row.image],row.image);
     const doc = decode(bytes);
-    await validateReview(doc,info,row,false,["0.24","0.25","0.26","0.27","0.28","0.29",activeVersion].includes(doc.dataset_version)&&!!tools.allowNewPages);
+    await validateReview(doc,info,row,false,releaseSince(doc.dataset_version,"0.24")&&!!tools.allowNewPages);
     const existing = next.pages.find(p => p.namespace === "hcmp.annotation.v1" && p.pageId === row.page_id);
     if (existing) check(existing.layers[0].annotation.checksum === await hash(bytes) &&
       existing.image.checksum === info.index[row.image], row.page_id);

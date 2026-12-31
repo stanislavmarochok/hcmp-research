@@ -1,11 +1,11 @@
-import {r as React, S as Link} from "./index-CWRCWwTA.js?rev=0cf4cb9296b1";
-import {SymbolPicker} from "./shape-editor.js?rev=0cf4cb9296b1";
-import {isV1} from "./annotation-v1.js?rev=0cf4cb9296b1";
-import {Transcription,warning} from "./key-transcription.js?rev=0cf4cb9296b1";
-import {readingIssue} from "./key-readings.js?rev=0cf4cb9296b1";
-import {ObjectTree} from "./annotation-tree.js?rev=0cf4cb9296b1";
-import {hierarchy} from "./annotation-order.js?rev=0cf4cb9296b1";
-import {KeyPreview,useReadingHover} from "./key-preview.js?rev=0cf4cb9296b1";
+import {r as React, S as Link} from "./index-CWRCWwTA.js?rev=2a8b0bfdb09e";
+import {SymbolPicker} from "./shape-editor.js?rev=2a8b0bfdb09e";
+import {isV1,releaseSince} from "./annotation-v1.js?rev=2a8b0bfdb09e";
+import {Transcription,warning} from "./key-transcription.js?rev=2a8b0bfdb09e";
+import {readingIssue} from "./key-readings.js?rev=2a8b0bfdb09e";
+import {ObjectTree} from "./annotation-tree.js?rev=2a8b0bfdb09e";
+import {hierarchy} from "./annotation-order.js?rev=2a8b0bfdb09e";
+import {KeyPreview,useReadingHover} from "./key-preview.js?rev=2a8b0bfdb09e";
 
 const el = React.createElement;
 const choices = {
@@ -66,7 +66,7 @@ export function AnnotationPanel({tree,data,symbols,selected,libraryShapes,change
   const related = selected && list.filter(o => o.id===selected.parent_id || selected.child_ids?.includes(o.id));
   function field(key) {
     const value = selected[key] ?? "";
-    const assignable=!source||["0.25","0.26","0.27","0.28","0.29","0.30"].includes(data.dataset_version)||data.dataset_id!=="tranchedino";
+    const assignable=!source||releaseSince(data.dataset_version,"0.25")||data.dataset_id!=="tranchedino";
     if(key==="symbol_id"&&editable&&assignable){
       if(selected.element_type!=="symbol"&&!value)return null;
       return el("div",{key},labels[key][Number(sk)],el(SymbolPicker,{documentMode:true,language,symbols,value,

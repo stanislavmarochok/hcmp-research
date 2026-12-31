@@ -1,5 +1,5 @@
-import {r as React, c as crop, s as rank, p as readImage} from "./index-CWRCWwTA.js?rev=0cf4cb9296b1";
-import {importedBoxes} from "./document-data.js?rev=0cf4cb9296b1";
+import {r as React, c as crop, s as rank, p as readImage} from "./index-CWRCWwTA.js?rev=2a8b0bfdb09e";
+import {importedBoxes} from "./document-data.js?rev=2a8b0bfdb09e";
 const el=React.createElement;
 
 function InlineSchema({language,files}){

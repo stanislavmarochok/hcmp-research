@@ -174,11 +174,14 @@ def slug(value):
 
 def digitize(ds, pages, shapes):
     """Check the previous visual baseline before publishing the reviewed release."""
-    version = "0.30"
+    version = "0.31"
     ds["dataset_version"] = version
     files = {path:(SOURCE / path).read_bytes() for path in json.loads(INDEX.read_bytes())
-             if path.startswith(("images/", "schemas/"))}
-    delta = {}
+             if path.startswith("images/")}
+    # Keep the original ZIP schemas immutable. From v0.31, pages outside the
+    # pilot can use the same unassigned split as other HCMP exports.
+    delta = {f"schemas/{name}.schema.json": dump(SCHEMAS[name].schema)
+             for name in ("dataset", "page", "symbol_library")}
     readings = {}
     for line in Path(__file__).with_name("tranchedino-readings.tsv").read_text(encoding="utf8").splitlines():
         ref, text = line.split("\t")
@@ -209,14 +212,13 @@ def digitize(ds, pages, shapes):
         page['dataset_version'] = '0.25'
         check(page == json.loads((SOURCE / 'v025' / row['annotation']).read_bytes()), row['annotation'])
     reviewed = {}
-    for release, batch in SUPPLEMENTS.items():
+    for release in SUPPLEMENTS:
         if release in ('028', '029', '030'):
             leaf_audit = review_leaves(ds, pages, shapes, files, SOURCE, check, slug, release)
             reviewed.update(dict.fromkeys(leaf_audit['reassignments'], 'v'+release))
         first = len(pages)
         assignments = append_batch(ds, pages, SOURCE, check, slug, release)
         added = pages[first:]
-        previous_classes = {s['code'] for s in shapes}
         append_samples(added, shapes, assignments, SOURCE, check, slug, files, release)
         for page in added:
             page['metadata'].update(attribution())
@@ -227,16 +229,29 @@ def digitize(ds, pages, shapes):
                 page['dataset_version'] = batch_version
                 archived = SOURCE / ('v' + release) / row['annotation']
                 check(page == json.loads(archived.read_bytes()), row['annotation'])
-    check(batch_version == version, 'Unexpected latest supplement')
-    audit = dict(**leaf_audit, added_pages=[p['page_id'] for p in added],
-                 new_classes=sorted(s['code'] for s in shapes if s['code'] not in previous_classes),
-                 added_transcriptions=sum(bool(e['transcription']) for p in added for e in p['elements']),
-                 added_occurrences=sum(len(p['symbol_occurrences']) for p in added),
-                 crop_bounds={pid:list(info[2]) for pid,info in batch.PAGES.items()})
-    for page, row in zip(pages, ds['pages']):
+    check(batch_version == '0.30', 'Unexpected source release')
+    # All manuscript leaves are primary sources. Pilot membership is independent
+    # of page role, annotation status and when a leaf was digitized.
+    splits = json.loads((SOURCE / 'v030' / ds['split_manifest']).read_bytes())
+    splits['version'] = version
+    splits['split_policy'] = (
+        'All manuscript pages are primary. The original pilot retains its train, validation and test '
+        'pages and cross-validation folds. Other pages are unassigned to a pilot split. '
+        'Spreads 96 and 97 remain grouped. Historical cross-page key memberships remain unresolved.')
+    partitions = splits['splits']
+    partitions['unassigned'] = partitions.pop('supplementary')
+    reclassified = []
+    for page, row in zip(pages, ds['pages'], strict=True):
+        meta = page['metadata']
+        if not meta['primary']:
+            check(meta['split'] == 'supplementary', page['page_id'])
+            reclassified.append(page['page_id'])
+            meta.update(primary=True, split='unassigned')
+        row.update(primary=meta['primary'], split=meta['split'])
         page['dataset_version'] = version
         row['counts']['symbol_occurrences'] = len(page['symbol_occurrences'])
         delta[row['annotation']] = dump(page)
+    check(reclassified == partitions['unassigned'], 'Unexpected pilot change')
     library = json.loads((SOURCE / "symbol_library.json").read_bytes())
     library.update(dataset_version=version, classes=[])
     for shape in shapes:
@@ -261,20 +276,12 @@ def digitize(ds, pages, shapes):
     ds["counts"].update(pages=len(pages), verified_element_crops=len(elements), symbol_classes=len(library['classes']),
                         assigned_symbol_occurrences=count, unresolved_symbol_occurrences=ds['counts']['symbol_occurrences']-count,
                         transcriptions=sum(bool(e["transcription"]) for e in elements.values()))
-    splits = json.loads((SOURCE / ds["split_manifest"]).read_bytes())
-    splits["version"] = version
-    splits['split_policy'] += ' Leaves added in v0.23, v0.24, v0.26, v0.27, v0.28, v0.29 and v0.30 are supplementary pending review.'
-    scans = PAGES.copy()
-    for supplement in SUPPLEMENTS.values():
-        scans.update(supplement.PAGES)
-    for pid,(number,*_) in scans.items():
-        splits['splits']['supplementary'].append(pid)
-        splits['page_group'][pid] = f'spread_{number}'
     delta[ds["split_manifest"]] = dump(splits)
     delta[ds["symbol_library"]] = dump(library)
     delta["dataset.json"] = dump(ds)
-    delta["conversion_audit.json"] = dump(dict(source_version="0.29", dataset_version=version,
-        status=ds["status"], counts=ds["counts"], **audit, **attribution()))
+    delta["conversion_audit.json"] = dump(dict(source_version=batch_version, dataset_version=version,
+        status=ds["status"], counts=ds["counts"], reclassified_pages=reclassified,
+        split_policy=splits["split_policy"], **attribution()))
     report = io.StringIO(newline="")
     writer = csv.writer(report, lineterminator="\n")
     writer.writerow(["dataset_version","page_id","split","element_id","role","element_type",
@@ -290,15 +297,17 @@ def digitize(ds, pages, shapes):
                              f"https://stanislavmarochok.github.io/hcmp-research/library/documents/{slug(pid)}/?element={element['id']}"])
     delta["missing-readings.csv"] = report.getvalue().encode()
     delta["README.md"] = (f"# Tranchedino v{version}\n\n"
-        "Three additional full leaves have supplementary annotations. The audit records the source "
-        "bounds of the new pages and changes to readings, native boxes and symbol assignments on "
-        "earlier pages. Existing split assignments and element IDs are preserved. "
+        "All 53 manuscript pages belong to the primary collection. The 41 pages outside the "
+        "original pilot use the unassigned split. The eight training pages, two validation pages, "
+        "two test pages and all cross-validation folds retain their original assignments. "
+        "The visual page role records what appears on each leaf. For example, s121_R contains "
+        "a table of 22 pairs and s159_R contains a cross-reference. The scans, annotations, "
+        "readings and symbol assignments are unchanged from v0.30.\n\n"
         "Every entry and section uses the "
         "union of its children. The right and bottom "
         "coordinates are exclusive. Crops preserve the original pixels, including overlapping ink. "
         "Review faint strokes, abbreviations and crowded lines before using labels as ground truth. "
-        "Visual classes describe appearance only. The adjusted_boxes in conversion_audit.json use "
-        "v0.29 coordinates. The adjusted_readings include both the old and proposed values. "
+        "Visual classes describe appearance only. "
         "The earlier releases remain available separately.\n" + credits_markdown()).encode()
     files.update(delta)
     validate(files, version)
@@ -336,10 +345,11 @@ def build_catalog(old, ds, pages):
         pid = p["page_id"]
         img = p["image"]
         keys.append(dict(id=slug(pid), kind="key", pageId=pid, title=dict(en=f"Tranchedino · {pid}", sk=f"Tranchedino · {pid}"),
-                         archiveReference=f"Tranchedino {ds['dataset_version']} · {row['split']}", image=prefix + row["image"],
+                         archiveReference=f"Tranchedino {ds['dataset_version']}", image=prefix + row["image"],
                          annotationV1=prefix + "v" + ds["dataset_version"].replace(".", "") + "/" + row["annotation"], primary=row["primary"], split=row["split"],
                          transcription=dict(status=p["metadata"]["review_status"], mappings=[]),
                          metadata=dict(archive="Tranchedino", collection=ds["name"], scan=pid, folio=p["metadata"].get("folio"),
+                                       visualPageRole=p["metadata"]["visual_page_role"],
                                        sourceSize=[img["width"], img["height"]], annotations=row["counts"], **attribution())))
     check(not (old_keys | old_symbols) & {r["id"] for r in keys + classes}, "Legacy ID collision")
     if not reference_file.exists():
@@ -370,8 +380,8 @@ def static_pages(catalog, ds):
 <html lang="{lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#fdfcf7"><meta name="hcmp-base" content="/hcmp-research/"><title>{title} — HCMP</title>
 <link data-hcmp-seo rel="canonical" href="{url}">
-<link rel="stylesheet" href="/hcmp-research/assets/index-D90Pf1XW.css?rev=0cf4cb9296b1">
-<script type="module" src="/hcmp-research/assets/index-CWRCWwTA.js?rev=0cf4cb9296b1"></script></head>
+<link rel="stylesheet" href="/hcmp-research/assets/index-D90Pf1XW.css?rev=2a8b0bfdb09e">
+<script type="module" src="/hcmp-research/assets/index-CWRCWwTA.js?rev=2a8b0bfdb09e"></script></head>
 <body><div id="root"><main class="site-wrap"><h1>{title}</h1>{body}</main></div></body></html>
 """, encoding="utf8")
 

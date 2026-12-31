@@ -18,9 +18,37 @@ const store = {async put(data) {
 }};
 const tools = {hash,thumbnail:()=>({bytes:Buffer.of(1)}),summary:()=>({})};
 const manifest=decode(await read(releasePath("dataset.json")));
-assert.equal(manifest.dataset_version,"0.30");
+assert.equal(manifest.dataset_version,"0.31");
 const index=decode(await read(releasePath("files.json")));
 const catalog=decode(await read("../catalog.json"));
+const pilot=decode(await read("v030/splits.json"));
+const partitions=decode(await read(releasePath("splits.json")));
+const classification=decode(await read(releasePath("conversion_audit.json")));
+assert.equal(classification.source_version,"0.30");
+assert.equal(classification.reclassified_pages.length,41);
+assert.deepEqual(classification.reclassified_pages,pilot.splits.supplementary);
+assert.deepEqual(partitions.splits,{train:pilot.splits.train,val:pilot.splits.val,
+  test:pilot.splits.test,unassigned:pilot.splits.supplementary});
+assert.deepEqual(partitions.page_group,pilot.page_group);
+assert.deepEqual(partitions.optional_cross_validation_folds,pilot.optional_cross_validation_folds);
+assert.deepEqual(Object.values(partitions.splits).flat().sort(),manifest.pages.map(p=>p.page_id).sort());
+assert.equal(catalog.documents.filter(d=>d.annotationV1).length,manifest.pages.length);
+for(const name of ["page","dataset","symbol_library"]){
+  const path="schemas/"+name+".schema.json";
+  assert.equal(releasePath(path,"0.30"),path);
+  assert.equal(hash(await read(releasePath(path))),index[path]);
+}
+// A correction made on the earlier release may carry obsolete classification fields.
+{
+  const path="annotations/s121_R.json";
+  const previous=decode(await read("v030/"+path));
+  const revised=decode(reviewBytes(await read(releasePath(path)),{
+    metadata:{...previous.metadata,notes:["Curator review"]}}));
+  assert.deepEqual(revised.metadata.notes,["Curator review"]);
+  assert.equal(revised.metadata.primary,true);
+  assert.equal(revised.metadata.split,"unassigned");
+  await validateReview(revised);
+}
 assert(!("families" in catalog));
 for (const s of catalog.symbols) {
   assert(!("families" in s || "similar" in s || "similarSamples" in s));
@@ -80,7 +108,7 @@ const previous=decode(await read("v026/conversion_audit.json"));
 const added=decode(await read("v027/conversion_audit.json"));
 const full=decode(await read("v028/conversion_audit.json"));
 const latest=decode(await read("v029/conversion_audit.json"));
-const review=decode(await read(releasePath("conversion_audit.json")));
+const review=decode(await read("v030/conversion_audit.json"));
 assert.equal(review.source_version,"0.29");
 assert.deepEqual(review.added_pages,["s010_R","s116_L","s142_L"]);
 assert.deepEqual(review.added_pages,manifest.pages.slice(50).map(p=>p.page_id));
@@ -121,6 +149,7 @@ assert.equal(Object.keys(full.reassignments).length,34);
 assert.equal(Object.keys(full.adjusted_boxes).length,416);
 const byCode=new Map(catalog.symbols.map(s=>[s.code,s]));
 const library=decode(await read(releasePath("symbol_library.json")));
+assert.deepEqual(library,{...decode(await read("v030/symbol_library.json")),dataset_version:"0.31"});
 assert.equal(library.classes.length,1040);
 assert.equal(manifest.counts.assigned_symbol_occurrences,2131);
 assert.equal(manifest.counts.unresolved_symbol_occurrences,7);
@@ -205,8 +234,8 @@ for(const row of manifest.pages) {
   if (fresh || last || priorSupplement) {
     const release=newest?"v030":currentLeaf?"v029":fresh?"v028":last?"v027":"v026";
     const sheet=decode(raw);
-    assert.equal(row.split,"supplementary");
-    assert.equal(row.primary,false);
+    assert.equal(sheet.metadata.split,"supplementary");
+    assert.equal(sheet.metadata.primary,false);
     const src=sheet.provenance.source_annotation_metadata;
     assert.equal(src.source,"merged_ordered.pdf");
     assert.deepEqual(src.crop_xyxy,(newest?review:currentLeaf?latest:fresh?full:last?added:previous).crop_bounds[row.page_id]);
@@ -217,8 +246,8 @@ for(const row of manifest.pages) {
       if(element.element_type==="symbol") assert(element.symbol_id);
     }
   } else if (newLeaf) {
-    assert.equal(row.split,"supplementary");
     const sheet=decode(raw);
+    assert.equal(sheet.metadata.split,"supplementary");
     const all=new Map([...sheet.sections,...sheet.entries,...sheet.elements].map(o=>[o.id,o]));
     for (const parent of [...sheet.sections,...sheet.entries]) {
       const boxes=parent.child_ids.map(id=>all.get(id).bbox_xyxy);
@@ -268,6 +297,12 @@ for(const row of manifest.pages) {
   const prior=decode(raw),current=await read(releasePath(row.annotation));
   const page=decode(current);
   assert.equal(hash(current),index[row.annotation]);
+  const previousPage=decode(await read("v030/"+row.annotation));
+  await validateReview(previousPage);
+  assert.equal(row.primary,true);
+  assert(partitions.splits[row.split].includes(row.page_id));
+  assert.deepEqual(page,{...previousPage,dataset_version:"0.31",
+    metadata:{...previousPage.metadata,primary:true,split:row.split}});
   if(!fresh && !last) {
     const reviewed=decode(await read("v026/"+row.annotation));
     await validateReview(reviewed);
@@ -346,7 +381,7 @@ for(const row of manifest.pages) {
   }
   assert.deepEqual(page.mappings,prior.mappings);
   assert.deepEqual(page.provenance,prior.provenance);
-  assert.deepEqual(page.metadata,prior.metadata);
+  assert.deepEqual(page.metadata,{...prior.metadata,primary:true,split:row.split});
   const all=new Map([...page.sections,...page.entries,...page.elements].map(o=>[o.id,o]));
   for(const parent of [...page.sections,...page.entries,...page.local_key_groups]){
     const boxes=(parent.child_ids||parent.section_ids).map(id=>all.get(id).bbox_xyxy);
@@ -365,6 +400,11 @@ for(const row of manifest.pages) {
     assert.equal(e.crop_ref.height,b-y);
   }
   const document=catalog.documents.find(d=>d.pageId===page.page_id);
+  assert.equal(document.primary,true);
+  assert.equal(document.split,row.split);
+  assert.equal(document.annotationV1,"/library/tranchedino/"+releasePath(row.annotation));
+  assert.equal(document.metadata.visualPageRole,page.metadata.visual_page_role);
+  assert.doesNotMatch(document.archiveReference,/supplementary|unassigned/i);
   assert.equal(document.metadata.acquisition_project,"23-03-12-A");
   assert.equal(page.metadata.acquisition_project,document.metadata.acquisition_project);
   assert.equal(page.metadata.acknowledgements,document.metadata.acknowledgements);

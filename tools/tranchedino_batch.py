@@ -189,7 +189,10 @@ def page_data(pid, lines, source, check, assignments):
     check(not guides, f'Unused separation guides for {pid}: {list(guides)}')
     (source / archive).parent.mkdir(parents=True, exist_ok=True)
     (source / archive).write_bytes(buffer.getvalue())
-    metadata = dict(physical_key_id=None, source_spread=number, folio=folio, primary=False, split='supplementary',
+    # Replay old batches with their published metadata until the v0.31 migration.
+    historical = not release or int(release) <= 30
+    metadata = dict(physical_key_id=None, source_spread=number, folio=folio, primary=not historical,
+        split='supplementary' if historical else 'unassigned',
         conservative_group_id=f'spread_{number}', visual_page_role='single_page_key_candidate',
         review_status='ai_preliminary_not_human_verified',
         notes=['Full facsimile leaf. Visible groups and associations are preliminary. Adjacent strokes may overlap.',
@@ -236,7 +239,7 @@ def append_batch(ds, pages, source, check, slug, release=None):
         pages.append(page)
         meta = page['metadata']
         ds['pages'].append(dict(page_id=pid, image=page['image']['path'], annotation=f'annotations/{pid}.json',
-            split=meta['split'], primary=False, source_spread=meta['source_spread'], physical_key_id=None,
+            split=meta['split'], primary=meta['primary'], source_spread=meta['source_spread'], physical_key_id=None,
             counts={key:len(page[key]) for key in ('sections','entries','elements','mappings')}))
         with Image.open(source / page['image']['path']) as image:
             image.thumbnail((400,540))

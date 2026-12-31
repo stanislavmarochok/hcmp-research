@@ -1,6 +1,6 @@
-import {r as React,S as Link} from "./index-CWRCWwTA.js?rev=0cf4cb9296b1";
-import {research} from "./research-copy.js?rev=0cf4cb9296b1";
-import {creditFields,packNotes} from "./document-credits.js?rev=0cf4cb9296b1";
+import {r as React,S as Link} from "./index-CWRCWwTA.js?rev=2a8b0bfdb09e";
+import {research} from "./research-copy.js?rev=2a8b0bfdb09e";
+import {creditFields,packNotes} from "./document-credits.js?rev=2a8b0bfdb09e";
 
 const el=(...args)=>React.createElement(...args);
 export function CreditFields({language,value,update,workspace=false,disabled=false}) {

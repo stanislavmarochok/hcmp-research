@@ -1,4 +1,4 @@
-import {r as React} from "./index-CWRCWwTA.js?rev=0cf4cb9296b1";
+import {r as React} from "./index-CWRCWwTA.js?rev=2a8b0bfdb09e";
 
 const clamp=(v,min,max)=>Math.max(min,Math.min(max,v));
 export function moveBoxes(boxes,dx,dy){

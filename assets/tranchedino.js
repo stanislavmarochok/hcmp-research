@@ -1,10 +1,9 @@
-import {Verification} from "./verification.js?rev=0cf4cb9296b1";
-import {isAdmin,publishPage} from "./library-review.js?rev=0cf4cb9296b1";
-import {reviewBytes,releasePath} from "./annotation-v1.js?rev=0cf4cb9296b1";
-import {DocumentCredits} from "./research-credits.js?rev=0cf4cb9296b1";
-import {r as React, S as Link} from "./index-CWRCWwTA.js?rev=0cf4cb9296b1";
-import {fetchBytes, url, decode, importV1} from "./annotation-v1.js?rev=0cf4cb9296b1";
-import {DatasetExport} from "./dataset-export.js?rev=0cf4cb9296b1";
+import {Verification} from "./verification.js?rev=2a8b0bfdb09e";
+import {isAdmin,publishPage} from "./library-review.js?rev=2a8b0bfdb09e";
+import {activeVersion,reviewBytes,releasePath,fetchBytes,url,decode,importV1} from "./annotation-v1.js?rev=2a8b0bfdb09e";
+import {DocumentCredits} from "./research-credits.js?rev=2a8b0bfdb09e";
+import {r as React, S as Link} from "./index-CWRCWwTA.js?rev=2a8b0bfdb09e";
+import {DatasetExport} from "./dataset-export.js?rev=2a8b0bfdb09e";
 
 const el = React.createElement;
 const {useState,useMemo,useEffect} = React;
@@ -48,7 +47,8 @@ export function Tranchedino({account,record,catalog,language,tools,symbols,eleme
   },[record,symbols]);
   const store = useMemo(() => previewStore(tools.hash),[record]);
   const selected = state?.pages.find(p => p.id === id);
-  const docs = catalog?.filter(p => p.annotationV1) || [];
+  const docs = useMemo(() => (catalog || []).filter(p => p.annotationV1)
+    .sort((a,b) => a.pageId.localeCompare(b.pageId)), [catalog]);
   async function run(task) {
     fail("");
     progress(t("Loading…","Načítava sa…"));
@@ -88,20 +88,29 @@ export function Tranchedino({account,record,catalog,language,tools,symbols,eleme
     }
     tools.download(tools.zip(files),"tranchedino_hcmp_import_v1.zip");
   }
+  function pageType(p) {
+    if(p.metadata.visualPageRole==="cross_reference_only")return t("Cross-reference","Krížový odkaz");
+    if(p.metadata.visualPageRole==="mapping_table_without_visible_alphabet")return t("Table of pairs","Tabuľka párov");
+    return t("Cipher key","Šifrovací kľúč");
+  }
   function card(p) {
+    const {elements,mappings}=p.metadata.annotations;
+    const pairs=t(mappings===1?" pair":" pairs",mappings===1?" pár":mappings<=4?" páry":" párov");
+    const items=t(elements===1?" element":" elements",elements===1?" prvok":elements<=4?" prvky":" prvkov");
     return el(Link,{className:"tr-card",key:p.id,href:"#/library/documents/"+p.id},
       el("img",{src:p.preview,loading:"lazy",alt:""}),
       el("strong",null,p.pageId,p.metadata.folio?" · "+p.metadata.folio:""," ↗"),
-      el("small",null,p.split," · ",p.metadata.annotations.elements,t(" elements"," prvkov")));
+      el("small",null,mappings?mappings+pairs:pageType(p)," · ",elements,items));
   }
   const header = record ?
     el("header",{className:"library-detail-header library-feature tr-banner"},
       el("div",null,
         el("nav",null,el(Link,{className:"text-link",href:"#/library/documents"},t("← Documents","← Dokumenty")),
-          el(Link,{className:"text-link",href:route},"Tranchedino 0.30"),
-          el("span",{className:"library-type-chip"},t("Cipher key","Šifrovací kľúč"))),
+          el(Link,{className:"text-link",href:route},"Tranchedino "+activeVersion),
+          el("span",{className:"library-type-chip"},pageType(record))),
         el("h1",null,record.title[language]),el("p",null,
-          record.metadata.folio?t("Folio ","Fólio ")+record.metadata.folio+" · ":"",record.metadata.sourceSize.join(" × ")," px · ",record.split," · ",
+          record.metadata.folio?t("Folio ","Fólio ")+record.metadata.folio+" · ":"",record.metadata.sourceSize.join(" × ")," px · ",
+          record.primary && t("Primary page · ","Hlavná strana · "),
           t("AI-assisted","S pomocou AI")),
         !editing && el(Verification,{record,language,user:account?.user?.id})),
       el("div",{className:"contribution-actions"},
@@ -113,12 +122,12 @@ export function Tranchedino({account,record,catalog,language,tools,symbols,eleme
           onClick:()=>showMatches(!matching)},matching?copy.closeMatchSearch:copy.runLetterSearch))) :
     el("header",null,el(Link,{className:"text-link",href:"#/datasets"},t("← All datasets","← Všetky dátové súbory")),
       el("h1",null,"Francesco Tranchedino Nomenclator Keys"),
-      el("p",null,t("Version 0.30 · 53 pages · 2,138 symbol occurrences",
-        "Verzia 0.30 · 53 strán · 2 138 výskytov symbolov")));
+      el("p",null,t("Version ","Verzia "),activeVersion,t(" · 53 pages · 2,138 symbol occurrences",
+        " · 53 strán · 2 138 výskytov symbolov")));
   return el("article",{className:record?"tr-page tr-record":"tr-page"},header,
     record && el(DocumentCredits,{record,language}),
-    !record && el("p",null,t("4,866 transcriptions · 2,131 samples in 1,040 provisional classes · 7 unidentified marks. This release adds three full manuscript pages and revises readings, boxes and symbol assignments on earlier pages. Boxes follow the visible ink around each mark, entry and section. Faint or overlapping strokes and uncertain readings still need human review.",
-      "4 866 prepisov · 2 131 vzoriek v 1 040 predbežných triedach · 7 neurčených znakov. Toto vydanie pridáva tri celé rukopisné strany a upravuje prepisy, rámčeky a zaradenie symbolov na starších stranách. Rámčeky tesne ohraničujú jednotlivé znaky, záznamy a sekcie. Slabé alebo prekrývajúce sa ťahy a neisté čítania si ešte vyžadujú ľudskú kontrolu.")),
+    !record && el("p",null,t("4,866 transcriptions · 2,131 samples in 1,040 provisional classes · 7 unidentified marks. All 53 primary pages appear in manuscript order. The original 12-page pilot keeps its training, validation and test sets. Faint or overlapping strokes and uncertain readings still need human review.",
+      "4 866 prepisov · 2 131 vzoriek v 1 040 predbežných triedach · 7 neurčených znakov. Všetkých 53 hlavných strán je zoradených podľa poradia v rukopise. Pôvodných 12 strán pilotného súboru si zachováva rozdelenie na tréningovú, validačnú a testovaciu množinu. Slabé alebo prekrývajúce sa ťahy a neisté čítania si ešte vyžadujú ľudskú kontrolu.")),
     record ? matching && el(React.Suspense,{fallback:el("p",null,copy.loading)},
       el(MatchPanel,{copy:record.transcription.mappings.length ? copy : {...copy,exampleMatching:t(
         "The example letters use earlier keys. This page has no comparison codes in the letter catalog.",
@@ -127,13 +136,13 @@ export function Tranchedino({account,record,catalog,language,tools,symbols,eleme
       el(React.Fragment,null,
         el("div",{className:"contribution-actions"},action(t("Original ZIP · v0.20","Pôvodný ZIP · v0.20"),()=>run(download),!!busy),
           el(Link,{href:"#/library/symbols",className:"button button-secondary"},t("Symbol library","Knižnica symbolov")),
-          fileLink(releasePath("symbol_library.json"),t("Symbol JSON · v0.30","JSON symbolov · v0.30")),
+          fileLink(releasePath("symbol_library.json"),t("Symbol JSON · v","JSON symbolov · v")+activeVersion),
           fileLink(releasePath("conversion_audit.json"),t("Review changes · JSON","Zmeny po kontrole · JSON")),
           fileLink(releasePath("missing-readings.csv"),t("Missing readings · CSV","Chýbajúce čítania · CSV"))),
         el("details",{className:"document-surface"},
           el("summary",null,t("Import and review","Import a kontrola")),
-          el("p",null,t("Select an original PNG and its annotation JSON together, or the complete v0.20, v0.21, v0.22, v0.23, v0.24, v0.25, v0.26, v0.27, v0.28, v0.29 or v0.30 ZIP. This preview stays in this tab. Export your edits before leaving. For saved work, import into your private dataset.",
-            "Vyberte pôvodný PNG a JSON spolu alebo celý ZIP v0.20, v0.21, v0.22, v0.23, v0.24, v0.25, v0.26, v0.27, v0.28, v0.29 alebo v0.30. Pred zatvorením karty exportujte úpravy. Pre trvalé uloženie importujte do vlastného dátového súboru.")),
+          el("p",null,t("Select an original PNG and its annotation JSON together, or a complete ZIP from v0.20 through v"+activeVersion+". This preview stays in this tab. Export your edits before leaving. For saved work, import into your private dataset.",
+            "Vyberte pôvodný PNG a JSON spolu alebo celý ZIP od verzie 0.20 po verziu "+activeVersion+". Pred zatvorením karty exportujte úpravy. Pre trvalé uloženie importujte do vlastného dátového súboru.")),
           el("input",{type:"file",multiple:true,accept:".zip,.png,.json",disabled:!!busy,
             "aria-label":"HCMP v1",onChange:e=>{const files=[...e.target.files];e.target.value="";if(files.length)run(()=>upload(files));}}))),
     !record && !selected && el(DatasetExport,{language,tools,symbols,disabled:!!busy}),
@@ -160,7 +169,7 @@ export function Tranchedino({account,record,catalog,language,tools,symbols,eleme
           else await tools.copyPage(account.user,page,bytes,record);
         }finally{progress("")}
       }}),
-    !record && !selected && [true,false].map(primary=>el("section",{key:String(primary)},
-      el("h2",null,primary?t("Primary pages","Hlavné strany"):t("Supplementary pages","Doplnkové strany")),
-      el("div",{className:"tr-grid"},docs.filter(p=>p.primary===primary).map(card)))));
+    !record && !selected && el("section",null,
+      el("h2",null,t("Primary pages","Hlavné strany")),
+      el("div",{className:"tr-grid"},docs.map(card))));
 }

@@ -72,6 +72,7 @@
             "train",
             "val",
             "test",
+            "unassigned",
             "supplementary"
           ]
         },

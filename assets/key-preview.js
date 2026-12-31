@@ -1,7 +1,7 @@
-import {useScanEdit,boxStyle,EditOverlay} from "./scan-edit.js?rev=0cf4cb9296b1";
-import {r as React, S as Link, z as useTooltip, ScanViewer, scanCopy} from "./index-CWRCWwTA.js?rev=0cf4cb9296b1";
-import {readingIssue} from "./key-readings.js?rev=0cf4cb9296b1";
-import {category,warning} from "./key-transcription.js?rev=0cf4cb9296b1";
+import {useScanEdit,boxStyle,EditOverlay} from "./scan-edit.js?rev=2a8b0bfdb09e";
+import {r as React, S as Link, z as useTooltip, ScanViewer, scanCopy} from "./index-CWRCWwTA.js?rev=2a8b0bfdb09e";
+import {readingIssue} from "./key-readings.js?rev=2a8b0bfdb09e";
+import {category,warning} from "./key-transcription.js?rev=2a8b0bfdb09e";
 
 const el=React.createElement;
 const bounds=(obj,w,h)=>{
