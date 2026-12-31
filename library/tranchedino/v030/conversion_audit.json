@@ -1,0 +1,321 @@
+{
+  "source_version": "0.29",
+  "dataset_version": "0.30",
+  "status": "ai_preliminary_not_human_verified",
+  "counts": {
+    "verified_element_crops": 7072,
+    "transcriptions": 4866,
+    "unresolved_symbol_occurrences": 7,
+    "assigned_symbol_occurrences": 2131,
+    "sections": 290,
+    "entries": 3335,
+    "elements": 7072,
+    "mappings": 2567,
+    "symbol_occurrences": 2138,
+    "symbol_classes": 1040,
+    "pages": 53
+  },
+  "restored_pages": {},
+  "adjusted_boxes": {
+    "s011_L_refined_element_0233": [
+      1177,
+      2089,
+      1373,
+      2166
+    ],
+    "s084_L_refined_element_0125": [
+      361,
+      910,
+      628,
+      998
+    ],
+    "s101_L_refined_element_0161": [
+      253,
+      1988,
+      721,
+      2154
+    ],
+    "s101_L_refined_element_0167": [
+      311,
+      2210,
+      675,
+      2420
+    ],
+    "s101_L_refined_element_0173": [
+      346,
+      2448,
+      686,
+      2586
+    ]
+  },
+  "reassignments": {
+    "s064_R_refined_element_0097": {
+      "previous": "SYM_0525",
+      "symbol_id": "SYM_0511"
+    },
+    "s101_L_refined_element_0051": {
+      "previous": "SYM_0571",
+      "symbol_id": "SYM_0957"
+    },
+    "s108_L_refined_element_0105": {
+      "previous": "SYM_0591",
+      "symbol_id": "SYM_1345"
+    },
+    "s108_L_refined_element_0223": {
+      "previous": "SYM_0359",
+      "symbol_id": "SYM_0360"
+    },
+    "s087_R_refined_element_0188": {
+      "previous": "SYM_0417",
+      "symbol_id": "SYM_1338"
+    },
+    "s110_R_refined_element_0075": {
+      "previous": "SYM_0694",
+      "symbol_id": "SYM_1346"
+    },
+    "s114_R_refined_element_0049": {
+      "previous": "SYM_0766",
+      "symbol_id": "SYM_0230"
+    },
+    "s016_L_refined_element_0176": {
+      "previous": "SYM_1028",
+      "symbol_id": "SYM_1347"
+    },
+    "s099_R_refined_element_0028": {
+      "previous": "SYM_1313",
+      "symbol_id": "SYM_0732"
+    }
+  },
+  "retired_codes": {
+    "SYM_0571": "SYM_0957",
+    "SYM_0525": "SYM_0511",
+    "SYM_1313": "SYM_0732"
+  },
+  "new_review_classes": [
+    "SYM_1345",
+    "SYM_1346",
+    "SYM_1347"
+  ],
+  "adjusted_readings": {
+    "s039_R_refined_element_0003": {
+      "previous": null,
+      "transcription": "M° ccccLxi° Mſ xxv Junij"
+    },
+    "s039_R_refined_element_0201": {
+      "previous": null,
+      "transcription": "Gūbrnatore Astēn"
+    },
+    "s039_R_refined_element_0210": {
+      "previous": null,
+      "transcription": "D. Lodouic° d Capofᵉ"
+    },
+    "s064_R_refined_element_0178": {
+      "previous": null,
+      "transcription": "La Exᵗⁱᵃ vrā"
+    },
+    "s076_L_refined_element_0178": {
+      "previous": null,
+      "transcription": "Monʳᵉ de Merl"
+    },
+    "s076_L_refined_element_0187": {
+      "previous": null,
+      "transcription": "Monʳᵉ de la Grutusa"
+    },
+    "s082_R_refined_element_0178": {
+      "previous": null,
+      "transcription": "Mchio Mōtisferᵗⁱ"
+    },
+    "s090_L_refined_element_0005": {
+      "previous": null,
+      "transcription": "Cifra Cum fabricio delphino"
+    },
+    "s096_R_refined_element_0081": {
+      "previous": null,
+      "transcription": "95"
+    },
+    "s101_L_refined_element_0155": {
+      "previous": null,
+      "transcription": "Mʳ Lud° d Capofᵉ°"
+    },
+    "s101_L_refined_element_0158": {
+      "previous": null,
+      "transcription": "Mʳ Bapta d Capofᵉ°"
+    },
+    "s101_L_refined_element_0161": {
+      "previous": null,
+      "transcription": "Fpo Adorno"
+    },
+    "s101_L_refined_element_0167": {
+      "previous": null,
+      "transcription": "Mʳ Ibletho"
+    },
+    "s101_L_refined_element_0173": {
+      "previous": null,
+      "transcription": "Johe Adorno"
+    },
+    "s108_L_refined_element_0003": {
+      "previous": null,
+      "transcription": "Mli 1479 19 martij"
+    },
+    "s108_L_refined_element_0116": {
+      "previous": null,
+      "transcription": "duplicates"
+    },
+    "s108_L_refined_element_0164": {
+      "previous": null,
+      "transcription": "Vesco de Vallese"
+    },
+    "s121_R_refined_element_0027": {
+      "previous": null,
+      "transcription": "Ambaxʳⁱ"
+    },
+    "s088_L_refined_element_0019": {
+      "previous": null,
+      "transcription": "Corsice"
+    },
+    "s088_L_refined_element_0238": {
+      "previous": null,
+      "transcription": "Judatus d costa"
+    },
+    "s084_L_refined_element_0125": {
+      "previous": null,
+      "transcription": "C. Sᵗⁱ pauli"
+    },
+    "s084_L_refined_element_0146": {
+      "previous": null,
+      "transcription": "Ducati"
+    },
+    "s084_L_refined_element_0155": {
+      "previous": null,
+      "transcription": "Apontamento"
+    },
+    "s085_L_refined_element_0011": {
+      "previous": null,
+      "transcription": "Johe de Sipono"
+    },
+    "s085_L_refined_element_0015": {
+      "previous": null,
+      "transcription": "grimaldo"
+    },
+    "s086_L_refined_element_0172": {
+      "previous": null,
+      "transcription": "Dominiū Venetoꝝ"
+    },
+    "s086_L_refined_element_0187": {
+      "previous": null,
+      "transcription": "Nūmi"
+    },
+    "s126_L_refined_element_0204": {
+      "previous": "lettera",
+      "transcription": "lettere"
+    },
+    "s074_R_refined_element_0188": {
+      "previous": "Rex Francie",
+      "transcription": "Rex Francoꝝ"
+    },
+    "s015_L_refined_element_0162": {
+      "previous": "Rex Francie",
+      "transcription": "Rex Francoꝝ"
+    },
+    "s029_R_refined_element_0173": {
+      "previous": "Gente",
+      "transcription": "Gentes"
+    }
+  },
+  "added_pages": [
+    "s010_R",
+    "s116_L",
+    "s142_L"
+  ],
+  "new_classes": [
+    "SYM_1348",
+    "SYM_1349",
+    "SYM_1350",
+    "SYM_1351",
+    "SYM_1352",
+    "SYM_1353",
+    "SYM_1354",
+    "SYM_1355",
+    "SYM_1356",
+    "SYM_1357",
+    "SYM_1358",
+    "SYM_1359",
+    "SYM_1360",
+    "SYM_1361",
+    "SYM_1362",
+    "SYM_1363",
+    "SYM_1364",
+    "SYM_1365",
+    "SYM_1366",
+    "SYM_1367",
+    "SYM_1368",
+    "SYM_1369",
+    "SYM_1370",
+    "SYM_1371",
+    "SYM_1372",
+    "SYM_1373",
+    "SYM_1374",
+    "SYM_1375",
+    "SYM_1376",
+    "SYM_1377",
+    "SYM_1378",
+    "SYM_1379",
+    "SYM_1380",
+    "SYM_1381",
+    "SYM_1382",
+    "SYM_1383",
+    "SYM_1384",
+    "SYM_1385",
+    "SYM_1386",
+    "SYM_1387",
+    "SYM_1388",
+    "SYM_1389",
+    "SYM_1390",
+    "SYM_1391",
+    "SYM_1392",
+    "SYM_1393",
+    "SYM_1394",
+    "SYM_1395",
+    "SYM_1396",
+    "SYM_1397",
+    "SYM_1398",
+    "SYM_1399",
+    "SYM_1400",
+    "SYM_1401",
+    "SYM_1402"
+  ],
+  "added_transcriptions": 298,
+  "added_occurrences": 148,
+  "crop_bounds": {
+    "s010_R": [
+      3340,
+      312,
+      5936,
+      4096
+    ],
+    "s116_L": [
+      750,
+      290,
+      3350,
+      4066
+    ],
+    "s142_L": [
+      888,
+      298,
+      3518,
+      4066
+    ]
+  },
+  "acquisition_project": "23-03-12-A",
+  "acknowledgements": "This research was supported by the Early Stage Grant of the Faculty of Electrical Engineering and Information Technology, Slovak University of Technology in Bratislava, under project No. 23-03-12-A.",
+  "source_publication": "Francesco Tranchedino, Diplomatische Geheimschriften (Codex Vindobonensis 2398, Graz, 1970)",
+  "research_attribution": {
+    "author": "Stanislav Marochok",
+    "institution": "UIM FEI STU",
+    "concept_project": "VEGA 2/0054/24",
+    "concept": "The original idea of storing and managing historical cipher keys in a common system arose within VEGA 2/0054/24, “Digitalizácia, analýza, spracovanie a lúštenie historických šifrovaných dokumentov”.",
+    "doctoral_research": "Stanislav Marochok created HCMP for his doctoral research at UIM FEI STU in Bratislava as part of his work on VEGA 2/0054/24.",
+    "authorship": "Marochok independently designed and implemented the website and every step of its digitization process. He used his own software and resources to build HCMP and create the Tranchedino dataset. He used no VEGA project materials for either.",
+    "project_listing": "https://uim.fei.stuba.sk/vyskum/"
+  }
+}

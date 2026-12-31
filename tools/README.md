@@ -1,6 +1,20 @@
-# Tranchedino v0.29
+# Tranchedino v0.30
 
 Select **Complete dataset** for the current HCMP v1 release. The original ZIP button and CLI export still provide v0.20. Earlier releases remain available at their original paths.
+
+The three supplementary scans include the full manuscript margins. The [release record](../library/tranchedino/v030/conversion_audit.json) lists their native source bounds and changes to previously published annotations. The first 50 images are unchanged.
+
+| Page | Folio | Sections | Entries | Mappings | Elements | Readings | Symbol samples | Flagged readings |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| s010_R | 6r | 3 | 49 | 23 | 114 | 74 | 40 | 1 |
+| s116_L | 111v | 7 | 73 | 53 | 153 | 100 | 53 | 12 |
+| s142_L | 137v | 6 | 78 | 57 | 179 | 124 | 55 | 15 |
+
+In `tranchedino-030.txt`, a trailing `~` marks a tentative reading and `*` marks a modified letter or digit. The 148 symbol samples include 93 assigned to earlier classes and 55 assigned new provisional classes. Each new class has a bilingual description and a geometric trace. All visual groupings are provisional.
+
+The review of earlier pages adds 27 readings, changes four and adjusts five boxes. All 31 readings in `tranchedino-030-readings.tsv` require expert review. The previous readings remain available in the audit. Nine sample assignments changed. Three former class URLs now point to their merged records, and three classes distinguish forms previously grouped together.
+
+## Earlier additions in v0.29
 
 The six supplementary pages retain the full manuscript margins. All 50 scans match their recorded regions in the rotated source spreads. The [release record](../library/tranchedino/v029/conversion_audit.json) lists the earlier 44 regions under `reviewed_source_bounds` and the six additions under `crop_bounds`.
 
@@ -173,7 +187,7 @@ Run `python tools/tranchedino.py rebuild-symbols` to rebuild the public catalog 
 
 The public index covers every annotated symbol occurrence. The bilingual visual identifications live in `tools/tranchedino-shapes.tsv`. Each sample reference gives the source page and element number, e.g. `s052_L:0097`. Review the original ink, including orientation, loops, dots and crossings, before adding a sample to a group. Keep existing group codes stable. A distinctive shape may have one sample. Omitted occurrences appear individually as unidentified with a page reference. All groups are provisional and describe handwriting only.
 
-The public catalog records the source document, element, box and original ID for each crop. The v0.29 annotations, viewer, task exports and `library/catalog.json` share the same codes. Existing links to formerly unidentified symbols resolve to the corresponding shape.
+The public catalog records the source document, element, box and original ID for each crop. The v0.30 annotations, viewer, task exports and `library/catalog.json` share the same codes. Existing links to formerly unidentified symbols resolve to the corresponding shape.
 
 ## Source release
 

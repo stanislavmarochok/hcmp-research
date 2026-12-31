@@ -120,6 +120,10 @@ def review_leaves(ds, pages, shapes, files, source, check, slug, release):
     targets = decisions('symbols', lambda code: None if code == '-' else code, release)
     audit = dict(restored_pages={}, adjusted_boxes=dict(boxes), reassignments={}, retired_codes={},
                  new_review_classes=sorted(codes.keys()-new))
+    readings = {}
+    if release == '030':
+        readings = decisions('readings', str, release)
+        audit['adjusted_readings'] = {}
     if release == '029':
         check(set(PREVIOUS_BOUNDS) == {p['page_id'] for p in pages}, 'Incomplete source review')
         audit['reviewed_source_bounds'] = {**PREVIOUS_BOUNDS, **ADJUSTED}
@@ -139,6 +143,14 @@ def review_leaves(ds, pages, shapes, files, source, check, slug, release):
         occurrences = {o['element_id']:o for o in page['symbol_occurrences']}
         for e in page['elements']:
             eid = e['id']
+            if eid in readings:
+                text = readings.pop(eid)
+                check(e['element_type'] == 'readable' and text.strip() and text != e['transcription'], eid)
+                audit['adjusted_readings'][eid] = dict(previous=e['transcription'], transcription=text)
+                e['transcription'] = text
+                e['semantic_annotation_status'] = 'ai_preliminary_visual_v' + release
+                if 'reading_review' not in e['review_flags']:
+                    e['review_flags'].append('reading_review')
             # Review tables are in the preceding release's native coordinates.
             box = e['bbox_xyxy']
             if eid in boxes:
@@ -183,7 +195,7 @@ def review_leaves(ds, pages, shapes, files, source, check, slug, release):
         if changed:
             recrop(page, changed, samples, files, source, release)
         tighten_parents(page, Counter())
-    check(not boxes and not targets, 'Unused decisions for v'+release)
+    check(not boxes and not targets and not readings, 'Unused decisions for v'+release)
     for code, shape in codes.items():
         if not shape['samples']:
             destinations = {m['symbol_id'] for m in audit['reassignments'].values() if m['previous'] == code}

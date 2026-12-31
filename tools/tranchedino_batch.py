@@ -10,13 +10,14 @@ import numpy as np
 if __package__:
     from .ink_bounds import ink_bounds
     from .tranchedino_guides import GUIDES
-    from . import tranchedino_026, tranchedino_027, tranchedino_028, tranchedino_029
+    from . import tranchedino_026, tranchedino_027, tranchedino_028, tranchedino_029, tranchedino_030
 else:
     from ink_bounds import ink_bounds
     from tranchedino_guides import GUIDES
-    import tranchedino_026, tranchedino_027, tranchedino_028, tranchedino_029
+    import tranchedino_026, tranchedino_027, tranchedino_028, tranchedino_029, tranchedino_030
 
-SUPPLEMENTS = {'026': tranchedino_026, '027': tranchedino_027, '028': tranchedino_028, '029': tranchedino_029}
+SUPPLEMENTS = {'026': tranchedino_026, '027': tranchedino_027, '028': tranchedino_028,
+               '029': tranchedino_029, '030': tranchedino_030}
 RELEASE = {pid: version for version, batch in SUPPLEMENTS.items() for pid in batch.PAGES}
 
 PDF_SHA = "b8c4d906f8834bd4e204c8588ef911651490fe4526ea887e7054ced391775152"

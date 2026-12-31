@@ -174,7 +174,7 @@ def slug(value):
 
 def digitize(ds, pages, shapes):
     """Check the previous visual baseline before publishing the reviewed release."""
-    version = "0.29"
+    version = "0.30"
     ds["dataset_version"] = version
     files = {path:(SOURCE / path).read_bytes() for path in json.loads(INDEX.read_bytes())
              if path.startswith(("images/", "schemas/"))}
@@ -210,7 +210,7 @@ def digitize(ds, pages, shapes):
         check(page == json.loads((SOURCE / 'v025' / row['annotation']).read_bytes()), row['annotation'])
     reviewed = {}
     for release, batch in SUPPLEMENTS.items():
-        if release in ('028', '029'):
+        if release in ('028', '029', '030'):
             leaf_audit = review_leaves(ds, pages, shapes, files, SOURCE, check, slug, release)
             reviewed.update(dict.fromkeys(leaf_audit['reassignments'], 'v'+release))
         first = len(pages)
@@ -263,7 +263,7 @@ def digitize(ds, pages, shapes):
                         transcriptions=sum(bool(e["transcription"]) for e in elements.values()))
     splits = json.loads((SOURCE / ds["split_manifest"]).read_bytes())
     splits["version"] = version
-    splits['split_policy'] += ' Leaves added in v0.23, v0.24, v0.26, v0.27, v0.28 and v0.29 are supplementary pending review.'
+    splits['split_policy'] += ' Leaves added in v0.23, v0.24, v0.26, v0.27, v0.28, v0.29 and v0.30 are supplementary pending review.'
     scans = PAGES.copy()
     for supplement in SUPPLEMENTS.values():
         scans.update(supplement.PAGES)
@@ -273,7 +273,7 @@ def digitize(ds, pages, shapes):
     delta[ds["split_manifest"]] = dump(splits)
     delta[ds["symbol_library"]] = dump(library)
     delta["dataset.json"] = dump(ds)
-    delta["conversion_audit.json"] = dump(dict(source_version="0.28", dataset_version=version,
+    delta["conversion_audit.json"] = dump(dict(source_version="0.29", dataset_version=version,
         status=ds["status"], counts=ds["counts"], **audit, **attribution()))
     report = io.StringIO(newline="")
     writer = csv.writer(report, lineterminator="\n")
@@ -290,16 +290,15 @@ def digitize(ds, pages, shapes):
                              f"https://stanislavmarochok.github.io/hcmp-research/library/documents/{slug(pid)}/?element={element['id']}"])
     delta["missing-readings.csv"] = report.getvalue().encode()
     delta["README.md"] = (f"# Tranchedino v{version}\n\n"
-        "Six additional full leaves have supplementary annotations. The audit records the source "
-        "bounds of the 44 earlier leaves and five changes to their edges. Existing split assignments, "
-        "element IDs and transcriptions are preserved. Each new page records its source crop. "
+        "Three additional full leaves have supplementary annotations. The audit records the source "
+        "bounds of the new pages and changes to readings, native boxes and symbol assignments on "
+        "earlier pages. Existing split assignments and element IDs are preserved. "
         "Every entry and section uses the "
         "union of its children. The right and bottom "
         "coordinates are exclusive. Crops preserve the original pixels, including overlapping ink. "
         "Review faint strokes, abbreviations and crowded lines before using labels as ground truth. "
         "Visual classes describe appearance only. The adjusted_boxes in conversion_audit.json use "
-        "v0.28 coordinates. Apply those changes first, then add offset_xy to both corners of every "
-        "box on adjusted pages. The audit lists sample moves, withdrawn matches and merged codes. "
+        "v0.29 coordinates. The adjusted_readings include both the old and proposed values. "
         "The earlier releases remain available separately.\n" + credits_markdown()).encode()
     files.update(delta)
     validate(files, version)
@@ -371,8 +370,8 @@ def static_pages(catalog, ds):
 <html lang="{lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#fdfcf7"><meta name="hcmp-base" content="/hcmp-research/"><title>{title} — HCMP</title>
 <link data-hcmp-seo rel="canonical" href="{url}">
-<link rel="stylesheet" href="/hcmp-research/assets/index-D90Pf1XW.css?rev=2464deb2123a">
-<script type="module" src="/hcmp-research/assets/index-CWRCWwTA.js?rev=2464deb2123a"></script></head>
+<link rel="stylesheet" href="/hcmp-research/assets/index-D90Pf1XW.css?rev=0cf4cb9296b1">
+<script type="module" src="/hcmp-research/assets/index-CWRCWwTA.js?rev=0cf4cb9296b1"></script></head>
 <body><div id="root"><main class="site-wrap"><h1>{title}</h1>{body}</main></div></body></html>
 """, encoding="utf8")
 

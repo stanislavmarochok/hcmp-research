@@ -1,7 +1,7 @@
-import {useScanEdit,boxStyle,EditOverlay} from "./scan-edit.js?rev=2464deb2123a";
-import {r as React, S as Link, z as useTooltip, ScanViewer, scanCopy} from "./index-CWRCWwTA.js?rev=2464deb2123a";
-import {readingIssue} from "./key-readings.js?rev=2464deb2123a";
-import {category,warning} from "./key-transcription.js?rev=2464deb2123a";
+import {useScanEdit,boxStyle,EditOverlay} from "./scan-edit.js?rev=0cf4cb9296b1";
+import {r as React, S as Link, z as useTooltip, ScanViewer, scanCopy} from "./index-CWRCWwTA.js?rev=0cf4cb9296b1";
+import {readingIssue} from "./key-readings.js?rev=0cf4cb9296b1";
+import {category,warning} from "./key-transcription.js?rev=0cf4cb9296b1";
 
 const el=React.createElement;
 const bounds=(obj,w,h)=>{
@@ -58,7 +58,7 @@ export function KeyPreview({tree,image,width,height,language,selected,locate,pic
     },boxes,editor&&el(EditOverlay,{editor,draft})));
 }
 
-// Only move the opposite pane, and only when its matching row or box is outside view.
+// The scan can reveal a matching row. Only an explicit pick may reposition the scan.
 function reveal(view,target,inset=0) {
   if (!view || !target) return;
   const frame=view.getBoundingClientRect(),box=target.getBoundingClientRect();
@@ -100,16 +100,13 @@ export function useReadingHover(tree,enabled) {
       if (!entry) return;
       const id=CSS.escape(entry.obj.id);
       const row=mark('.kr-row[data-pair="'+id+'"]');
-      const box=mark('.ap-scan button[data-box-id="'+id+'"]');
-      let target=box;
+      mark('.ap-scan button[data-box-id="'+id+'"]');
       if (node.kind==="element") {
         const child=CSS.escape(node.obj.id);
         mark('.kr-token[data-element="'+child+'"]');
-        target=mark('.ap-scan button[data-box-id="'+child+'"]');
+        mark('.ap-scan button[data-box-id="'+child+'"]');
       }
       if (boxId) reveal(layout.querySelector(".kr-list"),row,38);
-      else if (!layout.querySelector(".scan-viewport[data-focusing]"))
-        reveal(layout.querySelector(".scan-viewport,.annotation-viewport"),target);
     }
     layout.addEventListener("pointerover",over);
     layout.addEventListener("pointerleave",clear);

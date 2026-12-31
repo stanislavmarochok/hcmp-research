@@ -1,0 +1,55 @@
+1348|Upright loop crossing into a curved foot|Zvislá slučka prechádzajúca do oblúkovitej päty
+1349|Two short separated dashes|Dve krátke oddelené čiarky
+1350|Three dots beside a short bar|Tri bodky vedľa krátkej čiary
+1351|Upright with two parallel right arms|Zvislica s dvoma rovnobežnými pravými ramenami
+1352|Left oval with an upturned arm and lower hook|Ľavý ovál so zdvihnutým ramenom a dolným háčikom
+1353|Upper left loop and lower right loop on one stem|Horná ľavá a dolná pravá slučka na jednej zvislici
+1354|Top left loop above a hooked right branch|Ľavá horná slučka nad zahnutou pravou vetvou
+1355|Figure eight with a short lower stem|Osmička s krátkou dolnou zvislicou
+1356|Inverted plain triangle|Jednoduchý obrátený trojuholník
+1357|Right triangle meeting an upright at its tip|Trojuholník so špičkou na pravej zvislici
+1358|Two small upper arcs over a round lower hook|Dva malé horné oblúky nad zaobleným dolným háčikom
+1359|Rounded B with a long rising entry stroke|Zaoblené B s dlhým stúpajúcim úvodným ťahom
+1360|Short hooked arm with an upward tick|Krátke zahnuté rameno s čiarkou nahor
+1361|Long slanted stem with a low left loop|Dlhá šikmá zvislica s nízkou ľavou slučkou
+1362|Small left loop on a stem with a horizontal foot|Malá ľavá slučka na zvislici s vodorovnou pätou
+1363|Low open arch with a right shoulder|Nízky otvorený oblúk s pravým ramenom
+1364|Small foot loop below a falling diagonal|Malá slučka pri päte pod klesajúcou šikmou čiarou
+1365|Forked upper stroke above a low left loop|Rozvetvený horný ťah nad ľavou dolnou slučkou
+1366|Left loop hanging below a crossed stem|Ľavá slučka pod prekríženou zvislicou
+1367|Left loop on a stem with bars above and below|Ľavá slučka na zvislici medzi dvoma priečkami
+1368|S-shaped stem with two upper rings|Esovitý driek s dvoma hornými krúžkami
+1369|Looped curve with two ticks on the upper arm|Krivka so slučkou a dvoma čiarkami na hornom ramene
+1370|Cross over a right hook with an upper dot|Kríž nad pravým háčikom s hornou bodkou
+1371|Tall hook with a crossed low loop|Vysoký háčik s prekríženou dolnou slučkou
+1372|Small ring above a sloping bar|Malý krúžok nad šikmou čiarou
+1373|Single long upright stroke|Jeden dlhý zvislý ťah
+1374|Upper dot over a loop with a sweeping right tail|Bodka nad slučkou s oblúkovitým pravým chvostom
+1375|Loop with two slashes across its descending arm|Slučka s dvoma šikmými čiarami cez klesajúce rameno
+1376|Rising stem on a loop with a sweeping right tail|Stúpajúca zvislica na slučke s pravým oblúkovitým chvostom
+1377|Cross above a loop with a long right tail|Kríž nad slučkou s dlhým pravým chvostom
+1378|Overlined loop with a sweeping right tail|Slučka s nadčiarknutím a oblúkovitým pravým chvostom
+1379|Long narrow horizontal rectangle|Dlhý úzky vodorovný obdĺžnik
+1380|Two falling strokes between horizontal bars|Dva klesajúce ťahy medzi vodorovnými čiarami
+1381|Twin bars ending in a slashed right loop|Dve čiary zakončené prekríženou pravou slučkou
+1382|Long fine bar with a looped slash at the right|Dlhá tenká čiara so šikmou slučkou vpravo
+1383|Two short waves above two upright ticks|Dve krátke vlnovky nad dvoma zvislými čiarkami
+1384|Short heavy arch open below|Krátky hrubý oblúk otvorený nadol
+1385|Small m joined to a crossed descending loop|Malé m spojené s prekríženou klesajúcou slučkou
+1386|Fork with a short horizontal foot|Vidlica s krátkou vodorovnou pätou
+1387|Single arch with one slash through its foot|Jednoduchý oblúk s jednou šikmou čiarou cez pätu
+1388|Looped upright with a hooked rising right arm|Zvislica so slučkou a zahnutým stúpajúcim pravým ramenom
+1389|Two crossed ticks on an arm ending in a low right loop|Dve priečne čiarky na ramene s pravou dolnou slučkou
+1390|Faint middle peak on a low curved line|Slabý stredný vrchol na nízkej zakrivenej čiare
+1391|Low triangle under a curved diagonal stem|Nízky trojuholník pod zahnutým šikmým driekom
+1392|Capital R joined to a low a|Veľké R spojené s nízkym a
+1393|Capital R joined to a low e|Veľké R spojené s nízkym e
+1394|Capital R joined to a low u|Veľké R spojené s nízkym u
+1395|Capital R joined to a low o|Veľké R spojené s nízkym o
+1396|Capital R joined to a low s|Veľké R spojené s nízkym s
+1397|Capital R joined to a low q|Veľké R spojené s nízkym q
+1398|Capital R joined to a low p|Veľké R spojené s nízkym p
+1399|Capital R joined to a low n|Veľké R spojené s nízkym n
+1400|Capital R joined to a low m|Veľké R spojené s nízkym m
+1401|Capital R ending in a loop above and below the arm|Veľké R zakončené slučkou nad aj pod ramenom
+1402|Curved stroke with a small ring at either end|Zahnutý ťah s malým krúžkom na každom konci
