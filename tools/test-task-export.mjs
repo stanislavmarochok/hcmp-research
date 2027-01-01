@@ -20,7 +20,7 @@ const files=await run(["types","symbols","htr","yolo","coco"]);
 const classes=decode(files["symbols/compositions.json"]).classes;
 assert(classes.some(s=>s.symbol_id==="SYM_0821"&&s.composition.characters.a===1));
 const manifest=decode(files["manifest.json"]);
-assert.equal(manifest.dataset_version,"0.34");
+assert.equal(manifest.dataset_version,"0.35");
 assert.equal(manifest.pages.filter(p=>p.split==="unassigned").length,52);
 assert(!files["supplementary.txt"]);
 assert.equal(new TextDecoder().decode(files["unassigned.txt"]).trim().split("\n").length,52);
@@ -60,7 +60,7 @@ for (const p of source.pages) {
 }
 assert.equal(count,13092);
 const annotations=new Map(source.pages.flatMap(p=>decode(source.files[p.annotation]).elements.map(e=>[e.id,e])));
-for (const [task,expected] of [["symbols",2757],["types",8677],["htr",5851]]) {
+for (const [task,expected] of [["symbols",3054],["types",8677],["htr",5851]]) {
   const {items}=decode(files[task+"/labels.json"]);
   assert.equal(items.length,expected);
   for (const row of items) {
@@ -72,7 +72,7 @@ for (const [task,expected] of [["symbols",2757],["types",8677],["htr",5851]]) {
     assert.deepEqual(files[row.path],[x,y,a-x,b-y]);
     assert(row.path.startsWith("crops/"+row.split+"/"));
   }
-  if (task==="symbols") assert.equal(items.filter(x=>x.label===null).length,7);
+  if (task==="symbols") assert.equal(items.filter(x=>x.label===null).length,1);
 }
 const single=await run(["htr"],{...source,pages:source.pages.slice(0,1)});
 assert(single["htr/labels.json"] && !single["data.yaml"] && !single["symbols/labels.json"]);

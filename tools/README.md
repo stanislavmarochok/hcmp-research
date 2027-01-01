@@ -1,6 +1,24 @@
-# Tranchedino v0.34
+# Tranchedino v0.35
 
 Select **Complete dataset** for the current HCMP v1 release. The original ZIP button and CLI export still provide v0.20. Earlier releases remain available at their original paths.
+
+The [review record](../library/tranchedino/v035/conversion_audit.json) covers the 64 manuscript pages and the 2,757 previously indexed marks. The review changed 31 element boxes, revised five readings and consolidated five duplicate classes. Six previously unidentified signs received provisional assignments. The remaining unidentified sign is s087_R element 75. Other gaps in transcription, including missing text, are listed in [missing-readings.csv](../library/tranchedino/v035/missing-readings.csv).
+
+A decorated letter can carry a literal transcription and a graphical class on one element. For example, the sign attached to *pertanto* on s125_R is transcribed as Dᵒ and indexed as SYM_1654. The geometry contains a D and a smaller o. This release adds graphical labels to 297 transcribed signs. The 3,054 occurrences include 3,053 samples across 1,395 provisional classes. The original scans, 3,098 mappings and split assignments are unchanged.
+
+The [assignments](tranchedino-035-symbols.tsv), [bounds](tranchedino-035-bounds.tsv) and [readings](tranchedino-035-readings.tsv) use stable page and element identifiers. The [class list](tranchedino-035-review-shapes.txt), [revised names](tranchedino-035-titles.txt) and [traces](symbol-traces.txt) define the graphical records. A graphical component describes the visible ink and does not by itself establish a transcription.
+
+## Library statistics and tags
+
+Open **Libraries → Statistics**. Choose all accessible documents, a tag or individual records. Use **Manage tags** for the selection or the tag button in **By document** for one record. The public catalog gives the manuscript pages the `tranchedino` tag and generated letters the `examples` tag. Personal edits are stored in the browser separately for each signed-in account and for guests. A curator can explicitly publish a tag change for public catalog records through the existing library revision workflow. Private selections stay out of public URLs.
+
+The browser reads annotation files with published corrections, supplied message readings and accessible workspace records. It counts only explicit text, ignoring arbitrary token IDs and inferred shape names. A word is a run of Unicode letters with attached combining marks. Text uses NFC normalization and defaults to lowercase. Letter n-grams overlap within a word. Word n-grams overlap within one reading or plaintext line. A class assignment and a written reading contribute to their respective inventories once each. Shares use the full selected category before filtering the table. The CSV contains the filtered rows across all result pages.
+
+The overview separates plaintext, ciphertext, nulls and other elements. Structure covers all selected records independently of the text filter. Entry counts include standalone items. A mapped pair is one explicit mapping with any number of alternatives. For workspace keys, only pairs with both sides present count as mapped. Supplied plaintext lines contribute readings without adding annotation boxes. Averages divide aggregate counts by the relevant document, line or word count. A dash indicates a zero denominator. The overview CSV includes the layer breakdown and the structural totals for each document type.
+
+Run `node tools/test-statistics.mjs` to check tag selection, Unicode handling, document boundaries, review overlays and the counts against the active release. The geometry, annotation, ink and task export tests also cover the dual labels.
+
+## Earlier additions in v0.34
 
 The collection now has 64 primary pages. The eight additions retain the full manuscript margins. The [release record](../library/tranchedino/v034/conversion_audit.json) lists their crop boundaries and new class IDs. Pages outside the 12-page pilot remain unassigned to a split.
 
@@ -233,7 +251,7 @@ Run `python tools/tranchedino.py rebuild-symbols` to rebuild the public catalog 
 
 The public index covers every annotated symbol occurrence. The bilingual visual identifications live in `tools/tranchedino-shapes.tsv`. Each sample reference gives the source page and element number, e.g. `s052_L:0097`. Review the original ink, including orientation, loops, dots and crossings, before adding a sample to a group. Keep existing group codes stable. A distinctive shape may have one sample. Omitted occurrences appear individually as unidentified with a page reference. All groups are provisional and describe handwriting only.
 
-The public catalog records the source document, element, box and original ID for each crop. The v0.34 annotations, viewer, task exports and `library/catalog.json` share the same codes. Existing links to formerly unidentified symbols resolve to the corresponding shape.
+The public catalog records the source document, element, box and original ID for each crop. The v0.35 annotations, viewer, task exports and `library/catalog.json` share the same codes. Existing links to formerly unidentified symbols resolve to the corresponding shape.
 
 ## Source release
 

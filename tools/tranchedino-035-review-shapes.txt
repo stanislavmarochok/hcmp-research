@@ -1,0 +1,153 @@
+1646|Returning loop with a low “e” on the right|Vratná slučka s dolným „e“ vpravo
+1647|Returning loop with a low “i” on the right|Vratná slučka s dolným „i“ vpravo
+1648|Angular descending stroke with a second arm to the right|Hranatý klesajúci ťah s druhým ramenom vpravo
+1649|Bent upright with a rising stroke through the foot|Zalomená zvislica so stúpajúcim ťahom cez pätku
+1650|Small loop on an upright with a double slash through the arm|Malá slučka na zvislici s dvojito preškrtnutým ramenom
+1651|D with raised “a”|D s horným „a“
+1652|D with raised “e”|D s horným „e“
+1653|D with raised “i”|D s horným „i“
+1654|D with raised “o”|D s horným „o“
+1655|D with raised “u”|D s horným „u“
+1656|P with raised “a”|P s horným „a“
+1657|P with raised “e”|P s horným „e“
+1658|P with raised “i”|P s horným „i“
+1659|P with raised “o”|P s horným „o“
+1660|P with raised “u”|P s horným „u“
+1661|bh with raised “o”|bh s horným „o“
+1662|pp with raised “o”|pp s horným „o“
+1663|L with raised “ra”|L s horným „ra“
+1664|p with two low bars and raised “o”|p s dvoma dolnými priečkami a horným „o“
+1665|e beneath a curved bar|e pod oblou čiarou
+1666|q beneath an upper bar|q pod hornou čiarou
+1667|q below a short arc|q pod krátkym oblúkom
+1668|p below a detached bar|p pod samostatnou čiarou
+1669|p below a wave|p pod vlnovkou
+1670|Pair of p forms below a wave|Dvojica p pod vlnovkou
+1671|q with an upper dot|q s hornou bodkou
+1672|m with an upper dot|m s hornou bodkou
+1673|n with an upper dot|n s hornou bodkou
+1674|L with an inner dot|L s vnútornou bodkou
+1675|x with an upper dot|x s hornou bodkou
+1676|x beneath a bar|x pod čiarou
+1677|Two threes beneath a bar|Dve trojky pod čiarou
+1678|Two threes with an upper bar and ring|Dve trojky s hornou čiarou a krúžkom
+1679|x below a wave|x pod vlnovkou
+1680|3 with a T on its arm|3 so znakom T na ramene
+1681|B with a crossed arm|B s prekríženým ramenom
+1682|L with “ta” above the foot|L so znakmi „ta“ nad pätkou
+1683|9 with raised “o”|9 s horným „o“
+1684|n with raised “e”|n s horným „e“
+1685|p with raised “a”|p s horným „a“
+1686|p with raised “e”|p s horným „e“
+1687|3 with raised “1”|3 s horným „1“
+1688|h with raised “a”|h s horným „a“
+1689|h with raised “e”|h s horným „e“
+1690|h with raised “i”|h s horným „i“
+1691|h with raised “o”|h s horným „o“
+1692|h with raised “u”|h s horným „u“
+1693|ſ with raised “i”|ſ s horným „i“
+1694|p with raised “i”|p s horným „i“
+1695|y with raised “o”|y s horným „o“
+1696|y with raised “e”|y s horným „e“
+1697|y with raised “a”|y s horným „a“
+1698|y with raised “u”|y s horným „u“
+1699|x with raised “o”|x s horným „o“
+1700|M with raised “o”|M s horným „o“
+1701|M with raised “a”|M s horným „a“
+1702|M with raised “e”|M s horným „e“
+1703|M with raised “i”|M s horným „i“
+1704|M with raised “u”|M s horným „u“
+1705|S with raised “a”|S s horným „a“
+1706|S with raised “e”|S s horným „e“
+1707|S with raised “i”|S s horným „i“
+1708|S with raised “o”|S s horným „o“
+1709|S with raised “u”|S s horným „u“
+1710|R with raised “a”|R s horným „a“
+1711|R with raised “e”|R s horným „e“
+1712|n with raised “2”|n s horným „2“
+1713|B with raised “o”|B s horným „o“
+1714|A with raised “u”|A s horným „u“
+1715|B with raised “e”|B s horným „e“
+1716|t with raised “u”|t s horným „u“
+1717|q with raised “2”|q s horným „2“
+1718|q with raised “a”|q s horným „a“
+1719|q with lowered “a”|q s dolným „a“
+1720|q with raised “e”|q s horným „e“
+1721|q with lowered “e”|q s dolným „e“
+1722|q with raised “i”|q s horným „i“
+1723|q with lowered “i”|q s dolným „i“
+1724|q with lowered “u”|q s dolným „u“
+1725|q with raised “o”|q s horným „o“
+1726|q with lowered “o”|q s dolným „o“
+1727|O with raised “a”|O s horným „a“
+1728|a with raised “v”|a s horným „v“
+1729|n with raised “a”|n s horným „a“
+1730|n with raised “i”|n s horným „i“
+1731|n with raised “u”|n s horným „u“
+1732|q with raised “u”|q s horným „u“
+1733|L with raised “s”|L s horným „s“
+1734|L with raised “r”|L s horným „r“
+1735|l with raised “o”|l s horným „o“
+1736|f with raised “b”|f s horným „b“
+1737|f with raised “c”|f s horným „c“
+1738|f with raised “d”|f s horným „d“
+1739|f with raised “e”|f s horným „e“
+1740|f with raised “8”|f s horným „8“
+1741|f with raised “h”|f s horným „h“
+1742|f with raised “p”|f s horným „p“
+1743|f with raised “9”|f s horným „9“
+1744|f with raised “z”|f s horným „z“
+1745|s with raised “a”|s s horným „a“
+1746|s with raised “o”|s s horným „o“
+1747|F with raised “o”|F s horným „o“
+1748|F with raised “s”|F s horným „s“
+1749|F with raised “m”|F s horným „m“
+1750|R with raised “i”|R s horným „i“
+1751|Z with raised “a”|Z s horným „a“
+1752|Z with raised “e”|Z s horným „e“
+1753|Z with raised “i”|Z s horným „i“
+1754|Z with raised “o”|Z s horným „o“
+1755|Z with raised “u”|Z s horným „u“
+1756|T with raised “a”|T s horným „a“
+1757|T with raised “e”|T s horným „e“
+1758|T with raised “i”|T s horným „i“
+1759|T with raised “o”|T s horným „o“
+1760|T with raised “u”|T s horným „u“
+1761|L with raised “b”|L s horným „b“
+1762|L with raised “c”|L s horným „c“
+1763|L with raised “d”|L s horným „d“
+1764|L with raised “f”|L s horným „f“
+1765|L with raised “g”|L s horným „g“
+1766|L with raised “h”|L s horným „h“
+1767|a beneath a bar|a pod čiarou
+1768|a beneath a wave|a pod vlnovkou
+1769|m beneath a ring|m pod krúžkom
+1770|6 beneath a wave|6 pod vlnovkou
+1771|k beneath a bar|k pod čiarou
+1772|3 beneath a wave|3 pod vlnovkou
+1773|ou beneath a bar|ou pod čiarou
+1774|qi beneath a bar|qi pod čiarou
+1775|s beneath a bar|s pod čiarou
+1776|qu beneath a bar|qu pod čiarou
+1777|o beneath a wave|o pod vlnovkou
+1778|3 beneath a bar|3 pod čiarou
+1779|Underlined a|Podčiarknuté a
+1780|no beneath a bar|no pod čiarou
+1781|ſ beneath a bar|ſ pod čiarou
+1782|r beneath a bar|r pod čiarou
+1783|y beneath a bar|y pod čiarou
+1784|r beneath a wave|r pod vlnovkou
+1785|c beneath a wave|c pod vlnovkou
+1786|y beneath a wave|y pod vlnovkou
+1787|o with an upper dot|o s hornou bodkou
+1788|s beneath a wave|s pod vlnovkou
+1789|a beneath an arc|a pod oblúkom
+1790|a with a long foot and raised chevron|a s dlhou pätkou a horným háčikom
+1791|q beneath a wave|q pod vlnovkou
+1792|o beneath a bar|o pod čiarou
+1793|i beneath a wave|i pod vlnovkou
+1794|e beneath a wave|e pod vlnovkou
+1795|9 beneath a bar|9 pod čiarou
+1796|ω beneath a bar|ω pod čiarou
+1797|z beneath a bar|z pod čiarou
+1798|no with a wave over the o|no s vlnovkou nad o

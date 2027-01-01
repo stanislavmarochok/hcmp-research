@@ -1,9 +1,9 @@
-import {Verification} from "./verification.js?rev=138aaac71634";
-import {isAdmin,publishPage} from "./library-review.js?rev=138aaac71634";
-import {activeVersion,reviewBytes,releasePath,fetchBytes,url,decode,importV1} from "./annotation-v1.js?rev=138aaac71634";
-import {DocumentCredits} from "./research-credits.js?rev=138aaac71634";
-import {r as React, S as Link} from "./index-CWRCWwTA.js?rev=138aaac71634";
-import {DatasetExport} from "./dataset-export.js?rev=138aaac71634";
+import {Verification} from "./verification.js?rev=888972b6fb41";
+import {isAdmin,publishPage} from "./library-review.js?rev=888972b6fb41";
+import {activeVersion,reviewBytes,releasePath,fetchBytes,url,decode,importV1} from "./annotation-v1.js?rev=888972b6fb41";
+import {DocumentCredits} from "./research-credits.js?rev=888972b6fb41";
+import {r as React, S as Link} from "./index-CWRCWwTA.js?rev=888972b6fb41";
+import {DatasetExport} from "./dataset-export.js?rev=888972b6fb41";
 
 const el = React.createElement;
 const {useState,useMemo,useEffect} = React;
@@ -107,6 +107,7 @@ export function Tranchedino({account,record,catalog,language,tools,symbols,eleme
       el("div",null,
         el("nav",null,el(Link,{className:"text-link",href:"#/library/documents"},t("← Documents","← Dokumenty")),
           el(Link,{className:"text-link",href:route},"Tranchedino "+activeVersion),
+          el(Link,{className:"text-link",href:"#/library/statistics?document="+record.id},t("Statistics & tags","Štatistiky a štítky")),
           el("span",{className:"library-type-chip"},pageType(record))),
         el("h1",null,record.title[language]),el("p",null,
           record.metadata.folio?t("Folio ","Fólio ")+record.metadata.folio+" · ":"",record.metadata.sourceSize.join(" × ")," px · ",
@@ -122,12 +123,12 @@ export function Tranchedino({account,record,catalog,language,tools,symbols,eleme
           onClick:()=>showMatches(!matching)},matching?copy.closeMatchSearch:copy.runLetterSearch))) :
     el("header",null,el(Link,{className:"text-link",href:"#/datasets"},t("← All datasets","← Všetky dátové súbory")),
       el("h1",null,"Francesco Tranchedino Nomenclator Keys"),
-      el("p",null,t("Version ","Verzia "),activeVersion,t(" · 64 pages · 2,757 symbol occurrences",
-        " · 64 strán · 2 757 výskytov symbolov")));
+      el("p",null,t("Version ","Verzia "),activeVersion," · ",docs.length,t(" pages"," strán")),
+      el(Link,{className:"text-link",href:"#/library/statistics?tag=tranchedino"},t("View collection statistics →","Štatistiky zbierky →")));
   return el("article",{className:record?"tr-page tr-record":"tr-page"},header,
     record && el(DocumentCredits,{record,language}),
-    !record && el("p",null,t("5,851 transcriptions · 2,750 samples in 1,247 provisional classes · 7 unidentified marks. All 64 primary pages appear in manuscript order. The original 12-page pilot keeps its training, validation and test sets. Faint or overlapping strokes and uncertain readings still need human review.",
-      "5 851 prepisov · 2 750 vzoriek v 1 247 predbežných triedach · 7 neurčených znakov. Všetkých 64 hlavných strán je zoradených podľa poradia v rukopise. Pôvodných 12 strán pilotného súboru si zachováva rozdelenie na tréningovú, validačnú a testovaciu množinu. Slabé alebo prekrývajúce sa ťahy a neisté čítania si ešte vyžadujú ľudskú kontrolu.")),
+    !record && el("p",null,t("Pages appear in manuscript order. The original pilot keeps its training, validation and test sets. Faint or overlapping strokes and uncertain readings still need human review.",
+      "Strany sú zoradené podľa poradia v rukopise. Pôvodný pilotný súbor si zachováva rozdelenie na tréningovú, validačnú a testovaciu množinu. Slabé alebo prekrývajúce sa ťahy a neisté čítania si ešte vyžadujú ľudskú kontrolu.")),
     record ? matching && el(React.Suspense,{fallback:el("p",null,copy.loading)},
       el(MatchPanel,{copy:record.transcription.mappings.length ? copy : {...copy,exampleMatching:t(
         "The example letters use earlier keys. This page has no comparison codes in the letter catalog.",

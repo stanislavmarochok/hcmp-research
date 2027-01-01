@@ -1,12 +1,12 @@
 // The archive trigger checks every asset path against auth.uid() before snapshotting.
 // Never infer the publisher from user-editable fields in the manifest.
-import {compose,components} from "./symbol-geometry.js?rev=138aaac71634";
-import {decode,fetchBytes,reviewBytes,releasePath} from "./annotation-v1.js?rev=138aaac71634";
+import {compose,components} from "./symbol-geometry.js?rev=888972b6fb41";
+import {decode,fetchBytes,reviewBytes,releasePath} from "./annotation-v1.js?rev=888972b6fb41";
 
 const curator="bd8cbb04-f247-4c3b-befd-315075d079f2";
 export const isAdmin=account=>account?.user?.id===curator;
 const marker=curator+"/catalog-review-v1.json";
-const backend=()=>import("./workspace-client-D0rs_O04.js?rev=138aaac71634");
+const backend=()=>import("./workspace-client-D0rs_O04.js?rev=888972b6fb41");
 let current;
 
 async function latest(){
@@ -38,7 +38,7 @@ export async function reviewedCatalog(catalog){
     current=null;
     return {...catalog,offlineReview:true};
   }
-  const {documents,symbols,samples}=rebaseReview(current.state);
+  const {documents,symbols,samples,tags}=rebaseReview(current.state);
   const byCode=new Map(catalog.symbols.map(s=>[s.code,s]));
   for(const doc of catalog.documents)if(documents[doc.id]){
     doc.review=documents[doc.id];
@@ -47,6 +47,7 @@ export async function reviewedCatalog(catalog){
     if(acquisition_project!=null)doc.metadata.acquisition_project=acquisition_project;
     if(acknowledgements!=null)doc.metadata.acknowledgements=acknowledgements;
   }
+  for(const doc of catalog.documents)if(Array.isArray(tags?.[doc.id]))doc.tags=tags[doc.id];
   for(const symbol of catalog.symbols){
     const changes=symbols[symbol.id];
     if(changes?.parts){
@@ -115,6 +116,18 @@ async function publish(account,change){
 
 export function publishMessage(account,id,message){
   return publish(account,state=>{state.documents[id]={message}});
+}
+export function publishTags(account,docs,tag,remove){
+  return publish(account,state=>{
+    state.tags??={};
+    for (const doc of docs) {
+      if (doc.workspace||!Array.isArray(doc.tags)) throw Error("Unsupported document");
+      const tags=new Set(doc.tags);
+      if (remove) tags.delete(tag);
+      else tags.add(tag);
+      state.tags[doc.id]=[...tags].sort();
+    }
+  });
 }
 export function saveParts(account,symbol,parts){
   return publish(account,state=>{

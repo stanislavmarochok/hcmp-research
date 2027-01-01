@@ -1,8 +1,8 @@
-import {Verification} from "./verification.js?rev=138aaac71634";
-import {diagram} from "./symbol-composition.js?rev=138aaac71634";
-import {Thumb} from "./shape-editor.js?rev=138aaac71634";
-import {DrawingPreview,useDrawingCounts} from "./symbol-drawings.js?rev=138aaac71634";
-import {r as React, S as Link, y as DOM, z as useTooltip} from "./index-CWRCWwTA.js?rev=138aaac71634";
+import {Verification} from "./verification.js?rev=888972b6fb41";
+import {diagram} from "./symbol-composition.js?rev=888972b6fb41";
+import {Thumb} from "./shape-editor.js?rev=888972b6fb41";
+import {DrawingPreview,useDrawingCounts} from "./symbol-drawings.js?rev=888972b6fb41";
+import {r as React, S as Link, y as DOM, z as useTooltip} from "./index-CWRCWwTA.js?rev=888972b6fb41";
 
 export function sampleRoute(sample) {
   return "#/library/documents/"+sample.sourceKey+
@@ -86,7 +86,7 @@ function useUploadedSamples(id) {
     const controller=new AbortController();
     const {signal}=controller;
     async function load() {
-      const {publicWorkspaceClient,workspaceRequest}=await import("./workspace-client-D0rs_O04.js?rev=138aaac71634");
+      const {publicWorkspaceClient,workspaceRequest}=await import("./workspace-client-D0rs_O04.js?rev=888972b6fb41");
       if (signal.aborted) return;
       const row=await workspaceRequest(publicWorkspaceClient.from("hcmp_symbols")
         .select("samples").eq("id",id).maybeSingle().abortSignal(signal));

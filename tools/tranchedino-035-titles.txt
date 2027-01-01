@@ -1,0 +1,151 @@
+60|d crossed at the top|d s hornou priečkou
+412|R with a slash across its leg|R s preškrtnutou nožičkou
+454|a with a crossed arm|a s prekríženým ramenom
+474|Seven with an inner dot|Sedmička s bodkou vo vnútri
+604|f with a low foot and raised “o”|f s dolnou pätkou a horným „o“
+606|Slashed bar with raised “u”|Preškrtnutá priečka s horným „u“
+651|Loop with a crossed arm and raised “a”|Slučka s prekríženým ramenom a horným „a“
+652|Loop with a crossed arm and raised “e”|Slučka s prekríženým ramenom a horným „e“
+653|Loop with a crossed arm and raised “i”|Slučka s prekríženým ramenom a horným „i“
+654|Loop with a crossed arm and raised “o”|Slučka s prekríženým ramenom a horným „o“
+655|Loop with a crossed arm and raised “u”|Slučka s prekríženým ramenom a horným „u“
+660|p with raised “o”|p s horným „o“
+661|m with a long foot and raised “o”|m s predĺženou pätkou a horným „o“
+662|m with a long foot and raised “i”|m s predĺženou pätkou a horným „i“
+663|m with a long foot and raised “u”|m s predĺženou pätkou a horným „u“
+664|n with a foot and raised “o”|n s pätkou a horným „o“
+665|R with a sweeping leg and raised “o”|R s predĺženou nožičkou a horným „o“
+666|R with a sweeping leg and raised “u”|R s predĺženou nožičkou a horným „u“
+667|Short t with raised “o”|Krátke t s horným „o“
+668|Short t with raised “i”|Krátke t s horným „i“
+669|Short t with raised “a”|Krátke t s horným „a“
+670|Short t with raised “e”|Krátke t s horným „e“
+671|Open C with raised “a”|Otvorené C s horným „a“
+672|Open C with raised “e”|Otvorené C s horným „e“
+673|Open C with raised “i”|Otvorené C s horným „i“
+674|Open C with raised “o”|Otvorené C s horným „o“
+675|Open C with raised “u”|Otvorené C s horným „u“
+676|L with “a” above the foot|L s „a“ nad pätkou
+677|L with “e” above the foot|L s „e“ nad pätkou
+678|L with “i” above the foot|L s „i“ nad pätkou
+679|L with “o” above the foot|L s „o“ nad pätkou
+680|L with “u” above the foot|L s „u“ nad pätkou
+681|b with an extended foot and raised “e”|b s predĺženou pätkou a horným „e“
+682|b with an extended foot and raised “i”|b s predĺženou pätkou a horným „i“
+683|b with an extended foot and raised “o”|b s predĺženou pätkou a horným „o“
+684|b with an extended foot and raised “u”|b s predĺženou pätkou a horným „u“
+685|d with an extended foot and raised “a”|d s predĺženou pätkou a horným „a“
+686|d with an extended foot and raised “o”|d s predĺženou pätkou a horným „o“
+687|d with an extended foot and raised “u”|d s predĺženou pätkou a horným „u“
+688|Loop with a returning tail and raised “a”|Slučka s vratným chvostom a horným „a“
+689|Loop with a returning tail and raised “e”|Slučka s vratným chvostom a horným „e“
+690|Loop with a returning tail and raised “i”|Slučka s vratným chvostom a horným „i“
+691|Loop with a returning tail and raised “o”|Slučka s vratným chvostom a horným „o“
+692|Loop with a returning tail and raised “u”|Slučka s vratným chvostom a horným „u“
+693|2 with a long foot and raised “a”|2 s predĺženou pätkou a horným „a“
+694|2 with a long foot and raised “e”|2 s predĺženou pätkou a horným „e“
+695|2 with a long foot and raised “i”|2 s predĺženou pätkou a horným „i“
+696|2 with a long foot and raised “o”|2 s predĺženou pätkou a horným „o“
+697|2 with a long foot and raised “u”|2 s predĺženou pätkou a horným „u“
+703|p with a low crossbar and raised “a”|p s dolnou priečkou a horným „a“
+704|p with a low crossbar and raised “o”|p s dolnou priečkou a horným „o“
+705|p with a low crossbar and raised “u”|p s dolnou priečkou a horným „u“
+706|Loop with a sweeping left tail and raised “a”|Slučka s dlhým ľavým chvostom a horným „a“
+707|Loop with a sweeping left tail and raised “e”|Slučka s dlhým ľavým chvostom a horným „e“
+708|Loop with a sweeping left tail and raised “i”|Slučka s dlhým ľavým chvostom a horným „i“
+709|Loop with a sweeping left tail and raised “o”|Slučka s dlhým ľavým chvostom a horným „o“
+710|Loop with a sweeping left tail and raised “u”|Slučka s dlhým ľavým chvostom a horným „u“
+711|V with “a” between its arms|V so znakom „a“ medzi ramenami
+712|V with “e” between its arms|V so znakom „e“ medzi ramenami
+713|V with “i” between its arms|V so znakom „i“ medzi ramenami
+714|V with “o” between its arms|V so znakom „o“ medzi ramenami
+715|V with “u” between its arms|V so znakom „u“ medzi ramenami
+716|3 with a middle arm and raised “a”|3 so stredným ramenom a horným „a“
+717|3 with a middle arm and raised “e”|3 so stredným ramenom a horným „e“
+718|3 with a middle arm and raised “i”|3 so stredným ramenom a horným „i“
+719|3 with a middle arm and raised “o”|3 so stredným ramenom a horným „o“
+720|3 with a middle arm and raised “u”|3 so stredným ramenom a horným „u“
+721|Angular sigma with “a” on the right|Hranatá sigma s „a“ vpravo
+722|Angular sigma with “e” on the right|Hranatá sigma s „e“ vpravo
+723|Angular sigma with “i” on the right|Hranatá sigma s „i“ vpravo
+724|Angular sigma with “o” on the right|Hranatá sigma s „o“ vpravo
+725|Hanging loop with a low “u”|Visiaca slučka s dolným „u“
+726|Hanging loop with a low “v”|Visiaca slučka s dolným „v“
+727|Hanging loop with a low “w”|Visiaca slučka s dolným „w“
+728|Hanging loop with a low “x”|Visiaca slučka s dolným „x“
+729|Hanging loop with a low “y”|Visiaca slučka s dolným „y“
+740|b with an extended foot and raised “a”|b s predĺženou pätkou a horným „a“
+742|Open arch with “i” above the right foot|Otvorený oblúk s „i“ nad pravou pätkou
+743|Open arch with “o” above the right foot|Otvorený oblúk s „o“ nad pravou pätkou
+744|p with a low crossbar and raised “e”|p s dolnou priečkou a horným „e“
+745|p with a low crossbar and raised “i”|p s dolnou priečkou a horným „i“
+810|Hooked f with raised “i”|Hákovité f s horným „i“
+847|Loop with a falling tail and raised “a”|Slučka s klesajúcim chvostom a horným „a“
+848|Loop with a falling tail and raised “e”|Slučka s klesajúcim chvostom a horným „e“
+849|Loop with a falling tail and raised “i”|Slučka s klesajúcim chvostom a horným „i“
+850|Loop with a falling tail and raised “o”|Slučka s klesajúcim chvostom a horným „o“
+851|Loop with a falling tail and raised “u”|Slučka s klesajúcim chvostom a horným „u“
+999|Low loop with a curved tail and raised “a”|Dolná slučka s oblým chvostom a horným „a“
+1000|Low loop with a curved tail and raised “e”|Dolná slučka s oblým chvostom a horným „e“
+1001|Low loop with a curved tail and raised “i”|Dolná slučka s oblým chvostom a horným „i“
+1002|Low loop with a curved tail and raised “o”|Dolná slučka s oblým chvostom a horným „o“
+1003|Low loop with a curved tail and raised “u”|Dolná slučka s oblým chvostom a horným „u“
+1007|m with a long foot and raised “a”|m s predĺženou pätkou a horným „a“
+1008|m with a long foot and raised “e”|m s predĺženou pätkou a horným „e“
+1108|Capital T|Veľké T
+1118|a with a long foot and raised “o”|a s predĺženou pätkou a horným „o“
+1121|a with a long foot and raised “e”|a s predĺženou pätkou a horným „e“
+1122|a with a long foot and raised “a”|a s predĺženou pätkou a horným „a“
+1123|a with a long foot and raised “u”|a s predĺženou pätkou a horným „u“
+1153|b with raised “i”|b s horným „i“
+1154|b with raised “o”|b s horným „o“
+1156|d with an extended foot and raised “e”|d s predĺženou pätkou a horným „e“
+1158|d with an extended foot and raised “i”|d s predĺženou pätkou a horným „i“
+1167|3 with raised “o”|3 s horným „o“
+1170|3 with raised “a”|3 s horným „a“
+1171|3 with raised “e”|3 s horným „e“
+1172|3 with raised “i”|3 s horným „i“
+1173|3 with raised “u”|3 s horným „u“
+1178|Looped L with “a” above the foot|Slučkové L so znakom „a“ nad pätkou
+1179|Looped L with “e” above the foot|Slučkové L so znakom „e“ nad pätkou
+1180|Looped L with “i” above the foot|Slučkové L so znakom „i“ nad pätkou
+1181|Looped L with “u” above the foot|Slučkové L so znakom „u“ nad pätkou
+1182|Looped L with “2” above the foot|Slučkové L so znakom „2“ nad pätkou
+1183|Looped L with “s” above the foot|Slučkové L so znakom „s“ nad pätkou
+1184|Looped L with “t” above the foot|Slučkové L so znakom „t“ nad pätkou
+1185|Looped L with “x” above the foot|Slučkové L so znakom „x“ nad pätkou
+1187|Looped L with “p” above the foot|Slučkové L so znakom „p“ nad pätkou
+1188|Looped L with “q” above the foot|Slučkové L so znakom „q“ nad pätkou
+1189|Looped L with “3” above the foot|Slučkové L so znakom „3“ nad pätkou
+1190|Looped L with “9” above the foot|Slučkové L so znakom „9“ nad pätkou
+1191|Looped L with “b” above the foot|Slučkové L so znakom „b“ nad pätkou
+1216|Low a with a raised “u” over its arm|Nízke a s horným „u“ nad ramenom
+1230|p with raised “o” over a middle arm|p s horným „o“ nad stredným ramenom
+1301|Left-facing arc with raised “a”|Oblúk otvorený doľava s horným „a“
+1302|Left-facing arc with raised “e”|Oblúk otvorený doľava s horným „e“
+1303|Left-facing arc with raised “i”|Oblúk otvorený doľava s horným „i“
+1304|Left-facing arc with raised “o”|Oblúk otvorený doľava s horným „o“
+1305|Left-facing arc with raised “u”|Oblúk otvorený doľava s horným „u“
+1428|p with raised “i” over a middle arm|p s horným „i“ nad stredným ramenom
+1529|b with “o” below the arm|b so znakom „o“ pod ramenom
+1530|b with “a” below the arm|b so znakom „a“ pod ramenom
+1531|b with “i” below the arm|b so znakom „i“ pod ramenom
+1532|b with “u” below the arm|b so znakom „u“ pod ramenom
+1557|L with “a” below the foot|L so znakom „a“ pod pätkou
+1558|L with “o” below the foot|L so znakom „o“ pod pätkou
+1559|L with “e” below the foot|L so znakom „e“ pod pätkou
+1562|b with raised “e”|b s horným „e“
+1563|b with raised “a”|b s horným „a“
+1564|b with raised “u”|b s horným „u“
+1565|b with a high “m” on the right|b s vysokým „m“ vpravo
+1566|b with a high “n” on the right|b s vysokým „n“ vpravo
+1567|b with a high “x” on the right|b s vysokým „x“ vpravo
+1568|b with a high “y” on the right|b s vysokým „y“ vpravo
+1569|b with a high “z” on the right|b s vysokým „z“ vpravo
+1570|b with a high “p” on the right|b s vysokým „p“ vpravo
+1574|d with a high “r” above the foot|d s vysokým „r“ nad pätkou
+1575|d with a high “x” above the foot|d s vysokým „x“ nad pätkou
+1576|d with a high “y” above the foot|d s vysokým „y“ nad pätkou
+1577|d with a high “L” above the foot|d s vysokým „L“ nad pätkou
+1578|d with a high “p” above the foot|d s vysokým „p“ nad pätkou
+1579|d with a high “q” above the foot|d s vysokým „q“ nad pätkou

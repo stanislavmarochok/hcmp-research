@@ -1,0 +1,2101 @@
+{
+  "source_version": "0.34",
+  "dataset_version": "0.35",
+  "status": "ai_preliminary_not_human_verified",
+  "counts": {
+    "verified_element_crops": 8677,
+    "transcriptions": 5851,
+    "unresolved_symbol_occurrences": 1,
+    "assigned_symbol_occurrences": 3053,
+    "sections": 349,
+    "entries": 4066,
+    "elements": 8677,
+    "mappings": 3098,
+    "symbol_occurrences": 3054,
+    "symbol_classes": 1395,
+    "pages": 64
+  },
+  "reviewed_pages": 64,
+  "reviewed_classes": 1247,
+  "reviewed_samples": 2757,
+  "adjusted_readings": {
+    "s125_R_refined_element_0126": {
+      "previous": "e",
+      "transcription": "ē"
+    },
+    "s125_R_refined_element_0129": {
+      "previous": "q",
+      "transcription": "q̄"
+    },
+    "s125_R_refined_element_0154": {
+      "previous": "D",
+      "transcription": "Dᵒ"
+    },
+    "s029_R_refined_element_0156": {
+      "previous": "pa",
+      "transcription": "pu"
+    },
+    "s029_R_refined_element_0159": {
+      "previous": "p̃",
+      "transcription": "pᵃ"
+    }
+  },
+  "adjusted_boxes": {
+    "s039_R_refined_element_0078": [
+      1567,
+      473,
+      1622,
+      532
+    ],
+    "s097_R_refined_element_0094": [
+      1090,
+      628,
+      1201,
+      700
+    ],
+    "s121_R_refined_element_0031": [
+      666,
+      1039,
+      720,
+      1104
+    ],
+    "s121_R_refined_element_0034": [
+      675,
+      1085,
+      761,
+      1146
+    ],
+    "s121_R_refined_element_0043": [
+      676,
+      1289,
+      759,
+      1373
+    ],
+    "s121_R_refined_element_0052": [
+      687,
+      1484,
+      769,
+      1583
+    ],
+    "s086_L_refined_element_0173": [
+      879,
+      1220,
+      1029,
+      1294
+    ],
+    "s086_R_refined_element_0050": [
+      811,
+      421,
+      882,
+      460
+    ],
+    "s086_R_refined_element_0051": [
+      814,
+      464,
+      867,
+      549
+    ],
+    "s124_L_refined_element_0170": [
+      1015,
+      2079,
+      1141,
+      2173
+    ],
+    "s101_R_refined_element_0192": [
+      1488,
+      1710,
+      1534,
+      1831
+    ],
+    "s125_R_refined_element_0147": [
+      387,
+      1103,
+      603,
+      1228
+    ],
+    "s125_R_refined_element_0148": [
+      400,
+      1217,
+      453,
+      1264
+    ],
+    "s125_R_refined_element_0154": [
+      965,
+      1176,
+      1022,
+      1246
+    ],
+    "s125_R_refined_element_0176": [
+      1004,
+      1714,
+      1105,
+      1802
+    ],
+    "s125_R_refined_element_0179": [
+      1006,
+      1801,
+      1082,
+      1869
+    ],
+    "s125_R_refined_element_0194": [
+      1029,
+      2143,
+      1119,
+      2254
+    ],
+    "s125_R_refined_element_0200": [
+      1039,
+      2301,
+      1107,
+      2414
+    ],
+    "s125_R_refined_element_0203": [
+      1036,
+      2372,
+      1137,
+      2476
+    ],
+    "s125_R_refined_element_0206": [
+      1035,
+      2482,
+      1129,
+      2556
+    ],
+    "s125_R_refined_element_0209": [
+      1056,
+      2553,
+      1147,
+      2617
+    ],
+    "s125_R_refined_element_0211": [
+      238,
+      2571,
+      1062,
+      2721
+    ],
+    "s125_R_refined_element_0212": [
+      1064,
+      2625,
+      1160,
+      2699
+    ],
+    "s125_R_refined_element_0215": [
+      1062,
+      2695,
+      1127,
+      2778
+    ],
+    "s125_R_refined_element_0218": [
+      1068,
+      2777,
+      1124,
+      2818
+    ],
+    "s126_L_refined_element_0254": [
+      878,
+      2423,
+      987,
+      2508
+    ],
+    "s074_R_refined_element_0062": [
+      808,
+      494,
+      857,
+      565
+    ],
+    "s029_R_refined_element_0159": [
+      695,
+      1377,
+      758,
+      1475
+    ],
+    "s116_L_refined_element_0073": [
+      1436,
+      540,
+      1489,
+      603
+    ],
+    "s044_L_refined_element_0224": [
+      1787,
+      1632,
+      1851,
+      1707
+    ],
+    "s115_L_refined_element_0083": [
+      1472,
+      455,
+      1522,
+      507
+    ]
+  },
+  "reassignments": {
+    "s039_R_refined_element_0078": {
+      "previous": null,
+      "symbol_id": "SYM_1775",
+      "reason": "Retain the written reading and record the visible characters and their separate marks."
+    },
+    "s039_R_refined_element_0128": {
+      "previous": null,
+      "symbol_id": "SYM_1776",
+      "reason": "Retain the written reading and record the visible characters and their separate marks."
+    },
+    "s064_R_refined_element_0087": {
+      "previous": null,
+      "symbol_id": "SYM_0533",
+      "reason": "The letter or digit and its attached strokes match the existing visual form."
+    },
+    "s064_R_refined_element_0101": {
+      "previous": null,
+      "symbol_id": "SYM_0533",
+      "reason": "The letter or digit and its attached strokes match the existing visual form."
+    },
+    "s082_R_refined_element_0013": {
+      "previous": null,
+      "symbol_id": "SYM_1785",
+      "reason": "Retain the written reading and record the visible characters and their separate marks."
+    },
+    "s082_R_refined_element_0041": {
+      "previous": null,
+      "symbol_id": "SYM_1786",
+      "reason": "Retain the written reading and record the visible characters and their separate marks."
+    },
+    "s082_R_refined_element_0049": {
+      "previous": null,
+      "symbol_id": "SYM_1787",
+      "reason": "Retain the written reading and record the visible characters and their separate marks."
+    },
+    "s082_R_refined_element_0050": {
+      "previous": null,
+      "symbol_id": "SYM_1777",
+      "reason": "Retain the written reading and record the visible characters and their separate marks."
+    },
+    "s082_R_refined_element_0082": {
+      "previous": null,
+      "symbol_id": "SYM_1671",
+      "reason": "The visible components of q̇ form a single sign. Retain the literal reading."
+    },
+    "s082_R_refined_element_0098": {
+      "previous": null,
+      "symbol_id": "SYM_1674",
+      "reason": "The visible components of L̇ form a single sign. Retain the literal reading."
+    },
+    "s082_R_refined_element_0161": {
+      "previous": null,
+      "symbol_id": "SYM_1170",
+      "reason": "The visible components of 3ᵃ form a single sign. Retain the literal reading."
+    },
+    "s082_R_refined_element_0164": {
+      "previous": null,
+      "symbol_id": "SYM_1171",
+      "reason": "The visible components of 3ᵉ form a single sign. Retain the literal reading."
+    },
+    "s082_R_refined_element_0167": {
+      "previous": null,
+      "symbol_id": "SYM_1172",
+      "reason": "The visible components of 3ⁱ form a single sign. Retain the literal reading."
+    },
+    "s082_R_refined_element_0170": {
+      "previous": null,
+      "symbol_id": "SYM_1167",
+      "reason": "The visible components of 3ᵒ form a single sign. Retain the literal reading."
+    },
+    "s082_R_refined_element_0173": {
+      "previous": null,
+      "symbol_id": "SYM_1173",
+      "reason": "The visible components of 3ᵘ form a single sign. Retain the literal reading."
+    },
+    "s082_R_refined_element_0176": {
+      "previous": null,
+      "symbol_id": "SYM_0669",
+      "reason": "The visible components of tᵃ form a single sign. Retain the literal reading."
+    },
+    "s082_R_refined_element_0179": {
+      "previous": null,
+      "symbol_id": "SYM_0670",
+      "reason": "The visible components of tᵉ form a single sign. Retain the literal reading."
+    },
+    "s082_R_refined_element_0182": {
+      "previous": null,
+      "symbol_id": "SYM_0668",
+      "reason": "The visible components of tⁱ form a single sign. Retain the literal reading."
+    },
+    "s082_R_refined_element_0186": {
+      "previous": null,
+      "symbol_id": "SYM_0667",
+      "reason": "The visible components of tᵒ form a single sign. Retain the literal reading."
+    },
+    "s082_R_refined_element_0189": {
+      "previous": null,
+      "symbol_id": "SYM_1716",
+      "reason": "The visible components of tᵘ form a single sign. Retain the literal reading."
+    },
+    "s082_R_refined_element_0198": {
+      "previous": null,
+      "symbol_id": "SYM_1788",
+      "reason": "Retain the written reading and record the visible characters and their separate marks."
+    },
+    "s085_R_refined_element_0016": {
+      "previous": null,
+      "symbol_id": "SYM_1768",
+      "reason": "Retain the written reading and record the visible characters and their separate marks."
+    },
+    "s085_R_refined_element_0040": {
+      "previous": null,
+      "symbol_id": "SYM_1771",
+      "reason": "Retain the written reading and record the visible characters and their separate marks."
+    },
+    "s085_R_refined_element_0050": {
+      "previous": null,
+      "symbol_id": "SYM_0527",
+      "reason": "The visible components of n̄ form a single sign. Retain the literal reading."
+    },
+    "s085_R_refined_element_0059": {
+      "previous": null,
+      "symbol_id": "SYM_0318",
+      "reason": "The letter or digit and its attached strokes match the existing visual form."
+    },
+    "s085_R_refined_element_0061": {
+      "previous": null,
+      "symbol_id": "SYM_1668",
+      "reason": "Retain the written reading and record the visible characters and their separate marks."
+    },
+    "s085_R_refined_element_0105": {
+      "previous": null,
+      "symbol_id": "SYM_0529",
+      "reason": "The visible components of m̄ form a single sign. Retain the literal reading."
+    },
+    "s097_R_refined_element_0064": {
+      "previous": null,
+      "symbol_id": "SYM_0502",
+      "reason": "The letter or digit and its attached strokes match the existing visual form."
+    },
+    "s101_L_refined_element_0017": {
+      "previous": null,
+      "symbol_id": "SYM_1777",
+      "reason": "Retain the written reading and record the visible characters and their separate marks."
+    },
+    "s101_L_refined_element_0021": {
+      "previous": null,
+      "symbol_id": "SYM_1768",
+      "reason": "Retain the written reading and record the visible characters and their separate marks."
+    },
+    "s101_L_refined_element_0030": {
+      "previous": null,
+      "symbol_id": "SYM_1673",
+      "reason": "The visible components of ṅ form a single sign. Retain the literal reading."
+    },
+    "s101_L_refined_element_0038": {
+      "previous": null,
+      "symbol_id": "SYM_1793",
+      "reason": "Retain the written reading and record the visible characters and their separate marks."
+    },
+    "s101_L_refined_element_0047": {
+      "previous": null,
+      "symbol_id": "SYM_0529",
+      "reason": "The visible components of m̄ form a single sign. Retain the literal reading."
+    },
+    "s101_L_refined_element_0107": {
+      "previous": null,
+      "symbol_id": "SYM_0412",
+      "reason": "The leg of R is crossed by a single rising stroke."
+    },
+    "s101_L_refined_element_0113": {
+      "previous": null,
+      "symbol_id": "SYM_1665",
+      "reason": "The visible components of ē form a single sign. Retain the literal reading."
+    },
+    "s101_L_refined_element_0119": {
+      "previous": null,
+      "symbol_id": "SYM_1794",
+      "reason": "Retain the written reading and record the visible characters and their separate marks."
+    },
+    "s108_L_refined_element_0107": {
+      "previous": null,
+      "symbol_id": "SYM_0540",
+      "reason": "The letter or digit and its attached strokes match the existing visual form."
+    },
+    "s121_R_refined_element_0034": {
+      "previous": null,
+      "symbol_id": "SYM_0821",
+      "reason": "The visible components of fᵃ form a single sign. Retain the literal reading."
+    },
+    "s121_R_refined_element_0037": {
+      "previous": null,
+      "symbol_id": "SYM_1736",
+      "reason": "The visible components of fᵇ form a single sign. Retain the literal reading."
+    },
+    "s121_R_refined_element_0040": {
+      "previous": null,
+      "symbol_id": "SYM_1737",
+      "reason": "The visible components of fᶜ form a single sign. Retain the literal reading."
+    },
+    "s121_R_refined_element_0043": {
+      "previous": null,
+      "symbol_id": "SYM_1738",
+      "reason": "The visible components of fᵈ form a single sign. Retain the literal reading."
+    },
+    "s121_R_refined_element_0046": {
+      "previous": null,
+      "symbol_id": "SYM_1739",
+      "reason": "The visible components of fᵉ form a single sign. Retain the literal reading."
+    },
+    "s121_R_refined_element_0049": {
+      "previous": null,
+      "symbol_id": "SYM_1740",
+      "reason": "The visible components of f⁸ form a single sign. Retain the literal reading."
+    },
+    "s121_R_refined_element_0052": {
+      "previous": null,
+      "symbol_id": "SYM_1741",
+      "reason": "The visible components of fʰ form a single sign. Retain the literal reading."
+    },
+    "s121_R_refined_element_0055": {
+      "previous": null,
+      "symbol_id": "SYM_0810",
+      "reason": "The visible components of fⁱ form a single sign. Retain the literal reading."
+    },
+    "s121_R_refined_element_0058": {
+      "previous": null,
+      "symbol_id": "SYM_0827",
+      "reason": "The visible components of fᵒ form a single sign. Retain the literal reading."
+    },
+    "s121_R_refined_element_0061": {
+      "previous": null,
+      "symbol_id": "SYM_1742",
+      "reason": "The visible components of fᵖ form a single sign. Retain the literal reading."
+    },
+    "s121_R_refined_element_0064": {
+      "previous": null,
+      "symbol_id": "SYM_1743",
+      "reason": "The visible components of f⁹ form a single sign. Retain the literal reading."
+    },
+    "s121_R_refined_element_0067": {
+      "previous": null,
+      "symbol_id": "SYM_1744",
+      "reason": "The visible components of fᶻ form a single sign. Retain the literal reading."
+    },
+    "s088_L_refined_element_0042": {
+      "previous": null,
+      "symbol_id": "SYM_1665",
+      "reason": "The visible components of ē form a single sign. Retain the literal reading."
+    },
+    "s088_L_refined_element_0094": {
+      "previous": null,
+      "symbol_id": "SYM_1668",
+      "reason": "Retain the written reading and record the visible characters and their separate marks."
+    },
+    "s088_R_refined_element_0034": {
+      "previous": null,
+      "symbol_id": "SYM_1665",
+      "reason": "The visible components of ē form a single sign. Retain the literal reading."
+    },
+    "s088_R_refined_element_0078": {
+      "previous": null,
+      "symbol_id": "SYM_0509",
+      "reason": "The letter or digit and its attached strokes match the existing visual form."
+    },
+    "s088_R_refined_element_0093": {
+      "previous": null,
+      "symbol_id": "SYM_1728",
+      "reason": "The visible components of aᵛ form a single sign. Retain the literal reading."
+    },
+    "s088_R_refined_element_0139": {
+      "previous": null,
+      "symbol_id": "SYM_0357",
+      "reason": "The letter or digit and its attached strokes match the existing visual form."
+    },
+    "s091_L_refined_element_0099": {
+      "previous": null,
+      "symbol_id": "SYM_1107",
+      "reason": "The letter or digit and its attached strokes match the existing visual form."
+    },
+    "s084_L_refined_element_0033": {
+      "previous": null,
+      "symbol_id": "SYM_1123",
+      "reason": "The visible components of aᵘ form a single sign. Retain the literal reading."
+    },
+    "s084_L_refined_element_0057": {
+      "previous": null,
+      "symbol_id": "SYM_1789",
+      "reason": "Retain the written reading and record the visible characters and their separate marks."
+    },
+    "s084_L_refined_element_0072": {
+      "previous": null,
+      "symbol_id": "SYM_1790",
+      "reason": "Retain the written reading and record the visible characters and their separate marks."
+    },
+    "s085_L_refined_element_0041": {
+      "previous": null,
+      "symbol_id": "SYM_1667",
+      "reason": "The visible components of q̂ form a single sign. Retain the literal reading."
+    },
+    "s085_L_refined_element_0050": {
+      "previous": null,
+      "symbol_id": "SYM_1717",
+      "reason": "The visible components of q² form a single sign. Retain the literal reading."
+    },
+    "s085_L_refined_element_0082": {
+      "previous": null,
+      "symbol_id": "SYM_1718",
+      "reason": "The visible components of qᵃ form a single sign. Retain the literal reading."
+    },
+    "s085_L_refined_element_0085": {
+      "previous": null,
+      "symbol_id": "SYM_1719",
+      "reason": "The visible components of qₐ form a single sign. Retain the literal reading."
+    },
+    "s085_L_refined_element_0086": {
+      "previous": null,
+      "symbol_id": "SYM_1720",
+      "reason": "The visible components of qᵉ form a single sign. Retain the literal reading."
+    },
+    "s085_L_refined_element_0089": {
+      "previous": null,
+      "symbol_id": "SYM_1721",
+      "reason": "The visible components of qₑ form a single sign. Retain the literal reading."
+    },
+    "s085_L_refined_element_0092": {
+      "previous": null,
+      "symbol_id": "SYM_1722",
+      "reason": "The visible components of qⁱ form a single sign. Retain the literal reading."
+    },
+    "s085_L_refined_element_0095": {
+      "previous": null,
+      "symbol_id": "SYM_1723",
+      "reason": "The visible components of qᵢ form a single sign. Retain the literal reading."
+    },
+    "s085_L_refined_element_0098": {
+      "previous": null,
+      "symbol_id": "SYM_1724",
+      "reason": "The visible components of qᵤ form a single sign. Retain the literal reading."
+    },
+    "s085_L_refined_element_0101": {
+      "previous": null,
+      "symbol_id": "SYM_1725",
+      "reason": "The visible components of qᵒ form a single sign. Retain the literal reading."
+    },
+    "s085_L_refined_element_0104": {
+      "previous": null,
+      "symbol_id": "SYM_1726",
+      "reason": "The visible components of qₒ form a single sign. Retain the literal reading."
+    },
+    "s085_L_refined_element_0111": {
+      "previous": null,
+      "symbol_id": "SYM_0502",
+      "reason": "The letter or digit and its attached strokes match the existing visual form."
+    },
+    "s085_L_refined_element_0133": {
+      "previous": null,
+      "symbol_id": "SYM_1767",
+      "reason": "Retain the written reading and record the visible characters and their separate marks."
+    },
+    "s085_L_refined_element_0154": {
+      "previous": null,
+      "symbol_id": "SYM_1122",
+      "reason": "The visible components of aᵃ form a single sign. Retain the literal reading."
+    },
+    "s085_L_refined_element_0157": {
+      "previous": null,
+      "symbol_id": "SYM_1121",
+      "reason": "The visible components of aᵉ form a single sign. Retain the literal reading."
+    },
+    "s085_L_refined_element_0160": {
+      "previous": null,
+      "symbol_id": "SYM_1118",
+      "reason": "The visible components of aᵒ form a single sign. Retain the literal reading."
+    },
+    "s086_L_refined_element_0053": {
+      "previous": null,
+      "symbol_id": "SYM_1107",
+      "reason": "The letter or digit and its attached strokes match the existing visual form."
+    },
+    "s086_L_refined_element_0061": {
+      "previous": null,
+      "symbol_id": "SYM_0474",
+      "reason": "The letter or digit and its attached strokes match the existing visual form."
+    },
+    "s086_L_refined_element_0084": {
+      "previous": null,
+      "symbol_id": "SYM_0322",
+      "reason": "The letter or digit and its attached strokes match the existing visual form."
+    },
+    "s086_R_refined_element_0138": {
+      "previous": null,
+      "symbol_id": "SYM_1665",
+      "reason": "The visible components of ē form a single sign. Retain the literal reading."
+    },
+    "s087_R_refined_element_0025": {
+      "previous": null,
+      "symbol_id": "SYM_1665",
+      "reason": "The visible components of ē form a single sign. Retain the literal reading."
+    },
+    "s087_R_refined_element_0054": {
+      "previous": null,
+      "symbol_id": "SYM_0473",
+      "reason": "The letter or digit and its attached strokes match the existing visual form."
+    },
+    "s087_R_refined_element_0115": {
+      "previous": null,
+      "symbol_id": "SYM_1791",
+      "reason": "Retain the written reading and record the visible characters and their separate marks."
+    },
+    "s087_R_refined_element_0118": {
+      "previous": null,
+      "symbol_id": "SYM_0509",
+      "reason": "The letter or digit and its attached strokes match the existing visual form."
+    },
+    "s087_R_refined_element_0128": {
+      "previous": null,
+      "symbol_id": "SYM_0412",
+      "reason": "The leg of R is crossed by a single rising stroke."
+    },
+    "s087_R_refined_element_0229": {
+      "previous": null,
+      "symbol_id": "SYM_1727",
+      "reason": "The visible components of Oᵃ form a single sign. Retain the literal reading."
+    },
+    "s036_R_refined_element_0118": {
+      "previous": null,
+      "symbol_id": "SYM_1773",
+      "reason": "Retain the written reading and record the visible characters and their separate marks."
+    },
+    "s036_R_refined_element_0206": {
+      "previous": null,
+      "symbol_id": "SYM_1774",
+      "reason": "Retain the written reading and record the visible characters and their separate marks."
+    },
+    "s057_L_refined_element_0072": {
+      "previous": "SYM_0985",
+      "symbol_id": "SYM_0551",
+      "reason": "A second horizontal stroke sits above the detached top bar of 7."
+    },
+    "s057_L_refined_element_0086": {
+      "previous": null,
+      "symbol_id": "SYM_1665",
+      "reason": "The visible components of ē form a single sign. Retain the literal reading."
+    },
+    "s057_L_refined_element_0092": {
+      "previous": null,
+      "symbol_id": "SYM_1767",
+      "reason": "Retain the written reading and record the visible characters and their separate marks."
+    },
+    "s057_L_refined_element_0111": {
+      "previous": null,
+      "symbol_id": "SYM_1663",
+      "reason": "The visible components of Lʳᵃ form a single sign. Retain the literal reading."
+    },
+    "s057_L_refined_element_0157": {
+      "previous": null,
+      "symbol_id": "SYM_1780",
+      "reason": "Retain the written reading and record the visible characters and their separate marks."
+    },
+    "s057_L_refined_element_0167": {
+      "previous": null,
+      "symbol_id": "SYM_1688",
+      "reason": "The visible components of hᵃ form a single sign. Retain the literal reading."
+    },
+    "s057_L_refined_element_0170": {
+      "previous": null,
+      "symbol_id": "SYM_1689",
+      "reason": "The visible components of hᵉ form a single sign. Retain the literal reading."
+    },
+    "s057_L_refined_element_0173": {
+      "previous": null,
+      "symbol_id": "SYM_1690",
+      "reason": "The visible components of hⁱ form a single sign. Retain the literal reading."
+    },
+    "s057_L_refined_element_0176": {
+      "previous": null,
+      "symbol_id": "SYM_1691",
+      "reason": "The visible components of hᵒ form a single sign. Retain the literal reading."
+    },
+    "s057_L_refined_element_0179": {
+      "previous": null,
+      "symbol_id": "SYM_1692",
+      "reason": "The visible components of hᵘ form a single sign. Retain the literal reading."
+    },
+    "s057_L_refined_element_0194": {
+      "previous": null,
+      "symbol_id": "SYM_1688",
+      "reason": "The visible components of hᵃ form a single sign. Retain the literal reading."
+    },
+    "s057_L_refined_element_0197": {
+      "previous": null,
+      "symbol_id": "SYM_1689",
+      "reason": "The visible components of hᵉ form a single sign. Retain the literal reading."
+    },
+    "s057_L_refined_element_0200": {
+      "previous": null,
+      "symbol_id": "SYM_1690",
+      "reason": "The visible components of hⁱ form a single sign. Retain the literal reading."
+    },
+    "s057_L_refined_element_0210": {
+      "previous": null,
+      "symbol_id": "SYM_1693",
+      "reason": "The visible components of ſⁱ form a single sign. Retain the literal reading."
+    },
+    "s100_R_refined_element_0043": {
+      "previous": null,
+      "symbol_id": "SYM_1792",
+      "reason": "Retain the written reading and record the visible characters and their separate marks."
+    },
+    "s100_R_refined_element_0063": {
+      "previous": null,
+      "symbol_id": "SYM_1729",
+      "reason": "The visible components of nᵃ form a single sign. Retain the literal reading."
+    },
+    "s100_R_refined_element_0066": {
+      "previous": null,
+      "symbol_id": "SYM_1684",
+      "reason": "The visible components of nᵉ form a single sign. Retain the literal reading."
+    },
+    "s100_R_refined_element_0069": {
+      "previous": null,
+      "symbol_id": "SYM_1730",
+      "reason": "The visible components of nⁱ form a single sign. Retain the literal reading."
+    },
+    "s100_R_refined_element_0072": {
+      "previous": null,
+      "symbol_id": "SYM_0664",
+      "reason": "The visible components of nᵒ form a single sign. Retain the literal reading."
+    },
+    "s100_R_refined_element_0075": {
+      "previous": null,
+      "symbol_id": "SYM_1731",
+      "reason": "The visible components of nᵘ form a single sign. Retain the literal reading."
+    },
+    "s100_R_refined_element_0076": {
+      "previous": null,
+      "symbol_id": "SYM_1777",
+      "reason": "Retain the written reading and record the visible characters and their separate marks."
+    },
+    "s100_R_refined_element_0104": {
+      "previous": null,
+      "symbol_id": "SYM_1705",
+      "reason": "The visible components of Sᵃ form a single sign. Retain the literal reading."
+    },
+    "s100_R_refined_element_0107": {
+      "previous": null,
+      "symbol_id": "SYM_1706",
+      "reason": "The visible components of Sᵉ form a single sign. Retain the literal reading."
+    },
+    "s100_R_refined_element_0110": {
+      "previous": null,
+      "symbol_id": "SYM_1707",
+      "reason": "The visible components of Sⁱ form a single sign. Retain the literal reading."
+    },
+    "s100_R_refined_element_0113": {
+      "previous": null,
+      "symbol_id": "SYM_1708",
+      "reason": "The visible components of Sᵒ form a single sign. Retain the literal reading."
+    },
+    "s100_R_refined_element_0116": {
+      "previous": null,
+      "symbol_id": "SYM_1709",
+      "reason": "The visible components of Sᵘ form a single sign. Retain the literal reading."
+    },
+    "s100_R_refined_element_0168": {
+      "previous": null,
+      "symbol_id": "SYM_1007",
+      "reason": "The visible components of mᵃ form a single sign. Retain the literal reading."
+    },
+    "s100_R_refined_element_0171": {
+      "previous": null,
+      "symbol_id": "SYM_1008",
+      "reason": "The visible components of mᵉ form a single sign. Retain the literal reading."
+    },
+    "s100_R_refined_element_0174": {
+      "previous": null,
+      "symbol_id": "SYM_0662",
+      "reason": "The visible components of mⁱ form a single sign. Retain the literal reading."
+    },
+    "s100_R_refined_element_0177": {
+      "previous": null,
+      "symbol_id": "SYM_0661",
+      "reason": "The visible components of mᵒ form a single sign. Retain the literal reading."
+    },
+    "s100_R_refined_element_0180": {
+      "previous": null,
+      "symbol_id": "SYM_0663",
+      "reason": "The visible components of mᵘ form a single sign. Retain the literal reading."
+    },
+    "s102_L_refined_element_0061": {
+      "previous": null,
+      "symbol_id": "SYM_1792",
+      "reason": "Retain the written reading and record the visible characters and their separate marks."
+    },
+    "s124_L_refined_element_0114": {
+      "previous": null,
+      "symbol_id": "SYM_1745",
+      "reason": "The visible components of sᵃ form a single sign. Retain the literal reading."
+    },
+    "s124_L_refined_element_0117": {
+      "previous": null,
+      "symbol_id": "SYM_1746",
+      "reason": "The visible components of sᵒ form a single sign. Retain the literal reading."
+    },
+    "s124_L_refined_element_0198": {
+      "previous": null,
+      "symbol_id": "SYM_1747",
+      "reason": "The visible components of Fᵒ form a single sign. Retain the literal reading."
+    },
+    "s124_L_refined_element_0201": {
+      "previous": null,
+      "symbol_id": "SYM_1748",
+      "reason": "The visible components of Fˢ form a single sign. Retain the literal reading."
+    },
+    "s124_L_refined_element_0204": {
+      "previous": null,
+      "symbol_id": "SYM_1749",
+      "reason": "The visible components of Fᵐ form a single sign. Retain the literal reading."
+    },
+    "s078_L_refined_element_0193": {
+      "previous": null,
+      "symbol_id": "SYM_1700",
+      "reason": "The visible components of Mᵒ form a single sign. Retain the literal reading."
+    },
+    "s078_L_refined_element_0199": {
+      "previous": null,
+      "symbol_id": "SYM_1701",
+      "reason": "The visible components of Mᵃ form a single sign. Retain the literal reading."
+    },
+    "s078_L_refined_element_0203": {
+      "previous": null,
+      "symbol_id": "SYM_1702",
+      "reason": "The visible components of Mᵉ form a single sign. Retain the literal reading."
+    },
+    "s078_L_refined_element_0206": {
+      "previous": null,
+      "symbol_id": "SYM_1703",
+      "reason": "The visible components of Mⁱ form a single sign. Retain the literal reading."
+    },
+    "s078_L_refined_element_0209": {
+      "previous": null,
+      "symbol_id": "SYM_1700",
+      "reason": "The visible components of Mᵒ form a single sign. Retain the literal reading."
+    },
+    "s078_L_refined_element_0212": {
+      "previous": null,
+      "symbol_id": "SYM_1704",
+      "reason": "The visible components of Mᵘ form a single sign. Retain the literal reading."
+    },
+    "s078_L_refined_element_0218": {
+      "previous": null,
+      "symbol_id": "SYM_1705",
+      "reason": "The visible components of Sᵃ form a single sign. Retain the literal reading."
+    },
+    "s078_L_refined_element_0221": {
+      "previous": null,
+      "symbol_id": "SYM_1706",
+      "reason": "The visible components of Sᵉ form a single sign. Retain the literal reading."
+    },
+    "s078_L_refined_element_0224": {
+      "previous": null,
+      "symbol_id": "SYM_1707",
+      "reason": "The visible components of Sⁱ form a single sign. Retain the literal reading."
+    },
+    "s078_L_refined_element_0227": {
+      "previous": null,
+      "symbol_id": "SYM_1708",
+      "reason": "The visible components of Sᵒ form a single sign. Retain the literal reading."
+    },
+    "s078_L_refined_element_0230": {
+      "previous": null,
+      "symbol_id": "SYM_1709",
+      "reason": "The visible components of Sᵘ form a single sign. Retain the literal reading."
+    },
+    "s078_L_refined_element_0236": {
+      "previous": null,
+      "symbol_id": "SYM_1710",
+      "reason": "The visible components of Rᵃ form a single sign. Retain the literal reading."
+    },
+    "s078_L_refined_element_0242": {
+      "previous": null,
+      "symbol_id": "SYM_1711",
+      "reason": "The visible components of Rᵉ form a single sign. Retain the literal reading."
+    },
+    "s090_R_refined_element_0072": {
+      "previous": null,
+      "symbol_id": "SYM_1563",
+      "reason": "The visible components of bᵃ form a single sign. Retain the literal reading."
+    },
+    "s101_R_refined_element_0186": {
+      "previous": null,
+      "symbol_id": "SYM_1718",
+      "reason": "The visible components of qᵃ form a single sign. Retain the literal reading."
+    },
+    "s101_R_refined_element_0189": {
+      "previous": null,
+      "symbol_id": "SYM_1720",
+      "reason": "The visible components of qᵉ form a single sign. Retain the literal reading."
+    },
+    "s101_R_refined_element_0192": {
+      "previous": null,
+      "symbol_id": "SYM_1722",
+      "reason": "The visible components of qⁱ form a single sign. Retain the literal reading."
+    },
+    "s101_R_refined_element_0195": {
+      "previous": null,
+      "symbol_id": "SYM_1725",
+      "reason": "The visible components of qᵒ form a single sign. Retain the literal reading."
+    },
+    "s101_R_refined_element_0198": {
+      "previous": null,
+      "symbol_id": "SYM_1732",
+      "reason": "The visible components of qᵘ form a single sign. Retain the literal reading."
+    },
+    "s110_R_refined_element_0024": {
+      "previous": null,
+      "symbol_id": "SYM_1154",
+      "reason": "The visible components of bᵒ form a single sign. Retain the literal reading."
+    },
+    "s110_R_refined_element_0040": {
+      "previous": null,
+      "symbol_id": "SYM_1158",
+      "reason": "The visible components of dⁱ form a single sign. Retain the literal reading."
+    },
+    "s110_R_refined_element_0046": {
+      "previous": null,
+      "symbol_id": "SYM_1156",
+      "reason": "The visible components of dᵉ form a single sign. Retain the literal reading."
+    },
+    "s110_R_refined_element_0163": {
+      "previous": null,
+      "symbol_id": "SYM_1733",
+      "reason": "The visible components of Lˢ form a single sign. Retain the literal reading."
+    },
+    "s110_R_refined_element_0166": {
+      "previous": null,
+      "symbol_id": "SYM_1734",
+      "reason": "The visible components of Lʳ form a single sign. Retain the literal reading."
+    },
+    "s110_R_refined_element_0169": {
+      "previous": null,
+      "symbol_id": "SYM_1734",
+      "reason": "The visible components of Lʳ form a single sign. Retain the literal reading."
+    },
+    "s114_R_refined_element_0058": {
+      "previous": null,
+      "symbol_id": "SYM_1649",
+      "reason": "The right stroke continues below the bent foot and does not form a rounded bowl."
+    },
+    "s114_R_refined_element_0065": {
+      "previous": null,
+      "symbol_id": "SYM_0405",
+      "reason": "The letter or digit and its attached strokes match the existing visual form."
+    },
+    "s114_R_refined_element_0095": {
+      "previous": null,
+      "symbol_id": "SYM_1650",
+      "reason": "Two oblique strokes cross the descending arm of a small loop. The short upright has a distinct foot."
+    },
+    "s125_R_refined_element_0126": {
+      "previous": null,
+      "symbol_id": "SYM_1665",
+      "reason": "The visible components of ē form a single sign. Retain the literal reading."
+    },
+    "s125_R_refined_element_0129": {
+      "previous": null,
+      "symbol_id": "SYM_1666",
+      "reason": "The visible components of q̄ form a single sign. Retain the literal reading."
+    },
+    "s125_R_refined_element_0145": {
+      "previous": null,
+      "symbol_id": "SYM_1651",
+      "reason": "The visible components of Dᵃ form a single sign. Retain the literal reading."
+    },
+    "s125_R_refined_element_0148": {
+      "previous": null,
+      "symbol_id": "SYM_1652",
+      "reason": "The visible components of Dᵉ form a single sign. Retain the literal reading."
+    },
+    "s125_R_refined_element_0151": {
+      "previous": null,
+      "symbol_id": "SYM_1653",
+      "reason": "The visible components of Dⁱ form a single sign. Retain the literal reading."
+    },
+    "s125_R_refined_element_0154": {
+      "previous": null,
+      "symbol_id": "SYM_1654",
+      "reason": "The visible components of Dᵒ form a single sign. Retain the literal reading."
+    },
+    "s125_R_refined_element_0157": {
+      "previous": null,
+      "symbol_id": "SYM_1655",
+      "reason": "The visible components of Dᵘ form a single sign. Retain the literal reading."
+    },
+    "s125_R_refined_element_0161": {
+      "previous": null,
+      "symbol_id": "SYM_1007",
+      "reason": "The visible components of mᵃ form a single sign. Retain the literal reading."
+    },
+    "s125_R_refined_element_0164": {
+      "previous": null,
+      "symbol_id": "SYM_1008",
+      "reason": "The visible components of mᵉ form a single sign. Retain the literal reading."
+    },
+    "s125_R_refined_element_0167": {
+      "previous": null,
+      "symbol_id": "SYM_0662",
+      "reason": "The visible components of mⁱ form a single sign. Retain the literal reading."
+    },
+    "s125_R_refined_element_0170": {
+      "previous": null,
+      "symbol_id": "SYM_0661",
+      "reason": "The visible components of mᵒ form a single sign. Retain the literal reading."
+    },
+    "s125_R_refined_element_0173": {
+      "previous": null,
+      "symbol_id": "SYM_0663",
+      "reason": "The visible components of mᵘ form a single sign. Retain the literal reading."
+    },
+    "s125_R_refined_element_0191": {
+      "previous": null,
+      "symbol_id": "SYM_1656",
+      "reason": "The visible components of Pᵃ form a single sign. Retain the literal reading."
+    },
+    "s125_R_refined_element_0194": {
+      "previous": null,
+      "symbol_id": "SYM_1657",
+      "reason": "The visible components of Pᵉ form a single sign. Retain the literal reading."
+    },
+    "s125_R_refined_element_0197": {
+      "previous": null,
+      "symbol_id": "SYM_1658",
+      "reason": "The visible components of Pⁱ form a single sign. Retain the literal reading."
+    },
+    "s125_R_refined_element_0200": {
+      "previous": null,
+      "symbol_id": "SYM_1659",
+      "reason": "The visible components of Pᵒ form a single sign. Retain the literal reading."
+    },
+    "s125_R_refined_element_0203": {
+      "previous": null,
+      "symbol_id": "SYM_1660",
+      "reason": "The visible components of Pᵘ form a single sign. Retain the literal reading."
+    },
+    "s125_R_refined_element_0206": {
+      "previous": null,
+      "symbol_id": "SYM_1646",
+      "reason": "The first returning loop ends beside a low e. The stroke above belongs to the preceding P."
+    },
+    "s125_R_refined_element_0209": {
+      "previous": null,
+      "symbol_id": "SYM_1647",
+      "reason": "The next returning loop has a separate i at lower right."
+    },
+    "s125_R_refined_element_0212": {
+      "previous": null,
+      "symbol_id": "SYM_0519",
+      "reason": "Plain returning loop with a high right arm. The i belongs to the mark above."
+    },
+    "s126_L_refined_element_0055": {
+      "previous": null,
+      "symbol_id": "SYM_1122",
+      "reason": "The visible components of aᵃ form a single sign. Retain the literal reading."
+    },
+    "s126_L_refined_element_0112": {
+      "previous": null,
+      "symbol_id": "SYM_1697",
+      "reason": "The visible components of yᵃ form a single sign. Retain the literal reading."
+    },
+    "s126_L_refined_element_0145": {
+      "previous": null,
+      "symbol_id": "SYM_1709",
+      "reason": "The visible components of Sᵘ form a single sign. Retain the literal reading."
+    },
+    "s126_L_refined_element_0148": {
+      "previous": null,
+      "symbol_id": "SYM_1705",
+      "reason": "The visible components of Sᵃ form a single sign. Retain the literal reading."
+    },
+    "s126_L_refined_element_0157": {
+      "previous": null,
+      "symbol_id": "SYM_1654",
+      "reason": "The visible components of Dᵒ form a single sign. Retain the literal reading."
+    },
+    "s126_L_refined_element_0160": {
+      "previous": null,
+      "symbol_id": "SYM_1652",
+      "reason": "The visible components of Dᵉ form a single sign. Retain the literal reading."
+    },
+    "s126_L_refined_element_0167": {
+      "previous": null,
+      "symbol_id": "SYM_1563",
+      "reason": "The visible components of bᵃ form a single sign. Retain the literal reading."
+    },
+    "s126_L_refined_element_0209": {
+      "previous": null,
+      "symbol_id": "SYM_1710",
+      "reason": "The visible components of Rᵃ form a single sign. Retain the literal reading."
+    },
+    "s126_L_refined_element_0212": {
+      "previous": null,
+      "symbol_id": "SYM_1711",
+      "reason": "The visible components of Rᵉ form a single sign. Retain the literal reading."
+    },
+    "s126_L_refined_element_0215": {
+      "previous": null,
+      "symbol_id": "SYM_1750",
+      "reason": "The visible components of Rⁱ form a single sign. Retain the literal reading."
+    },
+    "s126_L_refined_element_0218": {
+      "previous": null,
+      "symbol_id": "SYM_0665",
+      "reason": "The visible components of Rᵒ form a single sign. Retain the literal reading."
+    },
+    "s126_L_refined_element_0221": {
+      "previous": null,
+      "symbol_id": "SYM_0666",
+      "reason": "The visible components of Rᵘ form a single sign. Retain the literal reading."
+    },
+    "s126_L_refined_element_0224": {
+      "previous": null,
+      "symbol_id": "SYM_1701",
+      "reason": "The visible components of Mᵃ form a single sign. Retain the literal reading."
+    },
+    "s126_L_refined_element_0227": {
+      "previous": null,
+      "symbol_id": "SYM_1702",
+      "reason": "The visible components of Mᵉ form a single sign. Retain the literal reading."
+    },
+    "s126_L_refined_element_0230": {
+      "previous": null,
+      "symbol_id": "SYM_1703",
+      "reason": "The visible components of Mⁱ form a single sign. Retain the literal reading."
+    },
+    "s126_L_refined_element_0233": {
+      "previous": null,
+      "symbol_id": "SYM_1700",
+      "reason": "The visible components of Mᵒ form a single sign. Retain the literal reading."
+    },
+    "s126_L_refined_element_0236": {
+      "previous": null,
+      "symbol_id": "SYM_1704",
+      "reason": "The visible components of Mᵘ form a single sign. Retain the literal reading."
+    },
+    "s126_L_refined_element_0239": {
+      "previous": null,
+      "symbol_id": "SYM_1751",
+      "reason": "The visible components of Zᵃ form a single sign. Retain the literal reading."
+    },
+    "s126_L_refined_element_0242": {
+      "previous": null,
+      "symbol_id": "SYM_1752",
+      "reason": "The visible components of Zᵉ form a single sign. Retain the literal reading."
+    },
+    "s126_L_refined_element_0245": {
+      "previous": null,
+      "symbol_id": "SYM_1753",
+      "reason": "The visible components of Zⁱ form a single sign. Retain the literal reading."
+    },
+    "s126_L_refined_element_0248": {
+      "previous": null,
+      "symbol_id": "SYM_1754",
+      "reason": "The visible components of Zᵒ form a single sign. Retain the literal reading."
+    },
+    "s126_L_refined_element_0251": {
+      "previous": null,
+      "symbol_id": "SYM_1755",
+      "reason": "The visible components of Zᵘ form a single sign. Retain the literal reading."
+    },
+    "s126_L_refined_element_0269": {
+      "previous": null,
+      "symbol_id": "SYM_1756",
+      "reason": "The visible components of Tᵃ form a single sign. Retain the literal reading."
+    },
+    "s126_L_refined_element_0272": {
+      "previous": null,
+      "symbol_id": "SYM_1757",
+      "reason": "The visible components of Tᵉ form a single sign. Retain the literal reading."
+    },
+    "s126_L_refined_element_0275": {
+      "previous": null,
+      "symbol_id": "SYM_1758",
+      "reason": "The visible components of Tⁱ form a single sign. Retain the literal reading."
+    },
+    "s126_L_refined_element_0278": {
+      "previous": null,
+      "symbol_id": "SYM_1759",
+      "reason": "The visible components of Tᵒ form a single sign. Retain the literal reading."
+    },
+    "s126_L_refined_element_0281": {
+      "previous": null,
+      "symbol_id": "SYM_1760",
+      "reason": "The visible components of Tᵘ form a single sign. Retain the literal reading."
+    },
+    "s046_L_refined_element_0036": {
+      "previous": null,
+      "symbol_id": "SYM_1767",
+      "reason": "Retain the written reading and record the visible characters and their separate marks."
+    },
+    "s046_L_refined_element_0037": {
+      "previous": null,
+      "symbol_id": "SYM_1779",
+      "reason": "Retain the written reading and record the visible characters and their separate marks."
+    },
+    "s046_L_refined_element_0080": {
+      "previous": null,
+      "symbol_id": "SYM_1768",
+      "reason": "Retain the written reading and record the visible characters and their separate marks."
+    },
+    "s046_L_refined_element_0103": {
+      "previous": null,
+      "symbol_id": "SYM_1668",
+      "reason": "The visible components of p̅ form a single sign. Retain the literal reading."
+    },
+    "s046_L_refined_element_0156": {
+      "previous": null,
+      "symbol_id": "SYM_1648",
+      "reason": "An additional horizontal arm extends beyond the bend. The small hook below belongs to the next row."
+    },
+    "s073_R_refined_element_0026": {
+      "previous": null,
+      "symbol_id": "SYM_0315",
+      "reason": "The letter or digit and its attached strokes match the existing visual form."
+    },
+    "s073_R_refined_element_0031": {
+      "previous": null,
+      "symbol_id": "SYM_0129",
+      "reason": "The letter or digit and its attached strokes match the existing visual form."
+    },
+    "s073_R_refined_element_0034": {
+      "previous": null,
+      "symbol_id": "SYM_1439",
+      "reason": "The letter or digit and its attached strokes match the existing visual form."
+    },
+    "s073_R_refined_element_0110": {
+      "previous": null,
+      "symbol_id": "SYM_1695",
+      "reason": "The visible components of yᵒ form a single sign. Retain the literal reading."
+    },
+    "s073_R_refined_element_0114": {
+      "previous": null,
+      "symbol_id": "SYM_1696",
+      "reason": "The visible components of yᵉ form a single sign. Retain the literal reading."
+    },
+    "s073_R_refined_element_0118": {
+      "previous": null,
+      "symbol_id": "SYM_1697",
+      "reason": "The visible components of yᵃ form a single sign. Retain the literal reading."
+    },
+    "s073_R_refined_element_0122": {
+      "previous": null,
+      "symbol_id": "SYM_1698",
+      "reason": "The visible components of yᵘ form a single sign. Retain the literal reading."
+    },
+    "s073_R_refined_element_0126": {
+      "previous": null,
+      "symbol_id": "SYM_1699",
+      "reason": "The visible components of xᵒ form a single sign. Retain the literal reading."
+    },
+    "s074_R_refined_element_0042": {
+      "previous": null,
+      "symbol_id": "SYM_1439",
+      "reason": "The letter or digit and its attached strokes match the existing visual form."
+    },
+    "s074_R_refined_element_0046": {
+      "previous": null,
+      "symbol_id": "SYM_0318",
+      "reason": "The letter or digit and its attached strokes match the existing visual form."
+    },
+    "s074_R_refined_element_0058": {
+      "previous": null,
+      "symbol_id": "SYM_1679",
+      "reason": "The visible components of x̃ form a single sign. Retain the literal reading."
+    },
+    "s074_R_refined_element_0062": {
+      "previous": null,
+      "symbol_id": "SYM_1783",
+      "reason": "Retain the written reading and record the visible characters and their separate marks."
+    },
+    "s074_R_refined_element_0074": {
+      "previous": null,
+      "symbol_id": "SYM_1784",
+      "reason": "Retain the written reading and record the visible characters and their separate marks."
+    },
+    "s074_R_refined_element_0106": {
+      "previous": null,
+      "symbol_id": "SYM_1778",
+      "reason": "Retain the written reading and record the visible characters and their separate marks."
+    },
+    "s015_L_refined_element_0166": {
+      "previous": null,
+      "symbol_id": "SYM_1661",
+      "reason": "The visible components of bhᵒ form a single sign. Retain the literal reading."
+    },
+    "s016_L_refined_element_0061": {
+      "previous": null,
+      "symbol_id": "SYM_1007",
+      "reason": "The visible components of mᵃ form a single sign. Retain the literal reading."
+    },
+    "s016_L_refined_element_0062": {
+      "previous": null,
+      "symbol_id": "SYM_0661",
+      "reason": "The visible components of mᵒ form a single sign. Retain the literal reading."
+    },
+    "s016_L_refined_element_0063": {
+      "previous": null,
+      "symbol_id": "SYM_1672",
+      "reason": "The visible components of ṁ form a single sign. Retain the literal reading."
+    },
+    "s016_L_refined_element_0103": {
+      "previous": null,
+      "symbol_id": "SYM_0685",
+      "reason": "The visible components of dᵃ form a single sign. Retain the literal reading."
+    },
+    "s016_L_refined_element_0109": {
+      "previous": null,
+      "symbol_id": "SYM_1771",
+      "reason": "Retain the written reading and record the visible characters and their separate marks."
+    },
+    "s016_L_refined_element_0124": {
+      "previous": null,
+      "symbol_id": "SYM_1683",
+      "reason": "The visible components of 9ᵒ form a single sign. Retain the literal reading."
+    },
+    "s016_L_refined_element_0139": {
+      "previous": null,
+      "symbol_id": "SYM_1662",
+      "reason": "The visible components of ppᵒ form a single sign. Retain the literal reading."
+    },
+    "s016_L_refined_element_0142": {
+      "previous": null,
+      "symbol_id": "SYM_1670",
+      "reason": "The visible components of pp̃ form a single sign. Retain the literal reading."
+    },
+    "s029_R_refined_element_0090": {
+      "previous": null,
+      "symbol_id": "SYM_1683",
+      "reason": "The visible components of 9ᵒ form a single sign. Retain the literal reading."
+    },
+    "s029_R_refined_element_0153": {
+      "previous": null,
+      "symbol_id": "SYM_0660",
+      "reason": "The visible components of pᵒ form a single sign. Retain the literal reading."
+    },
+    "s029_R_refined_element_0159": {
+      "previous": null,
+      "symbol_id": "SYM_1685",
+      "reason": "The visible components of pᵃ form a single sign. Retain the literal reading."
+    },
+    "s029_R_refined_element_0181": {
+      "previous": null,
+      "symbol_id": "SYM_1686",
+      "reason": "The visible components of pᵉ form a single sign. Retain the literal reading."
+    },
+    "s029_R_refined_element_0184": {
+      "previous": null,
+      "symbol_id": "SYM_1664",
+      "reason": "The visible components of p̳ᵒ form a single sign. Retain the literal reading."
+    },
+    "s099_R_refined_element_0067": {
+      "previous": null,
+      "symbol_id": "SYM_0602",
+      "reason": "The visible components of 9̃ form a single sign. Retain the literal reading."
+    },
+    "s099_R_refined_element_0071": {
+      "previous": null,
+      "symbol_id": "SYM_0527",
+      "reason": "The visible components of n̅ form a single sign. Retain the literal reading."
+    },
+    "s099_R_refined_element_0095": {
+      "previous": null,
+      "symbol_id": "SYM_1676",
+      "reason": "The visible components of x̅ form a single sign. Retain the literal reading."
+    },
+    "s099_R_refined_element_0112": {
+      "previous": null,
+      "symbol_id": "SYM_1675",
+      "reason": "The visible components of ẋ form a single sign. Retain the literal reading."
+    },
+    "s099_R_refined_element_0129": {
+      "previous": "SYM_1325",
+      "symbol_id": "SYM_0465",
+      "reason": "Two hooked h forms share one upper bar."
+    },
+    "s155_L_refined_element_0078": {
+      "previous": null,
+      "symbol_id": "SYM_0509",
+      "reason": "The letter or digit and its attached strokes match the existing visual form."
+    },
+    "s155_L_refined_element_0143": {
+      "previous": null,
+      "symbol_id": "SYM_1798",
+      "reason": "Retain the written reading and record the visible characters and their separate marks."
+    },
+    "s155_L_refined_element_0162": {
+      "previous": null,
+      "symbol_id": "SYM_0676",
+      "reason": "The visible components of Lᵃ form a single sign. Retain the literal reading."
+    },
+    "s155_L_refined_element_0165": {
+      "previous": null,
+      "symbol_id": "SYM_1761",
+      "reason": "The visible components of Lᵇ form a single sign. Retain the literal reading."
+    },
+    "s155_L_refined_element_0168": {
+      "previous": null,
+      "symbol_id": "SYM_1762",
+      "reason": "The visible components of Lᶜ form a single sign. Retain the literal reading."
+    },
+    "s155_L_refined_element_0171": {
+      "previous": null,
+      "symbol_id": "SYM_1763",
+      "reason": "The visible components of Lᵈ form a single sign. Retain the literal reading."
+    },
+    "s155_L_refined_element_0174": {
+      "previous": null,
+      "symbol_id": "SYM_0677",
+      "reason": "The visible components of Lᵉ form a single sign. Retain the literal reading."
+    },
+    "s155_L_refined_element_0177": {
+      "previous": null,
+      "symbol_id": "SYM_1764",
+      "reason": "The visible components of Lᶠ form a single sign. Retain the literal reading."
+    },
+    "s155_L_refined_element_0180": {
+      "previous": null,
+      "symbol_id": "SYM_1765",
+      "reason": "The visible components of Lᵍ form a single sign. Retain the literal reading."
+    },
+    "s155_L_refined_element_0183": {
+      "previous": null,
+      "symbol_id": "SYM_1766",
+      "reason": "The visible components of Lʰ form a single sign. Retain the literal reading."
+    },
+    "s155_L_refined_element_0186": {
+      "previous": null,
+      "symbol_id": "SYM_0678",
+      "reason": "The visible components of Lⁱ form a single sign. Retain the literal reading."
+    },
+    "s010_R_refined_element_0150": {
+      "previous": null,
+      "symbol_id": "SYM_1669",
+      "reason": "The visible components of p̃ form a single sign. Retain the literal reading."
+    },
+    "s010_R_refined_element_0152": {
+      "previous": null,
+      "symbol_id": "SYM_1666",
+      "reason": "The visible components of q̄ form a single sign. Retain the literal reading."
+    },
+    "s116_L_refined_element_0021": {
+      "previous": null,
+      "symbol_id": "SYM_1792",
+      "reason": "Retain the written reading and record the visible characters and their separate marks."
+    },
+    "s116_L_refined_element_0039": {
+      "previous": null,
+      "symbol_id": "SYM_0475",
+      "reason": "The visible components of c̄ form a single sign. Retain the literal reading."
+    },
+    "s116_L_refined_element_0056": {
+      "previous": null,
+      "symbol_id": "SYM_1735",
+      "reason": "The visible components of lᵒ form a single sign. Retain the literal reading."
+    },
+    "s116_L_refined_element_0065": {
+      "previous": null,
+      "symbol_id": "SYM_1782",
+      "reason": "Retain the written reading and record the visible characters and their separate marks."
+    },
+    "s116_L_refined_element_0073": {
+      "previous": null,
+      "symbol_id": "SYM_1797",
+      "reason": "Retain the written reading and record the visible characters and their separate marks."
+    },
+    "s116_L_refined_element_0090": {
+      "previous": null,
+      "symbol_id": "SYM_1454",
+      "reason": "Retain the written reading and record the visible characters and their separate marks."
+    },
+    "s116_L_refined_element_0117": {
+      "previous": null,
+      "symbol_id": "SYM_0676",
+      "reason": "The visible components of Lᵃ form a single sign. Retain the literal reading."
+    },
+    "s142_L_refined_element_0065": {
+      "previous": null,
+      "symbol_id": "SYM_0551",
+      "reason": "The visible components of 7̄ form a single sign. Retain the literal reading."
+    },
+    "s142_L_refined_element_0076": {
+      "previous": null,
+      "symbol_id": "SYM_1796",
+      "reason": "Retain the written reading and record the visible characters and their separate marks."
+    },
+    "s142_L_refined_element_0100": {
+      "previous": null,
+      "symbol_id": "SYM_1154",
+      "reason": "The visible components of bᵒ form a single sign. Retain the literal reading."
+    },
+    "s142_L_refined_element_0196": {
+      "previous": null,
+      "symbol_id": "SYM_1156",
+      "reason": "The visible components of dᵉ form a single sign. Retain the literal reading."
+    },
+    "s142_L_refined_element_0221": {
+      "previous": null,
+      "symbol_id": "SYM_1705",
+      "reason": "The visible components of Sᵃ form a single sign. Retain the literal reading."
+    },
+    "s142_L_refined_element_0224": {
+      "previous": null,
+      "symbol_id": "SYM_1706",
+      "reason": "The visible components of Sᵉ form a single sign. Retain the literal reading."
+    },
+    "s142_L_refined_element_0227": {
+      "previous": null,
+      "symbol_id": "SYM_1708",
+      "reason": "The visible components of Sᵒ form a single sign. Retain the literal reading."
+    },
+    "s142_L_refined_element_0230": {
+      "previous": null,
+      "symbol_id": "SYM_1709",
+      "reason": "The visible components of Sᵘ form a single sign. Retain the literal reading."
+    },
+    "s071_L_refined_element_0054": {
+      "previous": null,
+      "symbol_id": "SYM_1781",
+      "reason": "Retain the written reading and record the visible characters and their separate marks."
+    },
+    "s071_L_refined_element_0126": {
+      "previous": null,
+      "symbol_id": "SYM_1782",
+      "reason": "Retain the written reading and record the visible characters and their separate marks."
+    },
+    "s071_L_refined_element_0233": {
+      "previous": null,
+      "symbol_id": "SYM_1685",
+      "reason": "The visible components of pᵃ form a single sign. Retain the literal reading."
+    },
+    "s071_L_refined_element_0236": {
+      "previous": null,
+      "symbol_id": "SYM_1686",
+      "reason": "The visible components of pᵉ form a single sign. Retain the literal reading."
+    },
+    "s071_L_refined_element_0239": {
+      "previous": null,
+      "symbol_id": "SYM_1694",
+      "reason": "The visible components of pⁱ form a single sign. Retain the literal reading."
+    },
+    "s128_R_refined_element_0083": {
+      "previous": null,
+      "symbol_id": "SYM_1563",
+      "reason": "The visible components of bᵃ form a single sign. Retain the literal reading."
+    },
+    "s128_R_refined_element_0147": {
+      "previous": null,
+      "symbol_id": "SYM_1688",
+      "reason": "The visible components of hᵃ form a single sign. Retain the literal reading."
+    },
+    "s128_R_refined_element_0177": {
+      "previous": null,
+      "symbol_id": "SYM_1701",
+      "reason": "The visible components of Mᵃ form a single sign. Retain the literal reading."
+    },
+    "s128_R_refined_element_0180": {
+      "previous": null,
+      "symbol_id": "SYM_1702",
+      "reason": "The visible components of Mᵉ form a single sign. Retain the literal reading."
+    },
+    "s128_R_refined_element_0183": {
+      "previous": null,
+      "symbol_id": "SYM_1700",
+      "reason": "The visible components of Mᵒ form a single sign. Retain the literal reading."
+    },
+    "s128_R_refined_element_0186": {
+      "previous": null,
+      "symbol_id": "SYM_1704",
+      "reason": "The visible components of Mᵘ form a single sign. Retain the literal reading."
+    },
+    "s014_L_refined_element_0044": {
+      "previous": null,
+      "symbol_id": "SYM_1767",
+      "reason": "Retain the written reading and record the visible characters and their separate marks."
+    },
+    "s014_L_refined_element_0052": {
+      "previous": null,
+      "symbol_id": "SYM_1768",
+      "reason": "Retain the written reading and record the visible characters and their separate marks."
+    },
+    "s014_L_refined_element_0128": {
+      "previous": null,
+      "symbol_id": "SYM_0529",
+      "reason": "The visible components of m̄ form a single sign. Retain the literal reading."
+    },
+    "s014_L_refined_element_0130": {
+      "previous": null,
+      "symbol_id": "SYM_1769",
+      "reason": "Retain the written reading and record the visible characters and their separate marks."
+    },
+    "s014_L_refined_element_0144": {
+      "previous": null,
+      "symbol_id": "SYM_1770",
+      "reason": "Retain the written reading and record the visible characters and their separate marks."
+    },
+    "s017_L_refined_element_0100": {
+      "previous": null,
+      "symbol_id": "SYM_1772",
+      "reason": "Retain the written reading and record the visible characters and their separate marks."
+    },
+    "s017_L_refined_element_0112": {
+      "previous": null,
+      "symbol_id": "SYM_0412",
+      "reason": "The leg of R is crossed by a single rising stroke."
+    },
+    "s017_L_refined_element_0125": {
+      "previous": null,
+      "symbol_id": "SYM_0814",
+      "reason": "The letter or digit and its attached strokes match the existing visual form."
+    },
+    "s017_L_refined_element_0186": {
+      "previous": null,
+      "symbol_id": "SYM_1684",
+      "reason": "The visible components of nᵉ form a single sign. Retain the literal reading."
+    },
+    "s044_L_refined_element_0073": {
+      "previous": "SYM_1495",
+      "symbol_id": "SYM_0474",
+      "reason": "One dot lies inside the angle of a seven."
+    },
+    "s044_L_refined_element_0115": {
+      "previous": null,
+      "symbol_id": "SYM_1777",
+      "reason": "Retain the written reading and record the visible characters and their separate marks."
+    },
+    "s044_L_refined_element_0218": {
+      "previous": null,
+      "symbol_id": "SYM_1677",
+      "reason": "The visible components of 3̄3 form a single sign. Retain the literal reading."
+    },
+    "s044_L_refined_element_0224": {
+      "previous": null,
+      "symbol_id": "SYM_1778",
+      "reason": "Retain the written reading and record the visible characters and their separate marks."
+    },
+    "s044_L_refined_element_0227": {
+      "previous": null,
+      "symbol_id": "SYM_1678",
+      "reason": "The visible components of 33° form a single sign. Retain the literal reading."
+    },
+    "s044_L_refined_element_0230": {
+      "previous": null,
+      "symbol_id": "SYM_1680",
+      "reason": "The visible components of 3T form a single sign. Retain the literal reading."
+    },
+    "s044_L_refined_element_0233": {
+      "previous": null,
+      "symbol_id": "SYM_1687",
+      "reason": "The visible components of 3¹ form a single sign. Retain the literal reading."
+    },
+    "s069_R_refined_element_0034": {
+      "previous": "SYM_1524",
+      "symbol_id": "SYM_0503",
+      "reason": "A single slash crosses the horizontal extension from the bowl of b."
+    },
+    "s069_R_refined_element_0081": {
+      "previous": null,
+      "symbol_id": "SYM_1767",
+      "reason": "Retain the written reading and record the visible characters and their separate marks."
+    },
+    "s069_R_refined_element_0102": {
+      "previous": "SYM_1536",
+      "symbol_id": "SYM_1118",
+      "reason": "Low a with a right foot under a detached o."
+    },
+    "s080_R_refined_element_0162": {
+      "previous": null,
+      "symbol_id": "SYM_1712",
+      "reason": "The visible components of n² form a single sign. Retain the literal reading."
+    },
+    "s080_R_refined_element_0200": {
+      "previous": null,
+      "symbol_id": "SYM_1713",
+      "reason": "The visible components of Bᵒ form a single sign. Retain the literal reading."
+    },
+    "s080_R_refined_element_0228": {
+      "previous": null,
+      "symbol_id": "SYM_1714",
+      "reason": "The visible components of Aᵘ form a single sign. Retain the literal reading."
+    },
+    "s080_R_refined_element_0231": {
+      "previous": null,
+      "symbol_id": "SYM_1715",
+      "reason": "The visible components of Bᵉ form a single sign. Retain the literal reading."
+    },
+    "s115_L_refined_element_0037": {
+      "previous": null,
+      "symbol_id": "SYM_1795",
+      "reason": "Retain the written reading and record the visible characters and their separate marks."
+    },
+    "s115_L_refined_element_0074": {
+      "previous": null,
+      "symbol_id": "SYM_0412",
+      "reason": "The letter or digit and its attached strokes match the existing visual form."
+    },
+    "s115_L_refined_element_0083": {
+      "previous": null,
+      "symbol_id": "SYM_1782",
+      "reason": "Retain the written reading and record the visible characters and their separate marks."
+    },
+    "s115_L_refined_element_0090": {
+      "previous": null,
+      "symbol_id": "SYM_0527",
+      "reason": "The visible components of n̄ form a single sign. Retain the literal reading."
+    },
+    "s115_L_refined_element_0094": {
+      "previous": null,
+      "symbol_id": "SYM_1796",
+      "reason": "Retain the written reading and record the visible characters and their separate marks."
+    },
+    "s115_L_refined_element_0098": {
+      "previous": null,
+      "symbol_id": "SYM_1454",
+      "reason": "Retain the written reading and record the visible characters and their separate marks."
+    },
+    "s115_L_refined_element_0123": {
+      "previous": null,
+      "symbol_id": "SYM_1320",
+      "reason": "The letter or digit and its attached strokes match the existing visual form."
+    },
+    "s115_L_refined_element_0133": {
+      "previous": null,
+      "symbol_id": "SYM_1681",
+      "reason": "The visible components of B+ form a single sign. Retain the literal reading."
+    },
+    "s115_L_refined_element_0196": {
+      "previous": null,
+      "symbol_id": "SYM_1682",
+      "reason": "The visible components of Lta form a single sign. Retain the literal reading."
+    }
+  },
+  "retired_codes": {
+    "SYM_0985": "SYM_0551",
+    "SYM_1325": "SYM_0465",
+    "SYM_1495": "SYM_0474",
+    "SYM_1524": "SYM_0503",
+    "SYM_1536": "SYM_1118"
+  },
+  "new_review_classes": [
+    "SYM_1646",
+    "SYM_1647",
+    "SYM_1648",
+    "SYM_1649",
+    "SYM_1650",
+    "SYM_1651",
+    "SYM_1652",
+    "SYM_1653",
+    "SYM_1654",
+    "SYM_1655",
+    "SYM_1656",
+    "SYM_1657",
+    "SYM_1658",
+    "SYM_1659",
+    "SYM_1660",
+    "SYM_1661",
+    "SYM_1662",
+    "SYM_1663",
+    "SYM_1664",
+    "SYM_1665",
+    "SYM_1666",
+    "SYM_1667",
+    "SYM_1668",
+    "SYM_1669",
+    "SYM_1670",
+    "SYM_1671",
+    "SYM_1672",
+    "SYM_1673",
+    "SYM_1674",
+    "SYM_1675",
+    "SYM_1676",
+    "SYM_1677",
+    "SYM_1678",
+    "SYM_1679",
+    "SYM_1680",
+    "SYM_1681",
+    "SYM_1682",
+    "SYM_1683",
+    "SYM_1684",
+    "SYM_1685",
+    "SYM_1686",
+    "SYM_1687",
+    "SYM_1688",
+    "SYM_1689",
+    "SYM_1690",
+    "SYM_1691",
+    "SYM_1692",
+    "SYM_1693",
+    "SYM_1694",
+    "SYM_1695",
+    "SYM_1696",
+    "SYM_1697",
+    "SYM_1698",
+    "SYM_1699",
+    "SYM_1700",
+    "SYM_1701",
+    "SYM_1702",
+    "SYM_1703",
+    "SYM_1704",
+    "SYM_1705",
+    "SYM_1706",
+    "SYM_1707",
+    "SYM_1708",
+    "SYM_1709",
+    "SYM_1710",
+    "SYM_1711",
+    "SYM_1712",
+    "SYM_1713",
+    "SYM_1714",
+    "SYM_1715",
+    "SYM_1716",
+    "SYM_1717",
+    "SYM_1718",
+    "SYM_1719",
+    "SYM_1720",
+    "SYM_1721",
+    "SYM_1722",
+    "SYM_1723",
+    "SYM_1724",
+    "SYM_1725",
+    "SYM_1726",
+    "SYM_1727",
+    "SYM_1728",
+    "SYM_1729",
+    "SYM_1730",
+    "SYM_1731",
+    "SYM_1732",
+    "SYM_1733",
+    "SYM_1734",
+    "SYM_1735",
+    "SYM_1736",
+    "SYM_1737",
+    "SYM_1738",
+    "SYM_1739",
+    "SYM_1740",
+    "SYM_1741",
+    "SYM_1742",
+    "SYM_1743",
+    "SYM_1744",
+    "SYM_1745",
+    "SYM_1746",
+    "SYM_1747",
+    "SYM_1748",
+    "SYM_1749",
+    "SYM_1750",
+    "SYM_1751",
+    "SYM_1752",
+    "SYM_1753",
+    "SYM_1754",
+    "SYM_1755",
+    "SYM_1756",
+    "SYM_1757",
+    "SYM_1758",
+    "SYM_1759",
+    "SYM_1760",
+    "SYM_1761",
+    "SYM_1762",
+    "SYM_1763",
+    "SYM_1764",
+    "SYM_1765",
+    "SYM_1766",
+    "SYM_1767",
+    "SYM_1768",
+    "SYM_1769",
+    "SYM_1770",
+    "SYM_1771",
+    "SYM_1772",
+    "SYM_1773",
+    "SYM_1774",
+    "SYM_1775",
+    "SYM_1776",
+    "SYM_1777",
+    "SYM_1778",
+    "SYM_1779",
+    "SYM_1780",
+    "SYM_1781",
+    "SYM_1782",
+    "SYM_1783",
+    "SYM_1784",
+    "SYM_1785",
+    "SYM_1786",
+    "SYM_1787",
+    "SYM_1788",
+    "SYM_1789",
+    "SYM_1790",
+    "SYM_1791",
+    "SYM_1792",
+    "SYM_1793",
+    "SYM_1794",
+    "SYM_1795",
+    "SYM_1796",
+    "SYM_1797",
+    "SYM_1798"
+  ],
+  "revised_titles": [
+    "SYM_0060",
+    "SYM_0412",
+    "SYM_0454",
+    "SYM_0474",
+    "SYM_0604",
+    "SYM_0606",
+    "SYM_0651",
+    "SYM_0652",
+    "SYM_0653",
+    "SYM_0654",
+    "SYM_0655",
+    "SYM_0660",
+    "SYM_0661",
+    "SYM_0662",
+    "SYM_0663",
+    "SYM_0664",
+    "SYM_0665",
+    "SYM_0666",
+    "SYM_0667",
+    "SYM_0668",
+    "SYM_0669",
+    "SYM_0670",
+    "SYM_0671",
+    "SYM_0672",
+    "SYM_0673",
+    "SYM_0674",
+    "SYM_0675",
+    "SYM_0676",
+    "SYM_0677",
+    "SYM_0678",
+    "SYM_0679",
+    "SYM_0680",
+    "SYM_0681",
+    "SYM_0682",
+    "SYM_0683",
+    "SYM_0684",
+    "SYM_0685",
+    "SYM_0686",
+    "SYM_0687",
+    "SYM_0688",
+    "SYM_0689",
+    "SYM_0690",
+    "SYM_0691",
+    "SYM_0692",
+    "SYM_0693",
+    "SYM_0694",
+    "SYM_0695",
+    "SYM_0696",
+    "SYM_0697",
+    "SYM_0703",
+    "SYM_0704",
+    "SYM_0705",
+    "SYM_0706",
+    "SYM_0707",
+    "SYM_0708",
+    "SYM_0709",
+    "SYM_0710",
+    "SYM_0711",
+    "SYM_0712",
+    "SYM_0713",
+    "SYM_0714",
+    "SYM_0715",
+    "SYM_0716",
+    "SYM_0717",
+    "SYM_0718",
+    "SYM_0719",
+    "SYM_0720",
+    "SYM_0721",
+    "SYM_0722",
+    "SYM_0723",
+    "SYM_0724",
+    "SYM_0725",
+    "SYM_0726",
+    "SYM_0727",
+    "SYM_0728",
+    "SYM_0729",
+    "SYM_0740",
+    "SYM_0742",
+    "SYM_0743",
+    "SYM_0744",
+    "SYM_0745",
+    "SYM_0810",
+    "SYM_0847",
+    "SYM_0848",
+    "SYM_0849",
+    "SYM_0850",
+    "SYM_0851",
+    "SYM_0999",
+    "SYM_1000",
+    "SYM_1001",
+    "SYM_1002",
+    "SYM_1003",
+    "SYM_1007",
+    "SYM_1008",
+    "SYM_1108",
+    "SYM_1118",
+    "SYM_1121",
+    "SYM_1122",
+    "SYM_1123",
+    "SYM_1153",
+    "SYM_1154",
+    "SYM_1156",
+    "SYM_1158",
+    "SYM_1167",
+    "SYM_1170",
+    "SYM_1171",
+    "SYM_1172",
+    "SYM_1173",
+    "SYM_1178",
+    "SYM_1179",
+    "SYM_1180",
+    "SYM_1181",
+    "SYM_1182",
+    "SYM_1183",
+    "SYM_1184",
+    "SYM_1185",
+    "SYM_1187",
+    "SYM_1188",
+    "SYM_1189",
+    "SYM_1190",
+    "SYM_1191",
+    "SYM_1216",
+    "SYM_1230",
+    "SYM_1301",
+    "SYM_1302",
+    "SYM_1303",
+    "SYM_1304",
+    "SYM_1305",
+    "SYM_1428",
+    "SYM_1529",
+    "SYM_1530",
+    "SYM_1531",
+    "SYM_1532",
+    "SYM_1557",
+    "SYM_1558",
+    "SYM_1559",
+    "SYM_1562",
+    "SYM_1563",
+    "SYM_1564",
+    "SYM_1565",
+    "SYM_1566",
+    "SYM_1567",
+    "SYM_1568",
+    "SYM_1569",
+    "SYM_1570",
+    "SYM_1574",
+    "SYM_1575",
+    "SYM_1576",
+    "SYM_1577",
+    "SYM_1578",
+    "SYM_1579"
+  ],
+  "split_policy": "All manuscript pages are primary. The original pilot retains its train, validation and test pages and cross-validation folds. Other pages are unassigned to a pilot split. Spreads 96 and 97 remain grouped. Historical cross-page key memberships remain unresolved.",
+  "acquisition_project": "23-03-12-A",
+  "acknowledgements": "This research was supported by the Early Stage Grant of the Faculty of Electrical Engineering and Information Technology, Slovak University of Technology in Bratislava, under project No. 23-03-12-A.",
+  "source_publication": "Francesco Tranchedino, Diplomatische Geheimschriften (Codex Vindobonensis 2398, Graz, 1970)",
+  "research_attribution": {
+    "author": "Stanislav Marochok",
+    "institution": "UIM FEI STU",
+    "concept_project": "VEGA 2/0054/24",
+    "concept": "The original idea of storing and managing historical cipher keys in a common system arose within VEGA 2/0054/24, “Digitalizácia, analýza, spracovanie a lúštenie historických šifrovaných dokumentov”.",
+    "doctoral_research": "Stanislav Marochok created HCMP for his doctoral research at UIM FEI STU in Bratislava as part of his work on VEGA 2/0054/24.",
+    "authorship": "Marochok independently designed and implemented the website and every step of its digitization process. He used his own software and resources to build HCMP and create the Tranchedino dataset. He used no VEGA project materials for either.",
+    "project_listing": "https://uim.fei.stuba.sk/vyskum/"
+  }
+}
