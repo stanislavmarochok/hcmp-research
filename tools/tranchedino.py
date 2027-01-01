@@ -175,7 +175,7 @@ def slug(value):
 
 def digitize(ds, pages, shapes):
     """Check the previous visual baseline before publishing the reviewed release."""
-    version = "0.35"
+    version = "0.36"
     ds["dataset_version"] = version
     files = {path:(SOURCE / path).read_bytes() for path in json.loads(INDEX.read_bytes())
              if path.startswith("images/")}
@@ -225,6 +225,15 @@ def digitize(ds, pages, shapes):
             for page, row in zip(pages, ds['pages'], strict=True):
                 page['dataset_version'] = '0.33'
                 check(page == json.loads((SOURCE / 'v033' / row['annotation']).read_bytes()), row['annotation'])
+        if release == '036':
+            check(batch_version == '0.34', 'Unexpected leaf batch')
+            marks = review_marks(pages, shapes, files, SOURCE, check, slug)
+            reviewed.update(dict.fromkeys(marks['reassignments'], 'v035'))
+            batch_version = '0.35'
+            for page, row in zip(pages, ds['pages'], strict=True):
+                page['dataset_version'] = batch_version
+                check(page == json.loads((SOURCE / 'v035' / row['annotation']).read_bytes()), row['annotation'])
+            previous_codes = {s['code'] for s in shapes}
         first = len(pages)
         assignments = append_batch(ds, pages, SOURCE, check, slug, release)
         added = pages[first:]
@@ -232,6 +241,8 @@ def digitize(ds, pages, shapes):
         for page in added:
             page['metadata'].update(attribution())
             elements.update((e['id'], e) for e in page['elements'])
+        if release == version.replace('.', ''):
+            break
         batch_version = '0.' + release[1:]
         for page, row in zip(pages, ds['pages'], strict=True):
             # Apply the v0.31 page role migration before comparing the v0.32 archive.
@@ -242,10 +253,18 @@ def digitize(ds, pages, shapes):
             page['dataset_version'] = batch_version
             archived = SOURCE / ('v' + release) / row['annotation']
             check(page == json.loads(archived.read_bytes()), row['annotation'])
-    check(batch_version == '0.34', 'Unexpected leaf batch')
-    audit = review_marks(pages, shapes, files, SOURCE, check, slug)
-    reviewed.update(dict.fromkeys(audit['reassignments'], 'v035'))
-    splits = json.loads((SOURCE / 'v034' / ds['split_manifest']).read_bytes())
+    check(batch_version == '0.35', 'Unexpected annotation baseline')
+    splits = json.loads((SOURCE / 'v035' / ds['split_manifest']).read_bytes())
+    for page in added:
+        pid = page['page_id']
+        splits['splits']['unassigned'].append(pid)
+        splits['page_group'][pid] = page['metadata']['conservative_group_id']
+    audit = dict(added_pages=[p['page_id'] for p in added],
+                 crop_bounds={p['page_id']:p['provenance']['source_annotation_metadata']['crop_xyxy'] for p in added},
+                 new_classes=sorted({s['code'] for s in shapes} - previous_codes),
+                 added_occurrences=sum(len(p['symbol_occurrences']) for p in added),
+                 added_transcriptions=sum(bool(e['transcription']) for p in added for e in p['elements']),
+                 added_pairs=sum(len(p['mappings']) for p in added))
     splits['version'] = version
     for page, row in zip(pages, ds['pages'], strict=True):
         page['dataset_version'] = version
@@ -295,16 +314,17 @@ def digitize(ds, pages, shapes):
                              f"https://stanislavmarochok.github.io/hcmp-research/library/documents/{slug(pid)}/?element={element['id']}"])
     delta["missing-readings.csv"] = report.getvalue().encode()
     delta["README.md"] = (f"# Tranchedino v{version}\n\n"
-        "All 64 manuscript pages belong to the primary collection. The 52 pages outside the "
+        f"All {len(pages)} manuscript pages belong to the primary collection. "
+        f"The {len(splits['splits']['unassigned'])} pages outside the "
         "original pilot use the unassigned split. The eight training pages, two validation pages, "
         "two test pages and all cross-validation folds retain their original assignments. "
         "The visual page role records what appears on each leaf. For example, s121_R contains "
         "a table of 22 pairs and s159_R contains a cross-reference.\n\n"
-        "The review covers the visual classes and letter components on all 64 pages. "
+        "This release adds folios 136r, 156r, 162r and 163r to the reviewed v0.35 collection. "
         "A compound sign can have both a literal transcription and a symbol ID. Count the "
         "element once even when both labels are present. A letter in the graphical model "
         "describes a visible shape. It does not establish a reading. See conversion_audit.json "
-        "for changed bounds, readings, assignments and retired codes.\n\n"
+        "for new pages, crop coordinates, pair counts and new classes.\n\n"
         "Every entry and section uses the "
         "union of its children. The right and bottom "
         "coordinates are exclusive. Crops preserve the original pixels, including overlapping ink. "
@@ -383,8 +403,8 @@ def static_pages(catalog, ds):
 <html lang="{lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#fdfcf7"><meta name="hcmp-base" content="/hcmp-research/"><title>{title} — HCMP</title>
 <link data-hcmp-seo rel="canonical" href="{url}">
-<link rel="stylesheet" href="/hcmp-research/assets/index-D90Pf1XW.css?rev=888972b6fb41">
-<script type="module" src="/hcmp-research/assets/index-CWRCWwTA.js?rev=888972b6fb41"></script></head>
+<link rel="stylesheet" href="/hcmp-research/assets/index-D90Pf1XW.css?rev=4c054c4e4182">
+<script type="module" src="/hcmp-research/assets/index-CWRCWwTA.js?rev=4c054c4e4182"></script></head>
 <body><div id="root"><main class="site-wrap"><h1>{title}</h1>{body}</main></div></body></html>
 """, encoding="utf8")
 

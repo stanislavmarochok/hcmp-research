@@ -1,6 +1,6 @@
-import {decode,reviewBytes} from "./annotation-v1.js?rev=888972b6fb41";
-import {readingIssue} from "./key-readings.js?rev=888972b6fb41";
-import {objectsOf} from "./document-data.js?rev=888972b6fb41";
+import {decode,reviewBytes} from "./annotation-v1.js?rev=4c054c4e4182";
+import {readingIssue} from "./key-readings.js?rev=4c054c4e4182";
+import {objectsOf} from "./document-data.js?rev=4c054c4e4182";
 
 export function selectDocuments(docs,scope) {
   if (scope.ids) return docs.filter(d=>scope.ids.has(d.id));
@@ -48,7 +48,7 @@ export function documentRows(record) {
 
 export async function readDocument(doc,signal,workspaceReadings) {
   if (doc.workspace) {
-    const {workspaceClient,workspaceRequest}=await import("./workspace-client-D0rs_O04.js?rev=888972b6fb41");
+    const {workspaceClient,workspaceRequest}=await import("./workspace-client-D0rs_O04.js?rev=4c054c4e4182");
     const data=await workspaceRequest(workspaceClient.rpc("hcmp_document",{doc_id:doc.id}).abortSignal(signal));
     if (!data) throw Error("Unavailable document");
     return documentRows({kind:data.kind,...workspaceReadings(data)});

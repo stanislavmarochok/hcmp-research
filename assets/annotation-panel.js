@@ -1,11 +1,11 @@
-import {r as React, S as Link} from "./index-CWRCWwTA.js?rev=888972b6fb41";
-import {SymbolPicker} from "./shape-editor.js?rev=888972b6fb41";
-import {isV1,releaseSince} from "./annotation-v1.js?rev=888972b6fb41";
-import {Transcription,warning} from "./key-transcription.js?rev=888972b6fb41";
-import {readingIssue} from "./key-readings.js?rev=888972b6fb41";
-import {ObjectTree} from "./annotation-tree.js?rev=888972b6fb41";
-import {hierarchy} from "./annotation-order.js?rev=888972b6fb41";
-import {KeyPreview,useReadingHover} from "./key-preview.js?rev=888972b6fb41";
+import {r as React, S as Link} from "./index-CWRCWwTA.js?rev=4c054c4e4182";
+import {SymbolPicker} from "./shape-editor.js?rev=4c054c4e4182";
+import {isV1,releaseSince} from "./annotation-v1.js?rev=4c054c4e4182";
+import {Transcription,warning} from "./key-transcription.js?rev=4c054c4e4182";
+import {readingIssue} from "./key-readings.js?rev=4c054c4e4182";
+import {ObjectTree} from "./annotation-tree.js?rev=4c054c4e4182";
+import {hierarchy} from "./annotation-order.js?rev=4c054c4e4182";
+import {KeyPreview,useReadingHover} from "./key-preview.js?rev=4c054c4e4182";
 
 const el = React.createElement;
 const choices = {

@@ -1,7 +1,7 @@
-import {r as React,S as Link,Z as useDocuments,n as navigate,workspaceReadings} from "./index-CWRCWwTA.js?rev=888972b6fb41";
-import {isAdmin,publishTags} from "./library-review.js?rev=888972b6fb41";
-import {tagName,tagsOf,editTags,loadTags,tagKey} from "./document-tags.js?rev=888972b6fb41";
-import {selectDocuments,readDocument,summarize,mean,toCSV} from "./statistics-data.js?rev=888972b6fb41";
+import {r as React,S as Link,Z as useDocuments,n as navigate,workspaceReadings} from "./index-CWRCWwTA.js?rev=4c054c4e4182";
+import {isAdmin,publishTags} from "./library-review.js?rev=4c054c4e4182";
+import {tagName,tagsOf,editTags,loadTags,tagKey} from "./document-tags.js?rev=4c054c4e4182";
+import {selectDocuments,readDocument,summarize,mean,toCSV} from "./statistics-data.js?rev=4c054c4e4182";
 
 const {createElement:el,useState,useMemo,useEffect,useRef,Fragment}=React;
 const paths={

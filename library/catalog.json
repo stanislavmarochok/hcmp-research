@@ -12,9 +12,9 @@
         "en": "Tranchedino · s011_L",
         "sk": "Tranchedino · s011_L"
       },
-      "archiveReference": "Tranchedino 0.35",
+      "archiveReference": "Tranchedino 0.36",
       "image": "/library/tranchedino/images/s011_L.png",
-      "annotationV1": "/library/tranchedino/v035/annotations/s011_L.json",
+      "annotationV1": "/library/tranchedino/v036/annotations/s011_L.json",
       "primary": true,
       "split": "train",
       "transcription": {
@@ -63,9 +63,9 @@
         "en": "Tranchedino · s039_R",
         "sk": "Tranchedino · s039_R"
       },
-      "archiveReference": "Tranchedino 0.35",
+      "archiveReference": "Tranchedino 0.36",
       "image": "/library/tranchedino/images/s039_R.png",
-      "annotationV1": "/library/tranchedino/v035/annotations/s039_R.json",
+      "annotationV1": "/library/tranchedino/v036/annotations/s039_R.json",
       "primary": true,
       "split": "test",
       "transcription": {
@@ -114,9 +114,9 @@
         "en": "Tranchedino · s052_L",
         "sk": "Tranchedino · s052_L"
       },
-      "archiveReference": "Tranchedino 0.35",
+      "archiveReference": "Tranchedino 0.36",
       "image": "/library/tranchedino/images/s052_L.png",
-      "annotationV1": "/library/tranchedino/v035/annotations/s052_L.json",
+      "annotationV1": "/library/tranchedino/v036/annotations/s052_L.json",
       "primary": true,
       "split": "train",
       "transcription": {
@@ -165,9 +165,9 @@
         "en": "Tranchedino · s064_R",
         "sk": "Tranchedino · s064_R"
       },
-      "archiveReference": "Tranchedino 0.35",
+      "archiveReference": "Tranchedino 0.36",
       "image": "/library/tranchedino/images/v029/s064_R.png",
-      "annotationV1": "/library/tranchedino/v035/annotations/s064_R.json",
+      "annotationV1": "/library/tranchedino/v036/annotations/s064_R.json",
       "primary": true,
       "split": "val",
       "transcription": {
@@ -216,9 +216,9 @@
         "en": "Tranchedino · s076_L",
         "sk": "Tranchedino · s076_L"
       },
-      "archiveReference": "Tranchedino 0.35",
+      "archiveReference": "Tranchedino 0.36",
       "image": "/library/tranchedino/images/s076_L.png",
-      "annotationV1": "/library/tranchedino/v035/annotations/s076_L.json",
+      "annotationV1": "/library/tranchedino/v036/annotations/s076_L.json",
       "primary": true,
       "split": "train",
       "transcription": {
@@ -267,9 +267,9 @@
         "en": "Tranchedino · s082_R",
         "sk": "Tranchedino · s082_R"
       },
-      "archiveReference": "Tranchedino 0.35",
+      "archiveReference": "Tranchedino 0.36",
       "image": "/library/tranchedino/images/v029/s082_R.png",
-      "annotationV1": "/library/tranchedino/v035/annotations/s082_R.json",
+      "annotationV1": "/library/tranchedino/v036/annotations/s082_R.json",
       "primary": true,
       "split": "test",
       "transcription": {
@@ -318,9 +318,9 @@
         "en": "Tranchedino · s085_R",
         "sk": "Tranchedino · s085_R"
       },
-      "archiveReference": "Tranchedino 0.35",
+      "archiveReference": "Tranchedino 0.36",
       "image": "/library/tranchedino/images/v029/s085_R.png",
-      "annotationV1": "/library/tranchedino/v035/annotations/s085_R.json",
+      "annotationV1": "/library/tranchedino/v036/annotations/s085_R.json",
       "primary": true,
       "split": "train",
       "transcription": {
@@ -369,9 +369,9 @@
         "en": "Tranchedino · s090_L",
         "sk": "Tranchedino · s090_L"
       },
-      "archiveReference": "Tranchedino 0.35",
+      "archiveReference": "Tranchedino 0.36",
       "image": "/library/tranchedino/images/s090_L.png",
-      "annotationV1": "/library/tranchedino/v035/annotations/s090_L.json",
+      "annotationV1": "/library/tranchedino/v036/annotations/s090_L.json",
       "primary": true,
       "split": "val",
       "transcription": {
@@ -420,9 +420,9 @@
         "en": "Tranchedino · s096_R",
         "sk": "Tranchedino · s096_R"
       },
-      "archiveReference": "Tranchedino 0.35",
+      "archiveReference": "Tranchedino 0.36",
       "image": "/library/tranchedino/images/s096_R.png",
-      "annotationV1": "/library/tranchedino/v035/annotations/s096_R.json",
+      "annotationV1": "/library/tranchedino/v036/annotations/s096_R.json",
       "primary": true,
       "split": "train",
       "transcription": {
@@ -471,9 +471,9 @@
         "en": "Tranchedino · s097_R",
         "sk": "Tranchedino · s097_R"
       },
-      "archiveReference": "Tranchedino 0.35",
+      "archiveReference": "Tranchedino 0.36",
       "image": "/library/tranchedino/images/s097_R.png",
-      "annotationV1": "/library/tranchedino/v035/annotations/s097_R.json",
+      "annotationV1": "/library/tranchedino/v036/annotations/s097_R.json",
       "primary": true,
       "split": "train",
       "transcription": {
@@ -522,9 +522,9 @@
         "en": "Tranchedino · s101_L",
         "sk": "Tranchedino · s101_L"
       },
-      "archiveReference": "Tranchedino 0.35",
+      "archiveReference": "Tranchedino 0.36",
       "image": "/library/tranchedino/images/s101_L.png",
-      "annotationV1": "/library/tranchedino/v035/annotations/s101_L.json",
+      "annotationV1": "/library/tranchedino/v036/annotations/s101_L.json",
       "primary": true,
       "split": "train",
       "transcription": {
@@ -573,9 +573,9 @@
         "en": "Tranchedino · s108_L",
         "sk": "Tranchedino · s108_L"
       },
-      "archiveReference": "Tranchedino 0.35",
+      "archiveReference": "Tranchedino 0.36",
       "image": "/library/tranchedino/images/s108_L.png",
-      "annotationV1": "/library/tranchedino/v035/annotations/s108_L.json",
+      "annotationV1": "/library/tranchedino/v036/annotations/s108_L.json",
       "primary": true,
       "split": "train",
       "transcription": {
@@ -624,9 +624,9 @@
         "en": "Tranchedino · s121_R",
         "sk": "Tranchedino · s121_R"
       },
-      "archiveReference": "Tranchedino 0.35",
+      "archiveReference": "Tranchedino 0.36",
       "image": "/library/tranchedino/images/s121_R.png",
-      "annotationV1": "/library/tranchedino/v035/annotations/s121_R.json",
+      "annotationV1": "/library/tranchedino/v036/annotations/s121_R.json",
       "primary": true,
       "split": "unassigned",
       "transcription": {
@@ -675,9 +675,9 @@
         "en": "Tranchedino · s159_R",
         "sk": "Tranchedino · s159_R"
       },
-      "archiveReference": "Tranchedino 0.35",
+      "archiveReference": "Tranchedino 0.36",
       "image": "/library/tranchedino/images/v029/s159_R.png",
-      "annotationV1": "/library/tranchedino/v035/annotations/s159_R.json",
+      "annotationV1": "/library/tranchedino/v036/annotations/s159_R.json",
       "primary": true,
       "split": "unassigned",
       "transcription": {
@@ -726,9 +726,9 @@
         "en": "Tranchedino · s088_L",
         "sk": "Tranchedino · s088_L"
       },
-      "archiveReference": "Tranchedino 0.35",
+      "archiveReference": "Tranchedino 0.36",
       "image": "/library/tranchedino/images/s088_L.png",
-      "annotationV1": "/library/tranchedino/v035/annotations/s088_L.json",
+      "annotationV1": "/library/tranchedino/v036/annotations/s088_L.json",
       "primary": true,
       "split": "unassigned",
       "transcription": {
@@ -777,9 +777,9 @@
         "en": "Tranchedino · s088_R",
         "sk": "Tranchedino · s088_R"
       },
-      "archiveReference": "Tranchedino 0.35",
+      "archiveReference": "Tranchedino 0.36",
       "image": "/library/tranchedino/images/s088_R.png",
-      "annotationV1": "/library/tranchedino/v035/annotations/s088_R.json",
+      "annotationV1": "/library/tranchedino/v036/annotations/s088_R.json",
       "primary": true,
       "split": "unassigned",
       "transcription": {
@@ -828,9 +828,9 @@
         "en": "Tranchedino · s091_L",
         "sk": "Tranchedino · s091_L"
       },
-      "archiveReference": "Tranchedino 0.35",
+      "archiveReference": "Tranchedino 0.36",
       "image": "/library/tranchedino/images/s091_L.png",
-      "annotationV1": "/library/tranchedino/v035/annotations/s091_L.json",
+      "annotationV1": "/library/tranchedino/v036/annotations/s091_L.json",
       "primary": true,
       "split": "unassigned",
       "transcription": {
@@ -879,9 +879,9 @@
         "en": "Tranchedino · s084_L",
         "sk": "Tranchedino · s084_L"
       },
-      "archiveReference": "Tranchedino 0.35",
+      "archiveReference": "Tranchedino 0.36",
       "image": "/library/tranchedino/images/s084_L.png",
-      "annotationV1": "/library/tranchedino/v035/annotations/s084_L.json",
+      "annotationV1": "/library/tranchedino/v036/annotations/s084_L.json",
       "primary": true,
       "split": "unassigned",
       "transcription": {
@@ -930,9 +930,9 @@
         "en": "Tranchedino · s085_L",
         "sk": "Tranchedino · s085_L"
       },
-      "archiveReference": "Tranchedino 0.35",
+      "archiveReference": "Tranchedino 0.36",
       "image": "/library/tranchedino/images/s085_L.png",
-      "annotationV1": "/library/tranchedino/v035/annotations/s085_L.json",
+      "annotationV1": "/library/tranchedino/v036/annotations/s085_L.json",
       "primary": true,
       "split": "unassigned",
       "transcription": {
@@ -981,9 +981,9 @@
         "en": "Tranchedino · s086_L",
         "sk": "Tranchedino · s086_L"
       },
-      "archiveReference": "Tranchedino 0.35",
+      "archiveReference": "Tranchedino 0.36",
       "image": "/library/tranchedino/images/s086_L.png",
-      "annotationV1": "/library/tranchedino/v035/annotations/s086_L.json",
+      "annotationV1": "/library/tranchedino/v036/annotations/s086_L.json",
       "primary": true,
       "split": "unassigned",
       "transcription": {
@@ -1032,9 +1032,9 @@
         "en": "Tranchedino · s086_R",
         "sk": "Tranchedino · s086_R"
       },
-      "archiveReference": "Tranchedino 0.35",
+      "archiveReference": "Tranchedino 0.36",
       "image": "/library/tranchedino/images/s086_R.png",
-      "annotationV1": "/library/tranchedino/v035/annotations/s086_R.json",
+      "annotationV1": "/library/tranchedino/v036/annotations/s086_R.json",
       "primary": true,
       "split": "unassigned",
       "transcription": {
@@ -1083,9 +1083,9 @@
         "en": "Tranchedino · s087_R",
         "sk": "Tranchedino · s087_R"
       },
-      "archiveReference": "Tranchedino 0.35",
+      "archiveReference": "Tranchedino 0.36",
       "image": "/library/tranchedino/images/s087_R.png",
-      "annotationV1": "/library/tranchedino/v035/annotations/s087_R.json",
+      "annotationV1": "/library/tranchedino/v036/annotations/s087_R.json",
       "primary": true,
       "split": "unassigned",
       "transcription": {
@@ -1134,9 +1134,9 @@
         "en": "Tranchedino · s036_R",
         "sk": "Tranchedino · s036_R"
       },
-      "archiveReference": "Tranchedino 0.35",
+      "archiveReference": "Tranchedino 0.36",
       "image": "/library/tranchedino/images/v028/s036_R.png",
-      "annotationV1": "/library/tranchedino/v035/annotations/s036_R.json",
+      "annotationV1": "/library/tranchedino/v036/annotations/s036_R.json",
       "primary": true,
       "split": "unassigned",
       "transcription": {
@@ -1185,9 +1185,9 @@
         "en": "Tranchedino · s053_L",
         "sk": "Tranchedino · s053_L"
       },
-      "archiveReference": "Tranchedino 0.35",
+      "archiveReference": "Tranchedino 0.36",
       "image": "/library/tranchedino/images/v028/s053_L.png",
-      "annotationV1": "/library/tranchedino/v035/annotations/s053_L.json",
+      "annotationV1": "/library/tranchedino/v036/annotations/s053_L.json",
       "primary": true,
       "split": "unassigned",
       "transcription": {
@@ -1236,9 +1236,9 @@
         "en": "Tranchedino · s056_L",
         "sk": "Tranchedino · s056_L"
       },
-      "archiveReference": "Tranchedino 0.35",
+      "archiveReference": "Tranchedino 0.36",
       "image": "/library/tranchedino/images/v028/s056_L.png",
-      "annotationV1": "/library/tranchedino/v035/annotations/s056_L.json",
+      "annotationV1": "/library/tranchedino/v036/annotations/s056_L.json",
       "primary": true,
       "split": "unassigned",
       "transcription": {
@@ -1287,9 +1287,9 @@
         "en": "Tranchedino · s057_L",
         "sk": "Tranchedino · s057_L"
       },
-      "archiveReference": "Tranchedino 0.35",
+      "archiveReference": "Tranchedino 0.36",
       "image": "/library/tranchedino/images/v028/s057_L.png",
-      "annotationV1": "/library/tranchedino/v035/annotations/s057_L.json",
+      "annotationV1": "/library/tranchedino/v036/annotations/s057_L.json",
       "primary": true,
       "split": "unassigned",
       "transcription": {
@@ -1338,9 +1338,9 @@
         "en": "Tranchedino · s094_L",
         "sk": "Tranchedino · s094_L"
       },
-      "archiveReference": "Tranchedino 0.35",
+      "archiveReference": "Tranchedino 0.36",
       "image": "/library/tranchedino/images/v028/s094_L.png",
-      "annotationV1": "/library/tranchedino/v035/annotations/s094_L.json",
+      "annotationV1": "/library/tranchedino/v036/annotations/s094_L.json",
       "primary": true,
       "split": "unassigned",
       "transcription": {
@@ -1389,9 +1389,9 @@
         "en": "Tranchedino · s100_R",
         "sk": "Tranchedino · s100_R"
       },
-      "archiveReference": "Tranchedino 0.35",
+      "archiveReference": "Tranchedino 0.36",
       "image": "/library/tranchedino/images/v028/s100_R.png",
-      "annotationV1": "/library/tranchedino/v035/annotations/s100_R.json",
+      "annotationV1": "/library/tranchedino/v036/annotations/s100_R.json",
       "primary": true,
       "split": "unassigned",
       "transcription": {
@@ -1440,9 +1440,9 @@
         "en": "Tranchedino · s102_L",
         "sk": "Tranchedino · s102_L"
       },
-      "archiveReference": "Tranchedino 0.35",
+      "archiveReference": "Tranchedino 0.36",
       "image": "/library/tranchedino/images/v028/s102_L.png",
-      "annotationV1": "/library/tranchedino/v035/annotations/s102_L.json",
+      "annotationV1": "/library/tranchedino/v036/annotations/s102_L.json",
       "primary": true,
       "split": "unassigned",
       "transcription": {
@@ -1491,9 +1491,9 @@
         "en": "Tranchedino · s124_L",
         "sk": "Tranchedino · s124_L"
       },
-      "archiveReference": "Tranchedino 0.35",
+      "archiveReference": "Tranchedino 0.36",
       "image": "/library/tranchedino/images/v028/s124_L.png",
-      "annotationV1": "/library/tranchedino/v035/annotations/s124_L.json",
+      "annotationV1": "/library/tranchedino/v036/annotations/s124_L.json",
       "primary": true,
       "split": "unassigned",
       "transcription": {
@@ -1542,9 +1542,9 @@
         "en": "Tranchedino · s055_R",
         "sk": "Tranchedino · s055_R"
       },
-      "archiveReference": "Tranchedino 0.35",
+      "archiveReference": "Tranchedino 0.36",
       "image": "/library/tranchedino/images/v028/s055_R.png",
-      "annotationV1": "/library/tranchedino/v035/annotations/s055_R.json",
+      "annotationV1": "/library/tranchedino/v036/annotations/s055_R.json",
       "primary": true,
       "split": "unassigned",
       "transcription": {
@@ -1593,9 +1593,9 @@
         "en": "Tranchedino · s072_R",
         "sk": "Tranchedino · s072_R"
       },
-      "archiveReference": "Tranchedino 0.35",
+      "archiveReference": "Tranchedino 0.36",
       "image": "/library/tranchedino/images/v028/s072_R.png",
-      "annotationV1": "/library/tranchedino/v035/annotations/s072_R.json",
+      "annotationV1": "/library/tranchedino/v036/annotations/s072_R.json",
       "primary": true,
       "split": "unassigned",
       "transcription": {
@@ -1644,9 +1644,9 @@
         "en": "Tranchedino · s076_R",
         "sk": "Tranchedino · s076_R"
       },
-      "archiveReference": "Tranchedino 0.35",
+      "archiveReference": "Tranchedino 0.36",
       "image": "/library/tranchedino/images/v028/s076_R.png",
-      "annotationV1": "/library/tranchedino/v035/annotations/s076_R.json",
+      "annotationV1": "/library/tranchedino/v036/annotations/s076_R.json",
       "primary": true,
       "split": "unassigned",
       "transcription": {
@@ -1695,9 +1695,9 @@
         "en": "Tranchedino · s078_L",
         "sk": "Tranchedino · s078_L"
       },
-      "archiveReference": "Tranchedino 0.35",
+      "archiveReference": "Tranchedino 0.36",
       "image": "/library/tranchedino/images/v028/s078_L.png",
-      "annotationV1": "/library/tranchedino/v035/annotations/s078_L.json",
+      "annotationV1": "/library/tranchedino/v036/annotations/s078_L.json",
       "primary": true,
       "split": "unassigned",
       "transcription": {
@@ -1746,9 +1746,9 @@
         "en": "Tranchedino · s090_R",
         "sk": "Tranchedino · s090_R"
       },
-      "archiveReference": "Tranchedino 0.35",
+      "archiveReference": "Tranchedino 0.36",
       "image": "/library/tranchedino/images/v028/s090_R.png",
-      "annotationV1": "/library/tranchedino/v035/annotations/s090_R.json",
+      "annotationV1": "/library/tranchedino/v036/annotations/s090_R.json",
       "primary": true,
       "split": "unassigned",
       "transcription": {
@@ -1797,9 +1797,9 @@
         "en": "Tranchedino · s101_R",
         "sk": "Tranchedino · s101_R"
       },
-      "archiveReference": "Tranchedino 0.35",
+      "archiveReference": "Tranchedino 0.36",
       "image": "/library/tranchedino/images/v028/s101_R.png",
-      "annotationV1": "/library/tranchedino/v035/annotations/s101_R.json",
+      "annotationV1": "/library/tranchedino/v036/annotations/s101_R.json",
       "primary": true,
       "split": "unassigned",
       "transcription": {
@@ -1848,9 +1848,9 @@
         "en": "Tranchedino · s110_R",
         "sk": "Tranchedino · s110_R"
       },
-      "archiveReference": "Tranchedino 0.35",
+      "archiveReference": "Tranchedino 0.36",
       "image": "/library/tranchedino/images/v028/s110_R.png",
-      "annotationV1": "/library/tranchedino/v035/annotations/s110_R.json",
+      "annotationV1": "/library/tranchedino/v036/annotations/s110_R.json",
       "primary": true,
       "split": "unassigned",
       "transcription": {
@@ -1899,9 +1899,9 @@
         "en": "Tranchedino · s114_R",
         "sk": "Tranchedino · s114_R"
       },
-      "archiveReference": "Tranchedino 0.35",
+      "archiveReference": "Tranchedino 0.36",
       "image": "/library/tranchedino/images/v028/s114_R.png",
-      "annotationV1": "/library/tranchedino/v035/annotations/s114_R.json",
+      "annotationV1": "/library/tranchedino/v036/annotations/s114_R.json",
       "primary": true,
       "split": "unassigned",
       "transcription": {
@@ -1950,9 +1950,9 @@
         "en": "Tranchedino · s125_R",
         "sk": "Tranchedino · s125_R"
       },
-      "archiveReference": "Tranchedino 0.35",
+      "archiveReference": "Tranchedino 0.36",
       "image": "/library/tranchedino/images/v029/s125_R.png",
-      "annotationV1": "/library/tranchedino/v035/annotations/s125_R.json",
+      "annotationV1": "/library/tranchedino/v036/annotations/s125_R.json",
       "primary": true,
       "split": "unassigned",
       "transcription": {
@@ -2001,9 +2001,9 @@
         "en": "Tranchedino · s126_L",
         "sk": "Tranchedino · s126_L"
       },
-      "archiveReference": "Tranchedino 0.35",
+      "archiveReference": "Tranchedino 0.36",
       "image": "/library/tranchedino/images/v028/s126_L.png",
-      "annotationV1": "/library/tranchedino/v035/annotations/s126_L.json",
+      "annotationV1": "/library/tranchedino/v036/annotations/s126_L.json",
       "primary": true,
       "split": "unassigned",
       "transcription": {
@@ -2052,9 +2052,9 @@
         "en": "Tranchedino · s046_L",
         "sk": "Tranchedino · s046_L"
       },
-      "archiveReference": "Tranchedino 0.35",
+      "archiveReference": "Tranchedino 0.36",
       "image": "/library/tranchedino/images/s046_L.png",
-      "annotationV1": "/library/tranchedino/v035/annotations/s046_L.json",
+      "annotationV1": "/library/tranchedino/v036/annotations/s046_L.json",
       "primary": true,
       "split": "unassigned",
       "transcription": {
@@ -2103,9 +2103,9 @@
         "en": "Tranchedino · s073_R",
         "sk": "Tranchedino · s073_R"
       },
-      "archiveReference": "Tranchedino 0.35",
+      "archiveReference": "Tranchedino 0.36",
       "image": "/library/tranchedino/images/s073_R.png",
-      "annotationV1": "/library/tranchedino/v035/annotations/s073_R.json",
+      "annotationV1": "/library/tranchedino/v036/annotations/s073_R.json",
       "primary": true,
       "split": "unassigned",
       "transcription": {
@@ -2154,9 +2154,9 @@
         "en": "Tranchedino · s074_R",
         "sk": "Tranchedino · s074_R"
       },
-      "archiveReference": "Tranchedino 0.35",
+      "archiveReference": "Tranchedino 0.36",
       "image": "/library/tranchedino/images/s074_R.png",
-      "annotationV1": "/library/tranchedino/v035/annotations/s074_R.json",
+      "annotationV1": "/library/tranchedino/v036/annotations/s074_R.json",
       "primary": true,
       "split": "unassigned",
       "transcription": {
@@ -2205,9 +2205,9 @@
         "en": "Tranchedino · s075_L",
         "sk": "Tranchedino · s075_L"
       },
-      "archiveReference": "Tranchedino 0.35",
+      "archiveReference": "Tranchedino 0.36",
       "image": "/library/tranchedino/images/s075_L.png",
-      "annotationV1": "/library/tranchedino/v035/annotations/s075_L.json",
+      "annotationV1": "/library/tranchedino/v036/annotations/s075_L.json",
       "primary": true,
       "split": "unassigned",
       "transcription": {
@@ -2256,9 +2256,9 @@
         "en": "Tranchedino · s015_L",
         "sk": "Tranchedino · s015_L"
       },
-      "archiveReference": "Tranchedino 0.35",
+      "archiveReference": "Tranchedino 0.36",
       "image": "/library/tranchedino/images/s015_L.png",
-      "annotationV1": "/library/tranchedino/v035/annotations/s015_L.json",
+      "annotationV1": "/library/tranchedino/v036/annotations/s015_L.json",
       "primary": true,
       "split": "unassigned",
       "transcription": {
@@ -2307,9 +2307,9 @@
         "en": "Tranchedino · s016_L",
         "sk": "Tranchedino · s016_L"
       },
-      "archiveReference": "Tranchedino 0.35",
+      "archiveReference": "Tranchedino 0.36",
       "image": "/library/tranchedino/images/s016_L.png",
-      "annotationV1": "/library/tranchedino/v035/annotations/s016_L.json",
+      "annotationV1": "/library/tranchedino/v036/annotations/s016_L.json",
       "primary": true,
       "split": "unassigned",
       "transcription": {
@@ -2358,9 +2358,9 @@
         "en": "Tranchedino · s029_R",
         "sk": "Tranchedino · s029_R"
       },
-      "archiveReference": "Tranchedino 0.35",
+      "archiveReference": "Tranchedino 0.36",
       "image": "/library/tranchedino/images/s029_R.png",
-      "annotationV1": "/library/tranchedino/v035/annotations/s029_R.json",
+      "annotationV1": "/library/tranchedino/v036/annotations/s029_R.json",
       "primary": true,
       "split": "unassigned",
       "transcription": {
@@ -2409,9 +2409,9 @@
         "en": "Tranchedino · s030_L",
         "sk": "Tranchedino · s030_L"
       },
-      "archiveReference": "Tranchedino 0.35",
+      "archiveReference": "Tranchedino 0.36",
       "image": "/library/tranchedino/images/s030_L.png",
-      "annotationV1": "/library/tranchedino/v035/annotations/s030_L.json",
+      "annotationV1": "/library/tranchedino/v036/annotations/s030_L.json",
       "primary": true,
       "split": "unassigned",
       "transcription": {
@@ -2460,9 +2460,9 @@
         "en": "Tranchedino · s099_R",
         "sk": "Tranchedino · s099_R"
       },
-      "archiveReference": "Tranchedino 0.35",
+      "archiveReference": "Tranchedino 0.36",
       "image": "/library/tranchedino/images/s099_R.png",
-      "annotationV1": "/library/tranchedino/v035/annotations/s099_R.json",
+      "annotationV1": "/library/tranchedino/v036/annotations/s099_R.json",
       "primary": true,
       "split": "unassigned",
       "transcription": {
@@ -2511,9 +2511,9 @@
         "en": "Tranchedino · s155_L",
         "sk": "Tranchedino · s155_L"
       },
-      "archiveReference": "Tranchedino 0.35",
+      "archiveReference": "Tranchedino 0.36",
       "image": "/library/tranchedino/images/s155_L.png",
-      "annotationV1": "/library/tranchedino/v035/annotations/s155_L.json",
+      "annotationV1": "/library/tranchedino/v036/annotations/s155_L.json",
       "primary": true,
       "split": "unassigned",
       "transcription": {
@@ -2562,9 +2562,9 @@
         "en": "Tranchedino · s010_R",
         "sk": "Tranchedino · s010_R"
       },
-      "archiveReference": "Tranchedino 0.35",
+      "archiveReference": "Tranchedino 0.36",
       "image": "/library/tranchedino/images/s010_R.png",
-      "annotationV1": "/library/tranchedino/v035/annotations/s010_R.json",
+      "annotationV1": "/library/tranchedino/v036/annotations/s010_R.json",
       "primary": true,
       "split": "unassigned",
       "transcription": {
@@ -2613,9 +2613,9 @@
         "en": "Tranchedino · s116_L",
         "sk": "Tranchedino · s116_L"
       },
-      "archiveReference": "Tranchedino 0.35",
+      "archiveReference": "Tranchedino 0.36",
       "image": "/library/tranchedino/images/s116_L.png",
-      "annotationV1": "/library/tranchedino/v035/annotations/s116_L.json",
+      "annotationV1": "/library/tranchedino/v036/annotations/s116_L.json",
       "primary": true,
       "split": "unassigned",
       "transcription": {
@@ -2664,9 +2664,9 @@
         "en": "Tranchedino · s142_L",
         "sk": "Tranchedino · s142_L"
       },
-      "archiveReference": "Tranchedino 0.35",
+      "archiveReference": "Tranchedino 0.36",
       "image": "/library/tranchedino/images/s142_L.png",
-      "annotationV1": "/library/tranchedino/v035/annotations/s142_L.json",
+      "annotationV1": "/library/tranchedino/v036/annotations/s142_L.json",
       "primary": true,
       "split": "unassigned",
       "transcription": {
@@ -2715,9 +2715,9 @@
         "en": "Tranchedino · s052_R",
         "sk": "Tranchedino · s052_R"
       },
-      "archiveReference": "Tranchedino 0.35",
+      "archiveReference": "Tranchedino 0.36",
       "image": "/library/tranchedino/images/s052_R.png",
-      "annotationV1": "/library/tranchedino/v035/annotations/s052_R.json",
+      "annotationV1": "/library/tranchedino/v036/annotations/s052_R.json",
       "primary": true,
       "split": "unassigned",
       "transcription": {
@@ -2766,9 +2766,9 @@
         "en": "Tranchedino · s071_L",
         "sk": "Tranchedino · s071_L"
       },
-      "archiveReference": "Tranchedino 0.35",
+      "archiveReference": "Tranchedino 0.36",
       "image": "/library/tranchedino/images/s071_L.png",
-      "annotationV1": "/library/tranchedino/v035/annotations/s071_L.json",
+      "annotationV1": "/library/tranchedino/v036/annotations/s071_L.json",
       "primary": true,
       "split": "unassigned",
       "transcription": {
@@ -2817,9 +2817,9 @@
         "en": "Tranchedino · s128_R",
         "sk": "Tranchedino · s128_R"
       },
-      "archiveReference": "Tranchedino 0.35",
+      "archiveReference": "Tranchedino 0.36",
       "image": "/library/tranchedino/images/s128_R.png",
-      "annotationV1": "/library/tranchedino/v035/annotations/s128_R.json",
+      "annotationV1": "/library/tranchedino/v036/annotations/s128_R.json",
       "primary": true,
       "split": "unassigned",
       "transcription": {
@@ -2868,9 +2868,9 @@
         "en": "Tranchedino · s014_L",
         "sk": "Tranchedino · s014_L"
       },
-      "archiveReference": "Tranchedino 0.35",
+      "archiveReference": "Tranchedino 0.36",
       "image": "/library/tranchedino/images/s014_L.png",
-      "annotationV1": "/library/tranchedino/v035/annotations/s014_L.json",
+      "annotationV1": "/library/tranchedino/v036/annotations/s014_L.json",
       "primary": true,
       "split": "unassigned",
       "transcription": {
@@ -2919,9 +2919,9 @@
         "en": "Tranchedino · s017_L",
         "sk": "Tranchedino · s017_L"
       },
-      "archiveReference": "Tranchedino 0.35",
+      "archiveReference": "Tranchedino 0.36",
       "image": "/library/tranchedino/images/s017_L.png",
-      "annotationV1": "/library/tranchedino/v035/annotations/s017_L.json",
+      "annotationV1": "/library/tranchedino/v036/annotations/s017_L.json",
       "primary": true,
       "split": "unassigned",
       "transcription": {
@@ -2970,9 +2970,9 @@
         "en": "Tranchedino · s044_L",
         "sk": "Tranchedino · s044_L"
       },
-      "archiveReference": "Tranchedino 0.35",
+      "archiveReference": "Tranchedino 0.36",
       "image": "/library/tranchedino/images/s044_L.png",
-      "annotationV1": "/library/tranchedino/v035/annotations/s044_L.json",
+      "annotationV1": "/library/tranchedino/v036/annotations/s044_L.json",
       "primary": true,
       "split": "unassigned",
       "transcription": {
@@ -3021,9 +3021,9 @@
         "en": "Tranchedino · s069_R",
         "sk": "Tranchedino · s069_R"
       },
-      "archiveReference": "Tranchedino 0.35",
+      "archiveReference": "Tranchedino 0.36",
       "image": "/library/tranchedino/images/s069_R.png",
-      "annotationV1": "/library/tranchedino/v035/annotations/s069_R.json",
+      "annotationV1": "/library/tranchedino/v036/annotations/s069_R.json",
       "primary": true,
       "split": "unassigned",
       "transcription": {
@@ -3072,9 +3072,9 @@
         "en": "Tranchedino · s080_R",
         "sk": "Tranchedino · s080_R"
       },
-      "archiveReference": "Tranchedino 0.35",
+      "archiveReference": "Tranchedino 0.36",
       "image": "/library/tranchedino/images/s080_R.png",
-      "annotationV1": "/library/tranchedino/v035/annotations/s080_R.json",
+      "annotationV1": "/library/tranchedino/v036/annotations/s080_R.json",
       "primary": true,
       "split": "unassigned",
       "transcription": {
@@ -3123,9 +3123,9 @@
         "en": "Tranchedino · s115_L",
         "sk": "Tranchedino · s115_L"
       },
-      "archiveReference": "Tranchedino 0.35",
+      "archiveReference": "Tranchedino 0.36",
       "image": "/library/tranchedino/images/s115_L.png",
-      "annotationV1": "/library/tranchedino/v035/annotations/s115_L.json",
+      "annotationV1": "/library/tranchedino/v036/annotations/s115_L.json",
       "primary": true,
       "split": "unassigned",
       "transcription": {
@@ -3174,9 +3174,9 @@
         "en": "Tranchedino · s157_L",
         "sk": "Tranchedino · s157_L"
       },
-      "archiveReference": "Tranchedino 0.35",
+      "archiveReference": "Tranchedino 0.36",
       "image": "/library/tranchedino/images/s157_L.png",
-      "annotationV1": "/library/tranchedino/v035/annotations/s157_L.json",
+      "annotationV1": "/library/tranchedino/v036/annotations/s157_L.json",
       "primary": true,
       "split": "unassigned",
       "transcription": {
@@ -3225,9 +3225,9 @@
         "en": "Tranchedino · s157_R",
         "sk": "Tranchedino · s157_R"
       },
-      "archiveReference": "Tranchedino 0.35",
+      "archiveReference": "Tranchedino 0.36",
       "image": "/library/tranchedino/images/s157_R.png",
-      "annotationV1": "/library/tranchedino/v035/annotations/s157_R.json",
+      "annotationV1": "/library/tranchedino/v036/annotations/s157_R.json",
       "primary": true,
       "split": "unassigned",
       "transcription": {
@@ -3250,6 +3250,210 @@
           "elements": 48,
           "mappings": 23,
           "symbol_occurrences": 10
+        },
+        "acquisition_project": "23-03-12-A",
+        "acknowledgements": "This research was supported by the Early Stage Grant of the Faculty of Electrical Engineering and Information Technology, Slovak University of Technology in Bratislava, under project No. 23-03-12-A.",
+        "source_publication": "Francesco Tranchedino, Diplomatische Geheimschriften (Codex Vindobonensis 2398, Graz, 1970)",
+        "research_attribution": {
+          "author": "Stanislav Marochok",
+          "institution": "UIM FEI STU",
+          "concept_project": "VEGA 2/0054/24",
+          "concept": "The original idea of storing and managing historical cipher keys in a common system arose within VEGA 2/0054/24, “Digitalizácia, analýza, spracovanie a lúštenie historických šifrovaných dokumentov”.",
+          "doctoral_research": "Stanislav Marochok created HCMP for his doctoral research at UIM FEI STU in Bratislava as part of his work on VEGA 2/0054/24.",
+          "authorship": "Marochok independently designed and implemented the website and every step of its digitization process. He used his own software and resources to build HCMP and create the Tranchedino dataset. He used no VEGA project materials for either.",
+          "project_listing": "https://uim.fei.stuba.sk/vyskum/"
+        }
+      }
+    },
+    {
+      "id": "tranchedino-s140-r",
+      "kind": "key",
+      "pageId": "s140_R",
+      "tags": [
+        "tranchedino"
+      ],
+      "title": {
+        "en": "Tranchedino · s140_R",
+        "sk": "Tranchedino · s140_R"
+      },
+      "archiveReference": "Tranchedino 0.36",
+      "image": "/library/tranchedino/images/s140_R.png",
+      "annotationV1": "/library/tranchedino/v036/annotations/s140_R.json",
+      "primary": true,
+      "split": "unassigned",
+      "transcription": {
+        "status": "ai_preliminary_not_human_verified",
+        "mappings": []
+      },
+      "metadata": {
+        "archive": "Tranchedino",
+        "collection": "Francesco Tranchedino Nomenclator Keys",
+        "scan": "s140_R",
+        "folio": "136r",
+        "visualPageRole": "single_page_key_candidate",
+        "sourceSize": [
+          2666,
+          3826
+        ],
+        "annotations": {
+          "sections": 2,
+          "entries": 22,
+          "elements": 43,
+          "mappings": 21,
+          "symbol_occurrences": 0
+        },
+        "acquisition_project": "23-03-12-A",
+        "acknowledgements": "This research was supported by the Early Stage Grant of the Faculty of Electrical Engineering and Information Technology, Slovak University of Technology in Bratislava, under project No. 23-03-12-A.",
+        "source_publication": "Francesco Tranchedino, Diplomatische Geheimschriften (Codex Vindobonensis 2398, Graz, 1970)",
+        "research_attribution": {
+          "author": "Stanislav Marochok",
+          "institution": "UIM FEI STU",
+          "concept_project": "VEGA 2/0054/24",
+          "concept": "The original idea of storing and managing historical cipher keys in a common system arose within VEGA 2/0054/24, “Digitalizácia, analýza, spracovanie a lúštenie historických šifrovaných dokumentov”.",
+          "doctoral_research": "Stanislav Marochok created HCMP for his doctoral research at UIM FEI STU in Bratislava as part of his work on VEGA 2/0054/24.",
+          "authorship": "Marochok independently designed and implemented the website and every step of its digitization process. He used his own software and resources to build HCMP and create the Tranchedino dataset. He used no VEGA project materials for either.",
+          "project_listing": "https://uim.fei.stuba.sk/vyskum/"
+        }
+      }
+    },
+    {
+      "id": "tranchedino-s160-r",
+      "kind": "key",
+      "pageId": "s160_R",
+      "tags": [
+        "tranchedino"
+      ],
+      "title": {
+        "en": "Tranchedino · s160_R",
+        "sk": "Tranchedino · s160_R"
+      },
+      "archiveReference": "Tranchedino 0.36",
+      "image": "/library/tranchedino/images/s160_R.png",
+      "annotationV1": "/library/tranchedino/v036/annotations/s160_R.json",
+      "primary": true,
+      "split": "unassigned",
+      "transcription": {
+        "status": "ai_preliminary_not_human_verified",
+        "mappings": []
+      },
+      "metadata": {
+        "archive": "Tranchedino",
+        "collection": "Francesco Tranchedino Nomenclator Keys",
+        "scan": "s160_R",
+        "folio": "156r",
+        "visualPageRole": "single_page_key_candidate",
+        "sourceSize": [
+          2756,
+          3854
+        ],
+        "annotations": {
+          "sections": 3,
+          "entries": 30,
+          "elements": 58,
+          "mappings": 28,
+          "symbol_occurrences": 12
+        },
+        "acquisition_project": "23-03-12-A",
+        "acknowledgements": "This research was supported by the Early Stage Grant of the Faculty of Electrical Engineering and Information Technology, Slovak University of Technology in Bratislava, under project No. 23-03-12-A.",
+        "source_publication": "Francesco Tranchedino, Diplomatische Geheimschriften (Codex Vindobonensis 2398, Graz, 1970)",
+        "research_attribution": {
+          "author": "Stanislav Marochok",
+          "institution": "UIM FEI STU",
+          "concept_project": "VEGA 2/0054/24",
+          "concept": "The original idea of storing and managing historical cipher keys in a common system arose within VEGA 2/0054/24, “Digitalizácia, analýza, spracovanie a lúštenie historických šifrovaných dokumentov”.",
+          "doctoral_research": "Stanislav Marochok created HCMP for his doctoral research at UIM FEI STU in Bratislava as part of his work on VEGA 2/0054/24.",
+          "authorship": "Marochok independently designed and implemented the website and every step of its digitization process. He used his own software and resources to build HCMP and create the Tranchedino dataset. He used no VEGA project materials for either.",
+          "project_listing": "https://uim.fei.stuba.sk/vyskum/"
+        }
+      }
+    },
+    {
+      "id": "tranchedino-s166-r",
+      "kind": "key",
+      "pageId": "s166_R",
+      "tags": [
+        "tranchedino"
+      ],
+      "title": {
+        "en": "Tranchedino · s166_R",
+        "sk": "Tranchedino · s166_R"
+      },
+      "archiveReference": "Tranchedino 0.36",
+      "image": "/library/tranchedino/images/s166_R.png",
+      "annotationV1": "/library/tranchedino/v036/annotations/s166_R.json",
+      "primary": true,
+      "split": "unassigned",
+      "transcription": {
+        "status": "ai_preliminary_not_human_verified",
+        "mappings": []
+      },
+      "metadata": {
+        "archive": "Tranchedino",
+        "collection": "Francesco Tranchedino Nomenclator Keys",
+        "scan": "s166_R",
+        "folio": "162r",
+        "visualPageRole": "single_page_key_candidate",
+        "sourceSize": [
+          2790,
+          3848
+        ],
+        "annotations": {
+          "sections": 2,
+          "entries": 13,
+          "elements": 25,
+          "mappings": 12,
+          "symbol_occurrences": 0
+        },
+        "acquisition_project": "23-03-12-A",
+        "acknowledgements": "This research was supported by the Early Stage Grant of the Faculty of Electrical Engineering and Information Technology, Slovak University of Technology in Bratislava, under project No. 23-03-12-A.",
+        "source_publication": "Francesco Tranchedino, Diplomatische Geheimschriften (Codex Vindobonensis 2398, Graz, 1970)",
+        "research_attribution": {
+          "author": "Stanislav Marochok",
+          "institution": "UIM FEI STU",
+          "concept_project": "VEGA 2/0054/24",
+          "concept": "The original idea of storing and managing historical cipher keys in a common system arose within VEGA 2/0054/24, “Digitalizácia, analýza, spracovanie a lúštenie historických šifrovaných dokumentov”.",
+          "doctoral_research": "Stanislav Marochok created HCMP for his doctoral research at UIM FEI STU in Bratislava as part of his work on VEGA 2/0054/24.",
+          "authorship": "Marochok independently designed and implemented the website and every step of its digitization process. He used his own software and resources to build HCMP and create the Tranchedino dataset. He used no VEGA project materials for either.",
+          "project_listing": "https://uim.fei.stuba.sk/vyskum/"
+        }
+      }
+    },
+    {
+      "id": "tranchedino-s167-r",
+      "kind": "key",
+      "pageId": "s167_R",
+      "tags": [
+        "tranchedino"
+      ],
+      "title": {
+        "en": "Tranchedino · s167_R",
+        "sk": "Tranchedino · s167_R"
+      },
+      "archiveReference": "Tranchedino 0.36",
+      "image": "/library/tranchedino/images/s167_R.png",
+      "annotationV1": "/library/tranchedino/v036/annotations/s167_R.json",
+      "primary": true,
+      "split": "unassigned",
+      "transcription": {
+        "status": "ai_preliminary_not_human_verified",
+        "mappings": []
+      },
+      "metadata": {
+        "archive": "Tranchedino",
+        "collection": "Francesco Tranchedino Nomenclator Keys",
+        "scan": "s167_R",
+        "folio": "163r",
+        "visualPageRole": "single_page_key_candidate",
+        "sourceSize": [
+          2798,
+          3870
+        ],
+        "annotations": {
+          "sections": 2,
+          "entries": 19,
+          "elements": 37,
+          "mappings": 18,
+          "symbol_occurrences": 3
         },
         "acquisition_project": "23-03-12-A",
         "acknowledgements": "This research was supported by the Early Stage Grant of the Faculty of Electrical Engineering and Information Technology, Slovak University of Technology in Bratislava, under project No. 23-03-12-A.",
@@ -45664,6 +45868,260 @@
       "composition": {"version":2,"status":"provisional","sampleId":"s052_L_refined_element_0079_occ","counts":{"LINE":1,"DOT":0,"ARC":0,"CURVE":0,"RING":0,"LETTER":1,"DIGIT":0},"primitives":[{"id":"P1","type":"LINE","points":[[4.4,6.52],[6.89,6.49]],"center":[5.65,6.51],"size":2.49,"orientation":179.31,"curvature":0},{"id":"P2","type":"LETTER","points":[[2.56,6.01],[2.28,2.62]],"value":"b","center":[2.56,6.01],"size":5.24,"orientation":null,"curvature":null}],"relations":[{"source":"P1","target":"P2","topology":"connected","position":"right_of","size":"smaller_than","labels":["connected","right_of","smaller_than"]}],"characters":{"b":1}}
     },
     {
+      "id": "tranchedino-sym-0412",
+      "code": "SYM_0412",
+      "status": "provisional",
+      "title": {
+        "en": "R with a slash across its leg",
+        "sk": "R s preškrtnutou nožičkou"
+      },
+      "samples": [
+        {
+          "id": "s039_R_refined_element_0257_occ",
+          "image": "/library/symbol-crops/v025/s039_R_refined_element_0257.png",
+          "sourceKey": "tranchedino-s039-r",
+          "elementId": "s039_R_refined_element_0257",
+          "bbox": [
+            1680,
+            2397,
+            1791,
+            2467
+          ],
+          "sourceSymbolId": null
+        },
+        {
+          "id": "s052_L_refined_element_0126_occ",
+          "image": "/library/symbol-crops/v025/s052_L_refined_element_0126.png",
+          "sourceKey": "tranchedino-s052-l",
+          "elementId": "s052_L_refined_element_0126",
+          "bbox": [
+            2381,
+            318,
+            2451,
+            364
+          ],
+          "sourceSymbolId": null
+        },
+        {
+          "id": "s142_L_refined_element_0233_occ",
+          "image": "/library/symbol-crops/v030/s142_L_refined_element_0233.png",
+          "sourceKey": "tranchedino-s142-l",
+          "elementId": "s142_L_refined_element_0233",
+          "bbox": [
+            930,
+            1673,
+            1033,
+            1739
+          ],
+          "sourceSymbolId": null
+        },
+        {
+          "id": "s052_R_refined_element_0134_occ",
+          "image": "/library/symbol-crops/v032/s052_R_refined_element_0134.png",
+          "sourceKey": "tranchedino-s052-r",
+          "elementId": "s052_R_refined_element_0134",
+          "bbox": [
+            2161,
+            298,
+            2255,
+            353
+          ],
+          "sourceSymbolId": null
+        },
+        {
+          "id": "s076_L_refined_element_0100_occ",
+          "image": "/library/symbol-crops/v025/s076_L_refined_element_0100.png",
+          "sourceKey": "tranchedino-s076-l",
+          "elementId": "s076_L_refined_element_0100",
+          "bbox": [
+            2411,
+            304,
+            2478,
+            348
+          ],
+          "sourceSymbolId": null
+        },
+        {
+          "id": "s102_L_refined_element_0047_occ",
+          "image": "/library/symbol-crops/v026/s102_L_refined_element_0047.png",
+          "sourceKey": "tranchedino-s102-l",
+          "elementId": "s102_L_refined_element_0047",
+          "bbox": [
+            1397,
+            351,
+            1473,
+            399
+          ],
+          "sourceSymbolId": null
+        },
+        {
+          "id": "s124_L_refined_element_0095_occ",
+          "image": "/library/symbol-crops/v026/s124_L_refined_element_0095.png",
+          "sourceKey": "tranchedino-s124-l",
+          "elementId": "s124_L_refined_element_0095",
+          "bbox": [
+            610,
+            718,
+            711,
+            793
+          ],
+          "sourceSymbolId": null
+        },
+        {
+          "id": "s110_R_refined_element_0114_occ",
+          "image": "/library/symbol-crops/v027/s110_R_refined_element_0114.png",
+          "sourceKey": "tranchedino-s110-r",
+          "elementId": "s110_R_refined_element_0114",
+          "bbox": [
+            1256,
+            548,
+            1357,
+            623
+          ],
+          "sourceSymbolId": null
+        },
+        {
+          "id": "s125_R_refined_element_0117_occ",
+          "image": "/library/symbol-crops/v027/s125_R_refined_element_0117.png",
+          "sourceKey": "tranchedino-s125-r",
+          "elementId": "s125_R_refined_element_0117",
+          "bbox": [
+            897,
+            986,
+            961,
+            1042
+          ],
+          "sourceSymbolId": null
+        },
+        {
+          "id": "s073_R_refined_element_0027_occ",
+          "image": "/library/symbol-crops/v028/s073_R_refined_element_0027.png",
+          "sourceKey": "tranchedino-s073-r",
+          "elementId": "s073_R_refined_element_0027",
+          "bbox": [
+            212,
+            522,
+            292,
+            584
+          ],
+          "sourceSymbolId": null
+        },
+        {
+          "id": "s073_R_refined_element_0125_occ",
+          "image": "/library/symbol-crops/v028/s073_R_refined_element_0125.png",
+          "sourceKey": "tranchedino-s073-r",
+          "elementId": "s073_R_refined_element_0125",
+          "bbox": [
+            2321,
+            272,
+            2382,
+            321
+          ],
+          "sourceSymbolId": null
+        },
+        {
+          "id": "s074_R_refined_element_0152_occ",
+          "image": "/library/symbol-crops/v028/s074_R_refined_element_0152.png",
+          "sourceKey": "tranchedino-s074-r",
+          "elementId": "s074_R_refined_element_0152",
+          "bbox": [
+            260,
+            1178,
+            336,
+            1244
+          ],
+          "sourceSymbolId": null
+        },
+        {
+          "id": "s069_R_refined_element_0113_occ",
+          "image": "/library/symbol-crops/v034/s069_R_refined_element_0113.png",
+          "sourceKey": "tranchedino-s069-r",
+          "elementId": "s069_R_refined_element_0113",
+          "bbox": [
+            1950,
+            270,
+            2028,
+            319
+          ],
+          "sourceSymbolId": null
+        },
+        {
+          "id": "s101_L_refined_element_0107_occ",
+          "sourceKey": "tranchedino-s101-l",
+          "elementId": "s101_L_refined_element_0107",
+          "bbox": [
+            1295,
+            848,
+            1394,
+            918
+          ],
+          "sourceSymbolId": null,
+          "image": "/library/symbol-crops/v035/s101_L_refined_element_0107.png"
+        },
+        {
+          "id": "s087_R_refined_element_0128_occ",
+          "sourceKey": "tranchedino-s087-r",
+          "elementId": "s087_R_refined_element_0128",
+          "bbox": [
+            2225,
+            410,
+            2270,
+            460
+          ],
+          "sourceSymbolId": null,
+          "image": "/library/symbol-crops/v035/s087_R_refined_element_0128.png"
+        },
+        {
+          "id": "s017_L_refined_element_0112_occ",
+          "sourceKey": "tranchedino-s017-l",
+          "elementId": "s017_L_refined_element_0112",
+          "bbox": [
+            1992,
+            519,
+            2061,
+            570
+          ],
+          "sourceSymbolId": null,
+          "image": "/library/symbol-crops/v035/s017_L_refined_element_0112.png"
+        },
+        {
+          "id": "s115_L_refined_element_0074_occ",
+          "sourceKey": "tranchedino-s115-l",
+          "elementId": "s115_L_refined_element_0074",
+          "bbox": [
+            1308,
+            469,
+            1362,
+            523
+          ],
+          "sourceSymbolId": null,
+          "image": "/library/symbol-crops/v035/s115_L_refined_element_0074.png"
+        },
+        {
+          "id": "s160_R_refined_element_0028_occ",
+          "image": "/library/symbol-crops/v036/s160_R_refined_element_0028.png",
+          "sourceKey": "tranchedino-s160-r",
+          "elementId": "s160_R_refined_element_0028",
+          "bbox": [
+            924,
+            967,
+            1001,
+            1026
+          ],
+          "sourceSymbolId": null
+        }
+      ],
+      "description": {
+        "en": "R with a slash across its leg.",
+        "sk": "R s preškrtnutou nožičkou."
+      },
+      "aliases": [
+        "tranchedino-sym-1010",
+        "tranchedino-sym-0530"
+      ],
+      "composition": {"version":2,"status":"provisional","sampleId":"s039_R_refined_element_0257_occ","counts":{"LINE":2,"DOT":0,"ARC":0,"CURVE":0,"RING":0,"LETTER":1,"DIGIT":0},"primitives":[{"id":"P1","type":"LETTER","points":[[3,5],[2,3]],"value":"R","center":[3,5],"size":6,"orientation":null,"curvature":null},{"id":"P2","type":"LINE","points":[[4,5],[9,7]],"center":[6.5,6],"size":5.39,"orientation":21.8,"curvature":0},{"id":"P3","type":"LINE","points":[[8,2],[5,9]],"center":[6.5,5.5],"size":7.62,"orientation":113.2,"curvature":0}],"relations":[{"source":"P1","target":"P2","topology":"intersects","position":"left_of","size":"equal_size","labels":["intersects","left_of","equal_size","above"]},{"source":"P1","target":"P3","topology":"touches","position":"left_of","size":"smaller_than","labels":["touches","left_of","smaller_than"]},{"source":"P2","target":"P3","topology":"intersects","position":"centered","angle":"perpendicular","degrees":89,"size":"smaller_than","labels":["intersects","centered","perpendicular","smaller_than"]}],"characters":{"R":1}}
+    },
+    {
       "id": "tranchedino-sym-0364",
       "code": "SYM_0364",
       "status": "provisional",
@@ -45901,247 +46359,6 @@
       "composition": {"version":1,"status":"provisional","sampleId":"s011_L_refined_element_0026_occ","counts":{"LINE":2,"DOT":0,"ARC":0,"CURVE":0,"RING":0,"LETTER":0,"DIGIT":0},"primitives":[{"id":"P1","type":"LINE","points":[[3,0],[3,9]],"center":[3,4.5],"size":9,"orientation":90,"curvature":0},{"id":"P2","type":"LINE","points":[[3,5],[9,5]],"center":[6,5],"size":6,"orientation":0,"curvature":0}],"relations":[{"source":"P1","target":"P2","topology":"touches","position":"left_of","angle":"perpendicular","degrees":90,"size":"larger_than"}]}
     },
     {
-      "id": "tranchedino-sym-0412",
-      "code": "SYM_0412",
-      "status": "provisional",
-      "title": {
-        "en": "R with a slash across its leg",
-        "sk": "R s preškrtnutou nožičkou"
-      },
-      "samples": [
-        {
-          "id": "s039_R_refined_element_0257_occ",
-          "image": "/library/symbol-crops/v025/s039_R_refined_element_0257.png",
-          "sourceKey": "tranchedino-s039-r",
-          "elementId": "s039_R_refined_element_0257",
-          "bbox": [
-            1680,
-            2397,
-            1791,
-            2467
-          ],
-          "sourceSymbolId": null
-        },
-        {
-          "id": "s052_L_refined_element_0126_occ",
-          "image": "/library/symbol-crops/v025/s052_L_refined_element_0126.png",
-          "sourceKey": "tranchedino-s052-l",
-          "elementId": "s052_L_refined_element_0126",
-          "bbox": [
-            2381,
-            318,
-            2451,
-            364
-          ],
-          "sourceSymbolId": null
-        },
-        {
-          "id": "s142_L_refined_element_0233_occ",
-          "image": "/library/symbol-crops/v030/s142_L_refined_element_0233.png",
-          "sourceKey": "tranchedino-s142-l",
-          "elementId": "s142_L_refined_element_0233",
-          "bbox": [
-            930,
-            1673,
-            1033,
-            1739
-          ],
-          "sourceSymbolId": null
-        },
-        {
-          "id": "s052_R_refined_element_0134_occ",
-          "image": "/library/symbol-crops/v032/s052_R_refined_element_0134.png",
-          "sourceKey": "tranchedino-s052-r",
-          "elementId": "s052_R_refined_element_0134",
-          "bbox": [
-            2161,
-            298,
-            2255,
-            353
-          ],
-          "sourceSymbolId": null
-        },
-        {
-          "id": "s076_L_refined_element_0100_occ",
-          "image": "/library/symbol-crops/v025/s076_L_refined_element_0100.png",
-          "sourceKey": "tranchedino-s076-l",
-          "elementId": "s076_L_refined_element_0100",
-          "bbox": [
-            2411,
-            304,
-            2478,
-            348
-          ],
-          "sourceSymbolId": null
-        },
-        {
-          "id": "s102_L_refined_element_0047_occ",
-          "image": "/library/symbol-crops/v026/s102_L_refined_element_0047.png",
-          "sourceKey": "tranchedino-s102-l",
-          "elementId": "s102_L_refined_element_0047",
-          "bbox": [
-            1397,
-            351,
-            1473,
-            399
-          ],
-          "sourceSymbolId": null
-        },
-        {
-          "id": "s124_L_refined_element_0095_occ",
-          "image": "/library/symbol-crops/v026/s124_L_refined_element_0095.png",
-          "sourceKey": "tranchedino-s124-l",
-          "elementId": "s124_L_refined_element_0095",
-          "bbox": [
-            610,
-            718,
-            711,
-            793
-          ],
-          "sourceSymbolId": null
-        },
-        {
-          "id": "s110_R_refined_element_0114_occ",
-          "image": "/library/symbol-crops/v027/s110_R_refined_element_0114.png",
-          "sourceKey": "tranchedino-s110-r",
-          "elementId": "s110_R_refined_element_0114",
-          "bbox": [
-            1256,
-            548,
-            1357,
-            623
-          ],
-          "sourceSymbolId": null
-        },
-        {
-          "id": "s125_R_refined_element_0117_occ",
-          "image": "/library/symbol-crops/v027/s125_R_refined_element_0117.png",
-          "sourceKey": "tranchedino-s125-r",
-          "elementId": "s125_R_refined_element_0117",
-          "bbox": [
-            897,
-            986,
-            961,
-            1042
-          ],
-          "sourceSymbolId": null
-        },
-        {
-          "id": "s073_R_refined_element_0027_occ",
-          "image": "/library/symbol-crops/v028/s073_R_refined_element_0027.png",
-          "sourceKey": "tranchedino-s073-r",
-          "elementId": "s073_R_refined_element_0027",
-          "bbox": [
-            212,
-            522,
-            292,
-            584
-          ],
-          "sourceSymbolId": null
-        },
-        {
-          "id": "s073_R_refined_element_0125_occ",
-          "image": "/library/symbol-crops/v028/s073_R_refined_element_0125.png",
-          "sourceKey": "tranchedino-s073-r",
-          "elementId": "s073_R_refined_element_0125",
-          "bbox": [
-            2321,
-            272,
-            2382,
-            321
-          ],
-          "sourceSymbolId": null
-        },
-        {
-          "id": "s074_R_refined_element_0152_occ",
-          "image": "/library/symbol-crops/v028/s074_R_refined_element_0152.png",
-          "sourceKey": "tranchedino-s074-r",
-          "elementId": "s074_R_refined_element_0152",
-          "bbox": [
-            260,
-            1178,
-            336,
-            1244
-          ],
-          "sourceSymbolId": null
-        },
-        {
-          "id": "s069_R_refined_element_0113_occ",
-          "image": "/library/symbol-crops/v034/s069_R_refined_element_0113.png",
-          "sourceKey": "tranchedino-s069-r",
-          "elementId": "s069_R_refined_element_0113",
-          "bbox": [
-            1950,
-            270,
-            2028,
-            319
-          ],
-          "sourceSymbolId": null
-        },
-        {
-          "id": "s101_L_refined_element_0107_occ",
-          "sourceKey": "tranchedino-s101-l",
-          "elementId": "s101_L_refined_element_0107",
-          "bbox": [
-            1295,
-            848,
-            1394,
-            918
-          ],
-          "sourceSymbolId": null,
-          "image": "/library/symbol-crops/v035/s101_L_refined_element_0107.png"
-        },
-        {
-          "id": "s087_R_refined_element_0128_occ",
-          "sourceKey": "tranchedino-s087-r",
-          "elementId": "s087_R_refined_element_0128",
-          "bbox": [
-            2225,
-            410,
-            2270,
-            460
-          ],
-          "sourceSymbolId": null,
-          "image": "/library/symbol-crops/v035/s087_R_refined_element_0128.png"
-        },
-        {
-          "id": "s017_L_refined_element_0112_occ",
-          "sourceKey": "tranchedino-s017-l",
-          "elementId": "s017_L_refined_element_0112",
-          "bbox": [
-            1992,
-            519,
-            2061,
-            570
-          ],
-          "sourceSymbolId": null,
-          "image": "/library/symbol-crops/v035/s017_L_refined_element_0112.png"
-        },
-        {
-          "id": "s115_L_refined_element_0074_occ",
-          "sourceKey": "tranchedino-s115-l",
-          "elementId": "s115_L_refined_element_0074",
-          "bbox": [
-            1308,
-            469,
-            1362,
-            523
-          ],
-          "sourceSymbolId": null,
-          "image": "/library/symbol-crops/v035/s115_L_refined_element_0074.png"
-        }
-      ],
-      "description": {
-        "en": "R with a slash across its leg.",
-        "sk": "R s preškrtnutou nožičkou."
-      },
-      "aliases": [
-        "tranchedino-sym-1010",
-        "tranchedino-sym-0530"
-      ],
-      "composition": {"version":2,"status":"provisional","sampleId":"s039_R_refined_element_0257_occ","counts":{"LINE":2,"DOT":0,"ARC":0,"CURVE":0,"RING":0,"LETTER":1,"DIGIT":0},"primitives":[{"id":"P1","type":"LETTER","points":[[3,5],[2,3]],"value":"R","center":[3,5],"size":6,"orientation":null,"curvature":null},{"id":"P2","type":"LINE","points":[[4,5],[9,7]],"center":[6.5,6],"size":5.39,"orientation":21.8,"curvature":0},{"id":"P3","type":"LINE","points":[[8,2],[5,9]],"center":[6.5,5.5],"size":7.62,"orientation":113.2,"curvature":0}],"relations":[{"source":"P1","target":"P2","topology":"intersects","position":"left_of","size":"equal_size","labels":["intersects","left_of","equal_size","above"]},{"source":"P1","target":"P3","topology":"touches","position":"left_of","size":"smaller_than","labels":["touches","left_of","smaller_than"]},{"source":"P2","target":"P3","topology":"intersects","position":"centered","angle":"perpendicular","degrees":89,"size":"smaller_than","labels":["intersects","centered","perpendicular","smaller_than"]}],"characters":{"R":1}}
-    },
-    {
       "id": "tranchedino-sym-0371",
       "code": "SYM_0371",
       "status": "provisional",
@@ -46355,6 +46572,19 @@
             470,
             273,
             508
+          ],
+          "sourceSymbolId": null
+        },
+        {
+          "id": "s167_R_refined_element_0010_occ",
+          "image": "/library/symbol-crops/v036/s167_R_refined_element_0010.png",
+          "sourceKey": "tranchedino-s167-r",
+          "elementId": "s167_R_refined_element_0010",
+          "bbox": [
+            1076,
+            520,
+            1164,
+            550
           ],
           "sourceSymbolId": null
         }
@@ -47029,6 +47259,217 @@
       "composition": {"version":1,"status":"provisional","sampleId":"s011_L_refined_element_0028_occ","counts":{"LINE":3,"DOT":0,"ARC":0,"CURVE":0,"RING":0,"LETTER":0,"DIGIT":0},"primitives":[{"id":"P1","type":"LINE","points":[[4,0],[5,9]],"center":[4.5,4.5],"size":9.06,"orientation":83.66,"curvature":0},{"id":"P2","type":"LINE","points":[[0,4],[8,3]],"center":[4,3.5],"size":8.06,"orientation":172.87,"curvature":0},{"id":"P3","type":"LINE","points":[[0,7],[8,6]],"center":[4,6.5],"size":8.06,"orientation":172.87,"curvature":0}],"relations":[{"source":"P1","target":"P2","topology":"intersects","position":"below","angle":"perpendicular","degrees":89,"size":"equal_size"},{"source":"P1","target":"P3","topology":"intersects","position":"above","angle":"perpendicular","degrees":89,"size":"equal_size"},{"source":"P2","target":"P3","topology":"disjoint","position":"above","angle":"parallel","degrees":0,"size":"equal_size"}]}
     },
     {
+      "id": "tranchedino-sym-0324",
+      "code": "SYM_0324",
+      "status": "provisional",
+      "title": {
+        "en": "Ring bisected by a vertical stroke",
+        "sk": "Krúžok preťatý zvislicou"
+      },
+      "samples": [
+        {
+          "id": "s076_L_refined_element_0013_occ",
+          "image": "/library/symbol-crops/v025/s076_L_refined_element_0013.png",
+          "sourceKey": "tranchedino-s076-l",
+          "elementId": "s076_L_refined_element_0013",
+          "bbox": [
+            485,
+            354,
+            527,
+            425
+          ],
+          "sourceSymbolId": null
+        },
+        {
+          "id": "s090_L_refined_element_0028_occ",
+          "image": "/library/symbol-crops/v025/s090_L_refined_element_0028.png",
+          "sourceKey": "tranchedino-s090-l",
+          "elementId": "s090_L_refined_element_0028",
+          "bbox": [
+            849,
+            408,
+            894,
+            472
+          ],
+          "sourceSymbolId": null
+        },
+        {
+          "id": "s097_R_refined_element_0116_occ",
+          "image": "/library/symbol-crops/v025/s097_R_refined_element_0116.png",
+          "sourceKey": "tranchedino-s097-r",
+          "elementId": "s097_R_refined_element_0116",
+          "bbox": [
+            2041,
+            700,
+            2088,
+            768
+          ],
+          "sourceSymbolId": null
+        },
+        {
+          "id": "s088_L_refined_element_0045_occ",
+          "image": "/library/symbol-crops/v025/s088_L_refined_element_0045.png",
+          "sourceKey": "tranchedino-s088-l",
+          "elementId": "s088_L_refined_element_0045",
+          "bbox": [
+            791,
+            325,
+            829,
+            378
+          ],
+          "sourceSymbolId": null
+        },
+        {
+          "id": "s056_L_refined_element_0107_occ",
+          "image": "/library/symbol-crops/v026/s056_L_refined_element_0107.png",
+          "sourceKey": "tranchedino-s056-l",
+          "elementId": "s056_L_refined_element_0107",
+          "bbox": [
+            2007,
+            484,
+            2029,
+            547
+          ],
+          "sourceSymbolId": null
+        },
+        {
+          "id": "s057_L_refined_element_0101_occ",
+          "image": "/library/symbol-crops/v026/s057_L_refined_element_0101.png",
+          "sourceKey": "tranchedino-s057-l",
+          "elementId": "s057_L_refined_element_0101",
+          "bbox": [
+            1665,
+            494,
+            1692,
+            552
+          ],
+          "sourceSymbolId": null
+        },
+        {
+          "id": "s094_L_refined_element_0160_occ",
+          "image": "/library/symbol-crops/v026/s094_L_refined_element_0160.png",
+          "sourceKey": "tranchedino-s094-l",
+          "elementId": "s094_L_refined_element_0160",
+          "bbox": [
+            2054,
+            1272,
+            2088,
+            1348
+          ],
+          "sourceSymbolId": null
+        },
+        {
+          "id": "s102_L_refined_element_0122_occ",
+          "image": "/library/symbol-crops/v026/s102_L_refined_element_0122.png",
+          "sourceKey": "tranchedino-s102-l",
+          "elementId": "s102_L_refined_element_0122",
+          "bbox": [
+            2273,
+            764,
+            2324,
+            861
+          ],
+          "sourceSymbolId": null
+        },
+        {
+          "id": "s090_R_refined_element_0106_occ",
+          "image": "/library/symbol-crops/v027/s090_R_refined_element_0106.png",
+          "sourceKey": "tranchedino-s090-r",
+          "elementId": "s090_R_refined_element_0106",
+          "bbox": [
+            1949,
+            409,
+            1995,
+            464
+          ],
+          "sourceSymbolId": null
+        },
+        {
+          "id": "s099_R_refined_element_0045_occ",
+          "image": "/library/symbol-crops/v029/s099_R_refined_element_0045.png",
+          "sourceKey": "tranchedino-s099-r",
+          "elementId": "s099_R_refined_element_0045",
+          "bbox": [
+            571,
+            335,
+            600,
+            388
+          ],
+          "sourceSymbolId": null
+        },
+        {
+          "id": "s142_L_refined_element_0033_occ",
+          "image": "/library/symbol-crops/v030/s142_L_refined_element_0033.png",
+          "sourceKey": "tranchedino-s142-l",
+          "elementId": "s142_L_refined_element_0033",
+          "bbox": [
+            502,
+            342,
+            540,
+            397
+          ],
+          "sourceSymbolId": null
+        },
+        {
+          "id": "s142_L_refined_element_0101_occ",
+          "image": "/library/symbol-crops/v030/s142_L_refined_element_0101.png",
+          "sourceKey": "tranchedino-s142-l",
+          "elementId": "s142_L_refined_element_0101",
+          "bbox": [
+            2040,
+            488,
+            2062,
+            557
+          ],
+          "sourceSymbolId": null
+        },
+        {
+          "id": "s128_R_refined_element_0074_occ",
+          "image": "/library/symbol-crops/v032/s128_R_refined_element_0074.png",
+          "sourceKey": "tranchedino-s128-r",
+          "elementId": "s128_R_refined_element_0074",
+          "bbox": [
+            1502,
+            431,
+            1527,
+            498
+          ],
+          "sourceSymbolId": null
+        },
+        {
+          "id": "s157_L_refined_element_0082_occ",
+          "image": "/library/symbol-crops/v034/s157_L_refined_element_0082.png",
+          "sourceKey": "tranchedino-s157-l",
+          "elementId": "s157_L_refined_element_0082",
+          "bbox": [
+            1878,
+            639,
+            1940,
+            709
+          ],
+          "sourceSymbolId": null
+        },
+        {
+          "id": "s167_R_refined_element_0013_occ",
+          "image": "/library/symbol-crops/v036/s167_R_refined_element_0013.png",
+          "sourceKey": "tranchedino-s167-r",
+          "elementId": "s167_R_refined_element_0013",
+          "bbox": [
+            1109,
+            560,
+            1144,
+            642
+          ],
+          "sourceSymbolId": null
+        }
+      ],
+      "description": {
+        "en": "Ring bisected by a vertical stroke.",
+        "sk": "Krúžok preťatý zvislicou."
+      },
+      "composition": {"version":1,"status":"provisional","sampleId":"s076_L_refined_element_0013_occ","counts":{"LINE":1,"DOT":0,"ARC":0,"CURVE":0,"RING":1,"LETTER":0,"DIGIT":0},"primitives":[{"id":"P1","type":"RING","points":[[5.1,4.21],[2,2]],"center":[5.1,4.21],"size":4,"orientation":null,"curvature":1},{"id":"P2","type":"LINE","points":[[5,0],[5,9]],"center":[5,4.5],"size":9,"orientation":90,"curvature":0}],"relations":[{"source":"P1","target":"P2","topology":"intersects","position":"centered","size":"smaller_than"}]}
+    },
+    {
       "id": "tranchedino-sym-0512",
       "code": "SYM_0512",
       "status": "provisional",
@@ -47629,204 +48070,6 @@
         "tranchedino-sym-0960"
       ],
       "composition": {"version":2,"status":"provisional","sampleId":"s097_R_refined_element_0101_occ","counts":{"LINE":2,"DOT":0,"ARC":0,"CURVE":0,"RING":0,"LETTER":1,"DIGIT":0},"primitives":[{"id":"P1","type":"LETTER","points":[[3,4],[2,2]],"value":"a","center":[3,4],"size":4,"orientation":null,"curvature":null},{"id":"P2","type":"LINE","points":[[4,4],[9,4]],"center":[6.5,4],"size":5,"orientation":0,"curvature":0},{"id":"P3","type":"LINE","points":[[6,1],[8,8]],"center":[7,4.5],"size":7.28,"orientation":74.05,"curvature":0}],"relations":[{"source":"P1","target":"P2","topology":"intersects","position":"left_of","size":"smaller_than","labels":["intersects","left_of","smaller_than"]},{"source":"P1","target":"P3","topology":"disjoint","position":"left_of","size":"smaller_than","labels":["disjoint","left_of","smaller_than"]},{"source":"P2","target":"P3","topology":"intersects","position":"centered","angle":"oblique","degrees":74,"size":"smaller_than","labels":["intersects","centered","oblique","smaller_than"]}],"characters":{"a":1}}
-    },
-    {
-      "id": "tranchedino-sym-0324",
-      "code": "SYM_0324",
-      "status": "provisional",
-      "title": {
-        "en": "Ring bisected by a vertical stroke",
-        "sk": "Krúžok preťatý zvislicou"
-      },
-      "samples": [
-        {
-          "id": "s076_L_refined_element_0013_occ",
-          "image": "/library/symbol-crops/v025/s076_L_refined_element_0013.png",
-          "sourceKey": "tranchedino-s076-l",
-          "elementId": "s076_L_refined_element_0013",
-          "bbox": [
-            485,
-            354,
-            527,
-            425
-          ],
-          "sourceSymbolId": null
-        },
-        {
-          "id": "s090_L_refined_element_0028_occ",
-          "image": "/library/symbol-crops/v025/s090_L_refined_element_0028.png",
-          "sourceKey": "tranchedino-s090-l",
-          "elementId": "s090_L_refined_element_0028",
-          "bbox": [
-            849,
-            408,
-            894,
-            472
-          ],
-          "sourceSymbolId": null
-        },
-        {
-          "id": "s097_R_refined_element_0116_occ",
-          "image": "/library/symbol-crops/v025/s097_R_refined_element_0116.png",
-          "sourceKey": "tranchedino-s097-r",
-          "elementId": "s097_R_refined_element_0116",
-          "bbox": [
-            2041,
-            700,
-            2088,
-            768
-          ],
-          "sourceSymbolId": null
-        },
-        {
-          "id": "s088_L_refined_element_0045_occ",
-          "image": "/library/symbol-crops/v025/s088_L_refined_element_0045.png",
-          "sourceKey": "tranchedino-s088-l",
-          "elementId": "s088_L_refined_element_0045",
-          "bbox": [
-            791,
-            325,
-            829,
-            378
-          ],
-          "sourceSymbolId": null
-        },
-        {
-          "id": "s056_L_refined_element_0107_occ",
-          "image": "/library/symbol-crops/v026/s056_L_refined_element_0107.png",
-          "sourceKey": "tranchedino-s056-l",
-          "elementId": "s056_L_refined_element_0107",
-          "bbox": [
-            2007,
-            484,
-            2029,
-            547
-          ],
-          "sourceSymbolId": null
-        },
-        {
-          "id": "s057_L_refined_element_0101_occ",
-          "image": "/library/symbol-crops/v026/s057_L_refined_element_0101.png",
-          "sourceKey": "tranchedino-s057-l",
-          "elementId": "s057_L_refined_element_0101",
-          "bbox": [
-            1665,
-            494,
-            1692,
-            552
-          ],
-          "sourceSymbolId": null
-        },
-        {
-          "id": "s094_L_refined_element_0160_occ",
-          "image": "/library/symbol-crops/v026/s094_L_refined_element_0160.png",
-          "sourceKey": "tranchedino-s094-l",
-          "elementId": "s094_L_refined_element_0160",
-          "bbox": [
-            2054,
-            1272,
-            2088,
-            1348
-          ],
-          "sourceSymbolId": null
-        },
-        {
-          "id": "s102_L_refined_element_0122_occ",
-          "image": "/library/symbol-crops/v026/s102_L_refined_element_0122.png",
-          "sourceKey": "tranchedino-s102-l",
-          "elementId": "s102_L_refined_element_0122",
-          "bbox": [
-            2273,
-            764,
-            2324,
-            861
-          ],
-          "sourceSymbolId": null
-        },
-        {
-          "id": "s090_R_refined_element_0106_occ",
-          "image": "/library/symbol-crops/v027/s090_R_refined_element_0106.png",
-          "sourceKey": "tranchedino-s090-r",
-          "elementId": "s090_R_refined_element_0106",
-          "bbox": [
-            1949,
-            409,
-            1995,
-            464
-          ],
-          "sourceSymbolId": null
-        },
-        {
-          "id": "s099_R_refined_element_0045_occ",
-          "image": "/library/symbol-crops/v029/s099_R_refined_element_0045.png",
-          "sourceKey": "tranchedino-s099-r",
-          "elementId": "s099_R_refined_element_0045",
-          "bbox": [
-            571,
-            335,
-            600,
-            388
-          ],
-          "sourceSymbolId": null
-        },
-        {
-          "id": "s142_L_refined_element_0033_occ",
-          "image": "/library/symbol-crops/v030/s142_L_refined_element_0033.png",
-          "sourceKey": "tranchedino-s142-l",
-          "elementId": "s142_L_refined_element_0033",
-          "bbox": [
-            502,
-            342,
-            540,
-            397
-          ],
-          "sourceSymbolId": null
-        },
-        {
-          "id": "s142_L_refined_element_0101_occ",
-          "image": "/library/symbol-crops/v030/s142_L_refined_element_0101.png",
-          "sourceKey": "tranchedino-s142-l",
-          "elementId": "s142_L_refined_element_0101",
-          "bbox": [
-            2040,
-            488,
-            2062,
-            557
-          ],
-          "sourceSymbolId": null
-        },
-        {
-          "id": "s128_R_refined_element_0074_occ",
-          "image": "/library/symbol-crops/v032/s128_R_refined_element_0074.png",
-          "sourceKey": "tranchedino-s128-r",
-          "elementId": "s128_R_refined_element_0074",
-          "bbox": [
-            1502,
-            431,
-            1527,
-            498
-          ],
-          "sourceSymbolId": null
-        },
-        {
-          "id": "s157_L_refined_element_0082_occ",
-          "image": "/library/symbol-crops/v034/s157_L_refined_element_0082.png",
-          "sourceKey": "tranchedino-s157-l",
-          "elementId": "s157_L_refined_element_0082",
-          "bbox": [
-            1878,
-            639,
-            1940,
-            709
-          ],
-          "sourceSymbolId": null
-        }
-      ],
-      "description": {
-        "en": "Ring bisected by a vertical stroke.",
-        "sk": "Krúžok preťatý zvislicou."
-      },
-      "composition": {"version":1,"status":"provisional","sampleId":"s076_L_refined_element_0013_occ","counts":{"LINE":1,"DOT":0,"ARC":0,"CURVE":0,"RING":1,"LETTER":0,"DIGIT":0},"primitives":[{"id":"P1","type":"RING","points":[[5.1,4.21],[2,2]],"center":[5.1,4.21],"size":4,"orientation":null,"curvature":1},{"id":"P2","type":"LINE","points":[[5,0],[5,9]],"center":[5,4.5],"size":9,"orientation":90,"curvature":0}],"relations":[{"source":"P1","target":"P2","topology":"intersects","position":"centered","size":"smaller_than"}]}
     },
     {
       "id": "tranchedino-sym-0318",
@@ -49600,6 +49843,165 @@
       "composition": {"version":1,"status":"provisional","sampleId":"s064_R_refined_element_0118_occ","counts":{"LINE":0,"DOT":1,"ARC":0,"CURVE":0,"RING":1,"LETTER":0,"DIGIT":0},"primitives":[{"id":"P1","type":"RING","points":[[5,5],[4,4]],"center":[5,5],"size":8,"orientation":null,"curvature":1},{"id":"P2","type":"DOT","points":[[5,5]],"center":[5,5],"size":0.55,"orientation":null,"curvature":null}],"relations":[{"source":"P1","target":"P2","topology":"contains","position":"centered","size":"larger_than"}]}
     },
     {
+      "id": "tranchedino-sym-0430",
+      "code": "SYM_0430",
+      "status": "provisional",
+      "title": {
+        "en": "Round loop with a low sweeping right tail",
+        "sk": "Kruhová slučka s nízkym pravým chvostom"
+      },
+      "samples": [
+        {
+          "id": "s064_R_refined_element_0136_occ",
+          "image": "/library/symbol-crops/v028/s064_R_refined_element_0136.png",
+          "sourceKey": "tranchedino-s064-r",
+          "elementId": "s064_R_refined_element_0136",
+          "bbox": [
+            867,
+            1824,
+            983,
+            1892
+          ],
+          "sourceSymbolId": null
+        },
+        {
+          "id": "s076_L_refined_element_0058_occ",
+          "image": "/library/symbol-crops/v025/s076_L_refined_element_0058.png",
+          "sourceKey": "tranchedino-s076-l",
+          "elementId": "s076_L_refined_element_0058",
+          "bbox": [
+            1480,
+            448,
+            1546,
+            487
+          ],
+          "sourceSymbolId": null
+        },
+        {
+          "id": "s053_L_refined_element_0102_occ",
+          "image": "/library/symbol-crops/v026/s053_L_refined_element_0102.png",
+          "sourceKey": "tranchedino-s053-l",
+          "elementId": "s053_L_refined_element_0102",
+          "bbox": [
+            661,
+            876,
+            751,
+            910
+          ],
+          "sourceSymbolId": null
+        },
+        {
+          "id": "s100_R_refined_element_0119_occ",
+          "image": "/library/symbol-crops/v026/s100_R_refined_element_0119.png",
+          "sourceKey": "tranchedino-s100-r",
+          "elementId": "s100_R_refined_element_0119",
+          "bbox": [
+            773,
+            1816,
+            888,
+            1874
+          ],
+          "sourceSymbolId": null
+        },
+        {
+          "id": "s072_R_refined_element_0128_occ",
+          "image": "/library/symbol-crops/v027/s072_R_refined_element_0128.png",
+          "sourceKey": "tranchedino-s072-r",
+          "elementId": "s072_R_refined_element_0128",
+          "bbox": [
+            1806,
+            1605,
+            1910,
+            1646
+          ],
+          "sourceSymbolId": null
+        },
+        {
+          "id": "s076_R_refined_element_0179_occ",
+          "image": "/library/symbol-crops/v027/s076_R_refined_element_0179.png",
+          "sourceKey": "tranchedino-s076-r",
+          "elementId": "s076_R_refined_element_0179",
+          "bbox": [
+            1746,
+            1676,
+            1837,
+            1723
+          ],
+          "sourceSymbolId": null
+        },
+        {
+          "id": "s074_R_refined_element_0167_occ",
+          "image": "/library/symbol-crops/v028/s074_R_refined_element_0167.png",
+          "sourceKey": "tranchedino-s074-r",
+          "elementId": "s074_R_refined_element_0167",
+          "bbox": [
+            1106,
+            1187,
+            1229,
+            1244
+          ],
+          "sourceSymbolId": null
+        },
+        {
+          "id": "s099_R_refined_element_0190_occ",
+          "image": "/library/symbol-crops/v029/s099_R_refined_element_0190.png",
+          "sourceKey": "tranchedino-s099-r",
+          "elementId": "s099_R_refined_element_0190",
+          "bbox": [
+            961,
+            2246,
+            1063,
+            2301
+          ],
+          "sourceSymbolId": null
+        },
+        {
+          "id": "s142_L_refined_element_0183_occ",
+          "image": "/library/symbol-crops/v030/s142_L_refined_element_0183.png",
+          "sourceKey": "tranchedino-s142-l",
+          "elementId": "s142_L_refined_element_0183",
+          "bbox": [
+            2020,
+            959,
+            2085,
+            999
+          ],
+          "sourceSymbolId": null
+        },
+        {
+          "id": "s014_L_refined_element_0048_occ",
+          "image": "/library/symbol-crops/v034/s014_L_refined_element_0048.png",
+          "sourceKey": "tranchedino-s014-l",
+          "elementId": "s014_L_refined_element_0048",
+          "bbox": [
+            933,
+            437,
+            1005,
+            468
+          ],
+          "sourceSymbolId": null
+        },
+        {
+          "id": "s160_R_refined_element_0031_occ",
+          "image": "/library/symbol-crops/v036/s160_R_refined_element_0031.png",
+          "sourceKey": "tranchedino-s160-r",
+          "elementId": "s160_R_refined_element_0031",
+          "bbox": [
+            932,
+            1054,
+            1011,
+            1113
+          ],
+          "sourceSymbolId": null
+        }
+      ],
+      "description": {
+        "en": "Round loop with a low sweeping right tail.",
+        "sk": "Kruhová slučka s nízkym pravým chvostom."
+      },
+      "composition": {"version":1,"status":"provisional","sampleId":"s064_R_refined_element_0136_occ","counts":{"LINE":1,"DOT":0,"ARC":0,"CURVE":0,"RING":1,"LETTER":0,"DIGIT":0},"primitives":[{"id":"P1","type":"RING","points":[[3,3],[2,2]],"center":[3,3],"size":4,"orientation":null,"curvature":1},{"id":"P2","type":"LINE","points":[[4,5],[9,8]],"center":[6.5,6.5],"size":5.83,"orientation":30.96,"curvature":0}],"relations":[{"source":"P1","target":"P2","topology":"touches","position":"above_left","size":"smaller_than"}]}
+    },
+    {
       "id": "tranchedino-sym-1023",
       "code": "SYM_1023",
       "status": "provisional",
@@ -50036,152 +50438,6 @@
         "sk": "Dolný koniec dlhej zvislice sa stáča do uzavretého oválu."
       },
       "composition": {"version":1,"status":"provisional","sampleId":"s039_R_refined_element_0027_occ","counts":{"LINE":1,"DOT":0,"ARC":0,"CURVE":0,"RING":1,"LETTER":0,"DIGIT":0},"primitives":[{"id":"P1","type":"RING","points":[[5,7],[2,2]],"center":[5,7],"size":4,"orientation":null,"curvature":1},{"id":"P2","type":"LINE","points":[[5,0],[5,5]],"center":[5,2.5],"size":5,"orientation":90,"curvature":0}],"relations":[{"source":"P1","target":"P2","topology":"touches","position":"below","size":"smaller_than"}]}
-    },
-    {
-      "id": "tranchedino-sym-0430",
-      "code": "SYM_0430",
-      "status": "provisional",
-      "title": {
-        "en": "Round loop with a low sweeping right tail",
-        "sk": "Kruhová slučka s nízkym pravým chvostom"
-      },
-      "samples": [
-        {
-          "id": "s064_R_refined_element_0136_occ",
-          "image": "/library/symbol-crops/v028/s064_R_refined_element_0136.png",
-          "sourceKey": "tranchedino-s064-r",
-          "elementId": "s064_R_refined_element_0136",
-          "bbox": [
-            867,
-            1824,
-            983,
-            1892
-          ],
-          "sourceSymbolId": null
-        },
-        {
-          "id": "s076_L_refined_element_0058_occ",
-          "image": "/library/symbol-crops/v025/s076_L_refined_element_0058.png",
-          "sourceKey": "tranchedino-s076-l",
-          "elementId": "s076_L_refined_element_0058",
-          "bbox": [
-            1480,
-            448,
-            1546,
-            487
-          ],
-          "sourceSymbolId": null
-        },
-        {
-          "id": "s053_L_refined_element_0102_occ",
-          "image": "/library/symbol-crops/v026/s053_L_refined_element_0102.png",
-          "sourceKey": "tranchedino-s053-l",
-          "elementId": "s053_L_refined_element_0102",
-          "bbox": [
-            661,
-            876,
-            751,
-            910
-          ],
-          "sourceSymbolId": null
-        },
-        {
-          "id": "s100_R_refined_element_0119_occ",
-          "image": "/library/symbol-crops/v026/s100_R_refined_element_0119.png",
-          "sourceKey": "tranchedino-s100-r",
-          "elementId": "s100_R_refined_element_0119",
-          "bbox": [
-            773,
-            1816,
-            888,
-            1874
-          ],
-          "sourceSymbolId": null
-        },
-        {
-          "id": "s072_R_refined_element_0128_occ",
-          "image": "/library/symbol-crops/v027/s072_R_refined_element_0128.png",
-          "sourceKey": "tranchedino-s072-r",
-          "elementId": "s072_R_refined_element_0128",
-          "bbox": [
-            1806,
-            1605,
-            1910,
-            1646
-          ],
-          "sourceSymbolId": null
-        },
-        {
-          "id": "s076_R_refined_element_0179_occ",
-          "image": "/library/symbol-crops/v027/s076_R_refined_element_0179.png",
-          "sourceKey": "tranchedino-s076-r",
-          "elementId": "s076_R_refined_element_0179",
-          "bbox": [
-            1746,
-            1676,
-            1837,
-            1723
-          ],
-          "sourceSymbolId": null
-        },
-        {
-          "id": "s074_R_refined_element_0167_occ",
-          "image": "/library/symbol-crops/v028/s074_R_refined_element_0167.png",
-          "sourceKey": "tranchedino-s074-r",
-          "elementId": "s074_R_refined_element_0167",
-          "bbox": [
-            1106,
-            1187,
-            1229,
-            1244
-          ],
-          "sourceSymbolId": null
-        },
-        {
-          "id": "s099_R_refined_element_0190_occ",
-          "image": "/library/symbol-crops/v029/s099_R_refined_element_0190.png",
-          "sourceKey": "tranchedino-s099-r",
-          "elementId": "s099_R_refined_element_0190",
-          "bbox": [
-            961,
-            2246,
-            1063,
-            2301
-          ],
-          "sourceSymbolId": null
-        },
-        {
-          "id": "s142_L_refined_element_0183_occ",
-          "image": "/library/symbol-crops/v030/s142_L_refined_element_0183.png",
-          "sourceKey": "tranchedino-s142-l",
-          "elementId": "s142_L_refined_element_0183",
-          "bbox": [
-            2020,
-            959,
-            2085,
-            999
-          ],
-          "sourceSymbolId": null
-        },
-        {
-          "id": "s014_L_refined_element_0048_occ",
-          "image": "/library/symbol-crops/v034/s014_L_refined_element_0048.png",
-          "sourceKey": "tranchedino-s014-l",
-          "elementId": "s014_L_refined_element_0048",
-          "bbox": [
-            933,
-            437,
-            1005,
-            468
-          ],
-          "sourceSymbolId": null
-        }
-      ],
-      "description": {
-        "en": "Round loop with a low sweeping right tail.",
-        "sk": "Kruhová slučka s nízkym pravým chvostom."
-      },
-      "composition": {"version":1,"status":"provisional","sampleId":"s064_R_refined_element_0136_occ","counts":{"LINE":1,"DOT":0,"ARC":0,"CURVE":0,"RING":1,"LETTER":0,"DIGIT":0},"primitives":[{"id":"P1","type":"RING","points":[[3,3],[2,2]],"center":[3,3],"size":4,"orientation":null,"curvature":1},{"id":"P2","type":"LINE","points":[[4,5],[9,8]],"center":[6.5,6.5],"size":5.83,"orientation":30.96,"curvature":0}],"relations":[{"source":"P1","target":"P2","topology":"touches","position":"above_left","size":"smaller_than"}]}
     },
     {
       "id": "tranchedino-sym-0365",
@@ -53816,6 +54072,126 @@
       "composition": {"version":2,"status":"provisional","sampleId":"s097_R_refined_element_0157_occ","counts":{"LINE":1,"DOT":0,"ARC":0,"CURVE":0,"RING":0,"LETTER":2,"DIGIT":0},"primitives":[{"id":"P1","type":"LETTER","points":[[3,6],[2,2]],"value":"m","center":[3,6],"size":4,"orientation":null,"curvature":null},{"id":"P2","type":"LINE","points":[[5,7],[9,7]],"center":[7,7],"size":4,"orientation":0,"curvature":0},{"id":"P3","type":"LETTER","points":[[7,2],[1,1]],"value":"o","center":[7,2],"size":2,"orientation":null,"curvature":null}],"relations":[{"source":"P1","target":"P2","topology":"connected","position":"left_of","size":"equal_size","labels":["connected","left_of","equal_size","above"]},{"source":"P1","target":"P3","topology":"disjoint","position":"below_left","size":"larger_than","labels":["disjoint","below_left","larger_than","left_of","below"]},{"source":"P2","target":"P3","topology":"disjoint","position":"below","size":"larger_than","labels":["disjoint","below","larger_than"]}],"characters":{"m":1,"o":1}}
     },
     {
+      "id": "tranchedino-sym-0853",
+      "code": "SYM_0853",
+      "status": "provisional",
+      "samples": [
+        {
+          "id": "s087_R_refined_element_0253_occ",
+          "image": "/library/symbol-crops/v028/s087_R_refined_element_0253.png",
+          "sourceKey": "tranchedino-s087-r",
+          "elementId": "s087_R_refined_element_0253",
+          "bbox": [
+            842,
+            1889,
+            932,
+            1955
+          ],
+          "sourceSymbolId": null
+        },
+        {
+          "id": "s085_L_refined_element_0070_occ",
+          "image": "/library/symbol-crops/v025/s085_L_refined_element_0070.png",
+          "sourceKey": "tranchedino-s085-l",
+          "elementId": "s085_L_refined_element_0070",
+          "bbox": [
+            1368,
+            348,
+            1420,
+            401
+          ],
+          "sourceSymbolId": null
+        },
+        {
+          "id": "s124_L_refined_element_0081_occ",
+          "image": "/library/symbol-crops/v026/s124_L_refined_element_0081.png",
+          "sourceKey": "tranchedino-s124-l",
+          "elementId": "s124_L_refined_element_0081",
+          "bbox": [
+            1896,
+            503,
+            2005,
+            583
+          ],
+          "sourceSymbolId": null
+        },
+        {
+          "id": "s125_R_refined_element_0120_occ",
+          "image": "/library/symbol-crops/v027/s125_R_refined_element_0120.png",
+          "sourceKey": "tranchedino-s125-r",
+          "elementId": "s125_R_refined_element_0120",
+          "bbox": [
+            1007,
+            983,
+            1076,
+            1057
+          ],
+          "sourceSymbolId": null
+        },
+        {
+          "id": "s126_L_refined_element_0171_occ",
+          "image": "/library/symbol-crops/v027/s126_L_refined_element_0171.png",
+          "sourceKey": "tranchedino-s126-l",
+          "elementId": "s126_L_refined_element_0171",
+          "bbox": [
+            935,
+            932,
+            1049,
+            1029
+          ],
+          "sourceSymbolId": null
+        },
+        {
+          "id": "s116_L_refined_element_0208_occ",
+          "image": "/library/symbol-crops/v030/s116_L_refined_element_0208.png",
+          "sourceKey": "tranchedino-s116-l",
+          "elementId": "s116_L_refined_element_0208",
+          "bbox": [
+            840,
+            1984,
+            948,
+            2066
+          ],
+          "sourceSymbolId": null
+        },
+        {
+          "id": "s142_L_refined_element_0186_occ",
+          "image": "/library/symbol-crops/v030/s142_L_refined_element_0186.png",
+          "sourceKey": "tranchedino-s142-l",
+          "elementId": "s142_L_refined_element_0186",
+          "bbox": [
+            2155,
+            960,
+            2244,
+            1036
+          ],
+          "sourceSymbolId": null
+        },
+        {
+          "id": "s160_R_refined_element_0034_occ",
+          "image": "/library/symbol-crops/v036/s160_R_refined_element_0034.png",
+          "sourceKey": "tranchedino-s160-r",
+          "elementId": "s160_R_refined_element_0034",
+          "bbox": [
+            924,
+            1140,
+            1014,
+            1206
+          ],
+          "sourceSymbolId": null
+        }
+      ],
+      "title": {
+        "en": "Loop with a long diagonally crossed tail",
+        "sk": "Slučka s dlhým šikmo prečiarknutým chvostom"
+      },
+      "description": {
+        "en": "Loop with a long diagonally crossed tail.",
+        "sk": "Slučka s dlhým šikmo prečiarknutým chvostom."
+      },
+      "composition": {"version":1,"status":"provisional","sampleId":"s087_R_refined_element_0253_occ","counts":{"LINE":2,"DOT":0,"ARC":0,"CURVE":0,"RING":1,"LETTER":0,"DIGIT":0},"primitives":[{"id":"P1","type":"RING","points":[[2,3],[2,2]],"center":[2,3],"size":4,"orientation":null,"curvature":1},{"id":"P2","type":"LINE","points":[[3,5],[9,8]],"center":[6,6.5],"size":6.71,"orientation":26.57,"curvature":0},{"id":"P3","type":"LINE","points":[[7,2],[3,9]],"center":[5,5.5],"size":8.06,"orientation":119.74,"curvature":0}],"relations":[{"source":"P1","target":"P2","topology":"touches","position":"above_left","size":"smaller_than"},{"source":"P1","target":"P3","topology":"disjoint","position":"above_left","size":"smaller_than"},{"source":"P2","target":"P3","topology":"intersects","position":"below_right","angle":"perpendicular","degrees":87,"size":"equal_size"}]}
+    },
+    {
       "id": "tranchedino-sym-0499",
       "code": "SYM_0499",
       "status": "provisional",
@@ -54031,113 +54407,6 @@
         "tranchedino-sym-0544"
       ],
       "composition": {"version":1,"status":"provisional","sampleId":"s088_L_refined_element_0091_occ","counts":{"LINE":3,"DOT":0,"ARC":0,"CURVE":0,"RING":2,"LETTER":0,"DIGIT":0},"primitives":[{"id":"P1","type":"RING","points":[[2,7],[2,2]],"center":[2,7],"size":4,"orientation":null,"curvature":1},{"id":"P2","type":"LINE","points":[[2,1],[2,7]],"center":[2,4],"size":6,"orientation":90,"curvature":0},{"id":"P3","type":"LINE","points":[[4,7],[7,7]],"center":[5.5,7],"size":3,"orientation":0,"curvature":0},{"id":"P4","type":"RING","points":[[8,3],[1,2]],"center":[8,3],"size":4,"orientation":null,"curvature":1},{"id":"P5","type":"LINE","points":[[7,4],[5,9]],"center":[6,6.5],"size":5.39,"orientation":111.8,"curvature":0}],"relations":[{"source":"P1","target":"P2","topology":"intersects","position":"below","size":"smaller_than"},{"source":"P1","target":"P3","topology":"touches","position":"left_of","size":"larger_than"},{"source":"P1","target":"P4","topology":"disjoint","position":"below_left","size":"equal_size"},{"source":"P1","target":"P5","topology":"disjoint","position":"left_of","size":"smaller_than"},{"source":"P2","target":"P3","topology":"disjoint","position":"above_left","angle":"perpendicular","degrees":90,"size":"larger_than"},{"source":"P2","target":"P4","topology":"disjoint","position":"left_of","size":"larger_than"},{"source":"P2","target":"P5","topology":"disjoint","position":"above_left","angle":"oblique","degrees":22,"size":"equal_size"},{"source":"P3","target":"P4","topology":"disjoint","position":"below_left","size":"smaller_than"},{"source":"P3","target":"P5","topology":"intersects","position":"centered","angle":"oblique","degrees":68,"size":"smaller_than"},{"source":"P4","target":"P5","topology":"touches","position":"above_right","size":"smaller_than"}]}
-    },
-    {
-      "id": "tranchedino-sym-0853",
-      "code": "SYM_0853",
-      "status": "provisional",
-      "samples": [
-        {
-          "id": "s087_R_refined_element_0253_occ",
-          "image": "/library/symbol-crops/v028/s087_R_refined_element_0253.png",
-          "sourceKey": "tranchedino-s087-r",
-          "elementId": "s087_R_refined_element_0253",
-          "bbox": [
-            842,
-            1889,
-            932,
-            1955
-          ],
-          "sourceSymbolId": null
-        },
-        {
-          "id": "s085_L_refined_element_0070_occ",
-          "image": "/library/symbol-crops/v025/s085_L_refined_element_0070.png",
-          "sourceKey": "tranchedino-s085-l",
-          "elementId": "s085_L_refined_element_0070",
-          "bbox": [
-            1368,
-            348,
-            1420,
-            401
-          ],
-          "sourceSymbolId": null
-        },
-        {
-          "id": "s124_L_refined_element_0081_occ",
-          "image": "/library/symbol-crops/v026/s124_L_refined_element_0081.png",
-          "sourceKey": "tranchedino-s124-l",
-          "elementId": "s124_L_refined_element_0081",
-          "bbox": [
-            1896,
-            503,
-            2005,
-            583
-          ],
-          "sourceSymbolId": null
-        },
-        {
-          "id": "s125_R_refined_element_0120_occ",
-          "image": "/library/symbol-crops/v027/s125_R_refined_element_0120.png",
-          "sourceKey": "tranchedino-s125-r",
-          "elementId": "s125_R_refined_element_0120",
-          "bbox": [
-            1007,
-            983,
-            1076,
-            1057
-          ],
-          "sourceSymbolId": null
-        },
-        {
-          "id": "s126_L_refined_element_0171_occ",
-          "image": "/library/symbol-crops/v027/s126_L_refined_element_0171.png",
-          "sourceKey": "tranchedino-s126-l",
-          "elementId": "s126_L_refined_element_0171",
-          "bbox": [
-            935,
-            932,
-            1049,
-            1029
-          ],
-          "sourceSymbolId": null
-        },
-        {
-          "id": "s116_L_refined_element_0208_occ",
-          "image": "/library/symbol-crops/v030/s116_L_refined_element_0208.png",
-          "sourceKey": "tranchedino-s116-l",
-          "elementId": "s116_L_refined_element_0208",
-          "bbox": [
-            840,
-            1984,
-            948,
-            2066
-          ],
-          "sourceSymbolId": null
-        },
-        {
-          "id": "s142_L_refined_element_0186_occ",
-          "image": "/library/symbol-crops/v030/s142_L_refined_element_0186.png",
-          "sourceKey": "tranchedino-s142-l",
-          "elementId": "s142_L_refined_element_0186",
-          "bbox": [
-            2155,
-            960,
-            2244,
-            1036
-          ],
-          "sourceSymbolId": null
-        }
-      ],
-      "title": {
-        "en": "Loop with a long diagonally crossed tail",
-        "sk": "Slučka s dlhým šikmo prečiarknutým chvostom"
-      },
-      "description": {
-        "en": "Loop with a long diagonally crossed tail.",
-        "sk": "Slučka s dlhým šikmo prečiarknutým chvostom."
-      },
-      "composition": {"version":1,"status":"provisional","sampleId":"s087_R_refined_element_0253_occ","counts":{"LINE":2,"DOT":0,"ARC":0,"CURVE":0,"RING":1,"LETTER":0,"DIGIT":0},"primitives":[{"id":"P1","type":"RING","points":[[2,3],[2,2]],"center":[2,3],"size":4,"orientation":null,"curvature":1},{"id":"P2","type":"LINE","points":[[3,5],[9,8]],"center":[6,6.5],"size":6.71,"orientation":26.57,"curvature":0},{"id":"P3","type":"LINE","points":[[7,2],[3,9]],"center":[5,5.5],"size":8.06,"orientation":119.74,"curvature":0}],"relations":[{"source":"P1","target":"P2","topology":"touches","position":"above_left","size":"smaller_than"},{"source":"P1","target":"P3","topology":"disjoint","position":"above_left","size":"smaller_than"},{"source":"P2","target":"P3","topology":"intersects","position":"below_right","angle":"perpendicular","degrees":87,"size":"equal_size"}]}
     },
     {
       "id": "tranchedino-sym-0566",
@@ -76562,6 +76831,174 @@
       "composition": {"version":2,"status":"provisional","sampleId":"s142_L_refined_element_0076_occ","counts":{"LINE":1,"DOT":0,"ARC":0,"CURVE":0,"RING":0,"LETTER":1,"DIGIT":0},"primitives":[{"id":"P1","type":"LETTER","points":[[5,6],[2,2]],"value":"\u03c9","center":[5,6],"size":4,"orientation":null,"curvature":null},{"id":"P2","type":"LINE","points":[[1,1],[9,1]],"center":[5,1],"size":8,"orientation":0,"curvature":0}],"relations":[{"source":"P1","target":"P2","topology":"disjoint","position":"below","size":"smaller_than","labels":["disjoint","below","smaller_than"]}],"characters":{"\u03c9":1}}
     },
     {
+      "id": "tranchedino-sym-0976",
+      "code": "SYM_0976",
+      "status": "provisional",
+      "samples": [
+        {
+          "id": "s053_L_refined_element_0091_occ",
+          "image": "/library/symbol-crops/v026/s053_L_refined_element_0091.png",
+          "sourceKey": "tranchedino-s053-l",
+          "elementId": "s053_L_refined_element_0091",
+          "bbox": [
+            1943,
+            671,
+            1990,
+            727
+          ],
+          "sourceSymbolId": null
+        },
+        {
+          "id": "s167_R_refined_element_0034_occ",
+          "image": "/library/symbol-crops/v036/s167_R_refined_element_0034.png",
+          "sourceKey": "tranchedino-s167-r",
+          "elementId": "s167_R_refined_element_0034",
+          "bbox": [
+            1105,
+            1111,
+            1217,
+            1191
+          ],
+          "sourceSymbolId": null
+        }
+      ],
+      "title": {
+        "en": "R with two slashes on its leg",
+        "sk": "R s dvoma šikmými čiarami na nožičke"
+      },
+      "description": {
+        "en": "R with two slashes on its leg.",
+        "sk": "R s dvoma šikmými čiarami na nožičke."
+      },
+      "composition": {"version":2,"status":"provisional","sampleId":"s053_L_refined_element_0091_occ","counts":{"LINE":2,"DOT":0,"ARC":0,"CURVE":0,"RING":0,"LETTER":1,"DIGIT":0},"primitives":[{"id":"P1","type":"LETTER","points":[[4,5],[2,3]],"value":"R","center":[4,5],"size":6,"orientation":null,"curvature":null},{"id":"P2","type":"LINE","points":[[7,3],[5,8]],"center":[6,5.5],"size":5.39,"orientation":111.8,"curvature":0},{"id":"P3","type":"LINE","points":[[9,3],[7,8]],"center":[8,5.5],"size":5.39,"orientation":111.8,"curvature":0}],"relations":[{"source":"P1","target":"P2","topology":"connected","position":"left_of","size":"equal_size","labels":["connected","left_of","equal_size"]},{"source":"P1","target":"P3","topology":"disjoint","position":"left_of","size":"equal_size","labels":["disjoint","left_of","equal_size"]},{"source":"P2","target":"P3","topology":"disjoint","position":"left_of","angle":"parallel","degrees":0,"size":"equal_size","labels":["disjoint","left_of","parallel","equal_size"]}],"characters":{"R":1}}
+    },
+    {
+      "id": "tranchedino-sym-1375",
+      "code": "SYM_1375",
+      "status": "provisional",
+      "samples": [
+        {
+          "id": "s116_L_refined_element_0199_occ",
+          "image": "/library/symbol-crops/v030/s116_L_refined_element_0199.png",
+          "sourceKey": "tranchedino-s116-l",
+          "elementId": "s116_L_refined_element_0199",
+          "bbox": [
+            820,
+            1525,
+            920,
+            1597
+          ],
+          "sourceSymbolId": null
+        },
+        {
+          "id": "s160_R_refined_element_0037_occ",
+          "image": "/library/symbol-crops/v036/s160_R_refined_element_0037.png",
+          "sourceKey": "tranchedino-s160-r",
+          "elementId": "s160_R_refined_element_0037",
+          "bbox": [
+            920,
+            1220,
+            1006,
+            1281
+          ],
+          "sourceSymbolId": null
+        }
+      ],
+      "title": {
+        "en": "Loop with two slashes across its descending arm",
+        "sk": "Slučka s dvoma šikmými čiarami cez klesajúce rameno"
+      },
+      "description": {
+        "en": "Loop with two slashes across its descending arm.",
+        "sk": "Slučka s dvoma šikmými čiarami cez klesajúce rameno."
+      },
+      "composition": {"version":1,"status":"provisional","sampleId":"s116_L_refined_element_0199_occ","counts":{"LINE":2,"DOT":0,"ARC":0,"CURVE":1,"RING":1,"LETTER":0,"DIGIT":0},"primitives":[{"id":"P1","type":"RING","points":[[2,3],[1,1]],"center":[2,3],"size":2,"orientation":null,"curvature":1},{"id":"P2","type":"CURVE","points":[[3,3],[5,6],[6,7],[8,7],[9,6]],"center":[6,4.83],"size":6.71,"orientation":26.57,"curvature":0.13},{"id":"P3","type":"LINE","points":[[6,3],[4,8]],"center":[5,5.5],"size":5.39,"orientation":111.8,"curvature":0},{"id":"P4","type":"LINE","points":[[8,3],[6,8]],"center":[7,5.5],"size":5.39,"orientation":111.8,"curvature":0}],"relations":[{"source":"P1","target":"P2","topology":"touches","position":"above_left","size":"smaller_than"},{"source":"P1","target":"P3","topology":"disjoint","position":"above_left","size":"smaller_than"},{"source":"P1","target":"P4","topology":"disjoint","position":"above_left","size":"smaller_than"},{"source":"P2","target":"P3","topology":"intersects","position":"above_right","size":"larger_than"},{"source":"P2","target":"P4","topology":"intersects","position":"above_left","size":"larger_than"},{"source":"P3","target":"P4","topology":"disjoint","position":"left_of","angle":"parallel","degrees":0,"size":"equal_size"}]}
+    },
+    {
+      "id": "tranchedino-sym-1607",
+      "code": "SYM_1607",
+      "status": "provisional",
+      "samples": [
+        {
+          "id": "s115_L_refined_element_0184_occ",
+          "image": "/library/symbol-crops/v034/s115_L_refined_element_0184.png",
+          "sourceKey": "tranchedino-s115-l",
+          "elementId": "s115_L_refined_element_0184",
+          "bbox": [
+            1286,
+            1172,
+            1356,
+            1209
+          ],
+          "sourceSymbolId": null
+        },
+        {
+          "id": "s160_R_refined_element_0085_occ",
+          "image": "/library/symbol-crops/v036/s160_R_refined_element_0085.png",
+          "sourceKey": "tranchedino-s160-r",
+          "elementId": "s160_R_refined_element_0085",
+          "bbox": [
+            986,
+            2396,
+            1090,
+            2440
+          ],
+          "sourceSymbolId": null
+        }
+      ],
+      "title": {
+        "en": "Low ring with a right arm and two dots above",
+        "sk": "Dolný krúžok s pravým ramenom a dvoma bodkami hore"
+      },
+      "description": {
+        "en": "Low ring with a right arm and two dots above.",
+        "sk": "Dolný krúžok s pravým ramenom a dvoma bodkami hore."
+      },
+      "composition": {"version":1,"status":"provisional","sampleId":"s115_L_refined_element_0184_occ","counts":{"LINE":1,"DOT":2,"ARC":0,"CURVE":0,"RING":1,"LETTER":0,"DIGIT":0},"primitives":[{"id":"P1","type":"RING","points":[[3,6],[2,2]],"center":[3,6],"size":4,"orientation":null,"curvature":1},{"id":"P2","type":"LINE","points":[[5,6],[9,6]],"center":[7,6],"size":4,"orientation":0,"curvature":0},{"id":"P3","type":"DOT","points":[[6,2]],"center":[6,2],"size":0.55,"orientation":null,"curvature":null},{"id":"P4","type":"DOT","points":[[8,2]],"center":[8,2],"size":0.55,"orientation":null,"curvature":null}],"relations":[{"source":"P1","target":"P2","topology":"touches","position":"left_of","size":"equal_size"},{"source":"P1","target":"P3","topology":"disjoint","position":"below_left","size":"larger_than"},{"source":"P1","target":"P4","topology":"disjoint","position":"below_left","size":"larger_than"},{"source":"P2","target":"P3","topology":"disjoint","position":"below","size":"larger_than"},{"source":"P2","target":"P4","topology":"disjoint","position":"below","size":"larger_than"},{"source":"P3","target":"P4","topology":"disjoint","position":"left_of","size":"equal_size"}]}
+    },
+    {
+      "id": "tranchedino-sym-1699",
+      "code": "SYM_1699",
+      "status": "provisional",
+      "samples": [
+        {
+          "id": "s073_R_refined_element_0126_occ",
+          "sourceKey": "tranchedino-s073-r",
+          "elementId": "s073_R_refined_element_0126",
+          "bbox": [
+            2314,
+            330,
+            2369,
+            416
+          ],
+          "sourceSymbolId": null,
+          "image": "/library/symbol-crops/v035/s073_R_refined_element_0126.png"
+        },
+        {
+          "id": "s160_R_refined_element_0076_occ",
+          "image": "/library/symbol-crops/v036/s160_R_refined_element_0076.png",
+          "sourceKey": "tranchedino-s160-r",
+          "elementId": "s160_R_refined_element_0076",
+          "bbox": [
+            938,
+            2155,
+            1008,
+            2225
+          ],
+          "sourceSymbolId": null
+        }
+      ],
+      "title": {
+        "en": "x with raised “o”",
+        "sk": "x s horným „o“"
+      },
+      "description": {
+        "en": "x with raised “o”.",
+        "sk": "x s horným „o“."
+      },
+      "composition": {"version":2,"status":"provisional","sampleId":"s073_R_refined_element_0126_occ","counts":{"LINE":0,"DOT":0,"ARC":0,"CURVE":0,"RING":0,"LETTER":2,"DIGIT":0},"primitives":[{"id":"P1","type":"LETTER","points":[[3,6],[2,3]],"value":"x","center":[3,6],"size":6,"orientation":null,"curvature":null},{"id":"P2","type":"LETTER","points":[[7,2],[1,1]],"value":"o","center":[7,2],"size":2,"orientation":null,"curvature":null}],"relations":[{"source":"P1","target":"P2","topology":"disjoint","position":"below_left","size":"larger_than","labels":["disjoint","below_left","larger_than","left_of","below"]}],"characters":{"x":1,"o":1}}
+    },
+    {
       "id": "tranchedino-sym-0820",
       "code": "SYM_0820",
       "status": "provisional",
@@ -85639,35 +86076,6 @@
       "composition": {"version":1,"status":"provisional","sampleId":"s053_L_refined_element_0089_occ","counts":{"LINE":4,"DOT":0,"ARC":0,"CURVE":0,"RING":0,"LETTER":0,"DIGIT":0},"primitives":[{"id":"P1","type":"LINE","points":[[6,1],[5,5]],"center":[5.5,3],"size":4.12,"orientation":104.04,"curvature":0},{"id":"P2","type":"LINE","points":[[5,5],[2,5]],"center":[3.5,5],"size":3,"orientation":0,"curvature":0},{"id":"P3","type":"LINE","points":[[5,6],[7,5]],"center":[6,5.5],"size":2.24,"orientation":153.43,"curvature":0},{"id":"P4","type":"LINE","points":[[7,5],[7,9]],"center":[7,7],"size":4,"orientation":90,"curvature":0}],"relations":[{"source":"P1","target":"P2","topology":"connected","position":"above_right","angle":"oblique","degrees":76,"size":"larger_than"},{"source":"P1","target":"P3","topology":"disjoint","position":"above","angle":"oblique","degrees":49,"size":"larger_than"},{"source":"P1","target":"P4","topology":"disjoint","position":"above_left","angle":"oblique","degrees":14,"size":"equal_size"},{"source":"P2","target":"P3","topology":"disjoint","position":"left_of","angle":"oblique","degrees":27,"size":"larger_than"},{"source":"P2","target":"P4","topology":"disjoint","position":"above_left","angle":"perpendicular","degrees":90,"size":"smaller_than"},{"source":"P3","target":"P4","topology":"connected","position":"above_left","angle":"oblique","degrees":63,"size":"smaller_than"}]}
     },
     {
-      "id": "tranchedino-sym-0976",
-      "code": "SYM_0976",
-      "status": "provisional",
-      "samples": [
-        {
-          "id": "s053_L_refined_element_0091_occ",
-          "image": "/library/symbol-crops/v026/s053_L_refined_element_0091.png",
-          "sourceKey": "tranchedino-s053-l",
-          "elementId": "s053_L_refined_element_0091",
-          "bbox": [
-            1943,
-            671,
-            1990,
-            727
-          ],
-          "sourceSymbolId": null
-        }
-      ],
-      "title": {
-        "en": "R with two slashes on its leg",
-        "sk": "R s dvoma šikmými čiarami na nožičke"
-      },
-      "description": {
-        "en": "R with two slashes on its leg.",
-        "sk": "R s dvoma šikmými čiarami na nožičke."
-      },
-      "composition": {"version":2,"status":"provisional","sampleId":"s053_L_refined_element_0091_occ","counts":{"LINE":2,"DOT":0,"ARC":0,"CURVE":0,"RING":0,"LETTER":1,"DIGIT":0},"primitives":[{"id":"P1","type":"LETTER","points":[[4,5],[2,3]],"value":"R","center":[4,5],"size":6,"orientation":null,"curvature":null},{"id":"P2","type":"LINE","points":[[7,3],[5,8]],"center":[6,5.5],"size":5.39,"orientation":111.8,"curvature":0},{"id":"P3","type":"LINE","points":[[9,3],[7,8]],"center":[8,5.5],"size":5.39,"orientation":111.8,"curvature":0}],"relations":[{"source":"P1","target":"P2","topology":"connected","position":"left_of","size":"equal_size","labels":["connected","left_of","equal_size"]},{"source":"P1","target":"P3","topology":"disjoint","position":"left_of","size":"equal_size","labels":["disjoint","left_of","equal_size"]},{"source":"P2","target":"P3","topology":"disjoint","position":"left_of","angle":"parallel","degrees":0,"size":"equal_size","labels":["disjoint","left_of","parallel","equal_size"]}],"characters":{"R":1}}
-    },
-    {
       "id": "tranchedino-sym-0977",
       "code": "SYM_0977",
       "status": "provisional",
@@ -93643,35 +94051,6 @@
       "composition": {"version":1,"status":"provisional","sampleId":"s116_L_refined_element_0196_occ","counts":{"LINE":0,"DOT":1,"ARC":0,"CURVE":1,"RING":1,"LETTER":0,"DIGIT":0},"primitives":[{"id":"P1","type":"DOT","points":[[2,1]],"center":[2,1],"size":0.55,"orientation":null,"curvature":null},{"id":"P2","type":"RING","points":[[2,4],[1,1]],"center":[2,4],"size":2,"orientation":null,"curvature":1},{"id":"P3","type":"CURVE","points":[[3,4],[5,5],[6,8],[7,8],[9,7]],"center":[6,5.76],"size":6.71,"orientation":26.57,"curvature":0.1}],"relations":[{"source":"P1","target":"P2","topology":"disjoint","position":"above","size":"smaller_than"},{"source":"P1","target":"P3","topology":"disjoint","position":"above_left","size":"smaller_than"},{"source":"P2","target":"P3","topology":"touches","position":"above_left","size":"smaller_than"}]}
     },
     {
-      "id": "tranchedino-sym-1375",
-      "code": "SYM_1375",
-      "status": "provisional",
-      "samples": [
-        {
-          "id": "s116_L_refined_element_0199_occ",
-          "image": "/library/symbol-crops/v030/s116_L_refined_element_0199.png",
-          "sourceKey": "tranchedino-s116-l",
-          "elementId": "s116_L_refined_element_0199",
-          "bbox": [
-            820,
-            1525,
-            920,
-            1597
-          ],
-          "sourceSymbolId": null
-        }
-      ],
-      "title": {
-        "en": "Loop with two slashes across its descending arm",
-        "sk": "Slučka s dvoma šikmými čiarami cez klesajúce rameno"
-      },
-      "description": {
-        "en": "Loop with two slashes across its descending arm.",
-        "sk": "Slučka s dvoma šikmými čiarami cez klesajúce rameno."
-      },
-      "composition": {"version":1,"status":"provisional","sampleId":"s116_L_refined_element_0199_occ","counts":{"LINE":2,"DOT":0,"ARC":0,"CURVE":1,"RING":1,"LETTER":0,"DIGIT":0},"primitives":[{"id":"P1","type":"RING","points":[[2,3],[1,1]],"center":[2,3],"size":2,"orientation":null,"curvature":1},{"id":"P2","type":"CURVE","points":[[3,3],[5,6],[6,7],[8,7],[9,6]],"center":[6,4.83],"size":6.71,"orientation":26.57,"curvature":0.13},{"id":"P3","type":"LINE","points":[[6,3],[4,8]],"center":[5,5.5],"size":5.39,"orientation":111.8,"curvature":0},{"id":"P4","type":"LINE","points":[[8,3],[6,8]],"center":[7,5.5],"size":5.39,"orientation":111.8,"curvature":0}],"relations":[{"source":"P1","target":"P2","topology":"touches","position":"above_left","size":"smaller_than"},{"source":"P1","target":"P3","topology":"disjoint","position":"above_left","size":"smaller_than"},{"source":"P1","target":"P4","topology":"disjoint","position":"above_left","size":"smaller_than"},{"source":"P2","target":"P3","topology":"intersects","position":"above_right","size":"larger_than"},{"source":"P2","target":"P4","topology":"intersects","position":"above_left","size":"larger_than"},{"source":"P3","target":"P4","topology":"disjoint","position":"left_of","angle":"parallel","degrees":0,"size":"equal_size"}]}
-    },
-    {
       "id": "tranchedino-sym-1376",
       "code": "SYM_1376",
       "status": "provisional",
@@ -99501,35 +99880,6 @@
       "composition": {"version":1,"status":"provisional","sampleId":"s115_L_refined_element_0181_occ","counts":{"LINE":3,"DOT":0,"ARC":0,"CURVE":0,"RING":2,"LETTER":0,"DIGIT":0},"primitives":[{"id":"P1","type":"LINE","points":[[1,5],[9,5]],"center":[5,5],"size":8,"orientation":0,"curvature":0},{"id":"P2","type":"LINE","points":[[3,5],[3,9]],"center":[3,7],"size":4,"orientation":90,"curvature":0},{"id":"P3","type":"LINE","points":[[7,5],[7,9]],"center":[7,7],"size":4,"orientation":90,"curvature":0},{"id":"P4","type":"RING","points":[[3,3],[2,1]],"center":[3,3],"size":4,"orientation":null,"curvature":1},{"id":"P5","type":"RING","points":[[7,3],[2,1]],"center":[7,3],"size":4,"orientation":null,"curvature":1}],"relations":[{"source":"P1","target":"P2","topology":"touches","position":"above_right","angle":"perpendicular","degrees":90,"size":"larger_than"},{"source":"P1","target":"P3","topology":"touches","position":"above_left","angle":"perpendicular","degrees":90,"size":"larger_than"},{"source":"P1","target":"P4","topology":"disjoint","position":"below_right","size":"larger_than"},{"source":"P1","target":"P5","topology":"disjoint","position":"below_left","size":"larger_than"},{"source":"P2","target":"P3","topology":"disjoint","position":"left_of","angle":"parallel","degrees":0,"size":"equal_size"},{"source":"P2","target":"P4","topology":"disjoint","position":"below","size":"equal_size"},{"source":"P2","target":"P5","topology":"disjoint","position":"below_left","size":"equal_size"},{"source":"P3","target":"P4","topology":"disjoint","position":"below_right","size":"equal_size"},{"source":"P3","target":"P5","topology":"disjoint","position":"below","size":"equal_size"},{"source":"P4","target":"P5","topology":"touches","position":"left_of","size":"equal_size"}]}
     },
     {
-      "id": "tranchedino-sym-1607",
-      "code": "SYM_1607",
-      "status": "provisional",
-      "samples": [
-        {
-          "id": "s115_L_refined_element_0184_occ",
-          "image": "/library/symbol-crops/v034/s115_L_refined_element_0184.png",
-          "sourceKey": "tranchedino-s115-l",
-          "elementId": "s115_L_refined_element_0184",
-          "bbox": [
-            1286,
-            1172,
-            1356,
-            1209
-          ],
-          "sourceSymbolId": null
-        }
-      ],
-      "title": {
-        "en": "Low ring with a right arm and two dots above",
-        "sk": "Dolný krúžok s pravým ramenom a dvoma bodkami hore"
-      },
-      "description": {
-        "en": "Low ring with a right arm and two dots above.",
-        "sk": "Dolný krúžok s pravým ramenom a dvoma bodkami hore."
-      },
-      "composition": {"version":1,"status":"provisional","sampleId":"s115_L_refined_element_0184_occ","counts":{"LINE":1,"DOT":2,"ARC":0,"CURVE":0,"RING":1,"LETTER":0,"DIGIT":0},"primitives":[{"id":"P1","type":"RING","points":[[3,6],[2,2]],"center":[3,6],"size":4,"orientation":null,"curvature":1},{"id":"P2","type":"LINE","points":[[5,6],[9,6]],"center":[7,6],"size":4,"orientation":0,"curvature":0},{"id":"P3","type":"DOT","points":[[6,2]],"center":[6,2],"size":0.55,"orientation":null,"curvature":null},{"id":"P4","type":"DOT","points":[[8,2]],"center":[8,2],"size":0.55,"orientation":null,"curvature":null}],"relations":[{"source":"P1","target":"P2","topology":"touches","position":"left_of","size":"equal_size"},{"source":"P1","target":"P3","topology":"disjoint","position":"below_left","size":"larger_than"},{"source":"P1","target":"P4","topology":"disjoint","position":"below_left","size":"larger_than"},{"source":"P2","target":"P3","topology":"disjoint","position":"below","size":"larger_than"},{"source":"P2","target":"P4","topology":"disjoint","position":"below","size":"larger_than"},{"source":"P3","target":"P4","topology":"disjoint","position":"left_of","size":"equal_size"}]}
-    },
-    {
       "id": "tranchedino-sym-1608",
       "code": "SYM_1608",
       "status": "provisional",
@@ -101749,35 +102099,6 @@
       "composition": {"version":2,"status":"provisional","sampleId":"s073_R_refined_element_0122_occ","counts":{"LINE":0,"DOT":0,"ARC":0,"CURVE":0,"RING":0,"LETTER":2,"DIGIT":0},"primitives":[{"id":"P1","type":"LETTER","points":[[3,6],[2,3]],"value":"y","center":[3,6],"size":6,"orientation":null,"curvature":null},{"id":"P2","type":"LETTER","points":[[7,2],[1,1]],"value":"u","center":[7,2],"size":2,"orientation":null,"curvature":null}],"relations":[{"source":"P1","target":"P2","topology":"disjoint","position":"below_left","size":"larger_than","labels":["disjoint","below_left","larger_than","left_of","below"]}],"characters":{"y":1,"u":1}}
     },
     {
-      "id": "tranchedino-sym-1699",
-      "code": "SYM_1699",
-      "status": "provisional",
-      "samples": [
-        {
-          "id": "s073_R_refined_element_0126_occ",
-          "sourceKey": "tranchedino-s073-r",
-          "elementId": "s073_R_refined_element_0126",
-          "bbox": [
-            2314,
-            330,
-            2369,
-            416
-          ],
-          "sourceSymbolId": null,
-          "image": "/library/symbol-crops/v035/s073_R_refined_element_0126.png"
-        }
-      ],
-      "title": {
-        "en": "x with raised “o”",
-        "sk": "x s horným „o“"
-      },
-      "description": {
-        "en": "x with raised “o”.",
-        "sk": "x s horným „o“."
-      },
-      "composition": {"version":2,"status":"provisional","sampleId":"s073_R_refined_element_0126_occ","counts":{"LINE":0,"DOT":0,"ARC":0,"CURVE":0,"RING":0,"LETTER":2,"DIGIT":0},"primitives":[{"id":"P1","type":"LETTER","points":[[3,6],[2,3]],"value":"x","center":[3,6],"size":6,"orientation":null,"curvature":null},{"id":"P2","type":"LETTER","points":[[7,2],[1,1]],"value":"o","center":[7,2],"size":2,"orientation":null,"curvature":null}],"relations":[{"source":"P1","target":"P2","topology":"disjoint","position":"below_left","size":"larger_than","labels":["disjoint","below_left","larger_than","left_of","below"]}],"characters":{"x":1,"o":1}}
-    },
-    {
       "id": "tranchedino-sym-1712",
       "code": "SYM_1712",
       "status": "provisional",
@@ -103922,6 +104243,180 @@
         "sk": "no s vlnovkou nad o."
       },
       "composition": {"version":2,"status":"provisional","sampleId":"s155_L_refined_element_0143_occ","counts":{"LINE":0,"DOT":0,"ARC":0,"CURVE":1,"RING":0,"LETTER":2,"DIGIT":0},"primitives":[{"id":"P1","type":"LETTER","points":[[3,6],[2,2]],"value":"n","center":[3,6],"size":4,"orientation":null,"curvature":null},{"id":"P2","type":"LETTER","points":[[7,6],[2,2]],"value":"o","center":[7,6],"size":4,"orientation":null,"curvature":null},{"id":"P3","type":"CURVE","points":[[5,1],[6,0],[8,3],[9,1]],"center":[7,1.25],"size":4,"orientation":0,"curvature":0.12}],"relations":[{"source":"P1","target":"P2","topology":"touches","position":"left_of","size":"equal_size","labels":["touches","left_of","equal_size"]},{"source":"P1","target":"P3","topology":"disjoint","position":"below_left","size":"equal_size","labels":["disjoint","below_left","equal_size","left_of","below"]},{"source":"P2","target":"P3","topology":"disjoint","position":"below","size":"equal_size","labels":["disjoint","below","equal_size"]}],"characters":{"n":1,"o":1}}
+    },
+    {
+      "id": "tranchedino-sym-1799",
+      "code": "SYM_1799",
+      "status": "provisional",
+      "samples": [
+        {
+          "id": "s160_R_refined_element_0070_occ",
+          "image": "/library/symbol-crops/v036/s160_R_refined_element_0070.png",
+          "sourceKey": "tranchedino-s160-r",
+          "elementId": "s160_R_refined_element_0070",
+          "bbox": [
+            939,
+            2032,
+            1022,
+            2081
+          ],
+          "sourceSymbolId": null
+        }
+      ],
+      "title": {
+        "en": "x with “o” on the right",
+        "sk": "x so znakom „o“ vpravo"
+      },
+      "description": {
+        "en": "x with “o” on the right.",
+        "sk": "x so znakom „o“ vpravo."
+      },
+      "composition": {"version":2,"status":"provisional","sampleId":"s160_R_refined_element_0070_occ","counts":{"LINE":0,"DOT":0,"ARC":0,"CURVE":0,"RING":0,"LETTER":2,"DIGIT":0},"primitives":[{"id":"P1","type":"LETTER","points":[[3,5],[2,3]],"value":"x","center":[3,5],"size":6,"orientation":null,"curvature":null},{"id":"P2","type":"LETTER","points":[[7,5],[1,2]],"value":"o","center":[7,5],"size":4,"orientation":null,"curvature":null}],"relations":[{"source":"P1","target":"P2","topology":"disjoint","position":"left_of","size":"larger_than","labels":["disjoint","left_of","larger_than"]}],"characters":{"x":1,"o":1}}
+    },
+    {
+      "id": "tranchedino-sym-1800",
+      "code": "SYM_1800",
+      "status": "provisional",
+      "samples": [
+        {
+          "id": "s160_R_refined_element_0073_occ",
+          "image": "/library/symbol-crops/v036/s160_R_refined_element_0073.png",
+          "sourceKey": "tranchedino-s160-r",
+          "elementId": "s160_R_refined_element_0073",
+          "bbox": [
+            947,
+            2104,
+            1013,
+            2149
+          ],
+          "sourceSymbolId": null
+        }
+      ],
+      "title": {
+        "en": "x with a low “o” on the left",
+        "sk": "x so znakom „o“ vľavo dole"
+      },
+      "description": {
+        "en": "x with a low “o” on the left.",
+        "sk": "x so znakom „o“ vľavo dole."
+      },
+      "composition": {"version":2,"status":"provisional","sampleId":"s160_R_refined_element_0073_occ","counts":{"LINE":0,"DOT":0,"ARC":0,"CURVE":0,"RING":0,"LETTER":2,"DIGIT":0},"primitives":[{"id":"P1","type":"LETTER","points":[[5,5],[3,3]],"value":"x","center":[5,5],"size":6,"orientation":null,"curvature":null},{"id":"P2","type":"LETTER","points":[[2,6],[1,1]],"value":"o","center":[2,6],"size":2,"orientation":null,"curvature":null}],"relations":[{"source":"P1","target":"P2","topology":"intersects","position":"right_of","size":"larger_than","labels":["intersects","right_of","larger_than","above"]}],"characters":{"x":1,"o":1}}
+    },
+    {
+      "id": "tranchedino-sym-1801",
+      "code": "SYM_1801",
+      "status": "provisional",
+      "samples": [
+        {
+          "id": "s160_R_refined_element_0079_occ",
+          "image": "/library/symbol-crops/v036/s160_R_refined_element_0079.png",
+          "sourceKey": "tranchedino-s160-r",
+          "elementId": "s160_R_refined_element_0079",
+          "bbox": [
+            954,
+            2244,
+            1018,
+            2300
+          ],
+          "sourceSymbolId": null
+        }
+      ],
+      "title": {
+        "en": "x with a low “o” on the right",
+        "sk": "x so znakom „o“ vpravo dole"
+      },
+      "description": {
+        "en": "x with a low “o” on the right.",
+        "sk": "x so znakom „o“ vpravo dole."
+      },
+      "composition": {"version":2,"status":"provisional","sampleId":"s160_R_refined_element_0079_occ","counts":{"LINE":0,"DOT":0,"ARC":0,"CURVE":0,"RING":0,"LETTER":2,"DIGIT":0},"primitives":[{"id":"P1","type":"LETTER","points":[[4,4],[3,3]],"value":"x","center":[4,4],"size":6,"orientation":null,"curvature":null},{"id":"P2","type":"LETTER","points":[[7,7],[1,1]],"value":"o","center":[7,7],"size":2,"orientation":null,"curvature":null}],"relations":[{"source":"P1","target":"P2","topology":"intersects","position":"above_left","size":"larger_than","labels":["intersects","above_left","larger_than","left_of","above"]}],"characters":{"x":1,"o":1}}
+    },
+    {
+      "id": "tranchedino-sym-1802",
+      "code": "SYM_1802",
+      "status": "provisional",
+      "samples": [
+        {
+          "id": "s160_R_refined_element_0082_occ",
+          "image": "/library/symbol-crops/v036/s160_R_refined_element_0082.png",
+          "sourceKey": "tranchedino-s160-r",
+          "elementId": "s160_R_refined_element_0082",
+          "bbox": [
+            957,
+            2304,
+            1022,
+            2364
+          ],
+          "sourceSymbolId": null
+        }
+      ],
+      "title": {
+        "en": "x with “o” above and below",
+        "sk": "x so znakom „o“ hore aj dole"
+      },
+      "description": {
+        "en": "x with “o” above and below.",
+        "sk": "x so znakom „o“ hore aj dole."
+      },
+      "composition": {"version":2,"status":"provisional","sampleId":"s160_R_refined_element_0082_occ","counts":{"LINE":0,"DOT":0,"ARC":0,"CURVE":0,"RING":0,"LETTER":3,"DIGIT":0},"primitives":[{"id":"P1","type":"LETTER","points":[[5,5],[2,2]],"value":"x","center":[5,5],"size":4,"orientation":null,"curvature":null},{"id":"P2","type":"LETTER","points":[[5,1],[1,1]],"value":"o","center":[5,1],"size":2,"orientation":null,"curvature":null},{"id":"P3","type":"LETTER","points":[[5,8],[1,1]],"value":"o","center":[5,8],"size":2,"orientation":null,"curvature":null}],"relations":[{"source":"P1","target":"P2","topology":"disjoint","position":"below","size":"larger_than","labels":["disjoint","below","larger_than"]},{"source":"P1","target":"P3","topology":"touches","position":"above","size":"larger_than","labels":["touches","above","larger_than"]},{"source":"P2","target":"P3","topology":"disjoint","position":"above","size":"equal_size","labels":["disjoint","above","equal_size"]}],"characters":{"x":1,"o":2}}
+    },
+    {
+      "id": "tranchedino-sym-1803",
+      "code": "SYM_1803",
+      "status": "provisional",
+      "samples": [
+        {
+          "id": "s160_R_refined_element_0088_occ",
+          "image": "/library/symbol-crops/v036/s160_R_refined_element_0088.png",
+          "sourceKey": "tranchedino-s160-r",
+          "elementId": "s160_R_refined_element_0088",
+          "bbox": [
+            995,
+            2482,
+            1114,
+            2537
+          ],
+          "sourceSymbolId": null
+        }
+      ],
+      "title": {
+        "en": "Low ring with a right arm and three dots above",
+        "sk": "Dolný krúžok s ramenom doprava a tromi bodkami nad ním"
+      },
+      "description": {
+        "en": "Low ring with a right arm and three dots above.",
+        "sk": "Dolný krúžok s ramenom doprava a tromi bodkami nad ním."
+      },
+      "composition": {"version":1,"status":"provisional","sampleId":"s160_R_refined_element_0088_occ","counts":{"LINE":1,"DOT":3,"ARC":0,"CURVE":0,"RING":1,"LETTER":0,"DIGIT":0},"primitives":[{"id":"P1","type":"RING","points":[[3,6],[2,2]],"center":[3,6],"size":4,"orientation":null,"curvature":1},{"id":"P2","type":"LINE","points":[[5,6],[9,6]],"center":[7,6],"size":4,"orientation":0,"curvature":0},{"id":"P3","type":"DOT","points":[[5,2]],"center":[5,2],"size":0.55,"orientation":null,"curvature":null},{"id":"P4","type":"DOT","points":[[7,2]],"center":[7,2],"size":0.55,"orientation":null,"curvature":null},{"id":"P5","type":"DOT","points":[[9,2]],"center":[9,2],"size":0.55,"orientation":null,"curvature":null}],"relations":[{"source":"P1","target":"P2","topology":"touches","position":"left_of","size":"equal_size"},{"source":"P1","target":"P3","topology":"disjoint","position":"below_left","size":"larger_than"},{"source":"P1","target":"P4","topology":"disjoint","position":"below_left","size":"larger_than"},{"source":"P1","target":"P5","topology":"disjoint","position":"below_left","size":"larger_than"},{"source":"P2","target":"P3","topology":"disjoint","position":"below_right","size":"larger_than"},{"source":"P2","target":"P4","topology":"disjoint","position":"below","size":"larger_than"},{"source":"P2","target":"P5","topology":"disjoint","position":"below_left","size":"larger_than"},{"source":"P3","target":"P4","topology":"disjoint","position":"left_of","size":"equal_size"},{"source":"P3","target":"P5","topology":"disjoint","position":"left_of","size":"equal_size"},{"source":"P4","target":"P5","topology":"disjoint","position":"left_of","size":"equal_size"}]}
+    },
+    {
+      "id": "tranchedino-sym-1804",
+      "code": "SYM_1804",
+      "status": "provisional",
+      "samples": [
+        {
+          "id": "s160_R_refined_element_0091_occ",
+          "image": "/library/symbol-crops/v036/s160_R_refined_element_0091.png",
+          "sourceKey": "tranchedino-s160-r",
+          "elementId": "s160_R_refined_element_0091",
+          "bbox": [
+            928,
+            1709,
+            1016,
+            1783
+          ],
+          "sourceSymbolId": null
+        }
+      ],
+      "title": {
+        "en": "Cancelled figure with a ring and crossing strokes",
+        "sk": "Prečiarknutá značka s krúžkom a krížiacimi sa ťahmi"
+      },
+      "description": {
+        "en": "Cancelled figure with a ring and crossing strokes.",
+        "sk": "Prečiarknutá značka s krúžkom a krížiacimi sa ťahmi."
+      },
+      "composition": {"version":1,"status":"provisional","sampleId":"s160_R_refined_element_0091_occ","counts":{"LINE":2,"DOT":0,"ARC":0,"CURVE":1,"RING":1,"LETTER":0,"DIGIT":0},"primitives":[{"id":"P1","type":"CURVE","points":[[1,4],[1,3],[4,4],[6,5]],"center":[3.5,4.29],"size":5.1,"orientation":11.31,"curvature":0.07},{"id":"P2","type":"RING","points":[[6,5],[2,2]],"center":[6,5],"size":4,"orientation":null,"curvature":1},{"id":"P3","type":"LINE","points":[[2,8],[9,1]],"center":[5.5,4.5],"size":9.9,"orientation":135,"curvature":0},{"id":"P4","type":"LINE","points":[[5,1],[5,6]],"center":[5,3.5],"size":5,"orientation":90,"curvature":0}],"relations":[{"source":"P1","target":"P2","topology":"intersects","position":"left_of","size":"larger_than"},{"source":"P1","target":"P3","topology":"intersects","position":"left_of","size":"smaller_than"},{"source":"P1","target":"P4","topology":"intersects","position":"below_left","size":"equal_size"},{"source":"P2","target":"P3","topology":"intersects","position":"centered","size":"smaller_than"},{"source":"P2","target":"P4","topology":"intersects","position":"below_right","size":"smaller_than"},{"source":"P3","target":"P4","topology":"intersects","position":"below","angle":"oblique","degrees":45,"size":"larger_than"}]}
     },
     {
       "id": "tranchedino-s087-r-element-75",

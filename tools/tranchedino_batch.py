@@ -10,14 +10,15 @@ import numpy as np
 if __package__:
     from .ink_bounds import ink_bounds
     from .tranchedino_guides import GUIDES
-    from . import tranchedino_026, tranchedino_027, tranchedino_028, tranchedino_029, tranchedino_030, tranchedino_032, tranchedino_034
+    from . import tranchedino_026, tranchedino_027, tranchedino_028, tranchedino_029, tranchedino_030, tranchedino_032, tranchedino_034, tranchedino_036
 else:
     from ink_bounds import ink_bounds
     from tranchedino_guides import GUIDES
-    import tranchedino_026, tranchedino_027, tranchedino_028, tranchedino_029, tranchedino_030, tranchedino_032, tranchedino_034
+    import tranchedino_026, tranchedino_027, tranchedino_028, tranchedino_029, tranchedino_030, tranchedino_032, tranchedino_034, tranchedino_036
 
 SUPPLEMENTS = {'026': tranchedino_026, '027': tranchedino_027, '028': tranchedino_028,
-               '029': tranchedino_029, '030': tranchedino_030, '032': tranchedino_032, '034': tranchedino_034}
+               '029': tranchedino_029, '030': tranchedino_030, '032': tranchedino_032, '034': tranchedino_034,
+               '036': tranchedino_036}
 RELEASE = {pid: version for version, batch in SUPPLEMENTS.items() for pid in batch.PAGES}
 
 PDF_SHA = "b8c4d906f8834bd4e204c8588ef911651490fe4526ea887e7054ced391775152"
@@ -104,6 +105,7 @@ def page_data(pid, lines, source, check, assignments):
     version = '0.' + release[1:] if batch else '0.24' if pid in NEW_PAGES else '0.23'
     status = 'ai_preliminary_visual_v' + version.replace('.', '')
     guides = (batch.GUIDES if batch else GUIDES).get(pid, {}).copy()
+    extensions = getattr(batch, 'INK_EXTENSIONS', {}).get(pid, {}).copy()
     order = []
     sections, entries, elements, mappings = [], [], [], []
     subdir = 'v' + release if batch else 'v024'
@@ -140,6 +142,9 @@ def page_data(pid, lines, source, check, assignments):
                 roi = [int(v)+shift for v, shift in zip(coords.split(','), (dx,dy,dx,dy), strict=True)]
                 guide = guides.pop(len(order)+1, None)
                 bbox = ink_bounds(gray, [2*v for v in roi], guide)
+                extension = extensions.pop(len(order)+1, None)
+                if extension:
+                    bbox = union([bbox, extension])
                 crop = image.crop(bbox)
                 if paired or unfilled:
                     role = 'ciphertext' if i else 'plaintext'
@@ -153,7 +158,13 @@ def page_data(pid, lines, source, check, assignments):
                 glyph = label.startswith('@')
                 kind = 'symbol' if glyph else 'unknown' if label == '~' else 'readable'
                 text = label.rstrip('*~').replace('_', ' ') if kind == 'readable' and label != '?' else None
+                # @code=reading retains both labels on a single decorated sign.
+                if glyph and '=' in label:
+                    label, text = label.split('=', 1)
+                    check(text and not text.startswith('@'), token)
                 flags = []
+                if pid == 's160_R' and name == 'unassigned_standalone':
+                    flags.append('cancelled_sign_review')
                 if label.endswith('~') and label != '~':
                     flags.append('reading_review')
                 if label.endswith('*'):
@@ -187,6 +198,7 @@ def page_data(pid, lines, source, check, assignments):
                     plaintext_element_ids=ids[:1], ciphertext_alternatives=alternatives,
                     mapping_type='one_to_many' if len(alternatives)>1 else 'one_to_one'))
 
+    check(not extensions, f'Unused ink extensions for {pid}')
     check(not guides, f'Unused separation guides for {pid}: {list(guides)}')
     (source / archive).parent.mkdir(parents=True, exist_ok=True)
     (source / archive).write_bytes(buffer.getvalue())
@@ -199,6 +211,8 @@ def page_data(pid, lines, source, check, assignments):
         notes=['Full facsimile leaf. Visible groups and associations are preliminary. Adjacent strokes may overlap.',
                'Separator dots and leaders excluded. Review marked readings and unclassified marks.'])
     groups = []
+    if pid == 's160_R':
+        metadata['notes'].append('A cancelled figure beside Non is recorded separately. Only the replacement 70 is paired with Non.')
     if pid == 's157_L':
         metadata['notes'].append('The x and y labels are unfilled. Review the grouping of the large marks beside S. Ludouico and An.')
     if pid == 's157_R':

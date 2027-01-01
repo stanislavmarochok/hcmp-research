@@ -1,6 +1,21 @@
-# Tranchedino v0.35
+# Tranchedino v0.36
 
 Select **Complete dataset** for the current HCMP v1 release. The original ZIP button and CLI export still provide v0.20. Earlier releases remain available at their original paths.
+
+The [release record](../library/tranchedino/v036/conversion_audit.json) adds four full leaves with 79 mapped pairs, four folio numbers and one separately recorded cancelled sign. All 163 new elements have a transcription, a visual class or both. The collection now contains 68 primary pages, 3,177 pairs, 8,840 elements and 1,401 provisional classes. The 64 earlier annotations are unchanged apart from their release number. The new leaves belong to the unassigned split.
+
+| Page | Folio | Pairs | Elements | Readings | Marks | Tentative readings |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| s140_R | 136r | 21 | 43 | 43 | 0 | 10 |
+| s160_R | 156r | 28 | 58 | 52 | 12 | 7 |
+| s166_R | 162r | 12 | 25 | 25 | 0 | 4 |
+| s167_R | 163r | 18 | 37 | 34 | 3 | 11 |
+
+In [the source labels](tranchedino-036.txt), `~` marks a tentative reading. The form `@1699=xᵒ` keeps a visual assignment and a reading together. Six elements have both labels. The x forms on folio 156r preserve the positions of their smaller o components. The cancelled figure next to *Non* is indexed as SYM_1804 and excluded from the mapping. The replacement 70 is paired with *Non*. All readings and assignments are preliminary.
+
+[Stroke guides](tranchedino_036.py) separate touching lines and include two faint stroke extensions. The crop archive stores the original RGB pixels inside each rectangle. The [new classes](tranchedino-036-shapes.txt) have bilingual names and [geometric traces](symbol-traces.txt). Nine occurrences reuse previous classes.
+
+## Tranchedino v0.35
 
 The [review record](../library/tranchedino/v035/conversion_audit.json) covers the 64 manuscript pages and the 2,757 previously indexed marks. The review changed 31 element boxes, revised five readings and consolidated five duplicate classes. Six previously unidentified signs received provisional assignments. The remaining unidentified sign is s087_R element 75. Other gaps in transcription, including missing text, are listed in [missing-readings.csv](../library/tranchedino/v035/missing-readings.csv).
 
@@ -251,7 +266,7 @@ Run `python tools/tranchedino.py rebuild-symbols` to rebuild the public catalog 
 
 The public index covers every annotated symbol occurrence. The bilingual visual identifications live in `tools/tranchedino-shapes.tsv`. Each sample reference gives the source page and element number, e.g. `s052_L:0097`. Review the original ink, including orientation, loops, dots and crossings, before adding a sample to a group. Keep existing group codes stable. A distinctive shape may have one sample. Omitted occurrences appear individually as unidentified with a page reference. All groups are provisional and describe handwriting only.
 
-The public catalog records the source document, element, box and original ID for each crop. The v0.35 annotations, viewer, task exports and `library/catalog.json` share the same codes. Existing links to formerly unidentified symbols resolve to the corresponding shape.
+The public catalog records the source document, element, box and original ID for each crop. The v0.36 annotations, viewer, task exports and `library/catalog.json` share the same codes. Existing links to formerly unidentified symbols resolve to the corresponding shape.
 
 ## Source release
 

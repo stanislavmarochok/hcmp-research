@@ -1,0 +1,6 @@
+1799|x with “o” on the right|x so znakom „o“ vpravo
+1800|x with a low “o” on the left|x so znakom „o“ vľavo dole
+1801|x with a low “o” on the right|x so znakom „o“ vpravo dole
+1802|x with “o” above and below|x so znakom „o“ hore aj dole
+1803|Low ring with a right arm and three dots above|Dolný krúžok s ramenom doprava a tromi bodkami nad ním
+1804|Cancelled figure with a ring and crossing strokes|Prečiarknutá značka s krúžkom a krížiacimi sa ťahmi

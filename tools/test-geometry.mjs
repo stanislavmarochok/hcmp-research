@@ -7,12 +7,16 @@ const read=async file=>JSON.parse(await readFile(new URL("../library/"+file+".js
 const {symbols}=await read("catalog");
 const archived=(await read("legacy-references")).symbols;
 const all=[...symbols,...archived];
-assert.equal(symbols.length,1396);
+assert.equal(symbols.length,1402);
 for (const [i,vowel] of [..."aeiou"].entries()) {
   for (const [start,base] of [[847,null],[1651,"D"],[1656,"P"]]) {
     const {composition}=symbols.find(s=>s.code==="SYM_"+String(start+i).padStart(4,"0"));
     assert.deepEqual(composition.characters,base?{[base]:1,[vowel]:1}:{[vowel]:1});
   }
+}
+for(const id of [1699,1799,1800,1801,1802]){
+  const {composition}=symbols.find(s=>s.code==="SYM_"+id);
+  assert.deepEqual(composition.characters,{x:1,o:id===1802?2:1});
 }
 for (const s of symbols) {
   for (const [,letter] of s.title.en.matchAll(/“([a-zA-Z0-9])”/gu)) {

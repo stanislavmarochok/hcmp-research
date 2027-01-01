@@ -1518,3 +1518,9 @@ tranchedino-sym-1795 9:5623 1191
 tranchedino-sym-1796 ω:5622 1191
 tranchedino-sym-1797 z:5622 1191
 tranchedino-sym-1798 n:3622 o:7622 c51608391
+tranchedino-sym-1799 x:3523 o:7512
+tranchedino-sym-1800 x:5533 o:2611
+tranchedino-sym-1801 x:4433 o:7711
+tranchedino-sym-1802 x:5522 o:5111 o:5811
+tranchedino-sym-1803 r3622 5696 d52 d72 d92
+tranchedino-sym-1804 c14134465 r6522 2891 5156

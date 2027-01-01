@@ -1,6 +1,6 @@
-import {r as React} from "./index-CWRCWwTA.js?rev=888972b6fb41";
-import {collectionSource,releaseSource,taskFiles} from "./task-export.js?rev=888972b6fb41";
-import {activeVersion} from "./annotation-v1.js?rev=888972b6fb41";
+import {r as React} from "./index-CWRCWwTA.js?rev=4c054c4e4182";
+import {collectionSource,releaseSource,taskFiles} from "./task-export.js?rev=4c054c4e4182";
+import {activeVersion} from "./annotation-v1.js?rev=4c054c4e4182";
 
 const el=React.createElement;
 export function DatasetExport({language,tools,symbols,collection,disabled}) {
