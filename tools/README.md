@@ -1,8 +1,28 @@
-# Tranchedino v0.33
+# Tranchedino v0.34
 
 Select **Complete dataset** for the current HCMP v1 release. The original ZIP button and CLI export still provide v0.20. Earlier releases remain available at their original paths.
 
-The visual review covered all 2,308 occurrences on 56 primary pages. Of the 95 samples that moved, 52 came from 36 duplicate classes, 33 moved to other existing classes and 10 were separated into nine new classes. The library now contains 2,301 samples in 1,075 provisional classes. Seven earlier marks remain unidentified.
+The collection now has 64 primary pages. The eight additions retain the full manuscript margins. The [release record](../library/tranchedino/v034/conversion_audit.json) lists their crop boundaries and new class IDs. Pages outside the 12-page pilot remain unassigned to a split.
+
+| Page | Folio | Sections | Entries | Mappings | Elements | Readings | Symbol samples | Tentative readings |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| s014_L | 9v | 5 | 63 | 41 | 132 | 83 | 49 | 9 |
+| s017_L | 12v | 6 | 80 | 53 | 161 | 119 | 42 | 14 |
+| s044_L | 39v | 5 | 67 | 44 | 164 | 71 | 93 | 8 |
+| s069_R | 65r | 7 | 77 | 59 | 164 | 81 | 83 | 5 |
+| s080_R | 76r | 6 | 72 | 53 | 153 | 87 | 66 | 5 |
+| s115_L | 110v | 5 | 72 | 43 | 144 | 84 | 60 | 5 |
+| s157_L | 152v | 4 | 38 | 24 | 107 | 60 | 46 | 4 |
+| s157_R | 153r | 2 | 25 | 23 | 48 | 38 | 10 | 1 |
+| Total | | 40 | 494 | 340 | 1,073 | 623 | 449 | 51 |
+
+Of the new symbol samples, 261 join earlier classes and 188 belong to 172 new provisional classes. Each new class has English and Slovak names and a geometric trace. All 56 previous pages retain their annotations.
+
+In [the source annotations](tranchedino-034.txt), a trailing `~` marks a tentative reading and `*` marks a modified letter or digit. On folio 152v the obscured mark next to the folio number has an element box and a review flag. A lone `~` records its unknown type. The x and y labels on this leaf have no visible counterparts. On 153r only the foliation and two alphabet rows are legible on the recto. The reversed writing visible through the paper is excluded.
+
+## Symbol review in v0.33
+
+The visual review covered all 2,308 occurrences on 56 primary pages. Of the 95 samples that moved, 52 came from 36 duplicate classes, 33 moved to other existing classes and 10 were separated into nine new classes. The v0.33 library contains 2,301 samples in 1,075 provisional classes. Seven earlier marks remain unidentified.
 
 The [review record](../library/tranchedino/v033/conversion_audit.json) links old codes to surviving classes and gives the reason for each reassignment. For example, the arm of the ring on folio 6r, element 55, extends to the left. The sample moved from SYM_0007 to SYM_0008. Two crops on folio 111v now include previously clipped strokes. The original scans, 5,228 transcriptions and 2,758 mappings are unchanged.
 
@@ -213,7 +233,7 @@ Run `python tools/tranchedino.py rebuild-symbols` to rebuild the public catalog 
 
 The public index covers every annotated symbol occurrence. The bilingual visual identifications live in `tools/tranchedino-shapes.tsv`. Each sample reference gives the source page and element number, e.g. `s052_L:0097`. Review the original ink, including orientation, loops, dots and crossings, before adding a sample to a group. Keep existing group codes stable. A distinctive shape may have one sample. Omitted occurrences appear individually as unidentified with a page reference. All groups are provisional and describe handwriting only.
 
-The public catalog records the source document, element, box and original ID for each crop. The v0.33 annotations, viewer, task exports and `library/catalog.json` share the same codes. Existing links to formerly unidentified symbols resolve to the corresponding shape.
+The public catalog records the source document, element, box and original ID for each crop. The v0.34 annotations, viewer, task exports and `library/catalog.json` share the same codes. Existing links to formerly unidentified symbols resolve to the corresponding shape.
 
 ## Source release
 

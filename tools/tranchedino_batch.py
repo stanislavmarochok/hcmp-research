@@ -10,14 +10,14 @@ import numpy as np
 if __package__:
     from .ink_bounds import ink_bounds
     from .tranchedino_guides import GUIDES
-    from . import tranchedino_026, tranchedino_027, tranchedino_028, tranchedino_029, tranchedino_030, tranchedino_032
+    from . import tranchedino_026, tranchedino_027, tranchedino_028, tranchedino_029, tranchedino_030, tranchedino_032, tranchedino_034
 else:
     from ink_bounds import ink_bounds
     from tranchedino_guides import GUIDES
-    import tranchedino_026, tranchedino_027, tranchedino_028, tranchedino_029, tranchedino_030, tranchedino_032
+    import tranchedino_026, tranchedino_027, tranchedino_028, tranchedino_029, tranchedino_030, tranchedino_032, tranchedino_034
 
 SUPPLEMENTS = {'026': tranchedino_026, '027': tranchedino_027, '028': tranchedino_028,
-               '029': tranchedino_029, '030': tranchedino_030, '032': tranchedino_032}
+               '029': tranchedino_029, '030': tranchedino_030, '032': tranchedino_032, '034': tranchedino_034}
 RELEASE = {pid: version for version, batch in SUPPLEMENTS.items() for pid in batch.PAGES}
 
 PDF_SHA = "b8c4d906f8834bd4e204c8588ef911651490fe4526ea887e7054ced391775152"
@@ -127,7 +127,8 @@ def page_data(pid, lines, source, check, assignments):
             paired = name in ('alphabet', 'ngram_doubled_letters', 'nomenclator_column', 'expressions') and not line.startswith('+')
             unfilled = paired and len(tokens) == 1
             if unfilled:
-                check(tokens[0].split(':')[0] in {'s086_R': ('k','x'), 's094_L': ('K',)}.get(pid, ()), line)
+                blanks = {'s086_R': ('k','x'), 's094_L': ('K',), 's157_L': ('x','y')}
+                check(tokens[0].split(':')[0] in blanks.get(pid, ()), line)
                 paired = False
             check(len(tokens) > 1 if paired else len(tokens) == 1, line)
             entry_type = 'unfilled_plaintext_label' if unfilled else 'mapping' if paired else 'single'
@@ -198,6 +199,10 @@ def page_data(pid, lines, source, check, assignments):
         notes=['Full facsimile leaf. Visible groups and associations are preliminary. Adjacent strokes may overlap.',
                'Separator dots and leaders excluded. Review marked readings and unclassified marks.'])
     groups = []
+    if pid == 's157_L':
+        metadata['notes'].append('The x and y labels are unfilled. Review the grouping of the large marks beside S. Ludouico and An.')
+    if pid == 's157_R':
+        metadata['notes'].append('The alphabet at the top is the only clear recto text below the foliation. The reversed writing visible through the paper is excluded.')
     if release in ('026', '027'):
         metadata['notes'] = [
             'Native scan cropped to the written key, including folio, headings and any marginal text.',

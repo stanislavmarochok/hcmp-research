@@ -18,14 +18,21 @@ const store = {async put(data) {
 }};
 const tools = {hash,thumbnail:()=>({bytes:Buffer.of(1)}),summary:()=>({})};
 const manifest=decode(await read(releasePath("dataset.json")));
-assert.equal(manifest.dataset_version,"0.33");
+assert.equal(manifest.dataset_version,"0.34");
 const index=decode(await read(releasePath("files.json")));
 const catalog=decode(await read("../catalog.json"));
 const pilot=decode(await read("v030/splits.json"));
 const partitions=decode(await read(releasePath("splits.json")));
 const classification=decode(await read("v031/conversion_audit.json"));
 const extension=decode(await read("v032/conversion_audit.json"));
-const visual=decode(await read(releasePath("conversion_audit.json")));
+const visual=decode(await read("v033/conversion_audit.json"));
+const leaves=decode(await read(releasePath("conversion_audit.json")));
+assert.equal(leaves.source_version,"0.33");
+assert.deepEqual(leaves.added_pages,["s014_L","s017_L","s044_L","s069_R","s080_R","s115_L","s157_L","s157_R"]);
+assert.deepEqual(leaves.added_pages,manifest.pages.slice(56).map(p=>p.page_id));
+assert.equal(leaves.added_transcriptions,623);
+assert.equal(leaves.added_occurrences,449);
+assert.equal(leaves.new_classes.length,172);
 assert.equal(visual.source_version,"0.32");
 assert.equal(visual.reviewed_pages,56);
 assert.equal(visual.reviewed_samples,2308);
@@ -43,7 +50,7 @@ assert.equal(classification.source_version,"0.30");
 assert.equal(classification.reclassified_pages.length,41);
 assert.deepEqual(classification.reclassified_pages,pilot.splits.supplementary);
 assert.deepEqual(partitions.splits,{train:pilot.splits.train,val:pilot.splits.val,
-  test:pilot.splits.test,unassigned:[...pilot.splits.supplementary,...extension.added_pages]});
+  test:pilot.splits.test,unassigned:[...pilot.splits.supplementary,...extension.added_pages,...leaves.added_pages]});
 assert.deepEqual(partitions.page_group,{...pilot.page_group,
   ...Object.fromEntries(manifest.pages.slice(53).map(p=>[p.page_id,"spread_"+p.source_spread]))});
 assert.deepEqual(partitions.optional_cross_validation_folds,pilot.optional_cross_validation_folds);
@@ -155,7 +162,7 @@ assert.equal(added.new_classes.length,83);
 assert.equal(added.added_transcriptions,1054);
 assert.equal(added.added_occurrences,375);
 assert.equal(added.added_pages.length,10);
-assert.equal(manifest.pages.length,56);
+assert.equal(manifest.pages.length,64);
 assert.deepEqual(added.added_pages,manifest.pages.slice(30,40).map(r=>r.page_id));
 assert.deepEqual(full.added_pages,manifest.pages.slice(40,44).map(r=>r.page_id));
 assert.deepEqual(Object.keys(full.restored_pages).sort(),[...previous.added_pages,...added.added_pages].sort());
@@ -170,7 +177,7 @@ assert.deepEqual(oldLibrary,{...decode(await read("v030/symbol_library.json")),d
 const baselineLibrary=decode(await read("v032/symbol_library.json"));
 const byId=new Map(baselineLibrary.classes.map(s=>[s.symbol_id,s]));
 for(const c of oldLibrary.classes)assert.deepEqual(byId.get(c.symbol_id).samples.slice(0,c.samples.length),c.samples);
-assert.equal(library.classes.length,1075);
+assert.equal(library.classes.length,1247);
 for(const prior of baselineLibrary.classes){
   for(const sample of prior.samples){
     const id=sample.element_id, move=visual.reassignments[id];
@@ -183,7 +190,7 @@ for(const prior of baselineLibrary.classes){
     if(visual.retired_codes[prior.symbol_id])assert.equal(move.symbol_id,visual.retired_codes[prior.symbol_id]);
   }
 }
-assert.equal(manifest.counts.assigned_symbol_occurrences,2301);
+assert.equal(manifest.counts.assigned_symbol_occurrences,2750);
 assert.equal(manifest.counts.unresolved_symbol_occurrences,7);
 const sitemap=(await read("../../sitemap.xml")).toString();
 for(const lang of ["","sk/"]){
@@ -256,25 +263,26 @@ assert(!shapes.has("s087_R_refined_element_0048"));
 }
 const state={pages:[],sources:[]};
 for(const row of manifest.pages) {
-  const extra=extension.added_pages.includes(row.page_id);
+  const additional=leaves.added_pages.includes(row.page_id);
+  const extra=additional||extension.added_pages.includes(row.page_id);
   const newest=extra||review.added_pages.includes(row.page_id);
   const currentLeaf=newest||latest.added_pages.includes(row.page_id);
   const fresh=currentLeaf||full.added_pages.includes(row.page_id);
   const last=added.added_pages.includes(row.page_id);
   const priorSupplement=previous.added_pages.includes(row.page_id);
-  const raw=await read((extra?"v032/":newest?"v030/":currentLeaf?"v029/":fresh?"v028/":last?"v027/":priorSupplement?"v026/":"v024/")+row.annotation);
+  const raw=await read((additional?"v034/":extra?"v032/":newest?"v030/":currentLeaf?"v029/":fresh?"v028/":last?"v027/":priorSupplement?"v026/":"v024/")+row.annotation);
   await validateReview(decode(raw));
   const retightened=["s088_L","s088_R","s091_L"].includes(row.page_id);
   const newLeaf=retightened || ["s084_L","s085_L","s086_L","s086_R","s087_R"].includes(row.page_id);
   const oldElements=new Map();
   if (fresh || last || priorSupplement) {
-    const release=extra?"v032":newest?"v030":currentLeaf?"v029":fresh?"v028":last?"v027":"v026";
+    const release=additional?"v034":extra?"v032":newest?"v030":currentLeaf?"v029":fresh?"v028":last?"v027":"v026";
     const sheet=decode(raw);
     assert.equal(sheet.metadata.split,extra?"unassigned":"supplementary");
     assert.equal(sheet.metadata.primary,extra);
     const src=sheet.provenance.source_annotation_metadata;
     assert.equal(src.source,"merged_ordered.pdf");
-    assert.deepEqual(src.crop_xyxy,(extra?extension:newest?review:currentLeaf?latest:fresh?full:last?added:previous).crop_bounds[row.page_id]);
+    assert.deepEqual(src.crop_xyxy,(additional?leaves:extra?extension:newest?review:currentLeaf?latest:fresh?full:last?added:previous).crop_bounds[row.page_id]);
     assert.equal(sheet.local_key_groups.length,row.page_id==="s094_L"?2:0);
     for(const element of sheet.elements) {
       assert.equal(element.crop_ref.crop_archive,`refined_crops/${release}/${row.page_id}_refined_crops.zip`);
@@ -335,7 +343,17 @@ for(const row of manifest.pages) {
   assert.equal(hash(current),index[row.annotation]);
   assert.equal(row.primary,true);
   assert(partitions.splits[row.split].includes(row.page_id));
-  const baseline=decode(await read("v032/"+row.annotation));
+  if(!additional){
+    const previousPage=decode(await read("v033/"+row.annotation));
+    assert.deepEqual(page,{...previousPage,dataset_version:"0.34"});
+  } else {
+    assert(page.image.width>2500 && page.image.height>3700,row.page_id);
+    const empty=page.entries.filter(e=>e.entry_type==="unfilled_plaintext_label");
+    const readings=empty.map(e=>page.elements.find(x=>x.id===e.child_ids[0]).transcription);
+    assert.deepEqual(readings,row.page_id==="s157_L"?["x","y"]:[]);
+    assert(!page.mappings.some(m=>empty.some(e=>m.entry_id===e.id)));
+  }
+  const baseline=additional?prior:decode(await read("v032/"+row.annotation));
   if(!extra){
     const previousPage=decode(await read("v031/"+row.annotation));
     await validateReview(previousPage);
@@ -409,7 +427,15 @@ for(const row of manifest.pages) {
       if(!changed)assert.equal(beforeReview.elements[i].crop_ref.pixel_sha256,e.crop_ref.pixel_sha256);
     }
   }else{
-    assert(page.elements.every(e=>Boolean(e.symbol_id)!==Boolean(e.transcription)));
+    // Keep the obscured mark beside the foliation out of the symbol library.
+    const unresolved=page.elements.filter(e=>!e.symbol_id&&!e.transcription);
+    assert.deepEqual(unresolved.map(e=>e.id),row.page_id==="s157_L"?["s157_L_refined_element_0003"]:[]);
+    for(const e of unresolved){
+      assert.equal(e.semantic_role,"metadata");
+      assert.equal(e.element_type,"unknown");
+      assert(e.review_flags.includes("element_type_review"));
+    }
+    assert(page.elements.every(e=>!(e.symbol_id&&e.transcription)));
     const boxes=page.elements.map(e=>e.bbox_xyxy.join(","));
     assert.equal(new Set(boxes).size,boxes.length);
   }

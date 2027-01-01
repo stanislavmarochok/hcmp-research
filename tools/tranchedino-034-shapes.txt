@@ -1,0 +1,172 @@
+1474|Open C with an arm ending in an upright|Otvorené C s ramenom zakončeným zvislicou
+1475|Curved left hook and a loop on a rising slash|Ľavý hák a slučka na stúpajúcom šikmom ťahu
+1476|Falling stroke entering two low joined rings|Klesajúci ťah do dvoch spojených dolných krúžkov
+1477|Falling loop beside a low ring with a right arm|Klesajúca slučka vedľa dolného krúžku s pravým ramenom
+1478|Short upright with a right arm under a wave|Krátka zvislica s pravým ramenom pod vlnovkou
+1479|Two low loops with a rising loop at the right|Dve dolné slučky so stúpajúcou slučkou vpravo
+1480|Two upright strokes joined by two middle bars|Dve zvislice spojené dvoma strednými priečkami
+1481|Two uprights with a middle bar and central upper tooth|Dve zvislice s priečkou a horným stredným zubom
+1482|Two upper loops on a stem with a long right foot|Dve horné slučky na zvislici s dlhou pravou pätou
+1483|Sloping left arm meeting a ring on a short stem|Šikmé ľavé rameno pri krúžku na krátkej zvislici
+1484|Curved left stroke entering a loop with a barred right arm|Ľavý oblúk do slučky s priečkou na pravom ramene
+1485|Sloping left tail entering two rings linked by a bar|Šikmý ľavý chvost a dva krúžky spojené priečkou
+1486|Curved downstroke entering a ring beside a small b|Oblý klesajúci ťah do krúžku vedľa malého b
+1487|Sloping tail entering a ring joined to a three|Šikmý chvost do krúžku spojeného s trojkou
+1488|Looped descender with a two beneath a wavy bar|Slučka s dolným ťahom a dvojkou pod vlnovkou
+1489|Right angle with a wave above the foot|Pravý uhol s vlnovkou nad pätou
+1490|Two oblique loops with an elongated upper lobe|Dve šikmé slučky s predĺženým horným oblúkom
+1491|Looped diagonal with a hooked left stroke and upper loop|Šikmý ťah so slučkou, ľavým hákom a hornou slučkou
+1492|Falling stroke entering a right loop with a two at its side|Klesajúci ťah do pravej slučky s dvojkou na boku
+1493|Looped left stem with a long rising loop on the right|Ľavá zvislica so slučkou a dlhou stúpajúcou slučkou vpravo
+1494|Lower loop on a cross with a tall head at the right end|Dolná slučka na kríži s vysokým zakončením pravého ramena
+1495|Seven with a dot inside its angle|Sedmička s bodkou vo vnútornom uhle
+1496|Upper left corner with an inner dot|Ľavý horný roh s bodkou vo vnútri
+1497|Hanging stem turned right at the foot|Visiaci ťah zahnutý pri päte doprava
+1498|Falling left stroke into a ring and a hanging tooth|Klesajúci ľavý ťah do krúžku so zubom nadol
+1499|Left ring with a rising tooth on a long arm|Ľavý krúžok so zubom nahor na dlhom ramene
+1500|Paired rings and an arm ending in a slanted loop|Dvojica krúžkov s ramenom zakončeným šikmou slučkou
+1501|Three rings stacked vertically|Tri krúžky nad sebou
+1502|Curved left tail entering a low loop and a small a|Ľavý oblý chvost do dolnej slučky a malého a
+1503|Curved left tail entering a low loop and a small e|Ľavý oblý chvost do dolnej slučky a malého e
+1504|Curved left tail entering a low loop and a small i|Ľavý oblý chvost do dolnej slučky a malého i
+1505|Curved tail entering a pair of low rings with a right arm|Oblý chvost do dvojice dolných krúžkov s pravým ramenom
+1506|Curved left tail entering a low loop and a small u|Ľavý oblý chvost do dolnej slučky a malého u
+1507|Falling tail entering a ring and a single rising tooth|Klesajúci chvost do krúžku s jedným zubom nahor
+1508|Left ring with a hanging tooth on a long arm|Ľavý krúžok so zubom nadol na dlhom ramene
+1509|Curved tail and low loop with a dot above the arm|Oblý chvost a dolná slučka s bodkou nad ramenom
+1510|Curved tail and low loop with a dot below the arm|Oblý chvost a dolná slučka s bodkou pod ramenom
+1511|Loop on a falling tail joined to two bars and a right stem|Slučka na klesajúcom ťahu s dvoma priečkami a pravou zvislicou
+1512|Curved left arm entering a loop above a crossed stem|Oblé ľavé rameno do slučky nad prekríženou zvislicou
+1513|Loop where a curved arm meets a right arm and stem|Slučka v spoji oblúka s pravým ramenom a zvislicou
+1514|Looped stem below a curved arm with an upward flick|Zvislica so slučkou pod oblúkom s ťahom nahor
+1515|Small ring above a capped pair of splayed legs|Krúžok nad roztiahnutými nohami s hornou priečkou
+1516|Two strokes meeting at an upper point with an inner dot|Dva ťahy spojené v hornom hrote s vnútornou bodkou
+1517|Two rings joined by a bar with one hanging tooth|Dva krúžky spojené priečkou s jedným zubom nadol
+1518|A dot over a capped pair of splayed legs|Bodka nad roztiahnutými nohami s hornou priečkou
+1519|Two rings linked by two bars|Dva krúžky spojené dvoma priečkami
+1520|Two rings connected by two uprights|Dva krúžky spojené dvoma zvislicami
+1521|Three rings joined to a slanted loop on the right|Tri krúžky spojené vpravo so šikmou slučkou
+1522|Three with an upper arm ending in an upright|Trojka s horným ramenom zakončeným zvislicou
+1523|Lower right loop with an arm turned down at the tip|Pravá dolná slučka s ramenom zahnutým na konci nadol
+1524|Right lower loop with a single slash on the arm|Pravá dolná slučka s jednou šikmou čiarkou na ramene
+1525|Cross with a lower right loop and a short hanging tooth|Kríž s pravou dolnou slučkou a krátkym zubom nadol
+1526|Right lower loop with an upper dot over its arm|Pravá dolná slučka s bodkou nad ramenom
+1527|Right lower loop with two rising teeth on the arm|Pravá dolná slučka s dvoma zubmi nahor na ramene
+1528|Low left arch with two dots above its arm|Nízky ľavý oblúk s dvoma bodkami nad ramenom
+1529|Low right loop with “o” below the arm|Pravá dolná slučka s „o“ pod ramenom
+1530|Low right loop with “a” below the arm|Pravá dolná slučka s „a“ pod ramenom
+1531|Low right loop with “i” below the arm|Pravá dolná slučka s „i“ pod ramenom
+1532|Low right loop with “u” below the arm|Pravá dolná slučka s „u“ pod ramenom
+1533|Low right loop with a slashed arm ending in a ring|Pravá dolná slučka s preškrtnutým ramenom zakončeným krúžkom
+1534|Right lower loop with two hanging teeth on its arm|Pravá dolná slučka s dvoma zubmi nadol na ramene
+1535|Low left arch with a right ring on an extended arm|Nízky ľavý oblúk s krúžkom na dlhom pravom ramene
+1536|Low left arch with a ring above its arm|Nízky ľavý oblúk s krúžkom nad ramenom
+1537|Low left arch with a small e below its arm|Nízky ľavý oblúk s malým e pod ramenom
+1538|Low left arch with one dot below its arm|Nízky ľavý oblúk s jednou bodkou pod ramenom
+1539|Low left arch with two dots below its arm|Nízky ľavý oblúk s dvoma bodkami pod ramenom
+1540|Low right loop with a dot below its extended arm|Pravá dolná slučka s bodkou pod predĺženým ramenom
+1541|Right lower loop linked to another ring with a horizontal extension|Pravá dolná slučka spojená s ďalším krúžkom s vodorovným predĺžením
+1542|Low left arch with a ring below its arm|Nízky ľavý oblúk s krúžkom pod ramenom
+1543|Wave with a long arm and a rising loop|Vlnovka s dlhým ramenom a stúpajúcou slučkou
+1544|Curved tail and low loop with two hanging teeth|Oblý chvost a dolná slučka s dvoma zubmi nadol
+1545|Curved tail and low loop with two rising teeth|Oblý chvost a dolná slučka s dvoma zubmi nahor
+1546|Curved tail with a crossed arm and a terminal ring|Oblý chvost s prekríženým ramenom a koncovým krúžkom
+1547|Wave with a crossed arm ending in a ring on the right and below|Vlna s krížením a krúžkami vpravo a dole
+1548|Curved tail and low loop with “a” above the arm|Oblý chvost a dolná slučka s „a“ nad ramenom
+1549|Curved tail and low loop with “o” above the arm|Oblý chvost a dolná slučka s „o“ nad ramenom
+1550|Curved tail and low loop with “e” above the arm|Oblý chvost a dolná slučka s „e“ nad ramenom
+1551|Curved tail and low loop with “u” above the arm|Oblý chvost a dolná slučka s „u“ nad ramenom
+1552|Curved tail and low loop with “a” below the arm|Oblý chvost a dolná slučka s „a“ pod ramenom
+1553|Curved tail and low loop with “o” below the arm|Oblý chvost a dolná slučka s „o“ pod ramenom
+1554|Curved tail and low loop with “e” below the arm|Oblý chvost a dolná slučka s „e“ pod ramenom
+1555|Curved tail and low loop with “u” below the arm|Oblý chvost a dolná slučka s „u“ pod ramenom
+1556|Right angle with a short upright at the far end of the foot|Pravý uhol s krátkou zvislicou na konci päty
+1557|Right angle with “a” below the foot|Pravý uhol s „a“ pod pätou
+1558|Right angle with “o” below the foot|Pravý uhol s „o“ pod pätou
+1559|Right angle with “e” below the foot|Pravý uhol s „e“ pod pätou
+1560|Right angle with a single hanging tooth|Pravý uhol s jedným zubom nadol
+1561|Right angle with two hanging teeth|Pravý uhol s dvoma zubmi nadol
+1562|Right lower loop with “e” at upper right|Pravá dolná slučka s „e“ vpravo hore
+1563|Right lower loop with “a” at upper right|Pravá dolná slučka s „a“ vpravo hore
+1564|Right lower loop with “u” at upper right|Pravá dolná slučka s „u“ vpravo hore
+1565|Right lower loop with “m” at upper right|Pravá dolná slučka s „m“ vpravo hore
+1566|Right lower loop with “n” at upper right|Pravá dolná slučka s „n“ vpravo hore
+1567|Right lower loop with “x” at upper right|Pravá dolná slučka s „x“ vpravo hore
+1568|Right lower loop with “y” at upper right|Pravá dolná slučka s „y“ vpravo hore
+1569|Right lower loop with “z” at upper right|Pravá dolná slučka s „z“ vpravo hore
+1570|Right lower loop with “p” at upper right|Pravá dolná slučka s „p“ vpravo hore
+1571|Low right loop on an upright joined to a seven|Pravá dolná slučka na zvislici spojená so sedmičkou
+1572|Lower left loop on a stem with a rising right hook|Dolná ľavá slučka na zvislici s pravým hákom nahor
+1573|Left lower loop with a small eight on the foot|Ľavá dolná slučka s osmičkou na päte
+1574|Left lower loop and foot with “r” at upper right|Ľavá dolná slučka s pätou a „r“ vpravo hore
+1575|Left lower loop and foot with “x” at upper right|Ľavá dolná slučka s pätou a „x“ vpravo hore
+1576|Left lower loop and foot with “y” at upper right|Ľavá dolná slučka s pätou a „y“ vpravo hore
+1577|Left lower loop and foot with “L” at upper right|Ľavá dolná slučka s pätou a „L“ vpravo hore
+1578|Left lower loop and foot with “p” at upper right|Ľavá dolná slučka s pätou a „p“ vpravo hore
+1579|Left lower loop and foot with “q” at upper right|Ľavá dolná slučka s pätou a „q“ vpravo hore
+1580|Lower left loop on a foot with two rising crossbars|Ľavá dolná slučka na päte s dvoma šikmými priečkami
+1581|Open cup split by a central upright|Otvorená miska so strednou zvislicou
+1582|Fork with curved tips on a short stem|Vidlica so zaoblenými koncami na krátkej zvislici
+1583|Sloping figure eight with a long tail and a small upper loop|Šikmá osmička s dlhým chvostom a malou hornou slučkou
+1584|Low loop and curved tail with a raised two|Dolná slučka s oblým chvostom a zdvihnutou dvojkou
+1585|Low loop and curved tail with a raised s|Dolná slučka s oblým chvostom a zdvihnutým s
+1586|Low loop and curved tail with a raised d|Dolná slučka s oblým chvostom a zdvihnutým d
+1587|Low loop and curved tail with a raised x|Dolná slučka s oblým chvostom a zdvihnutým x
+1588|Bar joining two pointed arches with a central crossing|Priečka spájajúca dva hroty so stredným krížením
+1589|V with a short bar extending from the right tip|V s krátkym predĺžením pravého hrotu
+1590|Upright with a small loop connected to a right ring|Zvislica s malou slučkou spojenou s pravým krúžkom
+1591|Upright with a raised s above the right arm|Zvislica so zdvihnutým s nad pravým ramenom
+1592|Two oblique legs at the foot of a looped stem|Dve šikmé nohy pri päte zvislice so slučkou
+1593|Three interlaced curls with a low right hook|Tri prepletené oblúky s pravým dolným hákom
+1594|Paired left strokes with a ring and a right stem|Dva ľavé ťahy s krúžkom a pravou zvislicou
+1595|Looped stem with a crossing and a short baseline|Zvislica so slučkou, priečkou a krátkou základňou
+1596|Angular two crossed by a descending stem|Hranatá dvojka prekrížená klesajúcou zvislicou
+1597|Diagonal cross beneath a short bar|Šikmý kríž pod krátkou priečkou
+1598|Angular one with a long right foot|Hranatá jednotka s dlhou pravou pätou
+1599|Upper loop with a crossed right arm and curved lower tail|Horná slučka s prekríženým pravým ramenom a dolným oblúkom
+1600|Cross with a small a at the upper right|Kríž s malým a vpravo hore
+1601|Tall h with an extended foot and a small a above|Vysoké h s predĺženou pätou a malým a hore
+1602|Looped upper stem with two slashes on its right arm|Horná slučka na zvislici s dvoma šikmými čiarkami na pravom ramene
+1603|Crossed lower loop with a small a above|Prekrížená dolná slučka s malým a hore
+1604|Small triangle on a baseline with a high crossbar|Trojuholník na základni s hornou priečkou
+1605|Figure eight with a small a above|Osmička s malým a hore
+1606|Two stems below a bar joined to paired loops above|Dve zvislice pod priečkou spojené s párom slučiek hore
+1607|Low ring with a right arm and two dots above|Dolný krúžok s pravým ramenom a dvoma bodkami hore
+1608|Open left curve joined to a twice crossed arm|Ľavý oblúk otvorený doprava s dvakrát prekríženým ramenom
+1609|Long stem with a left oval and a small e on the right arm|Dlhá zvislica s ľavým oválom a malým e na pravom ramene
+1610|Diagonal cross with two dots above and one at the lower left|Šikmý kríž s dvoma bodkami hore a jednou vľavo dole
+1611|Divided ring on a stem with a long hooked cap|Priečne delený krúžok na zvislici s dlhým zahnutým vrchom
+1612|Tall stem through two small loops with a short left hook|Vysoká zvislica cez dve slučky s krátkym ľavým hákom
+1613|Sloping chain of three loops and a forked tip|Šikmá reťaz troch slučiek s rozvetvenou špičkou
+1614|Capital A under two loops joined by a bar|Veľké A pod dvoma slučkami spojenými priečkou
+1615|Capital R with a long sweeping leg ending in a loop|Veľké R s dlhou oblou nohou zakončenou slučkou
+1616|Upper ring with a long curved descending hook|Horný krúžok s dlhým zahnutým hákom nadol
+1617|Two tall curved stems with a loop at the end of their bar|Dve vysoké oblé zvislice so slučkou na konci priečky
+1618|Three with a short horizontal crossbar at the waist|Trojka s krátkou vodorovnou priečkou v strede
+1619|Three with a long curved lower tail|Trojka s dlhým oblým chvostom dole
+1620|Open spiral enclosing a bar and an upper right loop|Otvorená špirála okolo priečky a pravej hornej slučky
+1621|Sloping loop with a sweeping right foot|Šikmá slučka s dlhou pravou pätou
+1622|Reversed S with a sloping middle bar|Obrátené S so šikmou strednou priečkou
+1623|Angular return stroke with a small lower loop and two bars|Hranatý spätný ťah s dolnou slučkou a dvoma priečkami
+1624|Hooked upright with a short left arm|Zvislica s hákom a krátkym ľavým ramenom
+1625|Two adjacent curled downstrokes of different heights|Dva susedné zahnuté ťahy nadol rôznej výšky
+1626|Small upper loop on a long two-part zigzag|Malá horná slučka na dlhom dvojdielnom cikcaku
+1627|Upper right loop with a left arm and descending hook|Pravá horná slučka s ľavým ramenom a hákom nadol
+1628|Enclosed crossed loop with a second smaller loop above|Ohraničená krížená slučka s druhou menšou slučkou hore
+1629|Six with a small loop at the upper tip|Šestka s malou slučkou na hornom konci
+1630|Capital A crossed by a second high diagonal|Veľké A s druhou vysokou šikmou priečkou
+1631|Capital R with a long leg joined to a looped slash|Veľké R s dlhou nohou spojenou so šikmou slučkou
+1632|Upright with a low left loop and two spaced rising crossbars|Zvislica s nízkou ľavou slučkou a dvoma stúpajúcimi priečkami
+1633|Left arc ending in a looped stem between two dots|Ľavý oblúk končiaci zvislicou so slučkou medzi dvoma bodkami
+1634|Open oval enclosing a tall upright and a low arch|Otvorený ovál okolo vysokej zvislice a nízkeho oblúka
+1635|Long outer curl around an arch with a small right loop|Dlhý vonkajší oblúk okolo klenby s pravou slučkou
+1636|Horizontal top stroke with a curled right leg|Vodorovný horný ťah so zahnutou pravou nohou
+1637|Triangular right loop below a top bar with a long stem|Pravá trojuholníková slučka pod priečkou s dlhou zvislicou
+1638|Upright with an angular right arm descending from the middle|Zvislica s hranatým pravým ramenom klesajúcim zo stredu
+1639|Vertical step with a gently curved left end|Zvislý schodík s mierne zahnutým ľavým koncom
+1640|Square divided vertically in half|Štvorec rozdelený zvisle na polovice
+1641|Square divided by a falling diagonal|Štvorec rozdelený klesajúcou uhlopriečkou
+1642|Curved left branch and two arms rising to the right|Ľavý oblúk a dve ramená stúpajúce doprava
+1643|Curved left tail entering a low loop with two raised ticks|Oblý ľavý chvost do dolnej slučky s dvoma čiarkami hore
+1644|Two with a long horizontal foot ending in a small ring|Dvojka s dlhou vodorovnou pätou zakončenou krúžkom
+1645|Two uprights with a long right arm and an upper dot|Dve zvislice s dlhým pravým ramenom a hornou bodkou

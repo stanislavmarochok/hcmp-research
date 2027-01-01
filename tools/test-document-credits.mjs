@@ -19,7 +19,7 @@ assert.deepEqual(unpackDocument(malformed),malformed);
 const read=path=>readFile(new URL("../"+path,import.meta.url),"utf8");
 const documents=JSON.parse(await read("library/catalog.json")).documents;
 const keys=documents.filter(d=>d.annotationV1);
-assert.equal(keys.length,56);
+assert.equal(keys.length,64);
 for(const key of keys){
   assert.deepEqual(creditFields(key),fields);
   assert.deepEqual(creditFields(JSON.parse(await read(key.annotationV1.slice(1)))),fields);
@@ -29,7 +29,7 @@ for(const key of keys){
     assert(body.includes("VEGA 2/0054/24"));
   }
 }
-const md=await read("library/tranchedino/v033/README.md");
+const md=await read("library/tranchedino/v034/README.md");
 assert(md.includes(fields.acknowledgements));
 assert(md.includes(research.en.contributions));
-console.log("Passed notes, credits, 56 JSON documents, bilingual static pages and README checks.");
+console.log("Passed notes, credits, 64 JSON documents, bilingual static pages and README checks.");
