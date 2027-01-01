@@ -1,0 +1,585 @@
+{
+  "source_version": "0.32",
+  "dataset_version": "0.33",
+  "status": "ai_preliminary_not_human_verified",
+  "counts": {
+    "verified_element_crops": 7604,
+    "transcriptions": 5228,
+    "unresolved_symbol_occurrences": 7,
+    "assigned_symbol_occurrences": 2301,
+    "sections": 309,
+    "entries": 3572,
+    "elements": 7604,
+    "mappings": 2758,
+    "symbol_occurrences": 2308,
+    "symbol_classes": 1075,
+    "pages": 56
+  },
+  "restored_pages": {},
+  "adjusted_boxes": {
+    "s116_L_refined_element_0035": [
+      618,
+      566,
+      668,
+      630
+    ],
+    "s116_L_refined_element_0047": [
+      908,
+      479,
+      941,
+      524
+    ]
+  },
+  "reassignments": {
+    "s011_L_refined_element_0010": {
+      "previous": "SYM_0401",
+      "symbol_id": "SYM_0174",
+      "reason": "Two legs spread from the center of the top bar."
+    },
+    "s011_L_refined_element_0199": {
+      "previous": "SYM_0335",
+      "symbol_id": "SYM_1467",
+      "reason": "The third loop has a long right extension."
+    },
+    "s039_R_refined_element_0057": {
+      "previous": "SYM_0492",
+      "symbol_id": "SYM_0495",
+      "reason": "A low left loop sits at the bend of a rightward foot."
+    },
+    "s076_L_refined_element_0022": {
+      "previous": "SYM_0126",
+      "symbol_id": "SYM_0569",
+      "reason": "The left stroke forks before meeting the right loop and its diagonal."
+    },
+    "s076_L_refined_element_0100": {
+      "previous": "SYM_0530",
+      "symbol_id": "SYM_0412",
+      "reason": "An upper left loop leads into a long falling arm crossed by a rising slash."
+    },
+    "s097_R_refined_element_0089": {
+      "previous": "SYM_0569",
+      "symbol_id": "SYM_0587",
+      "reason": "A two-shaped left stroke meets a loop with a descending diagonal."
+    },
+    "s108_L_refined_element_0030": {
+      "previous": "SYM_0741",
+      "symbol_id": "SYM_1156",
+      "reason": "The lower left loop and right foot carry a raised e."
+    },
+    "s108_L_refined_element_0073": {
+      "previous": "SYM_0589",
+      "symbol_id": "SYM_1107",
+      "reason": "Two bars cross the stem beneath an upper right loop."
+    },
+    "s088_L_refined_element_0036": {
+      "previous": "SYM_0871",
+      "symbol_id": "SYM_0528",
+      "reason": "A low left loop rises into a high arch and a falling right tail."
+    },
+    "s088_R_refined_element_0031": {
+      "previous": "SYM_0871",
+      "symbol_id": "SYM_0528",
+      "reason": "A low left loop rises into a high arch and a falling right tail."
+    },
+    "s088_R_refined_element_0039": {
+      "previous": "SYM_0363",
+      "symbol_id": "SYM_1465",
+      "reason": "An extra upper bar is distinct from the dotted arm below it."
+    },
+    "s088_R_refined_element_0043": {
+      "previous": "SYM_0786",
+      "symbol_id": "SYM_0491",
+      "reason": "Two strokes form a fork at the lower loop without a separate crossing above it."
+    },
+    "s091_L_refined_element_0023": {
+      "previous": "SYM_0887",
+      "symbol_id": "SYM_1213",
+      "reason": "The upper loop leads to a broad open foot instead of a narrow returning hook."
+    },
+    "s091_L_refined_element_0076": {
+      "previous": "SYM_0954",
+      "symbol_id": "SYM_0914",
+      "reason": "A diagonal cuts through the stem of a left loop just below the loop."
+    },
+    "s091_L_refined_element_0095": {
+      "previous": "SYM_0792",
+      "symbol_id": "SYM_0533",
+      "reason": "A hanging S-like stroke has a high left loop and an arm crossed near the right end."
+    },
+    "s087_R_refined_element_0232": {
+      "previous": "SYM_0412",
+      "symbol_id": "SYM_0981",
+      "reason": "The crossing is on a horizontal arm at the height of the upper loop."
+    },
+    "s036_R_refined_element_0121": {
+      "previous": "SYM_0965",
+      "symbol_id": "SYM_0758",
+      "reason": "The ring hangs below the left end of a high sloping arm."
+    },
+    "s057_L_refined_element_0052": {
+      "previous": "SYM_0780",
+      "symbol_id": "SYM_0491",
+      "reason": "A fork meets the low loop without another diagonal through its stem."
+    },
+    "s057_L_refined_element_0081": {
+      "previous": "SYM_0988",
+      "symbol_id": "SYM_0431",
+      "reason": "Two tails diverge from the left side of the loop without an external cross."
+    },
+    "s057_L_refined_element_0122": {
+      "previous": "SYM_0991",
+      "symbol_id": "SYM_0506",
+      "reason": "A single slash crosses the right arm of a tall hook."
+    },
+    "s100_R_refined_element_0137": {
+      "previous": "SYM_1004",
+      "symbol_id": "SYM_0316",
+      "reason": "A single slash crosses the right arm of the left loop."
+    },
+    "s100_R_refined_element_0140": {
+      "previous": "SYM_1005",
+      "symbol_id": "SYM_0756",
+      "reason": "Two slashes cross the right arm of the left loop."
+    },
+    "s102_L_refined_element_0047": {
+      "previous": "SYM_0530",
+      "symbol_id": "SYM_0412",
+      "reason": "An upper left loop leads into a long falling arm crossed by a rising slash."
+    },
+    "s102_L_refined_element_0095": {
+      "previous": "SYM_1011",
+      "symbol_id": "SYM_0587",
+      "reason": "A two-shaped left stroke meets a loop with a descending diagonal."
+    },
+    "s102_L_refined_element_0104": {
+      "previous": "SYM_0854",
+      "symbol_id": "SYM_0793",
+      "reason": "Two high bars cross the upright above the low left loop without a projecting right foot."
+    },
+    "s102_L_refined_element_0150": {
+      "previous": "SYM_1015",
+      "symbol_id": "SYM_0456",
+      "reason": "Two crossbars and a right foot share an upright with no diagonal cap."
+    },
+    "s124_L_refined_element_0095": {
+      "previous": "SYM_1010",
+      "symbol_id": "SYM_0412",
+      "reason": "An upper left loop leads into a long falling arm crossed by a rising slash."
+    },
+    "s055_R_refined_element_0147": {
+      "previous": "SYM_0988",
+      "symbol_id": "SYM_0431",
+      "reason": "Two tails diverge from the left side of the loop without an external cross."
+    },
+    "s076_R_refined_element_0040": {
+      "previous": "SYM_0126",
+      "symbol_id": "SYM_0569",
+      "reason": "The left stroke forks before meeting the right loop and its diagonal."
+    },
+    "s078_L_refined_element_0087": {
+      "previous": "SYM_0522",
+      "symbol_id": "SYM_0508",
+      "reason": "A diagonal descends to the left from the upper right loop on a three."
+    },
+    "s078_L_refined_element_0102": {
+      "previous": "SYM_0569",
+      "symbol_id": "SYM_0587",
+      "reason": "A two-shaped left stroke meets a loop with a descending diagonal."
+    },
+    "s078_L_refined_element_0239": {
+      "previous": "SYM_0665",
+      "symbol_id": "SYM_1395",
+      "reason": "The small ring joins the end of the R stroke instead of floating above it."
+    },
+    "s101_R_refined_element_0032": {
+      "previous": "SYM_0569",
+      "symbol_id": "SYM_0587",
+      "reason": "A two-shaped left stroke meets a loop with a descending diagonal."
+    },
+    "s101_R_refined_element_0037": {
+      "previous": "SYM_0792",
+      "symbol_id": "SYM_0533",
+      "reason": "A hanging S-like stroke has a high left loop and an arm crossed near the right end."
+    },
+    "s101_R_refined_element_0063": {
+      "previous": "SYM_0957",
+      "symbol_id": "SYM_1473",
+      "reason": "A distinct rising stroke sits at the upper right of the looped cross."
+    },
+    "s101_R_refined_element_0090": {
+      "previous": "SYM_0316",
+      "symbol_id": "SYM_0956",
+      "reason": "The upper and lower portions of the slanted stem meet the arm at its endpoint."
+    },
+    "s110_R_refined_element_0053": {
+      "previous": "SYM_0569",
+      "symbol_id": "SYM_0587",
+      "reason": "A two-shaped left stroke meets a loop with a descending diagonal."
+    },
+    "s110_R_refined_element_0114": {
+      "previous": "SYM_1010",
+      "symbol_id": "SYM_0412",
+      "reason": "An upper left loop leads into a long falling arm crossed by a rising slash."
+    },
+    "s114_R_refined_element_0070": {
+      "previous": "SYM_1113",
+      "symbol_id": "SYM_0856",
+      "reason": "The small open cup at the left turns directly into a long right arm."
+    },
+    "s114_R_refined_element_0124": {
+      "previous": "SYM_0413",
+      "symbol_id": "SYM_1466",
+      "reason": "The horizontal arm passes through the first upright and joins the second."
+    },
+    "s114_R_refined_element_0182": {
+      "previous": "SYM_0786",
+      "symbol_id": "SYM_0491",
+      "reason": "Two strokes form a fork at the lower loop without a separate crossing above it."
+    },
+    "s125_R_refined_element_0073": {
+      "previous": "SYM_0007",
+      "symbol_id": "SYM_0758",
+      "reason": "The ring hangs below the left end of a high sloping arm."
+    },
+    "s125_R_refined_element_0117": {
+      "previous": "SYM_0530",
+      "symbol_id": "SYM_0412",
+      "reason": "An upper left loop leads into a long falling arm crossed by a rising slash."
+    },
+    "s126_L_refined_element_0092": {
+      "previous": "SYM_0820",
+      "symbol_id": "SYM_0804",
+      "reason": "The arm ends in a descending diagonal and has no pair of hanging teeth."
+    },
+    "s126_L_refined_element_0095": {
+      "previous": "SYM_1085",
+      "symbol_id": "SYM_1469",
+      "reason": "A short top bar and two right branches join one straight upright."
+    },
+    "s126_L_refined_element_0104": {
+      "previous": "SYM_1100",
+      "symbol_id": "SYM_0549",
+      "reason": "The two lobes of an eight have a stem extending below the lower lobe."
+    },
+    "s046_L_refined_element_0112": {
+      "previous": "SYM_1215",
+      "symbol_id": "SYM_1230",
+      "reason": "A separate small ring sits above the right arm of a looped stem."
+    },
+    "s073_R_refined_element_0027": {
+      "previous": "SYM_1010",
+      "symbol_id": "SYM_0412",
+      "reason": "An upper left loop leads into a long falling arm crossed by a rising slash."
+    },
+    "s073_R_refined_element_0125": {
+      "previous": "SYM_1010",
+      "symbol_id": "SYM_0412",
+      "reason": "An upper left loop leads into a long falling arm crossed by a rising slash."
+    },
+    "s073_R_refined_element_0192": {
+      "previous": "SYM_1186",
+      "symbol_id": "SYM_0397",
+      "reason": "Two upright slashes cross the horizontal foot of a right angle."
+    },
+    "s074_R_refined_element_0152": {
+      "previous": "SYM_1010",
+      "symbol_id": "SYM_0412",
+      "reason": "An upper left loop leads into a long falling arm crossed by a rising slash."
+    },
+    "s015_L_refined_element_0107": {
+      "previous": "SYM_0569",
+      "symbol_id": "SYM_0587",
+      "reason": "A two-shaped left stroke meets a loop with a descending diagonal."
+    },
+    "s016_L_refined_element_0057": {
+      "previous": "SYM_1238",
+      "symbol_id": "SYM_0325",
+      "reason": "Two upright teeth rise from one horizontal bar."
+    },
+    "s016_L_refined_element_0091": {
+      "previous": "SYM_0569",
+      "symbol_id": "SYM_0587",
+      "reason": "A two-shaped left stroke meets a loop with a descending diagonal."
+    },
+    "s016_L_refined_element_0136": {
+      "previous": "SYM_1248",
+      "symbol_id": "SYM_0540",
+      "reason": "A single shared bar crosses two looped upper stems."
+    },
+    "s029_R_refined_element_0098": {
+      "previous": "SYM_1279",
+      "symbol_id": "SYM_0938",
+      "reason": "A single dot sits above the right arm of a short upright."
+    },
+    "s029_R_refined_element_0122": {
+      "previous": "SYM_0367",
+      "symbol_id": "SYM_0372",
+      "reason": "The bar extends across the open interior of the arc."
+    },
+    "s029_R_refined_element_0174": {
+      "previous": "SYM_1274",
+      "symbol_id": "SYM_1471",
+      "reason": "There are two stacked small loops above the large lower loop."
+    },
+    "s030_L_refined_element_0042": {
+      "previous": "SYM_1238",
+      "symbol_id": "SYM_0325",
+      "reason": "Two upright teeth rise from one horizontal bar."
+    },
+    "s030_L_refined_element_0044": {
+      "previous": "SYM_0366",
+      "symbol_id": "SYM_1372",
+      "reason": "There is space between the ring and the line below."
+    },
+    "s030_L_refined_element_0089": {
+      "previous": "SYM_0330",
+      "symbol_id": "SYM_1412",
+      "reason": "The central stem extends below both adjacent loops."
+    },
+    "s030_L_refined_element_0131": {
+      "previous": "SYM_1294",
+      "symbol_id": "SYM_0444",
+      "reason": "A single central upright joins two horizontal bars."
+    },
+    "s030_L_refined_element_0137": {
+      "previous": "SYM_1296",
+      "symbol_id": "SYM_0491",
+      "reason": "Two strokes form a fork at the lower loop without a separate crossing above it."
+    },
+    "s030_L_refined_element_0143": {
+      "previous": "SYM_1297",
+      "symbol_id": "SYM_0174",
+      "reason": "Two legs spread from the center of the top bar."
+    },
+    "s099_R_refined_element_0050": {
+      "previous": "SYM_1318",
+      "symbol_id": "SYM_1038",
+      "reason": "Two straight strokes make an open left angle."
+    },
+    "s099_R_refined_element_0063": {
+      "previous": "SYM_1319",
+      "symbol_id": "SYM_0795",
+      "reason": "A single stroke crosses a bar ending in a ring on the right."
+    },
+    "s099_R_refined_element_0100": {
+      "previous": "SYM_1321",
+      "symbol_id": "SYM_0733",
+      "reason": "The bent reverse S has a single continuous middle turn."
+    },
+    "s155_L_refined_element_0065": {
+      "previous": "SYM_0559",
+      "symbol_id": "SYM_1468",
+      "reason": "A single left loop sits above a right-facing double curve."
+    },
+    "s010_R_refined_element_0031": {
+      "previous": "SYM_1294",
+      "symbol_id": "SYM_0444",
+      "reason": "A single central upright joins two horizontal bars."
+    },
+    "s010_R_refined_element_0055": {
+      "previous": "SYM_0007",
+      "symbol_id": "SYM_0008",
+      "reason": "The stem projects to the left of the ring."
+    },
+    "s010_R_refined_element_0104": {
+      "previous": "SYM_0780",
+      "symbol_id": "SYM_0491",
+      "reason": "Two strokes form a fork at the lower loop without a separate crossing above it."
+    },
+    "s010_R_refined_element_0120": {
+      "previous": "SYM_1355",
+      "symbol_id": "SYM_0549",
+      "reason": "The two lobes of an eight have a stem extending below the lower lobe."
+    },
+    "s010_R_refined_element_0156": {
+      "previous": "SYM_1319",
+      "symbol_id": "SYM_0795",
+      "reason": "A single stroke crosses a bar ending in a ring on the right."
+    },
+    "s116_L_refined_element_0051": {
+      "previous": "SYM_0780",
+      "symbol_id": "SYM_0491",
+      "reason": "Two strokes form a fork at the lower loop without a separate crossing above it."
+    },
+    "s116_L_refined_element_0094": {
+      "previous": "SYM_0315",
+      "symbol_id": "SYM_0320",
+      "reason": "A crossbar passes through the stem above a centered lower ring."
+    },
+    "s142_L_refined_element_0035": {
+      "previous": "SYM_0957",
+      "symbol_id": "SYM_0538",
+      "reason": "The right arm begins at the lower junction of the upper loop."
+    },
+    "s142_L_refined_element_0051": {
+      "previous": "SYM_0027",
+      "symbol_id": "SYM_0320",
+      "reason": "A crossbar passes through the stem above a centered lower ring."
+    },
+    "s142_L_refined_element_0055": {
+      "previous": "SYM_0871",
+      "symbol_id": "SYM_0528",
+      "reason": "A low left loop rises into a high arch and a falling right tail."
+    },
+    "s142_L_refined_element_0070": {
+      "previous": "SYM_0315",
+      "symbol_id": "SYM_0485",
+      "reason": "The low right loop hangs from a top bar with no upper stem."
+    },
+    "s142_L_refined_element_0080": {
+      "previous": "SYM_1387",
+      "symbol_id": "SYM_0536",
+      "reason": "One slash cuts the extended right foot of a single arch."
+    },
+    "s142_L_refined_element_0121": {
+      "previous": "SYM_0559",
+      "symbol_id": "SYM_1468",
+      "reason": "A single left loop sits above a right-facing double curve."
+    },
+    "s052_R_refined_element_0037": {
+      "previous": "SYM_1410",
+      "symbol_id": "SYM_1094",
+      "reason": "A low horizontal bar crosses the descending lightning stroke."
+    },
+    "s052_R_refined_element_0091": {
+      "previous": "SYM_1408",
+      "symbol_id": "SYM_1109",
+      "reason": "A short left stem joins a right loop with one descending stroke."
+    },
+    "s052_R_refined_element_0121": {
+      "previous": "SYM_1100",
+      "symbol_id": "SYM_0549",
+      "reason": "The two lobes of an eight have a stem extending below the lower lobe."
+    },
+    "s071_L_refined_element_0050": {
+      "previous": "SYM_0820",
+      "symbol_id": "SYM_0804",
+      "reason": "The arm ends in a descending diagonal and has no pair of hanging teeth."
+    },
+    "s071_L_refined_element_0059": {
+      "previous": "SYM_0366",
+      "symbol_id": "SYM_1372",
+      "reason": "There is space between the ring and the line below."
+    },
+    "s071_L_refined_element_0066": {
+      "previous": "SYM_0756",
+      "symbol_id": "SYM_1472",
+      "reason": "The long bar bisects the left ring before crossing both slashes."
+    },
+    "s071_L_refined_element_0070": {
+      "previous": "SYM_1415",
+      "symbol_id": "SYM_0941",
+      "reason": "A ring attaches to the left end of a seven."
+    },
+    "s071_L_refined_element_0105": {
+      "previous": "SYM_0815",
+      "symbol_id": "SYM_1470",
+      "reason": "The tall loop is to the right of its stem above one hanging tooth."
+    },
+    "s071_L_refined_element_0118": {
+      "previous": "SYM_0488",
+      "symbol_id": "SYM_0968",
+      "reason": "The low hook turns down at the right and has no horizontal foot."
+    },
+    "s071_L_refined_element_0141": {
+      "previous": "SYM_1435",
+      "symbol_id": "SYM_0060",
+      "reason": "A low left loop is attached to the upright of a single cross."
+    },
+    "s071_L_refined_element_0147": {
+      "previous": "SYM_1437",
+      "symbol_id": "SYM_0793",
+      "reason": "Two high bars cross the upright above the low left loop without a projecting right foot."
+    },
+    "s128_R_refined_element_0028": {
+      "previous": "SYM_1435",
+      "symbol_id": "SYM_0060",
+      "reason": "A low left loop is attached to the upright of a single cross."
+    },
+    "s128_R_refined_element_0067": {
+      "previous": "SYM_1446",
+      "symbol_id": "SYM_0556",
+      "reason": "A single upper loop continues into a diagonal tail to the lower right."
+    },
+    "s128_R_refined_element_0126": {
+      "previous": "SYM_0315",
+      "symbol_id": "SYM_0485",
+      "reason": "The low right loop hangs from a top bar with no upper stem."
+    }
+  },
+  "retired_codes": {
+    "SYM_1010": "SYM_0412",
+    "SYM_0530": "SYM_0412",
+    "SYM_0871": "SYM_0528",
+    "SYM_0126": "SYM_0569",
+    "SYM_0786": "SYM_0491",
+    "SYM_0792": "SYM_0533",
+    "SYM_1238": "SYM_0325",
+    "SYM_1294": "SYM_0444",
+    "SYM_1319": "SYM_0795",
+    "SYM_1100": "SYM_0549",
+    "SYM_1435": "SYM_0060",
+    "SYM_0401": "SYM_0174",
+    "SYM_0492": "SYM_0495",
+    "SYM_0589": "SYM_1107",
+    "SYM_0741": "SYM_1156",
+    "SYM_0965": "SYM_0758",
+    "SYM_0991": "SYM_0506",
+    "SYM_1004": "SYM_0316",
+    "SYM_1005": "SYM_0756",
+    "SYM_1011": "SYM_0587",
+    "SYM_1113": "SYM_0856",
+    "SYM_1186": "SYM_0397",
+    "SYM_1215": "SYM_1230",
+    "SYM_1248": "SYM_0540",
+    "SYM_1279": "SYM_0938",
+    "SYM_1296": "SYM_0491",
+    "SYM_1297": "SYM_0174",
+    "SYM_1318": "SYM_1038",
+    "SYM_1321": "SYM_0733",
+    "SYM_1355": "SYM_0549",
+    "SYM_1387": "SYM_0536",
+    "SYM_1408": "SYM_1109",
+    "SYM_1410": "SYM_1094",
+    "SYM_1415": "SYM_0941",
+    "SYM_1437": "SYM_0793",
+    "SYM_1446": "SYM_0556"
+  },
+  "new_review_classes": [
+    "SYM_1465",
+    "SYM_1466",
+    "SYM_1467",
+    "SYM_1468",
+    "SYM_1469",
+    "SYM_1470",
+    "SYM_1471",
+    "SYM_1472",
+    "SYM_1473"
+  ],
+  "reviewed_samples": 2308,
+  "reviewed_classes": 1102,
+  "reviewed_pages": 56,
+  "revised_titles": [
+    "SYM_0412",
+    "SYM_0488",
+    "SYM_0533",
+    "SYM_0549",
+    "SYM_0815",
+    "SYM_0954",
+    "SYM_0988",
+    "SYM_1015"
+  ],
+  "split_policy": "All manuscript pages are primary. The original pilot retains its train, validation and test pages and cross-validation folds. Other pages are unassigned to a pilot split. Spreads 96 and 97 remain grouped. Historical cross-page key memberships remain unresolved.",
+  "acquisition_project": "23-03-12-A",
+  "acknowledgements": "This research was supported by the Early Stage Grant of the Faculty of Electrical Engineering and Information Technology, Slovak University of Technology in Bratislava, under project No. 23-03-12-A.",
+  "source_publication": "Francesco Tranchedino, Diplomatische Geheimschriften (Codex Vindobonensis 2398, Graz, 1970)",
+  "research_attribution": {
+    "author": "Stanislav Marochok",
+    "institution": "UIM FEI STU",
+    "concept_project": "VEGA 2/0054/24",
+    "concept": "The original idea of storing and managing historical cipher keys in a common system arose within VEGA 2/0054/24, “Digitalizácia, analýza, spracovanie a lúštenie historických šifrovaných dokumentov”.",
+    "doctoral_research": "Stanislav Marochok created HCMP for his doctoral research at UIM FEI STU in Bratislava as part of his work on VEGA 2/0054/24.",
+    "authorship": "Marochok independently designed and implemented the website and every step of its digitization process. He used his own software and resources to build HCMP and create the Tranchedino dataset. He used no VEGA project materials for either.",
+    "project_listing": "https://uim.fei.stuba.sk/vyskum/"
+  }
+}

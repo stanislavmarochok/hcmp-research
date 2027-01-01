@@ -174,7 +174,7 @@ def slug(value):
 
 def digitize(ds, pages, shapes):
     """Check the previous visual baseline before publishing the reviewed release."""
-    version = "0.32"
+    version = "0.33"
     ds["dataset_version"] = version
     files = {path:(SOURCE / path).read_bytes() for path in json.loads(INDEX.read_bytes())
              if path.startswith("images/")}
@@ -219,36 +219,27 @@ def digitize(ds, pages, shapes):
         first = len(pages)
         assignments = append_batch(ds, pages, SOURCE, check, slug, release)
         added = pages[first:]
-        previous_classes = {s['code'] for s in shapes}
         append_samples(added, shapes, assignments, SOURCE, check, slug, files, release)
         for page in added:
             page['metadata'].update(attribution())
             elements.update((e['id'], e) for e in page['elements'])
         batch_version = '0.' + release[1:]
-        if batch_version != version:
-            for page, row in zip(pages, ds['pages'], strict=True):
-                page['dataset_version'] = batch_version
-                archived = SOURCE / ('v' + release) / row['annotation']
-                check(page == json.loads(archived.read_bytes()), row['annotation'])
-    check(batch_version == version, 'Unexpected latest batch')
-    # All manuscript leaves are primary sources. Pilot membership is independent
-    # of page role, annotation status and when a leaf was digitized.
-    splits = json.loads((SOURCE / 'v031' / ds['split_manifest']).read_bytes())
+        for page, row in zip(pages, ds['pages'], strict=True):
+            # Apply the v0.31 page role migration before comparing the v0.32 archive.
+            if release == '032' and not page['metadata']['primary']:
+                check(page['metadata']['split'] == 'supplementary', page['page_id'])
+                page['metadata'].update(primary=True, split='unassigned')
+                row.update(primary=True, split='unassigned')
+            page['dataset_version'] = batch_version
+            archived = SOURCE / ('v' + release) / row['annotation']
+            check(page == json.loads(archived.read_bytes()), row['annotation'])
+    check(batch_version == '0.32', 'Unexpected symbol review baseline')
+    audit = review_leaves(ds, pages, shapes, files, SOURCE, check, slug, '033')
+    reviewed.update(dict.fromkeys(audit['reassignments'], 'v033'))
+    shapes.sort(key=lambda s: (s['status'] == 'unidentified', -len(s['samples'])))
+    splits = json.loads((SOURCE / 'v032' / ds['split_manifest']).read_bytes())
     splits['version'] = version
-    batch = SUPPLEMENTS[release]
-    for page in added:
-        pid = page['page_id']
-        splits['splits']['unassigned'].append(pid)
-        splits['page_group'][pid] = page['metadata']['conservative_group_id']
     for page, row in zip(pages, ds['pages'], strict=True):
-        meta = page['metadata']
-        if not meta['primary']:
-            check(meta['split'] == 'supplementary', page['page_id'])
-            meta.update(primary=True, split='unassigned')
-        row.update(primary=meta['primary'], split=meta['split'])
-        if page['page_id'] not in batch.PAGES:
-            previous = json.loads((SOURCE / 'v031' / row['annotation']).read_bytes())
-            check(dict(page, dataset_version='0.31') == previous, row['annotation'])
         page['dataset_version'] = version
         row['counts']['symbol_occurrences'] = len(page['symbol_occurrences'])
         delta[row['annotation']] = dump(page)
@@ -279,12 +270,8 @@ def digitize(ds, pages, shapes):
     delta[ds["split_manifest"]] = dump(splits)
     delta[ds["symbol_library"]] = dump(library)
     delta["dataset.json"] = dump(ds)
-    delta["conversion_audit.json"] = dump(dict(source_version="0.31", dataset_version=version,
-        status=ds["status"], counts=ds["counts"], added_pages=[p['page_id'] for p in added],
-        new_classes=sorted(s['code'] for s in shapes if s['code'] not in previous_classes),
-        added_transcriptions=sum(bool(e['transcription']) for p in added for e in p['elements']),
-        added_occurrences=sum(len(p['symbol_occurrences']) for p in added),
-        crop_bounds={pid:list(info[2]) for pid,info in batch.PAGES.items()},
+    delta["conversion_audit.json"] = dump(dict(source_version=batch_version, dataset_version=version,
+        status=ds["status"], counts=ds["counts"], **audit,
         split_policy=splits["split_policy"], **attribution()))
     report = io.StringIO(newline="")
     writer = csv.writer(report, lineterminator="\n")
@@ -305,9 +292,13 @@ def digitize(ds, pages, shapes):
         "original pilot use the unassigned split. The eight training pages, two validation pages, "
         "two test pages and all cross-validation folds retain their original assignments. "
         "The visual page role records what appears on each leaf. For example, s121_R contains "
-        "a table of 22 pairs and s159_R contains a cross-reference. This release adds full "
-        "folios 48r, 66v and 124r with 191 pairs, 362 readings and 170 symbol samples. "
-        "Earlier page annotations are unchanged from v0.31.\n\n"
+        "a table of 22 pairs and s159_R contains a cross-reference.\n\n"
+        f"The visual review covered all {audit['reviewed_samples']:,} symbol samples. "
+        f"It moved {len(audit['reassignments'])} samples, merged {len(audit['retired_codes'])} "
+        f"duplicate classes and separated {len(audit['new_review_classes'])} distinct forms. "
+        "Two crops on folio 111v now include previously clipped strokes. See conversion_audit.json "
+        "for the original and revised IDs, reasons, links between classes and corrected bounds. "
+        "All scans, transcriptions and entry associations are unchanged from v0.32.\n\n"
         "Every entry and section uses the "
         "union of its children. The right and bottom "
         "coordinates are exclusive. Crops preserve the original pixels, including overlapping ink. "
@@ -385,8 +376,8 @@ def static_pages(catalog, ds):
 <html lang="{lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#fdfcf7"><meta name="hcmp-base" content="/hcmp-research/"><title>{title} — HCMP</title>
 <link data-hcmp-seo rel="canonical" href="{url}">
-<link rel="stylesheet" href="/hcmp-research/assets/index-D90Pf1XW.css?rev=4bdd95643ca4">
-<script type="module" src="/hcmp-research/assets/index-CWRCWwTA.js?rev=4bdd95643ca4"></script></head>
+<link rel="stylesheet" href="/hcmp-research/assets/index-D90Pf1XW.css?rev=fb6824d72982">
+<script type="module" src="/hcmp-research/assets/index-CWRCWwTA.js?rev=fb6824d72982"></script></head>
 <body><div id="root"><main class="site-wrap"><h1>{title}</h1>{body}</main></div></body></html>
 """, encoding="utf8")
 

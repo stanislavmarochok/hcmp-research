@@ -18,13 +18,22 @@ const store = {async put(data) {
 }};
 const tools = {hash,thumbnail:()=>({bytes:Buffer.of(1)}),summary:()=>({})};
 const manifest=decode(await read(releasePath("dataset.json")));
-assert.equal(manifest.dataset_version,"0.32");
+assert.equal(manifest.dataset_version,"0.33");
 const index=decode(await read(releasePath("files.json")));
 const catalog=decode(await read("../catalog.json"));
 const pilot=decode(await read("v030/splits.json"));
 const partitions=decode(await read(releasePath("splits.json")));
 const classification=decode(await read("v031/conversion_audit.json"));
-const extension=decode(await read(releasePath("conversion_audit.json")));
+const extension=decode(await read("v032/conversion_audit.json"));
+const visual=decode(await read(releasePath("conversion_audit.json")));
+assert.equal(visual.source_version,"0.32");
+assert.equal(visual.reviewed_pages,56);
+assert.equal(visual.reviewed_samples,2308);
+assert.equal(visual.reviewed_classes,1102);
+assert.equal(Object.keys(visual.reassignments).length,95);
+assert.equal(Object.keys(visual.retired_codes).length,36);
+assert.equal(visual.new_review_classes.length,9);
+assert.equal(Object.keys(visual.adjusted_boxes).length,2);
 assert.equal(extension.source_version,"0.31");
 assert.deepEqual(extension.added_pages,["s052_R","s071_L","s128_R"]);
 assert.equal(extension.added_occurrences,170);
@@ -158,9 +167,22 @@ const byCode=new Map(catalog.symbols.map(s=>[s.code,s]));
 const library=decode(await read(releasePath("symbol_library.json")));
 const oldLibrary=decode(await read("v031/symbol_library.json"));
 assert.deepEqual(oldLibrary,{...decode(await read("v030/symbol_library.json")),dataset_version:"0.31"});
-const byId=new Map(library.classes.map(s=>[s.symbol_id,s]));
+const baselineLibrary=decode(await read("v032/symbol_library.json"));
+const byId=new Map(baselineLibrary.classes.map(s=>[s.symbol_id,s]));
 for(const c of oldLibrary.classes)assert.deepEqual(byId.get(c.symbol_id).samples.slice(0,c.samples.length),c.samples);
-assert.equal(library.classes.length,1102);
+assert.equal(library.classes.length,1075);
+for(const prior of baselineLibrary.classes){
+  for(const sample of prior.samples){
+    const id=sample.element_id, move=visual.reassignments[id];
+    if(move){
+      assert.equal(move.previous,prior.symbol_id);
+      assert.notEqual(move.previous,move.symbol_id);
+      assert(move.reason.trim());
+    }
+    assert.equal(shapes.get(id).code,move?.symbol_id??prior.symbol_id);
+    if(visual.retired_codes[prior.symbol_id])assert.equal(move.symbol_id,visual.retired_codes[prior.symbol_id]);
+  }
+}
 assert.equal(manifest.counts.assigned_symbol_occurrences,2301);
 assert.equal(manifest.counts.unresolved_symbol_occurrences,7);
 const sitemap=(await read("../../sitemap.xml")).toString();
@@ -174,7 +196,7 @@ for(const lang of ["","sk/"]){
     assert(body.includes('rel="canonical" href="'+base+s.id+'/"'),alias);
   }
 }
-const retiredCodes={...audit.retired_codes,...full.retired_codes,...latest.retired_codes,...review.retired_codes};
+const retiredCodes={...audit.retired_codes,...full.retired_codes,...latest.retired_codes,...review.retired_codes,...visual.retired_codes};
 for(const [retired,canonical] of Object.entries(retiredCodes)){
   assert(!byCode.has(retired));
   let updated=canonical;
@@ -186,11 +208,14 @@ for(const [retired,canonical] of Object.entries(retiredCodes)){
   }
   assert(byCode.get(updated).aliases.includes("tranchedino-"+retired.toLowerCase().replace("_","-")));
 }
-for(const [id,code] of Object.entries({...full.reassignments,...latest.reassignments,...review.reassignments})){
+for(const [id,code] of Object.entries({...full.reassignments,...latest.reassignments,...review.reassignments,...visual.reassignments})){
   if(code.symbol_id===null)assert.equal(shapes.get(id).status,"unidentified");
   else assert.equal(shapes.get(id).code,code.symbol_id);
 }
 assert.equal(shapes.get("s030_L_refined_element_0098").code,"SYM_0755");
+assert.equal(shapes.get("s010_R_refined_element_0055").code,"SYM_0008");
+assert.equal(shapes.get("s071_L_refined_element_0066").code,"SYM_1472");
+assert.equal(shapes.get("s071_L_refined_element_0141").code,"SYM_0060");
 assert.equal(shapes.get("s101_L_refined_element_0051").code,"SYM_0957");
 assert.equal(shapes.get("s087_R_refined_element_0188").code,"SYM_1338");
 assert.equal(shapes.get("s099_R_refined_element_0028").code,"SYM_0732");
@@ -310,23 +335,34 @@ for(const row of manifest.pages) {
   assert.equal(hash(current),index[row.annotation]);
   assert.equal(row.primary,true);
   assert(partitions.splits[row.split].includes(row.page_id));
+  const baseline=decode(await read("v032/"+row.annotation));
   if(!extra){
     const previousPage=decode(await read("v031/"+row.annotation));
     await validateReview(previousPage);
-    assert.deepEqual(page,{...previousPage,dataset_version:"0.32"});
+    assert.deepEqual(baseline,{...previousPage,dataset_version:"0.32"});
+  }
+  assert.deepEqual(page.image,baseline.image);
+  assert.deepEqual(page.elements.map(e=>e.id),baseline.elements.map(e=>e.id));
+  for(const [i,e] of baseline.elements.entries()){
+    const next=page.elements[i],move=visual.reassignments[e.id],box=visual.adjusted_boxes[e.id];
+    assert.equal(next.transcription,e.transcription);
+    assert.equal(next.symbol_id,move?.symbol_id??e.symbol_id);
+    assert.deepEqual(next.bbox_xyxy,box||e.bbox_xyxy);
+    if(!box)assert.equal(next.crop_ref.pixel_sha256,e.crop_ref.pixel_sha256);
+    else assert.equal(next.geometry_method,"reviewed_native_ink_extrema_v033");
   }
   if(!fresh && !last) {
     const reviewed=decode(await read("v026/"+row.annotation));
     await validateReview(reviewed);
     assert.deepEqual(decode(await read("v027/"+row.annotation)),{...reviewed,dataset_version:"0.27"});
   }
-  const beforeReview=newest?page:decode(await read("v029/"+row.annotation));
+  const beforeReview=newest?baseline:decode(await read("v029/"+row.annotation));
   if(!newest){
     assert.deepEqual(page.image,beforeReview.image);
     assert.deepEqual(page.provenance,beforeReview.provenance);
     assert.deepEqual(page.elements.map(e=>e.id),beforeReview.elements.map(e=>e.id));
     for (const [i,e] of beforeReview.elements.entries()){
-      const currentElement=page.elements[i];
+      const currentElement=baseline.elements[i];
       const change=review.adjusted_readings[e.id];
       const moved=review.reassignments[e.id];
       const box=review.adjusted_boxes[e.id];
@@ -401,7 +437,7 @@ for(const row of manifest.pages) {
   }
   for(const previous of prior.elements) {
     const e=all.get(previous.id);
-    const change=review.reassignments[e.id]||latest.reassignments[e.id]||full.reassignments[e.id]||audit.reassignments[e.id];
+    const change=visual.reassignments[e.id]||review.reassignments[e.id]||latest.reassignments[e.id]||full.reassignments[e.id]||audit.reassignments[e.id];
     assert.equal(e.symbol_id,change?change.symbol_id??null:previous.symbol_id);
     assert.equal(e.element_type==="symbol",shapes.has(e.id));
     if(previous.transcription)assert.equal(beforeReview.elements.find(o=>o.id===e.id).transcription,previous.transcription);

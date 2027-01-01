@@ -29,7 +29,7 @@ for(const key of keys){
     assert(body.includes("VEGA 2/0054/24"));
   }
 }
-const md=await read("library/tranchedino/v032/README.md");
+const md=await read("library/tranchedino/v033/README.md");
 assert(md.includes(fields.acknowledgements));
 assert(md.includes(research.en.contributions));
 console.log("Passed notes, credits, 56 JSON documents, bilingual static pages and README checks.");

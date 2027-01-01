@@ -1,0 +1,8 @@
+412|Upper left loop with a crossed descending arm|Ľavá horná slučka s prekríženým klesajúcim ramenom
+488|Upright ending in a low hook on a baseline|Zvislica zakončená dolným hákom na základnej čiare
+533|S-shaped hanging loop with a crossed upper arm|Visiaca slučka v tvare S s prekríženým horným ramenom
+549|Figure eight with a descending stem|Osmička s klesajúcou zvislicou
+815|Upper left loop with one tooth below its right arm|Ľavá horná slučka s jedným zúbkom pod pravým ramenom
+954|Open upper curl on a descending stroke with a low crossbar|Otvorený horný oblúčik na klesajúcom ťahu s dolnou priečkou
+988|Upper right loop with a projecting diagonal cross|Pravá horná slučka s vyčnievajúcim šikmým krížom
+1015|Open four with a second bar and a long right foot|Otvorená štvorka s druhou priečkou a dlhou pravou pätou

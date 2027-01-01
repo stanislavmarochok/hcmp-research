@@ -55,7 +55,7 @@ tranchedino-sym-0331 c81900655 c55960819 1871
 tranchedino-sym-0332 a109519 0555
 tranchedino-sym-0333 p621898 d55
 tranchedino-sym-0334 d21 d86 d48
-tranchedino-sym-0335 r2511 r4511 r6511 7595
+tranchedino-sym-0335 r2511 r4511 r6511
 tranchedino-sym-0336 p125882 d54
 tranchedino-sym-0337 1595 d58
 tranchedino-sym-0338 1191 1494 1797 5759
@@ -131,7 +131,7 @@ tranchedino-sym-0408 l4322 1292 1595 5258 a587919
 tranchedino-sym-0409 a142246 r6722
 tranchedino-sym-0410 a610119 1595 5357 7377 9397
 tranchedino-sym-0411 a109519 1595 6169
-tranchedino-sym-0412 p:3523 4595 7259
+tranchedino-sym-0412 2128 c21614224 2497 8258
 tranchedino-sym-0413 1555 5059 8089
 tranchedino-sym-0414 l7322 a015759 5895
 tranchedino-sym-0415 1191 1595 r3722 r7722
@@ -204,10 +204,10 @@ tranchedino-sym-0484 l4322 1191 a628919
 tranchedino-sym-0485 1191 3139 l5722
 tranchedino-sym-0486 b:4524 1393 9395
 tranchedino-sym-0487 b:4524 1898
-tranchedino-sym-0488 1292 a525579 1999
+tranchedino-sym-0488 3136 c36934848 3898
 tranchedino-sym-0489 1191 a313969 d54
 tranchedino-sym-0490 p133138 1898 d63
-tranchedino-sym-0491 l3722 2156 5681
+tranchedino-sym-0491 p125582 r5722
 tranchedino-sym-0492 l3522 p459591
 tranchedino-sym-0493 a115091 a181141 4595
 tranchedino-sym-0494 l4722 1166
@@ -244,7 +244,7 @@ tranchedino-sym-0529 m:5622 1292
 tranchedino-sym-0530 l3322 3139 2598 9349
 tranchedino-sym-0531 r2411 2144 2494 a639659
 tranchedino-sym-0532 w:2521 A:5523 4595 7179 9199
-tranchedino-sym-0533 l3311 l3611 1393 6166
+tranchedino-sym-0533 r3312 4393 7275 a351657 c5798492938
 tranchedino-sym-0534 a157111 1595 7139
 tranchedino-sym-0535 a157111 1595 d82 d68
 tranchedino-sym-0536 n:3522 5595 7249
@@ -258,7 +258,7 @@ tranchedino-sym-0545 a110919 1595 l8311 8359
 tranchedino-sym-0546 l2422 3248 a187088 2494 l8211 8459
 tranchedino-sym-0547 p113139 3595 l8511
 tranchedino-sym-0548 c71900755 c55967819 5059
-tranchedino-sym-0549 l4322 l4722 3139
+tranchedino-sym-0549 8:5423 5559
 tranchedino-sym-0550 1392 l6722 1267
 tranchedino-sym-0551 7:5623 1191
 tranchedino-sym-0552 l2422 l8411 2394 3339 7259
@@ -678,7 +678,7 @@ tranchedino-sym-0953 λ:5544
 tranchedino-sym-0950 l3322 l3722 4591 4597
 tranchedino-sym-0951 3139 3591 d66
 tranchedino-sym-0952 l3411 l6411 l6611 5359 c12700592
-tranchedino-sym-0954 q:4423 1985
+tranchedino-sym-0954 c43311060519029 1876
 tranchedino-sym-0955 l2411 p13936999
 tranchedino-sym-0956 r2522 4555 8149
 tranchedino-sym-0957 q:4423 1696
@@ -712,7 +712,7 @@ tranchedino-sym-0984 a:3522 4585 8288
 tranchedino-sym-0985 1191 1393 9349
 tranchedino-sym-0986 1393 9359 3169
 tranchedino-sym-0987 9:3423 4595 7278
-tranchedino-sym-0988 a122144 4482 8259 r7312
+tranchedino-sym-0988 r7412 2864 a133466
 tranchedino-sym-0989 r4321 r3722 5282 6267
 tranchedino-sym-0990 g:3523 4393 7176
 tranchedino-sym-0991 f:3524 3595 8268
@@ -739,7 +739,7 @@ tranchedino-sym-1011 2:3522 4696 5975 r8411
 tranchedino-sym-1012 2127 2797 7349
 tranchedino-sym-1013 2388 4196 1881
 tranchedino-sym-1014 p3282771732 2575
-tranchedino-sym-1015 3138 1393 1595 3898
+tranchedino-sym-1015 p511494 5696 5158 5898
 tranchedino-sym-1016 c15118595 d52 d58
 tranchedino-sym-1017 r4322 3439 a357958
 tranchedino-sym-1018 n:2522 3595 7258 9379
@@ -809,7 +809,7 @@ tranchedino-sym-1081 r3522 7198 4796 5897
 tranchedino-sym-1082 p345686 5659 2383 d41 d71
 tranchedino-sym-1083 p51365649 1393 2585
 tranchedino-sym-1084 p211898 5358 7378
-tranchedino-sym-1085 4169 2882 5598
+tranchedino-sym-1085 p18244872 5598
 tranchedino-sym-1086 2:3423 2696 5149 7169 9189
 tranchedino-sym-1087 r3312 r3721 3678 r8811
 tranchedino-sym-1088 p2922828525
@@ -833,7 +833,7 @@ tranchedino-sym-1105 r2311 3383 c73824459663719496896
 tranchedino-sym-1106 1555 5595 5159 d32
 tranchedino-sym-1107 p:4423 1795 1997
 tranchedino-sym-1108 1292 5259
-tranchedino-sym-1109 2228 2575 l8411 7458
+tranchedino-sym-1109 3138 3474 r7311 7468
 tranchedino-sym-1110 h:3524 5696 7479 r7211
 tranchedino-sym-1111 r2311 r8311 3373 5357 r5811
 tranchedino-sym-1112 r3422 5259 5292
@@ -943,7 +943,7 @@ tranchedino-sym-1209 r3722 p35555373 5595
 tranchedino-sym-1210 2228 2565 r8522
 tranchedino-sym-1211 4149 1565 r8522
 tranchedino-sym-1212 r5212 r5812 5456
-tranchedino-sym-1213 r5322 c554626386988
+tranchedino-sym-1213 r5211 a532557 c5798492938
 tranchedino-sym-1214 l6322 c6559281784
 tranchedino-sym-1215 2229 l4312 2595 r8211
 tranchedino-sym-1216 a182338 3898 5255 7275
@@ -1195,3 +1195,12 @@ tranchedino-sym-1461 p212878 4383 6165
 tranchedino-sym-1462 p212878 4286 4682
 tranchedino-sym-1463 1292 p375278 3484
 tranchedino-sym-1464 r1511 p25355875 r8511
+tranchedino-sym-1465 8189 2181 2585 d53 d57
+tranchedino-sym-1466 4149 8289 1585
+tranchedino-sym-1467 r2511 r4511 r6511 7595
+tranchedino-sym-1468 4149 r3312 3:6622
+tranchedino-sym-1469 1242 4249 4583 4598
+tranchedino-sym-1470 c192341516225 2595 6568
+tranchedino-sym-1471 r5211 r5411 r5722
+tranchedino-sym-1472 r2522 0595 7358 9378
+tranchedino-sym-1473 r3312 4149 1776 7593

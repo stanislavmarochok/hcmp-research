@@ -117,9 +117,21 @@ def review_leaves(ds, pages, shapes, files, source, check, slug, release):
     add_classes(codes, batch_lines('-review-shapes', (release,)), check, slug)
     samples = {s['elementId']:s for shape in shapes for s in shape['samples']}
     boxes = decisions('bounds', lambda *v: list(map(int, v)), release)
-    targets = decisions('symbols', lambda code: None if code == '-' else code, release)
     audit = dict(restored_pages={}, adjusted_boxes=dict(boxes), reassignments={}, retired_codes={},
                  new_review_classes=sorted(codes.keys()-new))
+    if release == '033':
+        # Record what was actually compared. A change of source class needs a new review.
+        comparisons = decisions('symbols', lambda before, after, reason: (before, after, reason), release)
+        targets = {eid:after for eid, (_, after, _) in comparisons.items()}
+        audit.update(reviewed_samples=len(samples), reviewed_classes=len(new), reviewed_pages=len(pages))
+        revised = {}
+        add_classes(revised, batch_lines('-titles', (release,)), check, slug)
+        for code, item in revised.items():
+            check(code in new, code)
+            codes[code].update(title=item['title'], description=item['description'])
+        audit['revised_titles'] = sorted(revised)
+    else:
+        targets = decisions('symbols', lambda code: None if code == '-' else code, release)
     readings = {}
     if release == '030':
         readings = decisions('readings', str, release)
@@ -192,6 +204,10 @@ def review_leaves(ds, pages, shapes, files, source, check, slug, release):
                         description=dict(en=f'Element {number} on page {pid}. Check faint or overlapping ink.',
                                          sk=f'Prvok {number} na strane {pid}. Skontrolujte slabé alebo prekrývajúce sa ťahy.')))
                 audit['reassignments'][eid] = dict(previous=previous, symbol_id=code)
+                if release == '033':
+                    expected, _, reason = comparisons[eid]
+                    check(previous == expected and reason.strip(), eid)
+                    audit['reassignments'][eid]['reason'] = reason
         if changed:
             recrop(page, changed, samples, files, source, release)
         tighten_parents(page, Counter())

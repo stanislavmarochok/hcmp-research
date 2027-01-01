@@ -1,0 +1,9 @@
+1465|Two left arms on an upright with a dot below each arm|Dve ľavé ramená na zvislici s bodkou pod každým ramenom
+1466|Two upright strokes joined by a bar projecting to the left|Dve zvislice spojené priečkou vyčnievajúcou doľava
+1467|Three adjacent rings with an arm on the right|Tri susedné krúžky s ramenom vpravo
+1468|Upper left loop above a three on the right of a stem|Ľavá horná slučka nad trojkou vpravo od zvislice
+1469|Short left cap and two right branches on an upright|Krátka ľavá čiarka a dve pravé vetvy na zvislici
+1470|Tall right loop with one short stroke below the arm|Vysoká pravá slučka s jedným krátkym ťahom pod ramenom
+1471|Two small stacked loops above a wide lower loop|Dve malé slučky nad sebou nad širokou dolnou slučkou
+1472|Bisected left ring with two slashes on its arm|Rozdelený ľavý krúžok s dvoma šikmými ťahmi na ramene
+1473|Left loop on a cross with a detached rising stroke on the right|Ľavá slučka na kríži so samostatným stúpajúcim ťahom vpravo
