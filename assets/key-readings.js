@@ -35,7 +35,7 @@ export function readingRows(page) {
 
 const sectionLabels = {
   heading:["Heading","Nadpis"], alphabet:["Alphabet","Abeceda"],
-  ngram_doubled_letters:["N-grams","N-gramy"], null_symbols:["Nulls","Nulové symboly"],
+  ngram_doubled_letters:["N-grams","N-gramy"], null_symbols:["Nulls","Nulové prvky"],
   expressions:["Expressions","Výrazy"], nomenclator_column:["Codebook","Nomenklátor"],
   cross_reference_note:["Cross-reference","Odkaz"], unassigned_standalone:["Other","Ostatné"]
 };

@@ -1,7 +1,8 @@
 import assert from "node:assert/strict";
 import {readFile} from "node:fs/promises";
 import {documentTags,editTags,setTags,tagsOf,uniqueTags} from "../assets/document-tags.js";
-import {mean,forms,documentRows,readDocument,summarize,selectDocuments,toCSV} from "../assets/statistics-data.js";
+import {mean,forms,sectionKeys,documentRows,readDocument,summarize,selectDocuments,toCSV} from "../assets/statistics-data.js";
+import {storedCrop} from "../assets/statistics-crops.js";
 
 const a={id:"a",tags:["tranchedino"]},b={id:"b",tags:[]};
 let tags=editTags([a,b],{},"  Twin   Leaves   ",false);
@@ -103,7 +104,19 @@ const workspace=documentRows({kind:"key",transcription:{pairs:[
   {type:"element",role:"plaintext",variants:["A"]},{type:"element",role:"ciphertext",symbol:"HCMP-S1"},
   {type:"element",tokenKind:"null",variants:["0"]}]});
 assert.deepEqual(workspace.structure,{elements:3,sections:1,entries:2,pairs:1});
-assert.equal(summarize([{doc:a,data:workspace}]).layers.nulls.elements,1);
+assert.equal(summarize([{doc:a,data:workspace}],{roles:["signs"],sections:["nulls"]}).totals.numbers,1);
+const custom=documentRows({kind:"key",annotations:[
+  {id:"letters",type:"section",caption:"Alphabet"},
+  {id:"nulls",type:"section",caption:"Nulls"},
+  {id:"pair",type:"pair",parent:"letters"},
+  {id:"first",type:"element",parent:"pair",role:"plaintext",variants:["A"]},
+  {id:"second",type:"element",sectionParent:"nulls",tokenKind:"null",variants:["123"],x:.1,y:.3,w:.1,h:.2},
+  {id:"third",type:"element",parent:"nulls",tokenKind:"null",variants:["bla"]},
+  {id:"fourth",type:"element",role:"ciphertext",parent:"fourth",variants:["abc"]}
+]});
+assert.deepEqual(custom.rows.map(row=>row.section),["alphabet","nulls","nulls","other"]);
+assert.deepEqual(custom.rows[1].box,[.1,.3,.1,.2]);
+assert.deepEqual([...summarize([{doc:a,data:custom}],{roles:["signs"],sections:["nulls"]}).frequencies.keys()],["123","bla"]);
 
 globalThis.fetch=async url=>new Response(await readFile(url));
 const root=new URL("../library/",import.meta.url);
@@ -112,8 +125,25 @@ const all=documents.map(d=>({...d,labels:tagsOf(d,{})}));
 const sources=selectDocuments(all,{tag:"tranchedino"});
 assert.equal(sources.length,68);
 assert.equal(selectDocuments(all,{tag:"examples"}).length,18);
+assert.equal(selectDocuments(all,{kind:"keys"}).length,68);
+assert.equal(selectDocuments(all,{kind:"letters"}).length,18);
+assert.equal(selectDocuments(all,{tags:["examples","tranchedino"]}).length,86);
+assert.equal(selectDocuments(all,{kind:"keys",tags:["examples"]}).length,0);
+assert.equal(selectDocuments([{...a,kind:"key",labels:["a","b"]}],{tags:["a","b"],ids:new Set(["a"])}).length,1);
 const input=await Promise.all(sources.map(async doc=>({doc,data:await readDocument(doc)})));
 const corpus=summarize(input);
+const nulls=summarize(input,{roles:["signs"],sections:["nulls"]});
+assert.deepEqual(nulls.totals,{elements:355,letters:33,grams:71,phrases:0,numbers:14,symbols:230,mixed:7,missing:0,flagged:34});
+assert.equal(nulls.byDocument.filter(doc=>doc.hits.length).length,47);
+assert.equal(summarize(input,{sections:["nulls"]}).totals.elements,416);
+assert.equal(summarize(input,{sections:["alphabet","ngrams"]}).totals.elements,4413+730);
+assert.equal(sectionKeys.reduce((n,section)=>n+summarize(input,{sections:[section]}).totals.elements,0),8840);
+const repeated=corpus.byDocument.find(d=>d.doc.pageId==="s097_R");
+assert.equal(repeated.hits.length,124);
+assert.equal(repeated.unique.length,113);
+assert.equal(repeated.unique.find(x=>x.hit.id==="b").count,3);
+assert.equal(repeated.unique.reduce((sum,x)=>sum+x.count,0),repeated.counts.elements);
+assert(repeated.hits.every(hit=>hit.row.box&&hit.row.crop));
 const additions=input.filter(({doc})=>["s140_R","s160_R","s166_R","s167_R"].includes(doc.pageId));
 const columns=summarize(additions);
 assert.deepEqual(columns.keys,{documents:4,sections:9,entries:84,elements:163,pairs:79});
@@ -174,8 +204,15 @@ for(const selection of [combined,symbols,summarize(input,{roles:["plain","signs"
 assert.deepEqual(corpus.keys,{documents:68,sections:358,entries:4150,elements:8840,pairs:3177});
 assert.deepEqual(combined.messages,{documents:18,lines:156,tokens:2326,elements:2326});
 assert.equal(corpus.layers.plain.elements,3191);
-assert.equal(corpus.layers.signs.elements,4690);
-assert.equal(corpus.layers.nulls.elements,355);
+assert.equal(corpus.layers.signs.elements,5045);
+assert.equal(summarize([...input,...example],{sections:["nulls"],roles:["signs"]}).totals.elements,355+2326);
+for(const d of combined.byDocument){
+  for(const key of forms)assert.equal(d.counts[key],d.hits.filter(hit=>hit.form===key).length);
+  assert.equal(d.counts.flagged,d.hits.filter(hit=>hit.row.flagged).length);
+  assert.equal(d.unique.length,d.distinct);
+  assert.equal(d.hits.length,d.counts.elements);
+  assert(d.hits.every(hit=>hit.row.box));
+}
 assert.equal(combined.totals.elements,combined.keys.elements+combined.messages.elements);
 for(const [role,counts] of Object.entries(combined.layers)){
   const filtered=summarize([...input,...example],{roles:[role]});
@@ -183,4 +220,21 @@ for(const [role,counts] of Object.entries(combined.layers)){
   assert.deepEqual(filtered.keys,corpus.keys);
   assert.deepEqual(filtered.messages,combined.messages);
 }
-console.log("Passed live statistics, layers, structures, averages and tags",combined.keys,combined.messages);
+// Emulate Pages byte ranges. Check the first and last PNG in each archive
+// against its annotation, without fetching a complete scan.
+let archive;
+globalThis.fetch=async (url,{headers})=>{
+  if(archive?.url!==url.href) archive={url:url.href,bytes:await readFile(url)};
+  const [first,last]=headers.Range.slice(6).split("-");
+  const bytes=first?archive.bytes.subarray(+first,+last+1):archive.bytes.subarray(-last);
+  return new Response(bytes,{status:206});
+};
+for (const {data} of input) {
+  for (const row of [data.rows[0],data.rows.at(-1)]) {
+    const png=Buffer.from(await (await storedCrop(row.crop)).arrayBuffer());
+    assert.equal(png.toString("ascii",1,4),"PNG");
+    assert.equal(png.readUInt32BE(16),row.crop.width);
+    assert.equal(png.readUInt32BE(20),row.crop.height);
+  }
+}
+console.log("Passed document and key section filters, whole entries, crops, layers, structures, averages and tags",combined.keys,combined.messages);

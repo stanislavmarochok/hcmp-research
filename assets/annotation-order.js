@@ -1,13 +1,14 @@
 const terms = {
-  heading:"Nadpis",alphabet:"Abeceda",null_symbols:"Nulové symboly",expressions:"Výrazy",
+  heading:"Nadpis",alphabet:"Abeceda",null_symbols:"Nulové prvky",expressions:"Výrazy",
   nomenclator_column:"Stĺpec nomenklátora",ngram_doubled_letters:"Zdvojené písmená",
   unassigned_standalone:"Nezaradené",cross_reference_note:"Odkaz",metadata:"Metadáta",
   plaintext:"Otvorený text",ciphertext:"Šifrový text",section_heading:"Nadpis",
-  null_symbol:"Nulový symbol",unknown:"Neznáme",line:"Riadok",section:"Sekcia",entry:"Položka",
+  null_symbol:"Nulový prvok",unknown:"Neznáme",line:"Riadok",section:"Sekcia",entry:"Položka",
   pair:"Dvojica",element:"Prvok",symbol:"Symbol",readable:"Text"
 };
 export const fold=value=>value.normalize("NFD").replace(/\p{M}/gu,"").toLowerCase();
-const text=(name,sk)=>sk && terms[name] || name.replaceAll("_"," ").replace(/^./,s=>s.toUpperCase());
+const text=(name,sk)=>sk && terms[name] || (name==="null_symbols"?"Nulls":name==="null_symbol"?"Null":
+  name.replaceAll("_"," ").replace(/^./,s=>s.toUpperCase()));
 const reading=e=>e?.transcription || e?.symbol_id || "—";
 
 // Keep source child order. Older working layers sometimes only specify the parent.

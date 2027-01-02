@@ -1,13 +1,12 @@
-import {r as React,S as Link,Z as useDocuments,n as navigate,workspaceReadings} from "./index-CWRCWwTA.js?rev=1a3b26c08143";
-import {isAdmin,publishTags} from "./library-review.js?rev=1a3b26c08143";
-import {tagName,tagsOf,editTags,loadTags,tagKey,saveTags,watchTags} from "./document-tags.js?rev=1a3b26c08143";
-import {selectDocuments,readDocument,summarize,layerKeys,forms,mean,toCSV} from "./statistics-data.js?rev=1a3b26c08143";
+import {r as React,S as Link,Z as useDocuments,n as navigate,workspaceReadings} from "./index-CWRCWwTA.js?rev=fd7b19396f83";
+import {uniqueTags,tagsOf,loadTags,tagKey,watchTags} from "./document-tags.js?rev=fd7b19396f83";
+import {selectDocuments,readDocument,summarize,layerKeys,sectionKeys,forms,mean,toCSV} from "./statistics-data.js?rev=fd7b19396f83";
+import {observeCrop} from "./statistics-crops.js?rev=fd7b19396f83";
 
 const {createElement:el,useState,useMemo,useEffect,useRef,Fragment}=React;
 const paths={
   list:"M4 5h.1M4 12h.1M4 19h.1M9 5h11M9 12h11M9 19h11",
   check:"m5 12 4 4L19 6",
-  tag:"M3 3h8l10 10-8 8L3 11z M7 7h.1",
   docs:"M6 4V2h10l4 4v12h-2M3 6h9l4 4v12H3z M6 13h7m-7 4h7",
   export:"M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5",
   jump:"M6 18 18 6M6 6h12v12",
@@ -70,7 +69,7 @@ function useReadings(docs,revision) {
   return {inputs,done,failed:done===docs.length&&docs.length?docs.filter(d=>results.failed.has(d.id)):[]};
 }
 
-function Dialog({t,title,close,children,busy}) {
+function Dialog({t,title,close,children}) {
   const ref=useRef();
   useEffect(()=>{
     const dialog=ref.current;
@@ -79,18 +78,20 @@ function Dialog({t,title,close,children,busy}) {
     document.body.style.overflow="hidden";
     return ()=>{dialog.close();document.body.style.overflow=previous};
   },[]);
-  return el("dialog",{className:"st-dialog",ref,"aria-labelledby":"st-dialog-title",onCancel:e=>{e.preventDefault();if(!busy)close()},onClick:e=>{if(e.target===ref.current&&!busy)close()}},
+  return el("dialog",{className:"st-dialog",ref,"aria-labelledby":"st-dialog-title",onCancel:e=>{e.preventDefault();close()},onClick:e=>{if(e.target===ref.current)close()}},
     el("div",null,el("header",null,el("h2",{id:"st-dialog-title"},title),
-      button(null,close,"close",{className:"st-square","aria-label":t("Close","Zavrieť"),disabled:busy})),children));
+      button(null,close,"close",{className:"st-square","aria-label":t("Close","Zavrieť")})),children));
 }
 
 function Method({t,close}) {
   const sections=[
     [t("One box, one occurrence","Jeden rámček, jeden výskyt"),t("Each annotated element contributes its full reading, including spaces, accents and punctuation. For example, “Rex Teador” is one phrase, “bla” is one 3-gram and “123” is one number. Unboxed lines, notes and catalog descriptions are excluded.","Každý označený prvok prispieva celým prepisom vrátane medzier, diakritiky a interpunkcie. „Rex Teador“ je jedna fráza, „bla“ je jeden 3-gram a „123“ je jedno číslo. Riadky bez rámčeka, poznámky a katalógové opisy sa nezapočítavajú.")],
-    [t("Layers and types","Vrstvy a typy"),t("Choose any layers, then the types to count within them. Choose All in either row to clear that filter. Nulls have their own layer. Other includes headings, metadata and elements without an assigned role.","Vyberte vrstvy a potom typy prvkov v nich. Tlačidlom Všetky v príslušnom riadku zrušíte filter. Nulové symboly majú vlastnú vrstvu. Ostatné zahŕňajú nadpisy, metadáta a prvky bez priradenej roly.")],
+    [t("Document filters","Filtre dokumentov"),t("A document can match any selected tag. Document type and individual selection narrow that set. Key sections follow the annotated section, regardless of how the element is written. When both document types are selected, the section filter applies only to keys.","Stačí, aby dokument mal jeden z vybraných štítkov. Typ dokumentu a vlastný výber zúžia túto množinu. Sekcia vychádza z anotácie bez ohľadu na zápis prvku. Pri oboch typoch dokumentov sa filter sekcií vzťahuje iba na kľúče.")],
+    [t("Layers and types","Vrstvy a typy"),t("Ciphertext includes nulls, which can be letters, numbers or symbols. To see the nulls in a key, choose the Nulls section and the Ciphertext layer. Other includes headings, metadata and elements without an assigned role.","Šifrovaný text zahŕňa aj nulové prvky, ktorými môžu byť písmená, čísla alebo symboly. V kľúči vyberte sekciu Nulové prvky a vrstvu Šifrovaný text. Ostatné zahŕňajú nadpisy, metadáta a prvky bez priradenej roly.")],
+    [t("Elements and distinct values","Prvky a rôzne hodnoty"),t("The Elements column counts every matching box. The Distinct column counts each value once per document. Three boxes reading “b” give three elements and one distinct value. Select a count to see the boxes. Flagged boxes also belong to a type.","Stĺpec Prvky počíta každý zodpovedajúci rámček. Stĺpec Rôzne počíta každú hodnotu raz v dokumente. Tri rámčeky s prepisom „b“ sú tri prvky a jedna hodnota. Výberom počtu zobrazíte rámčeky. Aj neisté prvky majú svoj typ.")],
     [t("Length and spelling","Dĺžka a pravopis"),t("Letters stand alone. An n-gram contains exactly n letters, including raised letters. Accents stay with their letter. Numbers keep leading zeros. Readings with internal spaces are phrases. Mixed includes combinations of text and punctuation, alternatives and other tokens. Unless case sensitivity is on, we group case variants and show the first spelling.","Písmeno je samostatný prvok. N-gram obsahuje presne n písmen vrátane horných indexov. Diakritika patrí k písmenu. Čísla si zachovávajú úvodné nuly. Prepisy s vnútornými medzerami sú frázy. Zmiešané prvky zahŕňajú kombinácie textu a interpunkcie, varianty a iné tokeny. Ak nerozlišujete veľkosť písmen, zoskupíme varianty a zobrazíme prvý zápis.")],
     [t("Symbols","Symboly"),t("Choose Symbols to group marks by their assigned class and include standalone signs. When a box also has a reading that matches your selected types, the reading takes priority. Each box counts once, even with All selected.","Výberom možnosti Symboly zoskupíte znaky podľa priradenej triedy a zahrniete aj samostatné znaky. Ak má rámček aj prepis zodpovedajúci vybraným typom, prednosť má prepis. Každý rámček sa počíta iba raz aj pri výbere Všetky.")],
-    [t("Results and exports","Výsledky a export"),t("Flagged elements have uncertain readings. Shares use all occurrences after filtering, before searching. Search narrows the rows and both CSV exports include every matching row across pages. Expand a row to see original spellings and open individual locations.","Označené prvky majú neistý prepis. Podiel sa počíta zo všetkých výskytov po filtrovaní pred vyhľadaním. Vyhľadávanie zúži výber riadkov a oba exporty CSV zahŕňajú všetky zodpovedajúce riadky zo všetkých strán. Rozbalením riadka zobrazíte pôvodné zápisy a odkazy na jednotlivé miesta.")],
+    [t("Results and exports","Výsledky a export"),t("Flagged elements have uncertain readings. Shares use all occurrences after filtering, before searching. Search narrows the rows and CSV exports include every matching row across pages. Expand a row to see original spellings and open individual locations.","Označené prvky majú neistý prepis. Podiel sa počíta zo všetkých výskytov po filtrovaní pred vyhľadaním. Vyhľadávanie zúži výber riadkov a oba exporty CSV zahŕňajú všetky zodpovedajúce riadky zo všetkých strán. Rozbalením riadka zobrazíte pôvodné zápisy a odkazy na jednotlivé miesta.")],
     [t("Documents","Dokumenty"),t("Each selected document counts once. #tranchedino contains manuscript pages and #examples contains generated letters. Structure totals cover complete documents regardless of element filters. A mapped pair counts once even with alternatives. A dash means the average is undefined.","Každý vybraný dokument počítame raz. #tranchedino obsahuje rukopisy a #examples generované listy. Štruktúra zahŕňa celé dokumenty bez ohľadu na filtre prvkov. Priradený pár sa počíta raz aj pri viacerých alternatívach. Pomlčka označuje nedefinovaný priemer.")]
   ];
   return el(Dialog,{title:t("How counts work","Ako počítame"),t,close},el("div",{className:"st-method"},sections.map(([title,text])=>el("section",{key:title},el("h3",null,title),el("p",null,text)))));
@@ -119,34 +120,13 @@ function Picker({docs,selected,apply,t,close,format}) {
       button(t("Apply selection","Použiť výber"),()=>apply(chosen.size===docs.length?{}:{ids:chosen}),null,{className:"button button-primary",disabled:!chosen.size})));
 }
 
-function TagEditor({t,format,docs,tags,close,account,save,offline}) {
-  const [tag,input]=useState(""), [shared,publish]=useState(false), [error,fail]=useState(""),[busy,setBusy]=useState(false);
-  const label=tagName(tag);
-  const available=isAdmin(account)&&docs.every(d=>!d.workspace)&&!offline;
-  const used=docs.filter(d=>(shared?d.tags:d.labels).includes(label)).length;
-  async function submit(remove) {
-    if (!label||busy) return;
-    setBusy(true);
-    try {
-      if (shared) await publishTags(account,docs,label,remove);
-      else save(label,remove);
-    } catch (e) {
-      setBusy(false);
-      fail(shared?e.message:t("Could not save tags. Check browser storage permissions.","Štítky sa nepodarilo uložiť. Skontrolujte povolenia úložiska prehliadača."));
-    }
-  }
-  return el(Dialog,{t,title:t("Manage tags","Spravovať štítky"),close,busy},
-    el("p",null,docs.length===1?docs[0].name:t("Apply a tag to the whole selection.","Použiť štítok na celý výber.")+" ("+format(docs.length)+")"),
-    el("label",{className:"st-field"},t("Tag name","Názov štítku"),
-      el("input",{type:"text",maxLength:64,value:tag,placeholder:t("e.g. correspondence","napr. korešpondencia"),onChange:e=>input(e.target.value.replace(/^\s*#+/,"")),onKeyDown:e=>{if(e.key==="Enter"&&label&&used<docs.length)submit(false)}})),
-    !!tags.length&&el("div",{className:"st-tags"},tags.map(([key])=>button("#"+key,()=>input(key),null,{key,className:"st-pill","aria-pressed":key===label}))),
-    label&&el("span",null,t("Already tagged","Už označené")+" · "+used+" / "+docs.length),
-    available&&toggle(t("Publish this change to the public library","Zverejniť zmenu vo verejnej knižnici"),shared,publish,busy),
-    el("small",null,shared?t("All visitors will see this change. Publishing reloads the library.","Zmena bude viditeľná pre všetkých. Zverejnenie obnoví knižnicu."):
-      t("Your edits are private to this browser and profile. Other visitors keep their own tags.","Vaše zmeny sú súkromné pre tento prehliadač a profil. Ostatní návštevníci majú vlastné štítky.")),
-    error&&el("p",{role:"alert"},error),
-    el("footer",null,button(shared?t("Publish removal","Zverejniť odobratie"):t("Remove tag","Odobrať štítok"),()=>submit(true),null,{disabled:!used||busy}),
-      button(shared?t("Publish tag","Zverejniť štítok"):t("Add tag","Pridať štítok"),()=>submit(false),"tag",{className:"button button-primary",disabled:!label||used===docs.length||busy})));
+function Crop({hit}) {
+  const ref=useRef(null);
+  useEffect(()=>{
+    if (ref.current) return observeCrop(ref.current,hit);
+  },[hit.row,hit.image]);
+  if (!hit.row.crop&&!(hit.row.box&&hit.image)) return null;
+  return el("canvas",{className:"st-crop",ref,width:1,height:1,"aria-hidden":true});
 }
 
 function download(rows,kind) {
@@ -162,14 +142,14 @@ function download(rows,kind) {
 const Rank=React.memo(function Rank({item,shape,active,expand,title,form,share,max,format,language,sources}) {
   return el("tr",{className:"st-frequency",onClick:()=>expand(active?null:item.id),"data-expanded":active},
     el("th",{scope:"row"},el("button",{type:"button","aria-expanded":active,"aria-label":title+" · "+sources},
-      shape?.samples?.[0]?.image&&el("img",{src:shape.samples[0].image,alt:"",loading:"lazy"}),
+      el(Crop,{hit:item.sample}),
       el("span",{"data-type":form},title,shape&&el("small",null,shape.title[language])))),
     el("td",{className:"st-form"},form),
     el("td",null,el("div",{className:"st-bar"},el("span",{"aria-hidden":true},el("i",{style:{width:(item.count/max*100)+"%"}})),el("b",null,format(item.count)))),
     el("td",null,share),el("td",null,format(item.documents.size)),el("td",null,icon(active?"down":"next",16)));
 });
 
-function Frequencies({t,format,locale,stats,classes,language,edit,names,labels,settings,restore,resize}) {
+function Frequencies({t,format,locale,stats,classes,language,names,labels,sectionNames,settings,restore,resize}) {
   const {kind,perPage}=settings,documents=kind==="docs";
   const [query,find]=useState(restore?.query||""), [sort,order]=useState(restore?.sort||(documents?"elements":"count"));
   const [expanded,expand]=useState(restore?.expanded??null), [index,show]=useState(restore?.page||0);
@@ -185,7 +165,7 @@ function Frequencies({t,format,locale,stats,classes,language,edit,names,labels,s
     if (!restore || !list.current) return;
     const node=list.current;
     const frame=requestAnimationFrame(()=>{
-      const panel=node.querySelector(".st-sources ul");
+      const panel=node.querySelector(".st-sources ul,.st-gallery");
       if (panel) panel.scrollTop=restore.offset;
       node.querySelector('[data-expanded="true"]')?.scrollIntoView({block:"center",behavior:"instant"});
     });
@@ -197,7 +177,7 @@ function Frequencies({t,format,locale,stats,classes,language,edit,names,labels,s
   const formName=item=>types[item.type]||(item.form==="grams"?item.length+"-gram":
     {letters:t("Letter","Písmeno"),phrases:t("Phrase","Fráza"),numbers:t("Number","Číslo"),symbols:types.symbol,mixed:labels.mixed}[item.form]);
   function remember() {
-    const statsReturn={...settings,query,sort,expanded,page,offset:list.current?.querySelector(".st-sources ul")?.scrollTop||0};
+    const statsReturn={...settings,query,sort,expanded,page,offset:list.current?.querySelector(".st-sources ul,.st-gallery")?.scrollTop||0};
     history.replaceState({...history.state,statsReturn},"");
   }
   const total=stats.totals.elements;
@@ -229,18 +209,53 @@ function Frequencies({t,format,locale,stats,classes,language,edit,names,labels,s
     [title(item),formName(item),item.count,Number((item.count/total*100).toFixed(6))+"%",item.documents.size])],kind);
   function exportHits(){
     const rows=[[columns[0],columns[1],t("Total","Spolu"),t("Document","Dokument"),"ID",t("Count in document","Počet v dokumente"),
-      t("Text layer","Vrstva textu"),t("Reading","Prepis"),t("Symbol","Symbol"),t("Element ID","ID prvku")]];
+      t("Text layer","Vrstva textu"),t("Key section","Sekcia kľúča"),t("Reading","Prepis"),t("Symbol","Symbol"),t("Element ID","ID prvku")]];
     for (const item of entries) for (const {doc,count,hits} of item.documents.values())
-      for (const {layer,row} of hits) rows.push([title(item),formName(item),item.count,doc.name,doc.id,count,names[layer],row.value,row.symbol,row.id]);
+      for (const {layer,row} of hits) rows.push([title(item),formName(item),item.count,doc.name,doc.id,count,names[layer],sectionNames[row.section],row.value,row.symbol,row.id]);
     download(rows,kind+"-occurrences");
   }
-  const docRow=item=>el("tr",{key:item.doc.id},el("th",{scope:"row"},
-    el(Link,{className:"text-link",href:linkTo(item.doc),onClick:remember},item.value),el("div",{className:"st-meta"},Object.keys(structureFields)
-      .filter(k=>k!=="entries"&&k in item.structure).map(k=>structureFields[k]+" "+format(item.structure[k])).join(" · ")),
-    el("div",{className:"st-meta"},item.doc.labels.map(l=>"#"+l).join("  "))),
-    measures.map(key=>el("td",{key,"data-label":labels[key]},key==="missing"&&item.firstMissing?
-      el(Link,{className:"text-link",href:linkTo(item.doc,item.firstMissing),onClick:remember,title:t("First missing reading","Prvý chýbajúci prepis")},format(measure(item,key))):format(measure(item,key)))),
-    el("td",null,button(null,()=>edit([item.doc]),"tag",{className:"st-square","aria-label":t("Edit tags for ","Upraviť štítky pre ")+item.value})));
+  function location(doc,hit,count=1) {
+    const {row,layer}=hit;
+    const id=row.id?.match?.(/_refined_element_(\d+)$/)?.[1];
+    const position="#"+(Number(id)||row.number);
+    const text=[row.value||types[row.type],row.symbol!==row.value&&row.symbol].filter(Boolean).join(" · ");
+    const detail=[position,names[layer],sectionNames[row.section]].filter(Boolean).join(" · ");
+    const context=doc.name+" · "+text+" · "+detail;
+    return el(Link,{key:row.id,href:linkTo(doc,row.id),className:"st-hit",onClick:remember,
+      "aria-label":context,title:context},el(Crop,{hit}),el("span",null,
+        el("strong",null,text,count>1&&" × "+format(count)),el("small",null,detail)),icon("jump",14));
+  }
+  function gallery(item,key) {
+    const {doc,hits,unique,counts,distinct}=item;
+    const chosen=key==="distinct"?unique:hits.filter(hit=>
+      key==="elements"||hit.form===key||key==="flagged"&&hit.row.flagged).map(hit=>({hit,count:1}));
+    return el("tr",{className:"st-detail",key},el("td",{colSpan:columns.length},
+      el("div",{className:"st-open"},
+        el("div",{className:"st-gallery-heading"},
+          el("strong",null,labels[key]+" · "+format(chosen.length)),
+          el("span",null,labels.elements+" "+format(counts.elements)+"  /  "+labels.distinct+" "+format(distinct)+"  /  "+
+            t("Repeats","Opakovania")+" "+format(counts.elements-distinct)),
+          button(null,()=>expand(null),"close",{className:"st-square","aria-label":t("Close entries","Zavrieť prvky")})),
+        el("div",{className:"st-gallery"},chosen.map(({hit,count})=>location(doc,hit,count))))));
+  }
+  function docRow(item) {
+    const {doc}=item,preview=doc.preview||item.image;
+    const active=expanded?.doc===doc.id?expanded.key:null;
+    return el(Fragment,{key:doc.id},
+      el("tr",{className:"st-document","data-expanded":!!active},
+        el("th",{scope:"row"},el(Link,{className:"st-doc-link",href:linkTo(doc),onClick:remember},
+          preview&&el("img",{src:preview,alt:"",loading:"lazy",decoding:"async"}),
+          el("span",null,el("span",{className:"text-link"},item.value),
+            el("small",{className:"st-meta"},doc.labels.map(l=>"#"+l).join("  "))))),
+        measures.map(key=>{
+          const count=measure(item,key);
+          return el("td",{key,"data-label":labels[key]},
+            count?el("button",{type:"button",className:"st-count","aria-expanded":key===active,
+              "aria-label":item.value+" · "+labels[key]+" · "+format(count),
+              onClick:()=>expand(active===key?null:{doc:doc.id,key})},format(count)):el("span",null,"0"));
+        })),
+      active&&gallery(item,active));
+  }
   function frequency(item) {
     const active=item.id===expanded;
     const shape=shapeOf(item);
@@ -248,7 +263,7 @@ function Frequencies({t,format,locale,stats,classes,language,edit,names,labels,s
     return el(Fragment,{key:item.id},
       el(Rank,{item,shape,active,expand,title:title(item),form:formName(item),share:pct(item.count),max,format,language,sources}),
       active&&el("tr",{className:"st-sources"},el("td",{colSpan:6},
-        el("div",null,el("strong",null,sources+" · "+format(item.documents.size)),
+        el("div",{className:"st-open"},el("strong",null,sources+" · "+format(item.documents.size)),
           shape&&el(Link,{className:"text-link",href:"#/library/symbols/"+shape.id,onClick:remember},t("View symbol ↗","Zobraziť symbol ↗")),
           el("ul",null,[...item.documents.values()].sort((a,b)=>b.count-a.count).map(sourceRow))))));
   }
@@ -256,12 +271,7 @@ function Frequencies({t,format,locale,stats,classes,language,edit,names,labels,s
     return el("li",{key:doc.id},
       el("div",null,el(Link,{className:"text-link",href:linkTo(doc,element),onClick:remember},doc.name," ",icon("jump",13)),
         el("b",null,"× "+format(count))),
-      el("div",{className:"st-locations"},hits.map(({row,layer})=>{
-        const id=row.id?.match?.(/_refined_element_(\d+)$/)?.[1];
-        const context=["#"+(Number(id)||row.number),names[layer],row.value,row.symbol!==row.value&&row.symbol].filter(Boolean).join(" · ");
-        return el(Link,{key:row.id,href:linkTo(doc,row.id),className:"st-hit",onClick:remember,
-          "aria-label":doc.name+" · "+context,title:context},context,icon("next",13));
-      })));
+      el("div",{className:"st-locations"},hits.map(hit=>location(doc,hit))));
   }
   function go(next) {
     expand(null);
@@ -280,8 +290,12 @@ function Frequencies({t,format,locale,stats,classes,language,edit,names,labels,s
         [25,50,100,250,500].map(n=>option(n,format(n))),option(0,t("All","Všetky")))),
       button(t("Export CSV","Exportovať CSV"),report,"export",{disabled:!entries.length}),
       !documents&&button(t("Occurrences CSV","Výskyty CSV"),exportHits,"export",{disabled:!entries.length})),
+    documents&&el("p",{className:"st-hint"},t("Select a count to see its crops. Three boxes reading “b” count as 3 elements and 1 distinct value.",
+      "Výberom počtu zobrazíte výrezy. Tri rámčeky s prepisom „b“ sa počítajú ako 3 prvky a 1 rôzna hodnota.")),
     entries.length?el(Fragment,null,el("div",{className:"st-scroll"},el("table",{ref:list,className:documents?"st-docs":"st-ranks"},
-      el("thead",null,el("tr",null,columns.map((col,i)=>el("th",{scope:"col",key:i},col)),el("th",{"aria-label":t("Details","Podrobnosti")}))),
+      el("thead",null,el("tr",null,columns.map((col,i)=>el("th",{scope:"col",key:i},
+        !documents&&i===4?el("abbr",{title:col,"aria-label":col,"data-short":t("Docs","Dok.")},col):col)),
+        !documents&&el("th",{"aria-label":t("Details","Podrobnosti")}))),
       el("tbody",null,shown.map(documents?docRow:frequency)))),
       el("div",{className:"st-pagination"},el("span",null,format(page*limit+1)+"–"+format(page*limit+shown.length)+" / "+format(entries.length)),
         last>0&&el(Fragment,null,
@@ -303,7 +317,7 @@ function Overview({stats,names,labels,roles,t,format,locale}) {
     [t("Mapped pairs","Priradené páry"),k.pairs],[t("Elements","Prvky"),k.elements],
     [t("Pairs / document","Páry na dokument"),mean(k.pairs,k.documents)]
   ]]);
-  if (m.documents) groups.push([t("Encrypted messages","Šifrované správy"),m.documents,[
+  if (m.documents) groups.push([t("Encrypted letters","Šifrované listy"),m.documents,[
     [t("Lines","Riadky"),m.lines],[t("Tokens","Tokeny"),m.tokens],
     [t("Elements","Prvky"),m.elements],[t("Lines / message","Riadky na správu"),mean(m.lines,m.documents)],
     [t("Tokens / line","Tokeny na riadok"),mean(m.tokens,m.lines)]
@@ -316,7 +330,10 @@ function Overview({stats,names,labels,roles,t,format,locale}) {
   const report=()=>download([columns,...rows,[],
     [t("Document type","Typ dokumentu"),t("Measure","Ukazovateľ"),t("Value","Hodnota")],
     ...groups.flatMap(([label,count,items])=>[[label,t("Documents","Dokumenty"),count],...items.map(([name,value])=>[label,name,value])])],"overview");
-  return el(Fragment,null,
+  return el("details",{className:"st-overview st-panel"},
+    el("summary",null,icon("chart"),el("strong",null,t("Overview","Prehľad")),
+      !!k.documents&&el("span",null,t("Cipher keys","Šifrovacie kľúče")+" · "+format(k.documents)),
+      !!m.documents&&el("span",null,t("Encrypted letters","Šifrované listy")+" · "+format(m.documents)),icon("down")),
     el("div",{className:"st-layers"},
       el("div",{className:"st-heading"},
         el("h2",null,t("Elements by layer","Prvky podľa vrstvy")),
@@ -336,25 +353,25 @@ function Overview({stats,names,labels,roles,t,format,locale}) {
 
 // An empty selection means unrestricted. A first click isolates a category,
 // subsequent clicks add or remove categories, and All clears the group.
-function Choices({title,keys,labels,values,change,t}) {
+function Choices({title,keys,labels,values,change,t,exclusive,keepAll,all}) {
   function choose(key) {
-    const next=values.includes(key)?values.filter(k=>k!==key):[...values,key];
-    change(next.length===keys.length?[]:next);
+    const next=values.includes(key)?values.filter(k=>k!==key):exclusive?[key]:[...values,key];
+    change(!keepAll&&next.length===keys.length?[]:next);
   }
   return el("div",{className:"st-choices",role:"group","aria-label":title},
     el("span",null,title),
-    el("div",null,button(t("All","Všetky"),()=>change([]),null,{className:"st-chip","aria-pressed":!values.length}),
+    el("div",null,button(all||t("All","Všetky"),()=>change([]),null,{className:"st-chip","aria-pressed":!values.length}),
       keys.map(key=>button(labels[key],()=>choose(key),values.includes(key)?"check":null,
         {key,className:"st-chip","aria-pressed":values.includes(key)}))));
 }
 
-function Analysis({inputs,classes,edit,t,locale,format,language,storageKey}) {
+function Analysis({inputs,classes,t,locale,format,language,storageKey}) {
   const snapshot=useRef(history.state?.statsReturn);
   const saved=snapshot.current?.storageKey===storageKey&&snapshot.current.filters?snapshot.current:null;
   const [kind,pick]=useState(saved?.kind||"elements"),[perPage,resize]=useState(saved?.perPage??25);
-  const defaults={roles:[],selected:[],exact:false,omit:false,gramLength:0,digitLength:0};
-  const [filters,setFilters]=useState(saved?.filters||defaults);
-  const {roles,selected,exact,omit,gramLength,digitLength}=filters;
+  const defaults={roles:[],sections:[],selected:[],exact:false,omit:false,gramLength:0,digitLength:0};
+  const [filters,setFilters]=useState({...defaults,...saved?.filters});
+  const {roles,sections,selected,exact,omit,gramLength,digitLength}=filters;
   const change=patch=>setFilters({...filters,...patch});
   useEffect(()=>{if(inputs.length) snapshot.current=null},[inputs]);
   const stats=useMemo(()=>summarize(inputs,filters),[inputs,filters]);
@@ -363,9 +380,10 @@ function Analysis({inputs,classes,edit,t,locale,format,language,storageKey}) {
   const labels={elements:t("Elements","Prvky"),distinct:t("Distinct","Rôzne"),letters:t("Letters","Písmená"),grams:t("N-grams","N-gramy"),
     phrases:t("Phrases","Frázy"),numbers:t("Numbers","Čísla"),symbols:t("Symbols","Symboly"),mixed:t("Mixed","Zmiešané"),
     missing:t("Missing","Chýbajúce"),flagged:t("Flagged","Neisté")};
-  const names={all:t("Total","Spolu"),plain:t("Plaintext","Otvorený text"),signs:t("Ciphertext","Šifrovaný text"),
-    nulls:t("Null symbols","Nulové symboly"),other:t("Other","Ostatné")};
-  const modes={elements:[t("Frequencies","Frekvencie"),"list"],docs:[t("By document","Podľa dokumentu"),"docs"],overview:[t("Overview","Prehľad"),"chart"]};
+  const names={all:t("Total","Spolu"),plain:t("Plaintext","Otvorený text"),signs:t("Ciphertext","Šifrovaný text"),other:t("Other","Ostatné")};
+  const sectionNames={alphabet:labels.letters,ngrams:labels.grams,nulls:t("Nulls","Nulové prvky"),codebooks:t("Codebooks","Nomenklátory"),
+    expressions:t("Expressions","Výrazy"),metadata:t("Metadata","Metadáta"),references:t("References","Odkazy"),other:names.other};
+  const modes={elements:[t("Frequencies","Frekvencie"),"list"],docs:[t("By document","Podľa dokumentu"),"docs"]};
   function lengths(form,field,label) {
     if (!selected.includes(form)) return null;
     const sizes=new Set(stats.lengths[form]);
@@ -383,6 +401,10 @@ function Analysis({inputs,classes,edit,t,locale,format,language,storageKey}) {
   ];
   return el(Fragment,null,
     el("section",{className:"st-panel st-refine","aria-label":t("Element filters","Filtre prvkov")},
+      !!stats.keys.documents&&el(Choices,{title:t("Key sections","Sekcie kľúča"),keys:sectionKeys,labels:sectionNames,
+        values:sections,change:sections=>change({sections}),t}),
+      !!stats.keys.documents&&!!sections.length&&!!stats.messages.documents&&el("p",{className:"st-section-note"},
+        t("Sections filter only the keys. Encrypted letters are still included.","Sekcie filtrujú iba kľúče. Šifrované listy sú stále zahrnuté.")),
       el(Choices,{title:t("Text layers","Vrstvy textu"),keys:layerKeys,labels:names,values:roles,change:roles=>change({roles}),t}),
       el(Choices,{title:t("Element types","Typy prvkov"),keys:forms,labels,values:selected,t,
         change:selected=>change({selected,gramLength:selected.includes("grams")?gramLength:0,digitLength:selected.includes("numbers")?digitLength:0})}),
@@ -391,7 +413,8 @@ function Analysis({inputs,classes,edit,t,locale,format,language,storageKey}) {
         lengths("numbers","digitLength",t("Number of digits","Počet číslic")),
         toggle(t("Case sensitive","Rozlišovať veľkosť písmen"),exact,exact=>change({exact})),
         toggle(t("Exclude flagged","Vynechať neisté")+" ("+format(stats.flagged)+")",omit,omit=>change({omit})),
-        (!!roles.length||!!selected.length||exact||omit)&&button(t("Reset filters","Zrušiť filtre"),()=>setFilters(defaults),null,{className:"text-link"}))),
+        (!!roles.length||!!sections.length||!!selected.length||exact||omit)&&button(t("Reset filters","Zrušiť filtre"),()=>setFilters(defaults),null,{className:"text-link"}))),
+    el(Overview,{stats,names,labels,roles,t,format,locale}),
     el("section",{className:"st-panel st-results"},
       el("div",{className:"st-result-head"},
         el("div",{className:"st-modes",role:"group","aria-label":t("View","Zobrazenie")},
@@ -399,22 +422,20 @@ function Analysis({inputs,classes,edit,t,locale,format,language,storageKey}) {
             {key:id,className:"st-mode","aria-pressed":kind===id}))),
         el("div",{className:"st-summary",role:"status"},summary.map(([n,label])=>
           el("span",{key:label},el("strong",null,format(n))," ",label)))),
-      kind==="overview"?el(Overview,{stats,names,labels,roles,t,format,locale}):
-        el(Frequencies,{key:kind,stats,classes,language,edit,t,format,locale,names,labels,resize,restore:saved,
+        el(Frequencies,{key:kind,stats,classes,language,t,format,locale,names,labels,sectionNames,resize,restore:saved,
           settings:{storageKey,kind,filters,perPage}})));
 }
 
 function initialScope(search,storageKey) {
   const params=new URLSearchParams(search);
+  const kind=["keys","letters"].includes(params.get("type"))?params.get("type"):"";
   if (params.has("selection")) {
     const saved=history.state?.librarySelection;
-    if (saved?.key!==storageKey) return {ids:new Set()};
-    return saved.tag?{tag:saved.tag}:{ids:new Set(saved.ids)};
+    if (saved?.key!==storageKey) return {kind,ids:new Set(),tags:[]};
+    return {kind,tags:saved.tags||(saved.tag?[saved.tag]:[]),ids:saved.ids?new Set(saved.ids):undefined};
   }
   const ids=params.getAll("document");
-  if (ids.length) return {ids:new Set(ids)};
-  const tag=tagName(params.get("tag"));
-  return tag?{tag}:{};
+  return {kind,tags:uniqueTags(params.getAll("tag")),ids:ids.length?new Set(ids):undefined};
 }
 export default function Statistics({catalog,account,language,search}) {
   const sk=language==="sk",locale=sk?"sk-SK":"en-GB";
@@ -425,7 +446,7 @@ export default function Statistics({catalog,account,language,search}) {
   const [scope,setScope]=useState(()=>initialScope(search,storageKey));
   useEffect(()=>setScope(initialScope(search,storageKey)),[search,storageKey]);
   useEffect(()=>watchTags(storageKey,update),[storageKey]);
-  const [dialog,open]=useState(null), [notice,notify]=useState(""), [revision,retry]=useState(0);
+  const [dialog,open]=useState(null), [revision,retry]=useState(0);
   const workspace=useDocuments({enabled:!account.loading,symbols:false,userId:account.user?.id,required:Infinity,filterDocument:()=>true});
   const ready=!!catalog&&!account.loading&&workspace.complete;
   const workspaceKey=JSON.stringify(workspace.rows.map(keyOf));
@@ -436,42 +457,37 @@ export default function Statistics({catalog,account,language,search}) {
   const tags=useMemo(()=>{
     const counts=new Map();
     for (const doc of docs) for (const tag of doc.labels) counts.set(tag,1+(counts.get(tag)||0));
-    if (scope.tag&&!counts.has(scope.tag)) counts.set(scope.tag,0);
     return [...counts].sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0],locale));
-  },[docs,scope.tag,locale]);
-  const selected=useMemo(()=>selectDocuments(docs,scope),[docs,scope]);
+  },[docs,locale]);
+  const available=useMemo(()=>selectDocuments(docs,{kind:scope.kind,tags:scope.tags}),[docs,scope]);
+  const selected=useMemo(()=>scope.ids?selectDocuments(available,{ids:scope.ids}):available,[available,scope]);
   const {inputs,done,failed}=useReadings(catalog?selected:stable,revision);
   const completed=ready&&done===selected.length;
   const close=()=>open(null);
-  const edit=records=>open({records});
-  function apply(next) {
+  function apply(patch) {
     close();
-    notify("");
-    // Only public catalog identifiers are shareable. Keep private selections
-    // in the current history entry so Back still returns to the same records.
+    const next={...scope,...patch};
+    // Public tags and short public selections can be shared. Private labels
+    // and identifiers belong only to this browser history entry.
     const params=new URLSearchParams();
+    if (next.kind) params.set("type",next.kind);
+    const ids=next.ids?[...next.ids]:undefined;
+    const shared=next.tags.every(tag=>catalog.documents.some(d=>d.tags?.includes(tag)))&&
+      (!ids||ids.length>0&&ids.length<=8&&ids.every(id=>catalog.documents.some(d=>d.id===id)));
     let saved;
-    if (next.tag&&catalog.documents.some(d=>d.tags?.includes(next.tag))) params.set("tag",next.tag);
-    else if (next.ids&&next.ids.size<=8&&[...next.ids].every(id=>catalog.documents.some(d=>d.id===id))) {
-      for (const id of next.ids) params.append("document",id);
-    } else if (next.tag||next.ids) {
+    if (shared) {
+      for (const tag of next.tags) params.append("tag",tag);
+      for (const id of ids||[]) params.append("document",id);
+    } else {
       params.set("selection","local");
-      saved={key:storageKey,tag:next.tag,ids:next.ids?[...next.ids]:undefined};
+      saved={key:storageKey,tags:next.tags,ids};
     }
     history.replaceState({...history.state,librarySelection:saved,statsReturn:undefined},"");
     setScope(next);
     navigate("#/library/statistics"+(params.size?"?"+params:""),{replace:true});
   }
-  function save(label,remove) {
-    const records=dialog.records;
-    const updated=editTags(records,loadTags(storageKey),label,remove);
-    saveTags(storageKey,updated);
-    if (scope.tag===label&&remove&&records.length===selected.length) apply({ids:new Set(selected.map(doc=>doc.id))});
-    close();
-    notify((remove?t("Removed","Odobrané"):t("Added","Pridané"))+" #"+label);
-  }
   const opts={t,format,language,locale,close};
-  const subset=scope.ids?selected.length===1?selected[0].name:t("Selected documents","Vybrané dokumenty"):"";
+  const subset=scope.ids&&selected.length===1?selected[0].name:format(selected.length)+" / "+format(docs.length)+" "+t("documents","dokumentov");
   const pending=el(ReadingProgress,{t,format,done,total:selected.length});
   return el("article",{className:"site-wrap workspace enter st-page"},
     el("header",{className:"st-banner library-feature"},
@@ -483,30 +499,27 @@ export default function Statistics({catalog,account,language,search}) {
     !catalog?pending:
     el(Fragment,null,
       el("section",{className:"st-panel st-scope"},
-        el("div",{className:"st-group"},
-          el("label",{className:"st-field"},t("Collection","Zbierka"),
-            el("select",{disabled:!ready,value:scope.ids?"selection":scope.tag?"tag:"+scope.tag:"all",
-              onChange:e=>apply(e.target.value==="all"?{}:{tag:e.target.value.slice(4)})},
-              option("all",t("All documents","Všetky dokumenty")+" ("+format(docs.length)+")"),
-              tags.map(([label,count])=>option("tag:"+label,"#"+label+" ("+format(count)+")")),
-              scope.ids&&option("selection",subset))),
-          button(t("Choose documents","Vybrať dokumenty"),()=>open("pick"),"docs",{disabled:!ready}),
-          button(t("Manage tags","Spravovať štítky"),()=>edit(selected),"tag",{disabled:!ready||!selected.length})),
+        el(Choices,{title:t("Document type","Typ dokumentu"),keys:["keys","letters"],
+          labels:{keys:t("Cipher keys","Šifrovacie kľúče"),letters:t("Encrypted letters","Šifrované listy")},
+          values:scope.kind?[scope.kind]:[],change:values=>apply({kind:values[0]||""}),exclusive:true,all:t("Both","Oba"),t}),
         el("div",{className:"st-coverage"},
-          el("b",null,format(selected.length)+" / "+format(docs.length)),el("span",null,t("documents selected","vybraných dokumentov")),
-          !!(scope.ids||scope.tag)&&button(t("Reset","Obnoviť"),()=>apply({}),null,{className:"text-link"}),
-          el("span",{className:"st-notice",role:"status"},notice))),
+          el("span",null,subset),
+          button(t("Choose documents","Vybrať dokumenty"),()=>open("pick"),"docs",{disabled:!ready||!available.length}),
+          !!scope.ids&&button(t("Clear selection","Zrušiť výber"),()=>apply({ids:undefined}),"close",{className:"text-link"})),
+        !!tags.length&&el(Choices,{title:t("Tags","Štítky"),keys:tags.map(([tag])=>tag),
+          labels:Object.fromEntries(tags.map(([tag,count])=>[tag,"#"+tag+" · "+format(count)])),
+          values:scope.tags,change:tags=>apply({tags}),keepAll:true,t})),
       workspace.failed&&el("div",{className:"st-warning",role:"alert"},t("Contributed documents could not be listed. Showing the catalog only.","Príspevky sa nepodarilo načítať. Zobrazuje sa len katalóg."),button(t("Retry","Skúsiť znova"),workspace.retry)),
       catalog.offlineReview&&el("p",{className:"st-warning",role:"alert"},t("Published corrections are unavailable. Using the archived release.","Zverejnené opravy sú nedostupné. Používame archivovanú verziu.")),
-      ready&&scope.ids&&selected.length<scope.ids.size&&el("p",{role:"alert",className:"st-warning"},t("Some requested documents are unavailable.","Niektoré požadované dokumenty sú nedostupné.")),
+      ready&&scope.ids&&docs.filter(d=>scope.ids.has(d.id)).length<scope.ids.size&&el("p",{role:"alert",className:"st-warning"},t("Some requested documents are unavailable.","Niektoré požadované dokumenty sú nedostupné.")),
       !!failed.length&&el("div",{className:"st-warning",role:"alert"},
         el("span",null,t("Incomplete results. Unavailable documents","Neúplné výsledky. Nedostupné dokumenty")+" · "+failed.map(d=>d.name).join(", ")),
         button(t("Retry","Skúsiť znova"),()=>retry(revision+1))),
       !completed?pending:
-      !selected.length?el("p",{className:"st-panel st-empty"},t("No documents selected. Choose documents or reset the collection.","Nie sú vybrané žiadne dokumenty. Vyberte dokumenty alebo obnovte zbierku.")):
+      !selected.length?el("p",{className:"st-panel st-empty"},t("No documents match these filters. ","Týmto filtrom nezodpovedajú žiadne dokumenty. "),
+        button(t("Reset selection","Obnoviť výber"),()=>apply({kind:"",tags:[],ids:undefined}),null,{className:"text-link"})):
       null,
-      el(Analysis,{...opts,classes,storageKey,inputs:completed?inputs:stable,edit})),
+      el(Analysis,{...opts,classes,storageKey,inputs:completed?inputs:stable})),
     dialog==="method"&&el(Method,opts),
-    dialog==="pick"&&el(Picker,{...opts,docs,selected,apply}),
-    dialog?.records&&el(TagEditor,{...opts,account,docs:dialog.records,tags,save,offline:catalog.offlineReview}));
+    dialog==="pick"&&el(Picker,{...opts,docs:available,selected,apply:result=>apply({ids:result.ids})}));
 }
