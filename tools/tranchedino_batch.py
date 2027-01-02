@@ -10,15 +10,15 @@ import numpy as np
 if __package__:
     from .ink_bounds import ink_bounds
     from .tranchedino_guides import GUIDES
-    from . import tranchedino_026, tranchedino_027, tranchedino_028, tranchedino_029, tranchedino_030, tranchedino_032, tranchedino_034, tranchedino_036
+    from . import tranchedino_026, tranchedino_027, tranchedino_028, tranchedino_029, tranchedino_030, tranchedino_032, tranchedino_034, tranchedino_036, tranchedino_038
 else:
     from ink_bounds import ink_bounds
     from tranchedino_guides import GUIDES
-    import tranchedino_026, tranchedino_027, tranchedino_028, tranchedino_029, tranchedino_030, tranchedino_032, tranchedino_034, tranchedino_036
+    import tranchedino_026, tranchedino_027, tranchedino_028, tranchedino_029, tranchedino_030, tranchedino_032, tranchedino_034, tranchedino_036, tranchedino_038
 
 SUPPLEMENTS = {'026': tranchedino_026, '027': tranchedino_027, '028': tranchedino_028,
                '029': tranchedino_029, '030': tranchedino_030, '032': tranchedino_032, '034': tranchedino_034,
-               '036': tranchedino_036}
+               '036': tranchedino_036, '038': tranchedino_038}
 RELEASE = {pid: version for version, batch in SUPPLEMENTS.items() for pid in batch.PAGES}
 
 PDF_SHA = "b8c4d906f8834bd4e204c8588ef911651490fe4526ea887e7054ced391775152"
@@ -102,6 +102,9 @@ def page_data(pid, lines, source, check, assignments):
     if batch:
         check(image.size == (box[2]-box[0], box[3]-box[1]), pid)
     gray = np.asarray(image.convert('L'))
+    if hasattr(batch, 'detection_layer'):
+        gray = batch.detection_layer(pid, gray)
+    review_flags = getattr(batch, 'FLAGS', {}).get(pid, {}).copy()
     version = '0.' + release[1:] if batch else '0.24' if pid in NEW_PAGES else '0.23'
     status = 'ai_preliminary_visual_v' + version.replace('.', '')
     guides = (batch.GUIDES if batch else GUIDES).get(pid, {}).copy()
@@ -162,7 +165,7 @@ def page_data(pid, lines, source, check, assignments):
                 if glyph and '=' in label:
                     label, text = label.split('=', 1)
                     check(text and not text.startswith('@'), token)
-                flags = []
+                flags = list(review_flags.pop(len(order)+1, ()))
                 if pid == 's160_R' and name == 'unassigned_standalone':
                     flags.append('cancelled_sign_review')
                 if label.endswith('~') and label != '~':
@@ -199,6 +202,7 @@ def page_data(pid, lines, source, check, assignments):
                     mapping_type='one_to_many' if len(alternatives)>1 else 'one_to_one'))
 
     check(not extensions, f'Unused ink extensions for {pid}')
+    check(not review_flags, f'Unused flags for {pid}')
     check(not guides, f'Unused separation guides for {pid}: {list(guides)}')
     (source / archive).parent.mkdir(parents=True, exist_ok=True)
     (source / archive).write_bytes(buffer.getvalue())
@@ -211,6 +215,10 @@ def page_data(pid, lines, source, check, assignments):
         notes=['Full facsimile leaf. Visible groups and associations are preliminary. Adjacent strokes may overlap.',
                'Separator dots and leaders excluded. Review marked readings and unclassified marks.'])
     groups = []
+    if pid in getattr(batch, 'NOTES', {}):
+        metadata['notes'].append(batch.NOTES[pid])
+    if pid == 's096_L':
+        metadata['conservative_group_id'] = 'nearby_spreads_096_097'
     if pid == 's160_R':
         metadata['notes'].append('A cancelled figure beside Non is recorded separately. Only the replacement 70 is paired with Non.')
     if pid == 's157_L':

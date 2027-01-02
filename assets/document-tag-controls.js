@@ -1,5 +1,5 @@
-import {r as React,S as Link,n as navigate} from "./index-CWRCWwTA.js?rev=fd7b19396f83";
-import {tagKey,tagName,tagsOf,uniqueTags,setTags,loadTags,saveTags,watchTags,documentTags} from "./document-tags.js?rev=fd7b19396f83";
+import {r as React,S as Link,n as navigate} from "./index-CWRCWwTA.js?rev=3625c64de96a";
+import {tagKey,tagName,tagsOf,uniqueTags,setTags,loadTags,saveTags,watchTags,documentTags} from "./document-tags.js?rev=3625c64de96a";
 
 const el=(...args)=>React.createElement(...args);
 const icon=path=>el("svg",{width:15,height:15,viewBox:"0 0 24 24",stroke:"currentColor",strokeWidth:1.9,fill:"none",strokeLinejoin:"round",strokeLinecap:"round","aria-hidden":true},el("path",{d:path}));

@@ -56,10 +56,12 @@ def check_leaf(pid):
 
 def check_review(pid):
     path = f'annotations/{pid}.json'
-    page = read('v037', path)
-    if RELEASE.get(pid) not in ('030','032','034','036'):
+    page = read('v038', path)
+    if RELEASE.get(pid) != '038':
+        assert page == dict(read('v037', path), dataset_version='0.38'), pid
+    if RELEASE.get(pid) not in ('030','032','034','036','038'):
         assert page['image'] == read('v029', path)['image']
-    if RELEASE.get(pid) not in ('029','030','032','034','036'):
+    if RELEASE.get(pid) not in ('029','030','032','034','036','038'):
         archived = read('v028', path)
         if pid not in ADJUSTED:
             assert page['image'] == archived['image']
@@ -70,7 +72,7 @@ def check_review(pid):
             with Image.open(ROOT / archived['image']['path']) as old, Image.open(ROOT / page['image']['path']) as new:
                 assert old.size == (r-x,b-y) and new.size == (right-left,bottom-top)
                 assert new.crop((0,y-top,r-x,bottom-top)).tobytes() == old.crop((0,0,r-x,bottom-y)).tobytes()
-    if RELEASE.get(pid) not in ('028','029','030','032','034','036'):
+    if RELEASE.get(pid) not in ('028','029','030','032','034','036','038'):
         previous = read('v027', path)
         if RELEASE.get(pid) != '027':
             assert previous == dict(read('v026', path), dataset_version='0.27'), pid
@@ -147,7 +149,7 @@ def check_review(pid):
 if __name__ == '__main__':
     count = sum(check_leaf(pid) for pid in PAGES)
     print(f'Checked all four ink edges and RGB crop pixels for {count} elements on {len(PAGES)} leaves.')
-    dataset = read('v037', 'dataset.json')
+    dataset = read('v038', 'dataset.json')
     failures = [item for row in dataset['pages'] for item in check_review(row['page_id'])]
     assert not failures, (len(failures), failures[:30])
     print(f"Checked ink edges and RGB pixels for all {dataset['counts']['elements']} v{dataset['dataset_version']} elements.")

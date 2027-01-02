@@ -1,0 +1,47 @@
+1814|Loop with a sweeping right tail and raised “s”|Slučka s dlhým chvostom doprava a horným „s“
+1815|P with a long foot and raised “s”|P s dlhou pätkou a horným „s“
+1816|L with a raised capital R|L s horným veľkým R
+1817|L with a looped stroke through the foot|L so slučkovým ťahom cez pätku
+1818|Loop on a short stem rising from the bar of H|Slučka na krátkej nožičke nad priečkou H
+1819|Looped stem with a short arm beside a crossed L with a loop|Stonka so slučkou a krátkym ramenom vedľa prečiarknutého L so slučkou
+1820|N with raised “o” above an extended foot|N s horným „o“ nad predĺženou pätkou
+1821|Two lower loops on uprights under a bar ending in a ring|Dve dolné slučky na zvisliciach pod priečkou zakončenou krúžkom
+1822|Crossed lower loop joined to a figure eight|Prečiarknutá dolná slučka spojená s osmičkou
+1823|B with a crossed arm ending in a ring|B s prečiarknutým ramenom zakončeným krúžkom
+1824|A joined to three stacked loops on a sloping stem|A spojené s tromi slučkami nad sebou na šikmom ťahu
+1825|Fork on a bar crossed by a hooked slash|Vidlica na priečke s háčikovitou šikmou čiarou
+1826|Crossed d followed by a low o|Prečiarknuté d s dolným o vpravo
+1827|Tall arch with a small loop on the right leg|Vysoký oblúk s malou slučkou na pravej nohe
+1828|r with a p through its foot|r s p cez pätku
+1829|r with a raised 6 on an extended foot|r s hornou šestkou nad predĺženou pätkou
+1830|r with a raised 3 on an extended foot|r s hornou trojkou nad predĺženou pätkou
+1831|p with a long arm and raised 2|p s dlhým ramenom a hornou dvojkou
+1832|3 beneath a small 2|Trojka pod malou dvojkou
+1833|x beneath a small 2|x pod malou dvojkou
+1834|A with a rising loop through the foot|A so stúpajúcou slučkou cez pätku
+1835|B with a long horizontal arm|B s dlhým vodorovným ramenom
+1836|r with a q through its foot|r s q cez pätku
+1837|2 with a rising slash across its foot|Dvojka so stúpajúcou šikmou čiarou cez pätku
+1838|Two sloping uprights with a rising diagonal between them|Dve šikmé zvislice spojené stúpajúcou uhlopriečkou
+1839|Double cup crossed by a bar|Dvojitý oblúk v tvare ω preťatý priečkou
+1840|Open cup with a long descending left stroke|Otvorený oblúk v tvare U s predĺženým ľavým ťahom
+1841|Upward opening arc with a central dot|Oblúk otvorený nahor s bodkou uprostred
+1842|Upright through an arch with a short foot to the left|Zvislica cez oblúk s krátkou pätkou doľava
+1843|r joined to a rising loop|r spojené so stúpajúcou slučkou
+1844|Curved descending stroke with an upturned end beneath a bar|Klesajúci oblý ťah so zdvihnutým koncom pod priečkou
+1845|Arch with a dot above the right end|Oblúk s bodkou nad pravým koncom
+1846|Short left stem with a dot below its right arm|Krátka ľavá zvislica s bodkou pod pravým ramenom
+1847|S with its foot joined to a rising loop|S s pätkou spojenou so stúpajúcou slučkou
+1848|Upper hook on a diagonal with a curled foot|Horný háčik na šikmom ťahu so zatočenou pätkou
+1849|m with a dot above a long foot|m s bodkou nad dlhou pätkou
+1850|Falling diagonal with an upper right dot|Klesajúca uhlopriečka s bodkou vpravo hore
+1851|Curved diagonal cross with a thick upper right tip|Oblý šikmý kríž s hrubým pravým horným koncom
+1852|Ring bisected by a stem with a low crossbar|Krúžok preťatý zvislicou s dolnou priečkou
+1853|Falling curve crossed by two rising slashes|Klesajúca krivka preťatá dvoma stúpajúcimi čiarami
+1854|Two falling curves with a loop on the lower stroke|Dve klesajúce krivky so slučkou na spodnom ťahu
+1855|Lower loop and a long arm with a raised tip|Dolná slučka a dlhé rameno so zdvihnutým koncom
+1856|Crossed upright with a looped lower hook|Prečiarknutá zvislica so slučkou na dolnom háčiku
+1857|Hooked foot below two bars and an upper left dot|Háčikovitá pätka pod dvoma priečkami s bodkou vľavo hore
+1858|Upright with a crossbar and a crossed hook below|Zvislica s priečkou a prečiarknutým háčikom dole
+1859|Hooked lower stroke on an upright with a dot to the right|Dolný háčik na zvislici s bodkou vpravo
+1860|p with a wave above and a second wave at the foot|p s vlnovkou hore a druhou pri pätke

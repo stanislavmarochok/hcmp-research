@@ -1533,3 +1533,50 @@ tranchedino-sym-1810 q:3524 o:7211
 tranchedino-sym-1811 3:3523 r7511 8595
 tranchedino-sym-1812 V:5533 8252
 tranchedino-sym-1813 L:4533 2878 6764
+tranchedino-sym-1814 r3411 c45577997 s:7211
+tranchedino-sym-1815 P:3523 1888 s:7312
+tranchedino-sym-1816 L:4533 R:7222
+tranchedino-sym-1817 L:4432 4686 r6211 6349
+tranchedino-sym-1818 H:5732 r6211 6357
+tranchedino-sym-1819 r2211 2328 2545 L:6522 r8311 8469
+tranchedino-sym-1820 N:3523 5898 o:7411
+tranchedino-sym-1821 1373 3127 6157 r3711 r6711 r8311
+tranchedino-sym-1822 1363 3135 r4511 r6511 r7811
+tranchedino-sym-1823 B:3422 4575 7149 r8511
+tranchedino-sym-1824 A:3523 4676 7249 4979 r8211 r8611 r8911
+tranchedino-sym-1825 p132535 2595 c72473429
+tranchedino-sym-1826 d:4523 1383 o:7711
+tranchedino-sym-1827 c1923425161 6169 r7411
+tranchedino-sym-1828 r:2411 2595 p:6524
+tranchedino-sym-1829 r:2611 2797 6:7322
+tranchedino-sym-1830 r:2611 2797 3:6322
+tranchedino-sym-1831 p:3623 4595 2:7211
+tranchedino-sym-1832 3:5623 2:5111
+tranchedino-sym-1833 x:5632 2:5111
+tranchedino-sym-1834 A:3523 4878 6985 r8511
+tranchedino-sym-1835 B:3523 5595
+tranchedino-sym-1836 r:2411 2595 q:6524
+tranchedino-sym-1837 2:3422 2696 7239
+tranchedino-sym-1838 3118 1881 8169
+tranchedino-sym-1839 c32092752 c52599782 1595
+tranchedino-sym-1840 a313819 c31387782
+tranchedino-sym-1841 c12198992 d55
+tranchedino-sym-1842 a165096 p515939
+tranchedino-sym-1843 r:2512 3575 5983 r8311
+tranchedino-sym-1844 2181 c1452599784
+tranchedino-sym-1845 c17339378 d92
+tranchedino-sym-1846 2127 2494 d77
+tranchedino-sym-1847 S:3422 2676 5984 r8411
+tranchedino-sym-1848 c41263872 7236 c36674929
+tranchedino-sym-1849 m:4622 6898 d84
+tranchedino-sym-1850 2288 d82
+tranchedino-sym-1851 c1323587887 c18277581 d81
+tranchedino-sym-1852 r5421 5149 1786
+tranchedino-sym-1853 c1223579987 5218 7338
+tranchedino-sym-1854 c1231648997 5226 r2611 c36578978
+tranchedino-sym-1855 1327 r2711 c133234658593
+tranchedino-sym-1856 1373 4146 c4664493889 r3811
+tranchedino-sym-1857 1383 1585 4247 c47668749 d21
+tranchedino-sym-1858 1373 4146 c46638839 1888
+tranchedino-sym-1859 3136 c36637719 d73
+tranchedino-sym-1860 p:3522 c12316281 c48668795

@@ -1,6 +1,6 @@
-import {TagField} from "./document-tag-controls.js?rev=fd7b19396f83";
-import {r as React} from "./index-CWRCWwTA.js?rev=fd7b19396f83";
-import {publishMessage} from "./library-review.js?rev=fd7b19396f83";
+import {TagField} from "./document-tag-controls.js?rev=3625c64de96a";
+import {r as React} from "./index-CWRCWwTA.js?rev=3625c64de96a";
+import {publishMessage} from "./library-review.js?rev=3625c64de96a";
 const el=(...args)=>React.createElement(...args);
 
 // Retain the originally recorded row and ordering when a box has no explicit parent.

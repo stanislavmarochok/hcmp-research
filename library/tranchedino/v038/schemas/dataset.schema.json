@@ -1,0 +1,114 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:hcmp:dataset:v1",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "const": "hcmp.dataset.v1"
+    },
+    "dataset_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "dataset_version": {
+      "type": "string",
+      "minLength": 1
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "visibility": {
+      "const": "private"
+    },
+    "status": {
+      "type": "string",
+      "minLength": 1
+    },
+    "pages": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "page_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "image": {
+            "type": "string",
+            "minLength": 1
+          },
+          "annotation": {
+            "type": "string",
+            "minLength": 1
+          },
+          "split": {
+            "enum": [
+              "train",
+              "val",
+              "test",
+              "unassigned",
+              "supplementary"
+            ]
+          },
+          "primary": {
+            "type": "boolean"
+          },
+          "physical_key_id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "source_spread": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "counts": {
+            "type": "object"
+          }
+        },
+        "required": [
+          "page_id",
+          "image",
+          "annotation",
+          "split",
+          "primary",
+          "physical_key_id",
+          "source_spread",
+          "counts"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "symbol_library": {
+      "type": "string",
+      "minLength": 1
+    },
+    "split_manifest": {
+      "type": "string",
+      "minLength": 1
+    },
+    "counts": {
+      "type": "object"
+    },
+    "source_archive": {
+      "type": "string",
+      "minLength": 1
+    }
+  },
+  "required": [
+    "schema_version",
+    "dataset_id",
+    "dataset_version",
+    "name",
+    "visibility",
+    "status",
+    "pages",
+    "symbol_library",
+    "split_manifest",
+    "counts",
+    "source_archive"
+  ],
+  "additionalProperties": false
+}

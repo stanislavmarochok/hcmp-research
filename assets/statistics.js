@@ -1,7 +1,7 @@
-import {r as React,S as Link,Z as useDocuments,n as navigate,workspaceReadings} from "./index-CWRCWwTA.js?rev=fd7b19396f83";
-import {uniqueTags,tagsOf,loadTags,tagKey,watchTags} from "./document-tags.js?rev=fd7b19396f83";
-import {selectDocuments,readDocument,summarize,layerKeys,sectionKeys,forms,mean,toCSV} from "./statistics-data.js?rev=fd7b19396f83";
-import {observeCrop} from "./statistics-crops.js?rev=fd7b19396f83";
+import {r as React,S as Link,Z as useDocuments,n as navigate,workspaceReadings} from "./index-CWRCWwTA.js?rev=3625c64de96a";
+import {uniqueTags,tagsOf,loadTags,tagKey,watchTags} from "./document-tags.js?rev=3625c64de96a";
+import {selectDocuments,readDocument,summarize,layerKeys,sectionKeys,forms,mean,toCSV} from "./statistics-data.js?rev=3625c64de96a";
+import {observeCrop} from "./statistics-crops.js?rev=3625c64de96a";
 
 const {createElement:el,useState,useMemo,useEffect,useRef,Fragment}=React;
 const paths={

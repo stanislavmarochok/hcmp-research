@@ -1,0 +1,514 @@
+{
+  "source_version": "0.37",
+  "dataset_version": "0.38",
+  "status": "ai_preliminary_not_human_verified",
+  "counts": {
+    "verified_element_crops": 9318,
+    "transcriptions": 6417,
+    "unresolved_symbol_occurrences": 1,
+    "assigned_symbol_occurrences": 3157,
+    "sections": 381,
+    "entries": 4390,
+    "elements": 9318,
+    "mappings": 3388,
+    "symbol_occurrences": 3158,
+    "symbol_classes": 1457,
+    "pages": 76
+  },
+  "added_pages": [
+    "s096_L",
+    "s141_R",
+    "s150_L",
+    "s152_R",
+    "s162_R",
+    "s169_L",
+    "s171_R",
+    "s172_R"
+  ],
+  "crop_bounds": {
+    "s096_L": [
+      780,
+      280,
+      3360,
+      4052
+    ],
+    "s141_R": [
+      3560,
+      240,
+      6232,
+      4040
+    ],
+    "s150_L": [
+      840,
+      280,
+      3396,
+      4080
+    ],
+    "s152_R": [
+      3520,
+      216,
+      6224,
+      4048
+    ],
+    "s162_R": [
+      3500,
+      200,
+      6230,
+      4040
+    ],
+    "s169_L": [
+      700,
+      288,
+      3376,
+      4080
+    ],
+    "s171_R": [
+      3640,
+      190,
+      6340,
+      3980
+    ],
+    "s172_R": [
+      3570,
+      234,
+      6230,
+      4020
+    ]
+  },
+  "new_classes": [
+    "SYM_1814",
+    "SYM_1815",
+    "SYM_1816",
+    "SYM_1817",
+    "SYM_1818",
+    "SYM_1819",
+    "SYM_1820",
+    "SYM_1821",
+    "SYM_1822",
+    "SYM_1823",
+    "SYM_1824",
+    "SYM_1825",
+    "SYM_1826",
+    "SYM_1827",
+    "SYM_1828",
+    "SYM_1829",
+    "SYM_1830",
+    "SYM_1831",
+    "SYM_1832",
+    "SYM_1833",
+    "SYM_1834",
+    "SYM_1835",
+    "SYM_1836",
+    "SYM_1837",
+    "SYM_1838",
+    "SYM_1839",
+    "SYM_1840",
+    "SYM_1841",
+    "SYM_1842",
+    "SYM_1843",
+    "SYM_1844",
+    "SYM_1845",
+    "SYM_1846",
+    "SYM_1847",
+    "SYM_1848",
+    "SYM_1849",
+    "SYM_1850",
+    "SYM_1851",
+    "SYM_1852",
+    "SYM_1853",
+    "SYM_1854",
+    "SYM_1855",
+    "SYM_1856",
+    "SYM_1857",
+    "SYM_1858",
+    "SYM_1859",
+    "SYM_1860"
+  ],
+  "added_occurrences": 89,
+  "added_transcriptions": 412,
+  "added_pairs": 211,
+  "review_flags": {
+    "s096_L_refined_element_0003": [
+      "reading_review"
+    ],
+    "s096_L_refined_element_0005": [
+      "reading_review"
+    ],
+    "s096_L_refined_element_0011": [
+      "reading_review"
+    ],
+    "s096_L_refined_element_0013": [
+      "reading_review"
+    ],
+    "s096_L_refined_element_0021": [
+      "reading_review"
+    ],
+    "s096_L_refined_element_0025": [
+      "symbol_class_review"
+    ],
+    "s096_L_refined_element_0034": [
+      "reading_review"
+    ],
+    "s096_L_refined_element_0043": [
+      "symbol_class_review"
+    ],
+    "s096_L_refined_element_0098": [
+      "dot_membership_review"
+    ],
+    "s096_L_refined_element_0115": [
+      "dot_membership_review"
+    ],
+    "s096_L_refined_element_0141": [
+      "reading_review"
+    ],
+    "s096_L_refined_element_0176": [
+      "reading_review"
+    ],
+    "s096_L_refined_element_0188": [
+      "reading_review"
+    ],
+    "s096_L_refined_element_0189": [
+      "reading_review"
+    ],
+    "s096_L_refined_element_0191": [
+      "reading_review"
+    ],
+    "s096_L_refined_element_0194": [
+      "reading_review"
+    ],
+    "s096_L_refined_element_0203": [
+      "reading_review"
+    ],
+    "s096_L_refined_element_0213": [
+      "reading_review"
+    ],
+    "s096_L_refined_element_0231": [
+      "reading_review"
+    ],
+    "s096_L_refined_element_0234": [
+      "reading_review"
+    ],
+    "s096_L_refined_element_0247": [
+      "reading_review"
+    ],
+    "s096_L_refined_element_0248": [
+      "reading_review"
+    ],
+    "s096_L_refined_element_0256": [
+      "reading_review"
+    ],
+    "s141_R_refined_element_0006": [
+      "reading_review"
+    ],
+    "s141_R_refined_element_0009": [
+      "reading_review"
+    ],
+    "s141_R_refined_element_0025": [
+      "reading_review"
+    ],
+    "s141_R_refined_element_0028": [
+      "reading_review"
+    ],
+    "s141_R_refined_element_0031": [
+      "reading_review"
+    ],
+    "s141_R_refined_element_0034": [
+      "reading_review"
+    ],
+    "s141_R_refined_element_0036": [
+      "reading_review"
+    ],
+    "s141_R_refined_element_0037": [
+      "reading_review"
+    ],
+    "s141_R_refined_element_0039": [
+      "reading_review"
+    ],
+    "s141_R_refined_element_0040": [
+      "reading_review"
+    ],
+    "s141_R_refined_element_0043": [
+      "reading_review"
+    ],
+    "s141_R_refined_element_0046": [
+      "reading_review"
+    ],
+    "s141_R_refined_element_0049": [
+      "reading_review"
+    ],
+    "s141_R_refined_element_0052": [
+      "reading_review"
+    ],
+    "s141_R_refined_element_0072": [
+      "reading_review"
+    ],
+    "s141_R_refined_element_0097": [
+      "reading_review"
+    ],
+    "s141_R_refined_element_0104": [
+      "reading_review"
+    ],
+    "s141_R_refined_element_0107": [
+      "reading_review"
+    ],
+    "s141_R_refined_element_0113": [
+      "marginal_mark_review"
+    ],
+    "s141_R_refined_element_0115": [
+      "marginal_mark_review"
+    ],
+    "s150_L_refined_element_0013": [
+      "reading_review"
+    ],
+    "s150_L_refined_element_0022": [
+      "reading_review"
+    ],
+    "s150_L_refined_element_0025": [
+      "symbol_class_review"
+    ],
+    "s150_L_refined_element_0033": [
+      "reading_review"
+    ],
+    "s150_L_refined_element_0034": [
+      "reading_review"
+    ],
+    "s150_L_refined_element_0039": [
+      "reading_review"
+    ],
+    "s150_L_refined_element_0042": [
+      "reading_review"
+    ],
+    "s150_L_refined_element_0045": [
+      "reading_review"
+    ],
+    "s150_L_refined_element_0046": [
+      "touching_strokes_review"
+    ],
+    "s150_L_refined_element_0049": [
+      "touching_strokes_review"
+    ],
+    "s150_L_refined_element_0054": [
+      "reading_review"
+    ],
+    "s150_L_refined_element_0055": [
+      "reading_review"
+    ],
+    "s150_L_refined_element_0057": [
+      "reading_review"
+    ],
+    "s150_L_refined_element_0066": [
+      "reading_review"
+    ],
+    "s150_L_refined_element_0069": [
+      "reading_review"
+    ],
+    "s150_L_refined_element_0072": [
+      "reading_review"
+    ],
+    "s152_R_refined_element_0006": [
+      "reading_review"
+    ],
+    "s152_R_refined_element_0009": [
+      "reading_review"
+    ],
+    "s152_R_refined_element_0016": [
+      "reading_review"
+    ],
+    "s152_R_refined_element_0022": [
+      "reading_review"
+    ],
+    "s152_R_refined_element_0033": [
+      "reading_review"
+    ],
+    "s152_R_refined_element_0039": [
+      "reading_review"
+    ],
+    "s152_R_refined_element_0045": [
+      "reading_review"
+    ],
+    "s152_R_refined_element_0051": [
+      "reading_review"
+    ],
+    "s152_R_refined_element_0054": [
+      "reading_review"
+    ],
+    "s152_R_refined_element_0057": [
+      "reading_review"
+    ],
+    "s152_R_refined_element_0060": [
+      "reading_review"
+    ],
+    "s152_R_refined_element_0063": [
+      "reading_review"
+    ],
+    "s152_R_refined_element_0066": [
+      "reading_review"
+    ],
+    "s162_R_refined_element_0021": [
+      "reading_review"
+    ],
+    "s162_R_refined_element_0028": [
+      "reading_review"
+    ],
+    "s162_R_refined_element_0043": [
+      "reading_review"
+    ],
+    "s162_R_refined_element_0049": [
+      "symbol_class_review"
+    ],
+    "s162_R_refined_element_0055": [
+      "reading_review"
+    ],
+    "s162_R_refined_element_0058": [
+      "reading_review"
+    ],
+    "s162_R_refined_element_0061": [
+      "reading_review"
+    ],
+    "s162_R_refined_element_0068": [
+      "reading_review"
+    ],
+    "s169_L_refined_element_0003": [
+      "reading_review"
+    ],
+    "s169_L_refined_element_0006": [
+      "reading_review"
+    ],
+    "s169_L_refined_element_0009": [
+      "reading_review"
+    ],
+    "s169_L_refined_element_0010": [
+      "reading_review"
+    ],
+    "s169_L_refined_element_0012": [
+      "reading_review"
+    ],
+    "s169_L_refined_element_0013": [
+      "reading_review"
+    ],
+    "s169_L_refined_element_0015": [
+      "reading_review"
+    ],
+    "s169_L_refined_element_0016": [
+      "reading_review"
+    ],
+    "s169_L_refined_element_0018": [
+      "reading_review"
+    ],
+    "s169_L_refined_element_0021": [
+      "reading_review"
+    ],
+    "s169_L_refined_element_0022": [
+      "symbol_class_review"
+    ],
+    "s169_L_refined_element_0025": [
+      "reading_review"
+    ],
+    "s169_L_refined_element_0027": [
+      "reading_review"
+    ],
+    "s169_L_refined_element_0030": [
+      "reading_review"
+    ],
+    "s169_L_refined_element_0033": [
+      "reading_review"
+    ],
+    "s169_L_refined_element_0036": [
+      "reading_review"
+    ],
+    "s169_L_refined_element_0042": [
+      "reading_review"
+    ],
+    "s169_L_refined_element_0043": [
+      "stroke_membership_review"
+    ],
+    "s169_L_refined_element_0046": [
+      "reading_review"
+    ],
+    "s169_L_refined_element_0048": [
+      "reading_review"
+    ],
+    "s169_L_refined_element_0051": [
+      "reading_review"
+    ],
+    "s171_R_refined_element_0007": [
+      "reading_review"
+    ],
+    "s171_R_refined_element_0010": [
+      "reading_review"
+    ],
+    "s171_R_refined_element_0015": [
+      "reading_review"
+    ],
+    "s171_R_refined_element_0016": [
+      "stroke_membership_review"
+    ],
+    "s171_R_refined_element_0018": [
+      "reading_review"
+    ],
+    "s171_R_refined_element_0019": [
+      "stroke_membership_review"
+    ],
+    "s171_R_refined_element_0022": [
+      "stroke_membership_review"
+    ],
+    "s171_R_refined_element_0031": [
+      "unassigned_ring_review"
+    ],
+    "s171_R_refined_element_0033": [
+      "unassigned_ring_review"
+    ],
+    "s172_R_refined_element_0009": [
+      "reading_review"
+    ],
+    "s172_R_refined_element_0010": [
+      "reading_review"
+    ],
+    "s172_R_refined_element_0012": [
+      "reading_review"
+    ],
+    "s172_R_refined_element_0013": [
+      "reading_review"
+    ],
+    "s172_R_refined_element_0015": [
+      "reading_review"
+    ],
+    "s172_R_refined_element_0022": [
+      "reading_review"
+    ],
+    "s172_R_refined_element_0040": [
+      "reading_review"
+    ],
+    "s172_R_refined_element_0043": [
+      "reading_review"
+    ],
+    "s172_R_refined_element_0049": [
+      "reading_review"
+    ],
+    "s172_R_refined_element_0052": [
+      "reading_review"
+    ],
+    "s172_R_refined_element_0057": [
+      "reading_review"
+    ],
+    "s172_R_refined_element_0064": [
+      "reading_review"
+    ],
+    "s172_R_refined_element_0067": [
+      "reading_review"
+    ]
+  },
+  "split_policy": "All manuscript pages are primary. The original pilot retains its train, validation and test pages and cross-validation folds. Other pages are unassigned to a pilot split. Spreads 96 and 97 remain grouped. Historical cross-page key memberships remain unresolved.",
+  "acquisition_project": "23-03-12-A",
+  "acknowledgements": "This research was supported by the Early Stage Grant of the Faculty of Electrical Engineering and Information Technology, Slovak University of Technology in Bratislava, under project No. 23-03-12-A.",
+  "source_publication": "Francesco Tranchedino, Diplomatische Geheimschriften (Codex Vindobonensis 2398, Graz, 1970)",
+  "research_attribution": {
+    "author": "Stanislav Marochok",
+    "institution": "UIM FEI STU",
+    "concept_project": "VEGA 2/0054/24",
+    "concept": "The original idea of storing and managing historical cipher keys in a common system arose within VEGA 2/0054/24, “Digitalizácia, analýza, spracovanie a lúštenie historických šifrovaných dokumentov”.",
+    "doctoral_research": "Stanislav Marochok created HCMP for his doctoral research at UIM FEI STU in Bratislava as part of his work on VEGA 2/0054/24.",
+    "authorship": "Marochok independently designed and implemented the website and every step of its digitization process. He used his own software and resources to build HCMP and create the Tranchedino dataset. He used no VEGA project materials for either.",
+    "project_listing": "https://uim.fei.stuba.sk/vyskum/"
+  }
+}

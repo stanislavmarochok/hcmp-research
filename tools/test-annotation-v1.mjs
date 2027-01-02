@@ -18,7 +18,7 @@ const store = {async put(data) {
 }};
 const tools = {hash,thumbnail:()=>({bytes:Buffer.of(1)}),summary:()=>({})};
 const manifest=decode(await read(releasePath("dataset.json")));
-assert.equal(manifest.dataset_version,"0.37");
+assert.equal(manifest.dataset_version,"0.38");
 const index=decode(await read(releasePath("files.json")));
 const catalog=decode(await read("../catalog.json"));
 const pilot=decode(await read("v030/splits.json"));
@@ -29,7 +29,15 @@ const visual=decode(await read("v033/conversion_audit.json"));
 const leaves=decode(await read("v034/conversion_audit.json"));
 const marks=decode(await read("v035/conversion_audit.json"));
 const additions=decode(await read("v036/conversion_audit.json"));
-const edges=decode(await read(releasePath("conversion_audit.json")));
+const edges=decode(await read("v037/conversion_audit.json"));
+const batch=decode(await read(releasePath("conversion_audit.json")));
+assert.equal(batch.source_version,"0.37");
+assert.deepEqual(batch.added_pages,["s096_L","s141_R","s150_L","s152_R","s162_R","s169_L","s171_R","s172_R"]);
+assert.deepEqual(batch.added_pages,manifest.pages.slice(68).map(p=>p.page_id));
+assert.equal(batch.added_pairs,211);
+assert.equal(batch.added_occurrences,89);
+assert.equal(batch.added_transcriptions,412);
+assert.equal(batch.new_classes.length,47);
 assert.equal(edges.source_version,"0.36");
 assert.equal(edges.reviewed_pages,68);
 assert.equal(edges.reviewed_samples,3069);
@@ -41,7 +49,7 @@ assert.deepEqual(edges.retired_codes,{});
 assert.deepEqual(edges.adjusted_readings,{});
 assert.equal(additions.source_version,"0.35");
 assert.deepEqual(additions.added_pages,["s140_R","s160_R","s166_R","s167_R"]);
-assert.deepEqual(additions.added_pages,manifest.pages.slice(64).map(p=>p.page_id));
+assert.deepEqual(additions.added_pages,manifest.pages.slice(64,68).map(p=>p.page_id));
 assert.equal(additions.new_classes.length,6);
 assert.equal(additions.added_occurrences,15);
 assert.equal(additions.added_pairs,79);
@@ -77,9 +85,9 @@ assert.equal(classification.source_version,"0.30");
 assert.equal(classification.reclassified_pages.length,41);
 assert.deepEqual(classification.reclassified_pages,pilot.splits.supplementary);
 assert.deepEqual(partitions.splits,{train:pilot.splits.train,val:pilot.splits.val,
-  test:pilot.splits.test,unassigned:[...pilot.splits.supplementary,...extension.added_pages,...leaves.added_pages,...additions.added_pages]});
+  test:pilot.splits.test,unassigned:[...pilot.splits.supplementary,...extension.added_pages,...leaves.added_pages,...additions.added_pages,...batch.added_pages]});
 assert.deepEqual(partitions.page_group,{...pilot.page_group,
-  ...Object.fromEntries(manifest.pages.slice(53).map(p=>[p.page_id,"spread_"+p.source_spread]))});
+  ...Object.fromEntries(manifest.pages.slice(53).map(p=>[p.page_id,p.page_id==="s096_L"?pilot.page_group.s096_R:"spread_"+p.source_spread]))});
 assert.deepEqual(partitions.optional_cross_validation_folds,pilot.optional_cross_validation_folds);
 assert.deepEqual(Object.values(partitions.splits).flat().sort(),manifest.pages.map(p=>p.page_id).sort());
 assert.equal(catalog.documents.filter(d=>d.annotationV1).length,manifest.pages.length);
@@ -189,7 +197,7 @@ assert.equal(added.new_classes.length,83);
 assert.equal(added.added_transcriptions,1054);
 assert.equal(added.added_occurrences,375);
 assert.equal(added.added_pages.length,10);
-assert.equal(manifest.pages.length,68);
+assert.equal(manifest.pages.length,76);
 assert.deepEqual(added.added_pages,manifest.pages.slice(30,40).map(r=>r.page_id));
 assert.deepEqual(full.added_pages,manifest.pages.slice(40,44).map(r=>r.page_id));
 assert.deepEqual(Object.keys(full.restored_pages).sort(),[...previous.added_pages,...added.added_pages].sort());
@@ -204,7 +212,7 @@ assert.deepEqual(oldLibrary,{...decode(await read("v030/symbol_library.json")),d
 const baselineLibrary=decode(await read("v032/symbol_library.json"));
 const byId=new Map(baselineLibrary.classes.map(s=>[s.symbol_id,s]));
 for(const c of oldLibrary.classes)assert.deepEqual(byId.get(c.symbol_id).samples.slice(0,c.samples.length),c.samples);
-assert.equal(library.classes.length,1410);
+assert.equal(library.classes.length,1457);
 for(const prior of baselineLibrary.classes){
   for(const sample of prior.samples){
     const id=sample.element_id, move=visual.reassignments[id];
@@ -217,7 +225,7 @@ for(const prior of baselineLibrary.classes){
     if(visual.retired_codes[prior.symbol_id])assert.equal(move.symbol_id,visual.retired_codes[prior.symbol_id]);
   }
 }
-assert.equal(manifest.counts.assigned_symbol_occurrences,3068);
+assert.equal(manifest.counts.assigned_symbol_occurrences,3157);
 assert.equal(manifest.counts.unresolved_symbol_occurrences,1);
 const sitemap=(await read("../../sitemap.xml")).toString();
 for(const lang of ["","sk/"]){
@@ -290,27 +298,28 @@ assert(!shapes.has("s087_R_refined_element_0048"));
 }
 const state={pages:[],sources:[]};
 for(const row of manifest.pages) {
+  const newBatch=batch.added_pages.includes(row.page_id);
   const newColumn=additions.added_pages.includes(row.page_id);
-  const additional=newColumn||leaves.added_pages.includes(row.page_id);
+  const additional=newBatch||newColumn||leaves.added_pages.includes(row.page_id);
   const extra=additional||extension.added_pages.includes(row.page_id);
   const newest=extra||review.added_pages.includes(row.page_id);
   const currentLeaf=newest||latest.added_pages.includes(row.page_id);
   const fresh=currentLeaf||full.added_pages.includes(row.page_id);
   const last=added.added_pages.includes(row.page_id);
   const priorSupplement=previous.added_pages.includes(row.page_id);
-  const raw=await read((newColumn?"v036/":additional?"v034/":extra?"v032/":newest?"v030/":currentLeaf?"v029/":fresh?"v028/":last?"v027/":priorSupplement?"v026/":"v024/")+row.annotation);
+  const raw=await read((newBatch?"v038/":newColumn?"v036/":additional?"v034/":extra?"v032/":newest?"v030/":currentLeaf?"v029/":fresh?"v028/":last?"v027/":priorSupplement?"v026/":"v024/")+row.annotation);
   await validateReview(decode(raw));
   const retightened=["s088_L","s088_R","s091_L"].includes(row.page_id);
   const newLeaf=retightened || ["s084_L","s085_L","s086_L","s086_R","s087_R"].includes(row.page_id);
   const oldElements=new Map();
   if (fresh || last || priorSupplement) {
-    const release=newColumn?"v036":additional?"v034":extra?"v032":newest?"v030":currentLeaf?"v029":fresh?"v028":last?"v027":"v026";
+    const release=newBatch?"v038":newColumn?"v036":additional?"v034":extra?"v032":newest?"v030":currentLeaf?"v029":fresh?"v028":last?"v027":"v026";
     const sheet=decode(raw);
     assert.equal(sheet.metadata.split,extra?"unassigned":"supplementary");
     assert.equal(sheet.metadata.primary,extra);
     const src=sheet.provenance.source_annotation_metadata;
     assert.equal(src.source,"merged_ordered.pdf");
-    assert.deepEqual(src.crop_xyxy,(newColumn?additions:additional?leaves:extra?extension:newest?review:currentLeaf?latest:fresh?full:last?added:previous).crop_bounds[row.page_id]);
+    assert.deepEqual(src.crop_xyxy,(newBatch?batch:newColumn?additions:additional?leaves:extra?extension:newest?review:currentLeaf?latest:fresh?full:last?added:previous).crop_bounds[row.page_id]);
     assert.equal(sheet.local_key_groups.length,row.page_id==="s094_L"?2:0);
     for(const element of sheet.elements) {
       assert.equal(element.crop_ref.crop_archive,`refined_crops/${release}/${row.page_id}_refined_crops.zip`);
@@ -368,56 +377,77 @@ for(const row of manifest.pages) {
   const png=await read(row.image);
   const prior=decode(raw),current=await read(releasePath(row.annotation));
   const page=decode(current);
-  const priorRelease=decode(await read("v036/"+row.annotation));
-  assert.deepEqual(page.image,priorRelease.image);
-  assert.deepEqual(page.mappings,priorRelease.mappings);
-  assert.equal(page.elements.length,priorRelease.elements.length);
-  for(const [i,e] of page.elements.entries()){
-    const old=priorRelease.elements[i],box=edges.adjusted_boxes[e.id],move=edges.reassignments[e.id];
-    assert.equal(e.id,old.id);
-    assert.equal(e.transcription,old.transcription);
-    assert.equal(e.symbol_id,move?.symbol_id??old.symbol_id);
-    assert.deepEqual(e.bbox_xyxy,box||old.bbox_xyxy);
-    if(box){
-      assert.equal(e.geometry_method,"reviewed_native_ink_extrema_v037");
-      assert(box.every((v,n)=>n<2?v>=old.bbox_xyxy[n]:v<=old.bbox_xyxy[n]),e.id);
-      assert.notEqual(e.crop_ref.pixel_sha256,old.crop_ref.pixel_sha256);
-    }else assert.equal(e.crop_ref.pixel_sha256,old.crop_ref.pixel_sha256);
-    if(move){
-      assert.equal(old.symbol_id,move.previous);
-      assert(move.reason.trim());
-      assert.equal(e.visual_symbol_review_v037.decision,"provisional_match");
-    }
-  }
-  if(newColumn){
-    const paired=page.elements.filter(e=>["plaintext","ciphertext"].includes(e.semantic_role));
-    assert.equal(paired.length,page.mappings.length*2);
+  const oldLeaf=newBatch||newColumn?prior:decode(await read("v034/"+row.annotation));
+  if(newBatch){
+    assert.equal(page.metadata.conservative_group_id,partitions.page_group[row.page_id]);
     assert(page.elements.every(e=>e.transcription||e.symbol_id));
-    if(row.page_id==="s160_R"){
-      const cancelled=page.elements.find(e=>e.review_flags.includes("cancelled_sign_review"));
-      assert.equal(cancelled.symbol_id,"SYM_1804");
-      assert(!page.mappings.some(m=>m.ciphertext_alternatives.flat().includes(cancelled.id)));
-      assert.deepEqual(page.elements.filter(e=>e.symbol_id&&e.transcription).map(e=>e.transcription),
-        ["Rx","xo","ₒx","xᵒ","xₒ","xᵒₒ"]);
+    for(const element of page.elements){
+      assert.deepEqual(element.review_flags,batch.review_flags[element.id]||[]);
+      if(element.symbol_id)assert.equal(element.visual_symbol_review_v038.decision,"provisional_match");
+    }
+    const standalone=page.elements.filter(e=>e.semantic_role==="unknown");
+    const standaloneCode={s141_R:"SYM_0301",s171_R:"SYM_0737"}[row.page_id];
+    assert.deepEqual(standalone.map(e=>e.symbol_id),standaloneCode?[standaloneCode,standaloneCode]:[]);
+    for(const e of standalone){
+      assert(e.review_flags.length);
+      assert(!page.mappings.some(m=>m.ciphertext_alternatives.flat().includes(e.id)));
+    }
+    if(row.page_id==="s096_L"){
+      assert.equal(page.elements.filter(e=>e.semantic_role==="null_symbol").length,7);
+      assert.equal(page.mappings.filter(m=>m.mapping_type==="one_to_many").length,22);
     }
   }else{
-    const previousPage=decode(await read("v035/"+row.annotation));
-    assert.deepEqual(priorRelease,{...previousPage,dataset_version:"0.36"});
-  }
-  const oldLeaf=newColumn?prior:decode(await read("v034/"+row.annotation));
-  for (const [i,e] of oldLeaf.elements.entries()){
-    const currentElement=priorRelease.elements[i];
-    const box=marks.adjusted_boxes[e.id],reading=marks.adjusted_readings[e.id],move=marks.reassignments[e.id];
-    assert.equal(currentElement.id,e.id);
-    assert.deepEqual(currentElement.bbox_xyxy,box||e.bbox_xyxy);
-    if (!box) assert.equal(currentElement.crop_ref.pixel_sha256,e.crop_ref.pixel_sha256);
-    else assert.equal(currentElement.geometry_method,"reviewed_native_ink_extrema_v035");
-    if (reading) assert.equal(e.transcription,reading.previous);
-    if (move) assert.equal(e.symbol_id,move.previous);
-    assert.equal(currentElement.transcription,reading?.transcription??e.transcription);
-    assert.equal(currentElement.symbol_id,move?.symbol_id??e.symbol_id);
-    if (currentElement.symbol_id&&currentElement.transcription)
-      assert.equal(currentElement[newColumn?"visual_symbol_review_v036":"visual_symbol_review_v035"].decision,"provisional_match");
+    assert.deepEqual(page,{...decode(await read("v037/"+row.annotation)),dataset_version:"0.38"});
+    const priorRelease=decode(await read("v036/"+row.annotation));
+    assert.deepEqual(page.image,priorRelease.image);
+    assert.deepEqual(page.mappings,priorRelease.mappings);
+    assert.equal(page.elements.length,priorRelease.elements.length);
+    for(const [i,e] of page.elements.entries()){
+      const old=priorRelease.elements[i],box=edges.adjusted_boxes[e.id],move=edges.reassignments[e.id];
+      assert.equal(e.id,old.id);
+      assert.equal(e.transcription,old.transcription);
+      assert.equal(e.symbol_id,move?.symbol_id??old.symbol_id);
+      assert.deepEqual(e.bbox_xyxy,box||old.bbox_xyxy);
+      if(box){
+        assert.equal(e.geometry_method,"reviewed_native_ink_extrema_v037");
+        assert(box.every((v,n)=>n<2?v>=old.bbox_xyxy[n]:v<=old.bbox_xyxy[n]),e.id);
+        assert.notEqual(e.crop_ref.pixel_sha256,old.crop_ref.pixel_sha256);
+      }else assert.equal(e.crop_ref.pixel_sha256,old.crop_ref.pixel_sha256);
+      if(move){
+        assert.equal(old.symbol_id,move.previous);
+        assert(move.reason.trim());
+        assert.equal(e.visual_symbol_review_v037.decision,"provisional_match");
+      }
+    }
+    if(newColumn){
+      const paired=page.elements.filter(e=>["plaintext","ciphertext"].includes(e.semantic_role));
+      assert.equal(paired.length,page.mappings.length*2);
+      assert(page.elements.every(e=>e.transcription||e.symbol_id));
+      if(row.page_id==="s160_R"){
+        const cancelled=page.elements.find(e=>e.review_flags.includes("cancelled_sign_review"));
+        assert.equal(cancelled.symbol_id,"SYM_1804");
+        assert(!page.mappings.some(m=>m.ciphertext_alternatives.flat().includes(cancelled.id)));
+        assert.deepEqual(page.elements.filter(e=>e.symbol_id&&e.transcription).map(e=>e.transcription),
+          ["Rx","xo","ₒx","xᵒ","xₒ","xᵒₒ"]);
+      }
+    }else{
+      const previousPage=decode(await read("v035/"+row.annotation));
+      assert.deepEqual(priorRelease,{...previousPage,dataset_version:"0.36"});
+    }
+    for (const [i,e] of oldLeaf.elements.entries()){
+      const currentElement=priorRelease.elements[i];
+      const box=marks.adjusted_boxes[e.id],reading=marks.adjusted_readings[e.id],move=marks.reassignments[e.id];
+      assert.equal(currentElement.id,e.id);
+      assert.deepEqual(currentElement.bbox_xyxy,box||e.bbox_xyxy);
+      if (!box) assert.equal(currentElement.crop_ref.pixel_sha256,e.crop_ref.pixel_sha256);
+      else assert.equal(currentElement.geometry_method,"reviewed_native_ink_extrema_v035");
+      if (reading) assert.equal(e.transcription,reading.previous);
+      if (move) assert.equal(e.symbol_id,move.previous);
+      assert.equal(currentElement.transcription,reading?.transcription??e.transcription);
+      assert.equal(currentElement.symbol_id,move?.symbol_id??e.symbol_id);
+      if (currentElement.symbol_id&&currentElement.transcription)
+        assert.equal(currentElement[newColumn?"visual_symbol_review_v036":"visual_symbol_review_v035"].decision,"provisional_match");
+    }
   }
   assert.equal(hash(current),index[row.annotation]);
   assert.equal(row.primary,true);
@@ -514,7 +544,7 @@ for(const row of manifest.pages) {
       assert.equal(e.element_type,"unknown");
       assert(e.review_flags.includes("element_type_review"));
     }
-    if(!newColumn)assert(oldLeaf.elements.every(e=>!(e.symbol_id&&e.transcription)));
+    if(!newBatch&&!newColumn)assert(oldLeaf.elements.every(e=>!(e.symbol_id&&e.transcription)));
     const boxes=page.elements.map(e=>e.bbox_xyxy.join(","));
     assert.equal(new Set(boxes).size,boxes.length);
   }

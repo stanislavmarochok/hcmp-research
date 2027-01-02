@@ -1,6 +1,26 @@
-# Tranchedino v0.37
+# Tranchedino v0.38
 
 Select **Complete dataset** for the current HCMP v1 release. The original ZIP button and CLI export still provide v0.20. Earlier releases remain available at their original paths.
+
+The [release record](../library/tranchedino/v038/conversion_audit.json) lists eight new full leaves, their source rectangles and every flagged element. The 68 earlier annotations retain their readings, mappings, boxes and symbol IDs. The 76-page collection contains 9,318 elements, 3,388 mappings and 1,457 provisional visual classes. The new leaves are unassigned to a pilot split. The new verso on spread 96 shares the existing group for spreads 96 and 97.
+
+| Leaf | Folio | Pairs | Elements | Readings | Symbols | Flagged readings | All flagged elements |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| s096_L | 91v | 64 | 175 | 131 | 50 | 19 | 23 |
+| s141_R | 137r | 35 | 73 | 71 | 2 | 18 | 20 |
+| s150_L | 145v | 24 | 48 | 38 | 14 | 13 | 16 |
+| s152_R | 148r | 21 | 43 | 43 | 1 | 13 | 13 |
+| s162_R | 158r | 21 | 43 | 41 | 2 | 7 | 8 |
+| s169_L | 164v | 17 | 34 | 31 | 5 | 19 | 21 |
+| s171_R | 167r | 8 | 19 | 17 | 8 | 4 | 9 |
+| s172_R | 168r | 21 | 43 | 40 | 7 | 13 | 13 |
+| Total | | 211 | 478 | 412 | 89 | 106 | 123 |
+
+The [source labels](tranchedino-038.txt) use a trailing `~` for tentative text. A sign such as `@540=pp` carries a class and a transcription. There are 23 such elements. Of 89 graphical occurrences, 40 reuse earlier classes and 49 belong to 47 [new classes](tranchedino-038-shapes.txt) with bilingual titles and [geometric traces](symbol-traces.txt). All readings and visual groupings are preliminary and await human review.
+
+The [leaf definitions](tranchedino_038.py) contain the native bounds, RGB checksums, stroke guides and additional flags for ambiguous marks and readings. The detector estimates the paper tone near the binding on 137r and 148r. The archived crops keep the original RGB pixels. Two marginal crosses on 137r and two small rings between rows on 167r remain unpaired. The question mark within B?f on 158r stands for an obscured character. Inspect the element flags and page notes before using these data as ground truth.
+
+## Tranchedino v0.37
 
 The [review record](../library/tranchedino/v037/conversion_audit.json) covers all 68 leaves. We [tightened 58 boxes](tranchedino-037-bounds.tsv) on 37 leaves, recomputed their parent bounds and replaced the affected crops with the corresponding scan pixels. The [nine reassigned marks](tranchedino-037-symbols.tsv) distinguish rings, crossbars and stroke direction. The [new classes](tranchedino-037-review-shapes.txt) and [revised names](tranchedino-037-titles.txt) bring the total to 1,410 provisional classes. All readings and pairs are unchanged.
 
@@ -282,7 +302,7 @@ Run `python tools/tranchedino.py rebuild-symbols` to rebuild the public catalog 
 
 The public index covers every annotated symbol occurrence. The bilingual visual identifications live in `tools/tranchedino-shapes.tsv`. Each sample reference gives the source page and element number, e.g. `s052_L:0097`. Review the original ink, including orientation, loops, dots and crossings, before adding a sample to a group. Keep existing group codes stable. A distinctive shape may have one sample. Omitted occurrences appear individually as unidentified with a page reference. All groups are provisional and describe handwriting only.
 
-The public catalog records the source document, element, box and original ID for each crop. The v0.37 annotations, viewer, task exports and `library/catalog.json` share the same codes. Existing links to formerly unidentified symbols resolve to the corresponding shape.
+The public catalog records the source document, element, box and original ID for each crop. The v0.38 annotations, viewer, task exports and `library/catalog.json` share the same codes. Existing links to formerly unidentified symbols resolve to the corresponding shape.
 
 ## Source release
 

@@ -1,6 +1,6 @@
-import {decode,reviewBytes} from "./annotation-v1.js?rev=fd7b19396f83";
-import {readingIssue} from "./key-readings.js?rev=fd7b19396f83";
-import {objectsOf} from "./document-data.js?rev=fd7b19396f83";
+import {decode,reviewBytes} from "./annotation-v1.js?rev=3625c64de96a";
+import {readingIssue} from "./key-readings.js?rev=3625c64de96a";
+import {objectsOf} from "./document-data.js?rev=3625c64de96a";
 
 export function selectDocuments(docs,scope) {
   const tags=scope.tags||(scope.tag?[scope.tag]:[]);
@@ -113,7 +113,7 @@ export function documentRows(record) {
 
 export async function readDocument(doc,signal,workspaceReadings) {
   if (doc.workspace) {
-    const {workspaceClient,workspaceRequest}=await import("./workspace-client-D0rs_O04.js?rev=fd7b19396f83");
+    const {workspaceClient,workspaceRequest}=await import("./workspace-client-D0rs_O04.js?rev=3625c64de96a");
     const data=await workspaceRequest(workspaceClient.rpc("hcmp_document",{doc_id:doc.id}).abortSignal(signal));
     if (!data) throw Error("Unavailable document");
     return documentRows({kind:data.kind,image:data.image,...workspaceReadings(data)});
