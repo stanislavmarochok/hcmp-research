@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import {readFile} from "node:fs/promises";
 import {documentTags,editTags,setTags,tagsOf,uniqueTags} from "../assets/document-tags.js";
-import {mean,documentRows,readDocument,summarize,selectDocuments,toCSV} from "../assets/statistics-data.js";
+import {mean,forms,documentRows,readDocument,summarize,selectDocuments,toCSV} from "../assets/statistics-data.js";
 
 const a={id:"a",tags:["tranchedino"]},b={id:"b",tags:[]};
 let tags=editTags([a,b],{},"  Twin   Leaves   ",false);
@@ -30,16 +30,42 @@ const fixture=(doc,readings)=>({doc,data:documentRows({annotations:readings.map(
 }))})});
 const set=[fixture(a,["Dux, II","DUX, II","a","aa","New New York"]),fixture(b,["Dux, II","abc","42"])];
 const combinedText=summarize(set);
-const dux=combinedText.frequencies.elements.get("dux, ii");
-assert.equal(combinedText.indexed,8);
+const dux=combinedText.frequencies.get("dux, ii");
+assert.equal(combinedText.totals.elements,8);
 assert.equal(dux.count,3);
 assert.equal(dux.documents.size,2);
 assert.deepEqual(dux.documents.get("a").hits.map(h=>h.row.id),["a0","a1"]);
 assert.deepEqual(dux.documents.get("a").hits.map(h=>h.layer),["plain","signs"]);
-assert.equal(combinedText.frequencies.words.get("new").documents.get("a").hits[0].count,2);
-assert.equal(summarize(set,{exact:true}).frequencies.elements.get("Dux, II").count,2);
-assert.equal(summarize(set,{role:"signs"}).frequencies.elements.get("dux, ii").count,1);
-for (const value of ["a","aa","abc","42","new new york"])assert.equal(combinedText.frequencies.elements.get(value).count,1);
+assert.equal(summarize(set,{exact:true}).frequencies.get("Dux, II").count,2);
+assert.equal(summarize(set,{roles:["signs"]}).frequencies.get("dux, ii").count,1);
+for (const value of ["a","aa","abc","42","new new york"])assert.equal(combinedText.frequencies.get(value).count,1);
+
+// A phrase, number or n-gram is an indivisible annotation in every view.
+const full=[fixture(a,["rex da vinci","bla","123","Rex Teador","012","abcd","a\u0304\u0301","Pᵃ","3¹","&"]),
+  fixture(b,["bla","123","b","1","á","a\u0301","Rex  Teador"])];
+const values=options=>[...summarize(full,options).frequencies.keys()];
+const allElements=summarize(full);
+assert.equal(allElements.totals.elements,17);
+assert.equal(allElements.frequencies.get("rex da vinci").count,1);
+assert.equal(allElements.frequencies.get("bla").count,2);
+assert.equal(allElements.frequencies.get("123").count,2);
+assert.equal(allElements.frequencies.get("á").count,2);
+for(const part of ["rex","da","vinci","teador","l","a","bl","la","2","3","12","23"])assert(!allElements.frequencies.has(part));
+for(const single of ["b","1"])assert.equal(allElements.frequencies.get(single).count,1);
+assert.deepEqual(values({selected:["letters"]}),["ā\u0301","b","á"]);
+assert.deepEqual(values({selected:["phrases"]}),["rex da vinci","rex teador","rex  teador"]);
+assert.deepEqual(values({selected:["numbers"]}),["123","012","1"]);
+assert.deepEqual(values({selected:["numbers"],digitLength:1}),["1"]);
+assert.deepEqual(values({selected:["grams"],gramLength:2}),["pᵃ"]);
+assert.deepEqual(values({selected:["grams"],gramLength:3}),["bla"]);
+assert.deepEqual(values({selected:["grams"],gramLength:4}),["abcd"]);
+assert.deepEqual(values({roles:["signs"],selected:["grams","numbers"]}),["bla","123"]);
+assert.deepEqual(values({roles:["plain","signs"],selected:["grams","numbers"],gramLength:3,digitLength:1}),["bla","1"]);
+assert.deepEqual(values({selected:["mixed","symbols"]}),["3¹","&"]);
+assert.equal(summarize(full,{roles:["plain"]}).frequencies.get("bla").count,1);
+assert.equal(summarize(full,{selected:["grams","numbers"]}).byDocument[0].distinct,5);
+assert.deepEqual(values({selected:forms}),values());
+
 const records=[{doc:a,data:documentRows({annotations:[
   {type:"element",role:"plaintext",transcription:"Anna, á a\u0301 a\u0304\u0301 127"},
   {type:"element",role:"plaintext",transcription:"ANNA!"},
@@ -47,36 +73,30 @@ const records=[{doc:a,data:documentRows({annotations:[
   {type:"element",role:"plaintext",transcription:"Dubio?"},
   {type:"element",variants:["either","or"]},
   {type:"section",transcription:"do not count"}
-]})},{doc:b,data:documentRows({kind:"ciphertext",transcription:{lines:[["K79-X3","SYM_1656"]],plaintext:["anna","two words"]}})}];
-const sample=summarize(records,{omit:true}),{words,letters,grams,symbols}=sample.frequencies;
-assert.equal(sample.totals.words,9);
-assert.equal(sample.totals.letters,25);
-assert.equal(sample.totals.digits,3);
-assert.equal(sample.totals.flagged,1);
+]})},{doc:b,data:documentRows({kind:"ciphertext",transcription:{lines:[["K79-X3","SYM_1656"]],plaintext:["anna","two words"]},
+  scanAnnotations:[{kind:"element",cipherToken:"K79-X3",reading:"123"},{kind:"element",cipherToken:"012"},{kind:"element",cipherToken:0}]})}];
+const sample=summarize(records,{omit:true});
+assert.equal(sample.flagged,1);
 assert.equal(sample.messages.tokens,2);
-assert.equal(words.get("anna").count,3);
-assert.equal(words.get("anna").documents.size,2);
-assert.equal(letters.get("á").count,2);
-assert.equal(letters.get("ā\u0301").count,1);
-assert.equal(symbols.get("SYM_1656").count,1);
-assert.equal(grams.get("nn").count,3);
-assert.equal(grams.get("pᵃ").count,1);
-assert(!grams.has("at"));
-assert(!words.has("dubio"));
-assert.equal(summarize(records,{role:"signs"}).totals.words,1);
-assert.equal(summarize(records,{exact:true}).frequencies.words.get("ANNA").count,1);
-const pairs=summarize(records,{unit:"words"}).frequencies.grams;
-assert.equal(pairs.get("two words").count,1);
-assert(!pairs.has("anna two")&&!pairs.has("dubio anna")&&!pairs.has("anna pᵃ"));
-assert.equal(summarize(records,{size:3}).frequencies.grams.get("ann").count,3);
+assert.equal(sample.totals.elements,7);
+assert.equal(sample.layers.plain.elements,2);
+assert.equal(sample.layers.signs.elements,4);
+assert.equal(sample.frequencies.get("pᵃ").count,1);
+assert(!sample.frequencies.has("dubio?"));
+assert(!sample.frequencies.has("two words"));
+assert(!sample.frequencies.has("anna"));
+assert.deepEqual([...summarize(records,{selected:["numbers"]}).frequencies.keys()],["123","012","0"]);
+const signs=summarize(records,{selected:["symbols"]});
+assert.equal(signs.totals.elements,1);
+assert.equal([...signs.frequencies.values()][0].value,"SYM_1656");
+const union=summarize(records,{selected:["symbols","grams"]});
+assert.equal(union.totals.elements,1);
+assert.equal(union.frequencies.get("pᵃ").count,1);
+assert.equal(summarize(records,{selected:["symbols","grams"],gramLength:3}).totals.symbols,1);
 assert.match(toCSV([["x,y",'"a"',"=SUM()"]]),/"x,y","""a""","'=SUM\(\)"/u);
-assert.equal(summarize([]).totals.letters,0);
+assert.equal(summarize([]).totals.elements,0);
 assert.equal(mean(0,0),null);
 assert.equal(mean(5,2),2.5);
-assert.equal(sample.layers.plain.elements,3);
-assert.equal(sample.layers.plain.readings,4);
-assert.equal(sample.layers.signs.elements,1);
-assert.deepEqual(sample.layers.all,sample.totals);
 const workspace=documentRows({kind:"key",transcription:{pairs:[
   {plaintext:{},ciphertext:[{},{}]},{plaintext:{},ciphertext:[]}
 ]},annotations:[{type:"section"},{type:"pair"},{type:"pair"},
@@ -102,21 +122,24 @@ assert.equal(columns.layers.signs.elements,79);
 assert.equal(columns.layers.other.elements,5);
 assert.equal(columns.layers.other.symbols,1);
 assert.equal(columns.totals.missing,0);
-assert.equal(columns.totals.flagged,32);
-assert.equal(columns.totals.readings,154);
-assert.equal(columns.totals.symbols,15);
-assert.equal(summarize(additions,{omit:true}).totals.readings,122);
+assert.equal(columns.totals.flagged,33);
+assert.equal(columns.totals.elements,163);
+const columnSigns=summarize(additions,{selected:["symbols"]});
+assert.equal(columnSigns.totals.symbols,15);
+assert.equal(summarize(additions,{omit:true}).totals.elements,130);
 assert.equal(mean(columns.keys.pairs,columns.keys.documents),19.75);
-assert.equal(columns.frequencies.words.get("xᵒₒ").count,1);
-assert.equal(columns.frequencies.symbols.get("SYM_1802").count,1);
-assert.equal(corpus.indexed,8840);
-assert.equal(corpus.frequencies.elements.get("re ferrando").count,15);
-assert.equal(corpus.frequencies.elements.get("sunt").documents.size,1);
-assert.equal(corpus.totals.readings,6005);
-assert.equal(corpus.totals.missing,70);
-assert.equal(corpus.totals.symbols,3068);
-assert.equal(corpus.totals.unclassified,1);
-assert.equal(corpus.frequencies.symbols.size,1410);
+assert.equal(columns.frequencies.get("xᵒₒ").count,1);
+assert.equal([...columnSigns.frequencies.values()].find(item=>item.value==="SYM_1802").count,1);
+assert.equal(corpus.totals.elements,8840);
+assert.equal(corpus.frequencies.get("re ferrando").count,15);
+assert.equal(corpus.frequencies.get("sunt").documents.size,1);
+assert.equal(corpus.totals.missing,69);
+const symbols=summarize(input,{selected:["symbols"]});
+const classes=[...symbols.frequencies.values()].filter(item=>item.type==="symbol");
+assert.equal(classes.length,1410);
+assert.equal(classes.reduce((n,item)=>n+item.count,0),3068);
+assert.equal(symbols.frequencies.get("&").count,21);
+assert.equal(symbols.totals.symbols,3090);
 const leaf=sources.find(d=>d.pageId==="s125_R");
 const id="s125_R_refined_element_0154";
 const original=await readDocument(leaf);
@@ -125,9 +148,9 @@ assert.equal(original.rows.find(r=>r.id===id).text,"Dᵒ");
 assert.equal(changed.rows.find(r=>r.id===id).text,"updated reading");
 const example=selectDocuments(all,{tag:"examples"}).map(doc=>({doc,data:documentRows(doc)}));
 const combined=summarize([...input,...example]);
-assert.equal(combined.indexed,11166);
+assert.equal(combined.totals.elements,11166);
 const locations=new Set();
-for(const item of combined.frequencies.elements.values()){
+for(const item of combined.frequencies.values()){
   for(const {doc,count,hits} of item.documents.values()){
     assert.equal(hits.length,count);
     for(const {row} of hits){
@@ -137,20 +160,25 @@ for(const item of combined.frequencies.elements.values()){
     }
   }
 }
-assert.equal(locations.size,combined.indexed);
-assert.equal(combined.totals.words,corpus.totals.words+summarize(example).totals.words);
-for(const [key,map] of Object.entries(combined.frequencies)){
-  assert.equal(combined.totals[key],[...map.values()].reduce((s,item)=>s+item.count,0));
-  assert.equal(combined.totals[key],combined.byDocument.reduce((s,item)=>s+item.counts[key],0));
+assert.equal(locations.size,combined.totals.elements);
+for(const selection of [combined,symbols,summarize(input,{roles:["plain","signs"],selected:["grams","symbols","phrases"],gramLength:2,omit:true})]){
+  const {totals,frequencies,layers,byDocument}=selection;
+  assert.equal(totals.elements,forms.reduce((sum,key)=>sum+totals[key],0));
+  for (const key of forms) {
+    const matches=[...frequencies.values()].filter(item=>item.form===key);
+    assert.equal(totals[key],matches.reduce((s,item)=>s+item.count,0));
+    assert.equal(totals[key],byDocument.reduce((s,item)=>s+item.counts[key],0));
+    assert.equal(totals[key],Object.values(layers).reduce((s,counts)=>s+counts[key],0));
+  }
 }
 assert.deepEqual(corpus.keys,{documents:68,sections:358,entries:4150,elements:8840,pairs:3177});
 assert.deepEqual(combined.messages,{documents:18,lines:156,tokens:2326,elements:2326});
 assert.equal(corpus.layers.plain.elements,3191);
 assert.equal(corpus.layers.signs.elements,4690);
 assert.equal(corpus.layers.nulls.elements,355);
-assert.equal(combined.layers.all.elements,combined.keys.elements+combined.messages.elements);
+assert.equal(combined.totals.elements,combined.keys.elements+combined.messages.elements);
 for(const [role,counts] of Object.entries(combined.layers)){
-  const filtered=summarize([...input,...example],{role});
+  const filtered=summarize([...input,...example],{roles:[role]});
   assert.deepEqual(filtered.totals,counts);
   assert.deepEqual(filtered.keys,corpus.keys);
   assert.deepEqual(filtered.messages,combined.messages);

@@ -1,10 +1,12 @@
-import {r as React,S as Link,Z as useDocuments,n as navigate,workspaceReadings} from "./index-CWRCWwTA.js?rev=82e5d863ff9d";
-import {isAdmin,publishTags} from "./library-review.js?rev=82e5d863ff9d";
-import {tagName,tagsOf,editTags,loadTags,tagKey,saveTags,watchTags} from "./document-tags.js?rev=82e5d863ff9d";
-import {selectDocuments,readDocument,summarize,mean,toCSV} from "./statistics-data.js?rev=82e5d863ff9d";
+import {r as React,S as Link,Z as useDocuments,n as navigate,workspaceReadings} from "./index-CWRCWwTA.js?rev=1a3b26c08143";
+import {isAdmin,publishTags} from "./library-review.js?rev=1a3b26c08143";
+import {tagName,tagsOf,editTags,loadTags,tagKey,saveTags,watchTags} from "./document-tags.js?rev=1a3b26c08143";
+import {selectDocuments,readDocument,summarize,layerKeys,forms,mean,toCSV} from "./statistics-data.js?rev=1a3b26c08143";
 
 const {createElement:el,useState,useMemo,useEffect,useRef,Fragment}=React;
 const paths={
+  list:"M4 5h.1M4 12h.1M4 19h.1M9 5h11M9 12h11M9 19h11",
+  check:"m5 12 4 4L19 6",
   tag:"M3 3h8l10 10-8 8L3 11z M7 7h.1",
   docs:"M6 4V2h10l4 4v12h-2M3 6h9l4 4v12H3z M6 13h7m-7 4h7",
   export:"M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5",
@@ -84,13 +86,12 @@ function Dialog({t,title,close,children,busy}) {
 
 function Method({t,close}) {
   const sections=[
-    [t("Scope","Rozsah"),t("Each selected document is counted once. Choose #tranchedino for manuscript pages only. #examples contains generated letters. The document list includes contributions you can access.","Každý vybraný dokument sa započíta raz. Štítok #tranchedino vyberie len rukopisy. #examples označuje generované listy. Zoznam obsahuje aj príspevky, ku ktorým máte prístup.")],
-    [t("Elements","Prvky"),t("Each box is counted once by its complete reading, including spaces, numbers and punctuation. Boxes without a reading are listed by symbol, alternatives or token when available. Missing readings have their own rows. Select a result to open any highlighted box. Words are counted separately within each reading.","Každý rámček počítame raz podľa celého prepisu vrátane medzier, čísel a interpunkcie. Pri chýbajúcom prepise uvádzame symbol, varianty alebo token, ak sú k dispozícii. Chýbajúce prepisy majú vlastné riadky. Výberom výsledku môžete otvoriť konkrétny rámček. Slová počítame samostatne v každom prepise.")],
-    [t("Structure and averages","Štruktúra a priemery"),t("Structure covers the selected documents, independent of text filters. Each annotated box counts as one element, including a sign with both text and a class. A supplied plaintext line adds a reading without adding a box. Entries include standalone items. A mapped pair counts once even with several alternatives. Pairs per document uses all selected key records, including pages without pairs. Tokens per line and letters per word use the respective totals, so longer texts carry proportionate weight. A dash means the denominator is zero.","Štruktúra zahŕňa vybrané dokumenty bez ohľadu na filtre textu. Každý rámček prvku sa počíta raz, aj keď má prepis aj triedu. Dodaný riadok otvoreného textu pridá prepis bez rámčeka. Záznamy zahŕňajú aj samostatné položky. Priradený pár sa počíta raz aj pri viacerých alternatívach. Páry na dokument zahŕňajú všetky vybrané kľúče vrátane strán bez párov. Počty tokenov na riadok a písmen na slovo sú pomerom súčtov. Pomlčka znamená nulový menovateľ.")],
-    [t("Readings","Prepisy"),t("We use transcribed elements and supplied plaintext lines. Null signs are separate from ciphertext. Other elements include headings, metadata and elements without an assigned role. Catalog descriptions are excluded. Flagged readings contain a question mark, a replacement character or an uncertainty flag. Excluding them filters text only. The Missing column counts elements without a reading, token or class. A linked count opens the first gap. Provisional classifications still need human review.","Používame prepísané prvky a zadané riadky otvoreného textu. Nulové symboly sú oddelené od šifrovaného textu. Ostatné prvky zahŕňajú nadpisy, metadáta a prvky bez priradenej roly. Katalógové opisy sú vylúčené. Neistý prepis má otáznik, náhradný znak alebo príznak neistoty. Jeho vylúčenie filtruje iba text. Chýbajúce prepisy sú prvky bez prepisu, tokenu alebo triedy. Odkaz otvorí prvý takýto prvok. Predbežné triedy ešte vyžadujú ľudskú kontrolu.")],
-    [t("Words, letters and digits","Slová, písmená a číslice"),t("A word is a run of Unicode letters. Spaces, punctuation and digits separate words. Accents stay with their letter. Spelling and raised letters are preserved (Pᵃ has two letters). We use NFC normalization and lowercase unless case sensitivity is on. Decimal digits are counted individually.","Slovo je súvislý rad písmen Unicode. Medzery, interpunkcia a číslice oddeľujú slová. Diakritika ostáva pri písmene. Zachovávame pravopis aj horné indexy (Pᵃ má dve písmená). Používame normalizáciu NFC a štandardne malé písmená. Desiatkové číslice počítame jednotlivo.")],
-    [t("N-grams","N-gramy"),t("These are overlapping sequences of n letters inside a word or n words inside one transcribed element or plaintext line. For example, anna yields an, nn and na. Sequences never cross document boundaries.","Ide o prekrývajúce sa skupiny n písmen v slove alebo n slov v rámci jedného prvku či riadka otvoreného textu. Napríklad anna dáva an, nn a na. Skupiny neprechádzajú medzi dokumentmi.")],
-    [t("Symbols and shares","Symboly a podiely"),t("Symbols count assigned graphical classes. A written sign may have both a reading and a class. Its reading enters the text once. Graphical components and token IDs never add letters. Message token and line totals refer to supplied token rows. Each share uses all occurrences in the current category before searching. Bar lengths are relative to the most frequent result. A document link opens the first matching element where available.","Symboly počítajú priradené grafické triedy. Znak môže mať prepis aj triedu. Prepis sa do textu započíta raz. Grafické časti a identifikátory tokenov nepridávajú písmená. Počty tokenov a riadkov správ pochádzajú z dodaných riadkov tokenov. Podiel sa počíta zo všetkých výskytov kategórie pred vyhľadaním. Dĺžka pruhu je relatívna k najčastejšiemu výsledku. Odkaz na dokument otvorí prvý zodpovedajúci prvok, ak je dostupný.")]
+    [t("One box, one occurrence","Jeden rámček, jeden výskyt"),t("Each annotated element contributes its full reading, including spaces, accents and punctuation. For example, “Rex Teador” is one phrase, “bla” is one 3-gram and “123” is one number. Unboxed lines, notes and catalog descriptions are excluded.","Každý označený prvok prispieva celým prepisom vrátane medzier, diakritiky a interpunkcie. „Rex Teador“ je jedna fráza, „bla“ je jeden 3-gram a „123“ je jedno číslo. Riadky bez rámčeka, poznámky a katalógové opisy sa nezapočítavajú.")],
+    [t("Layers and types","Vrstvy a typy"),t("Choose any layers, then the types to count within them. Choose All in either row to clear that filter. Nulls have their own layer. Other includes headings, metadata and elements without an assigned role.","Vyberte vrstvy a potom typy prvkov v nich. Tlačidlom Všetky v príslušnom riadku zrušíte filter. Nulové symboly majú vlastnú vrstvu. Ostatné zahŕňajú nadpisy, metadáta a prvky bez priradenej roly.")],
+    [t("Length and spelling","Dĺžka a pravopis"),t("Letters stand alone. An n-gram contains exactly n letters, including raised letters. Accents stay with their letter. Numbers keep leading zeros. Readings with internal spaces are phrases. Mixed includes combinations of text and punctuation, alternatives and other tokens. Unless case sensitivity is on, we group case variants and show the first spelling.","Písmeno je samostatný prvok. N-gram obsahuje presne n písmen vrátane horných indexov. Diakritika patrí k písmenu. Čísla si zachovávajú úvodné nuly. Prepisy s vnútornými medzerami sú frázy. Zmiešané prvky zahŕňajú kombinácie textu a interpunkcie, varianty a iné tokeny. Ak nerozlišujete veľkosť písmen, zoskupíme varianty a zobrazíme prvý zápis.")],
+    [t("Symbols","Symboly"),t("Choose Symbols to group marks by their assigned class and include standalone signs. When a box also has a reading that matches your selected types, the reading takes priority. Each box counts once, even with All selected.","Výberom možnosti Symboly zoskupíte znaky podľa priradenej triedy a zahrniete aj samostatné znaky. Ak má rámček aj prepis zodpovedajúci vybraným typom, prednosť má prepis. Každý rámček sa počíta iba raz aj pri výbere Všetky.")],
+    [t("Results and exports","Výsledky a export"),t("Flagged elements have uncertain readings. Shares use all occurrences after filtering, before searching. Search narrows the rows and both CSV exports include every matching row across pages. Expand a row to see original spellings and open individual locations.","Označené prvky majú neistý prepis. Podiel sa počíta zo všetkých výskytov po filtrovaní pred vyhľadaním. Vyhľadávanie zúži výber riadkov a oba exporty CSV zahŕňajú všetky zodpovedajúce riadky zo všetkých strán. Rozbalením riadka zobrazíte pôvodné zápisy a odkazy na jednotlivé miesta.")],
+    [t("Documents","Dokumenty"),t("Each selected document counts once. #tranchedino contains manuscript pages and #examples contains generated letters. Structure totals cover complete documents regardless of element filters. A mapped pair counts once even with alternatives. A dash means the average is undefined.","Každý vybraný dokument počítame raz. #tranchedino obsahuje rukopisy a #examples generované listy. Štruktúra zahŕňa celé dokumenty bez ohľadu na filtre prvkov. Priradený pár sa počíta raz aj pri viacerých alternatívach. Pomlčka označuje nedefinovaný priemer.")]
   ];
   return el(Dialog,{title:t("How counts work","Ako počítame"),t,close},el("div",{className:"st-method"},sections.map(([title,text])=>el("section",{key:title},el("h3",null,title),el("p",null,text)))));
 }
@@ -156,10 +157,30 @@ function download(rows,kind) {
   link.click();
   setTimeout(()=>URL.revokeObjectURL(link.href),1000);
 }
-function Frequencies({t,format,locale,kind,stats,classes,language,label,edit,names,settings,restore}) {
-  const [query,find]=useState(restore?.query||""), [sort,order]=useState(restore?.sort||(kind==="docs"?"words":"count"));
+// With all rows visible, expanding a source list should only redraw the two
+// rows whose disclosure state changes.
+const Rank=React.memo(function Rank({item,shape,active,expand,title,form,share,max,format,language,sources}) {
+  return el("tr",{className:"st-frequency",onClick:()=>expand(active?null:item.id),"data-expanded":active},
+    el("th",{scope:"row"},el("button",{type:"button","aria-expanded":active,"aria-label":title+" · "+sources},
+      shape?.samples?.[0]?.image&&el("img",{src:shape.samples[0].image,alt:"",loading:"lazy"}),
+      el("span",{"data-type":form},title,shape&&el("small",null,shape.title[language])))),
+    el("td",{className:"st-form"},form),
+    el("td",null,el("div",{className:"st-bar"},el("span",{"aria-hidden":true},el("i",{style:{width:(item.count/max*100)+"%"}})),el("b",null,format(item.count)))),
+    el("td",null,share),el("td",null,format(item.documents.size)),el("td",null,icon(active?"down":"next",16)));
+});
+
+function Frequencies({t,format,locale,stats,classes,language,edit,names,labels,settings,restore,resize}) {
+  const {kind,perPage}=settings,documents=kind==="docs";
+  const [query,find]=useState(restore?.query||""), [sort,order]=useState(restore?.sort||(documents?"elements":"count"));
   const [expanded,expand]=useState(restore?.expanded??null), [index,show]=useState(restore?.page||0);
   const list=useRef(null);
+  const previous=useRef(stats);
+  useEffect(()=>{
+    if (previous.current===stats) return;
+    previous.current=stats;
+    show(0);
+    expand(null);
+  },[stats]);
   useEffect(()=>{
     if (!restore || !list.current) return;
     const node=list.current;
@@ -173,22 +194,24 @@ function Frequencies({t,format,locale,kind,stats,classes,language,label,edit,nam
   const types={missing:t("Missing reading","Chýbajúci prepis"),unclassified:t("Unclassified sign","Nezaradený znak"),
     token:t("Token","Token"),symbol:t("Symbol","Symbol"),variants:t("Alternatives","Varianty")};
   const title=item=>item.value||types[item.type];
+  const formName=item=>types[item.type]||(item.form==="grams"?item.length+"-gram":
+    {letters:t("Letter","Písmeno"),phrases:t("Phrase","Fráza"),numbers:t("Number","Číslo"),symbols:types.symbol,mixed:labels.mixed}[item.form]);
   function remember() {
     const statsReturn={...settings,query,sort,expanded,page,offset:list.current?.querySelector(".st-sources ul")?.scrollTop||0};
     history.replaceState({...history.state,statsReturn},"");
   }
-  const documents=kind==="docs";
-  const values=stats.frequencies[kind];
-  const total=kind==="elements"?stats.indexed:stats.totals[kind];
-  const columns=documents?[t("Document","Dokument"),t("Words","Slová"),t("Unique words","Unikátne slová"),t("Letters","Písmená"),t("Digits","Číslice"),t("Symbols","Symboly"),t("N-grams","N-gramy"),t("Flagged","Neisté"),t("Missing","Chýbajúce")]:
-    [label,t("Count","Počet"),t("Share","Podiel"),t("Documents","Dokumenty")];
+  const total=stats.totals.elements;
+  const measures=["elements","distinct",...forms,"flagged"];
+  const columns=documents?[t("Document","Dokument"),...measures.map(key=>labels[key])]:
+    [t("Element","Prvok"),t("Type","Typ"),t("Count","Počet"),t("Share","Podiel"),t("Documents","Dokumenty")];
   const collator=useMemo(()=>new Intl.Collator(locale,{numeric:true}),[locale]);
   const percentage=useMemo(()=>new Intl.NumberFormat(locale,{style:"percent",maximumFractionDigits:2}),[locale]);
   const pct=n=>n/total<.00005?"<"+percentage.format(.0001):percentage.format(n/total);
-  const shapeOf=item=>(kind==="symbols"||item.type==="symbol")&&classes.get(item.value);
-  const rank=item=>sort==="name"?0:sort==="docs"?item.documents.size:documents?item.counts[sort]:item.count;
+  const shapeOf=item=>item.type==="symbol"&&classes.get(item.value);
+  const measure=(item,key)=>key==="distinct"?item.distinct:item.counts[key];
+  const rank=item=>sort==="name"?0:sort==="docs"?item.documents.size:documents?measure(item,sort):item.count;
   const entries=useMemo(()=>{
-    const source=documents?stats.byDocument.map(d=>({...d,value:d.doc.name})):[...values.values()];
+    const source=documents?stats.byDocument.filter(d=>d.counts.elements).map(d=>({...d,value:d.doc.name})):[...stats.frequencies.values()];
     const normalize=s=>(settings.exact?s:s.toLowerCase()).normalize("NFC");
     const q=normalize(query.trim());
     const full=item=>q&&normalize(title(item))===q?1:0;
@@ -197,54 +220,46 @@ function Frequencies({t,format,locale,kind,stats,classes,language,label,edit,nam
       .sort((a,b)=>full(b)-full(a)||rank(b)-rank(a)||collator.compare(title(a),title(b)));
   },[query,sort,stats,language,classes,settings.exact]);
   const max=documents?1:entries.reduce((n,x)=>Math.max(n,x.count),1);
-  const limit=25, last=Math.max(0,Math.ceil(entries.length/limit)-1), page=Math.min(index,last);
+  const limit=perPage||Math.max(1,entries.length), last=Math.max(0,Math.ceil(entries.length/limit)-1), page=Math.min(index,last);
   const shown=entries.slice(page*limit,(page+1)*limit);
-  const fields=item=>[item.counts.words,item.distinct,item.counts.letters,item.counts.digits,item.counts.symbols,item.counts.grams,item.counts.flagged,item.counts.missing];
-  const structureFields={elements:t("Elements","Prvky"),sections:t("Sections","Sekcie"),entries:t("Entries","Záznamy"),
+  const structureFields={elements:t("All elements","Všetky prvky"),sections:t("Sections","Sekcie"),entries:t("Entries","Záznamy"),
     pairs:t("Mapped pairs","Priradené páry"),lines:t("Lines","Riadky"),tokens:t("Tokens","Tokeny")};
   const report=()=>download([documents?[...columns,...Object.values(structureFields),t("Tags","Štítky"),"ID"]:columns,...entries.map(item=>documents?
-    [item.value,...fields(item),...Object.keys(structureFields).map(k=>item.structure[k]),item.doc.labels.join(", "),item.doc.id]:
-    [title(item),item.count,Number((item.count/total*100).toFixed(6))+"%",item.documents.size])],kind);
+    [item.value,...measures.map(key=>measure(item,key)),...Object.keys(structureFields).map(k=>item.structure[k]),item.doc.labels.join(", "),item.doc.id]:
+    [title(item),formName(item),item.count,Number((item.count/total*100).toFixed(6))+"%",item.documents.size])],kind);
   function exportHits(){
-    const rows=[[label,t("Total","Spolu"),t("Document","Dokument"),"ID",t("Count in document","Počet v dokumente"),
-      t("Text layer","Vrstva textu"),t("Reading","Prepis"),t("Element","Prvok"),t("Count in element","Počet v prvku")]];
+    const rows=[[columns[0],columns[1],t("Total","Spolu"),t("Document","Dokument"),"ID",t("Count in document","Počet v dokumente"),
+      t("Text layer","Vrstva textu"),t("Reading","Prepis"),t("Symbol","Symbol"),t("Element ID","ID prvku")]];
     for (const item of entries) for (const {doc,count,hits} of item.documents.values())
-      for (const hit of hits) rows.push([title(item),item.count,doc.name,doc.id,count,names[hit.layer],hit.row.text,hit.row.id,hit.count]);
+      for (const {layer,row} of hits) rows.push([title(item),formName(item),item.count,doc.name,doc.id,count,names[layer],row.value,row.symbol,row.id]);
     download(rows,kind+"-occurrences");
   }
   const docRow=item=>el("tr",{key:item.doc.id},el("th",{scope:"row"},
-    el(Link,{className:"text-link",href:linkTo(item.doc)},item.value),el("div",{className:"st-meta"},Object.keys(structureFields)
+    el(Link,{className:"text-link",href:linkTo(item.doc),onClick:remember},item.value),el("div",{className:"st-meta"},Object.keys(structureFields)
       .filter(k=>k!=="entries"&&k in item.structure).map(k=>structureFields[k]+" "+format(item.structure[k])).join(" · ")),
     el("div",{className:"st-meta"},item.doc.labels.map(l=>"#"+l).join("  "))),
-    fields(item).map((count,i)=>el("td",{key:i},i===7&&item.firstMissing?
-      el(Link,{className:"text-link",href:linkTo(item.doc,item.firstMissing),title:t("First missing reading","Prvý chýbajúci prepis")},format(count)):format(count))),
+    measures.map(key=>el("td",{key,"data-label":labels[key]},key==="missing"&&item.firstMissing?
+      el(Link,{className:"text-link",href:linkTo(item.doc,item.firstMissing),onClick:remember,title:t("First missing reading","Prvý chýbajúci prepis")},format(measure(item,key))):format(measure(item,key)))),
     el("td",null,button(null,()=>edit([item.doc]),"tag",{className:"st-square","aria-label":t("Edit tags for ","Upraviť štítky pre ")+item.value})));
   function frequency(item) {
     const active=item.id===expanded;
     const shape=shapeOf(item);
-    const open=()=>expand(active?null:item.id);
+    const sources=t("Source documents","Zdrojové dokumenty");
     return el(Fragment,{key:item.id},
-      el("tr",{className:"st-frequency",onClick:open,"data-expanded":active},
-        el("th",{scope:"row"},el("button",{type:"button","aria-expanded":active,"aria-label":title(item)+" · "+t("Source documents","Zdrojové dokumenty")},
-          shape?.samples?.[0]?.image&&el("img",{src:shape.samples[0].image,alt:"",loading:"lazy"}),
-          el("span",null,title(item),shape?el("small",null,shape.title[language]):item.value&&types[item.type]&&el("small",null,types[item.type])))),
-        el("td",null,el("div",{className:"st-bar"},el("span",{"aria-hidden":true},el("i",{style:{width:(item.count/max*100)+"%"}})),el("b",null,format(item.count)))),
-        el("td",null,pct(item.count)),el("td",null,format(item.documents.size)),el("td",null,icon(active?"down":"next",16))),
-      active&&el("tr",{className:"st-sources"},el("td",{colSpan:5},
-        el("div",null,el("strong",null,t("Source documents","Zdrojové dokumenty")+" · "+format(item.documents.size)),
-          shape&&el(Link,{className:"text-link",href:"#/library/symbols/"+shape.id},t("View symbol ↗","Zobraziť symbol ↗")),
+      el(Rank,{item,shape,active,expand,title:title(item),form:formName(item),share:pct(item.count),max,format,language,sources}),
+      active&&el("tr",{className:"st-sources"},el("td",{colSpan:6},
+        el("div",null,el("strong",null,sources+" · "+format(item.documents.size)),
+          shape&&el(Link,{className:"text-link",href:"#/library/symbols/"+shape.id,onClick:remember},t("View symbol ↗","Zobraziť symbol ↗")),
           el("ul",null,[...item.documents.values()].sort((a,b)=>b.count-a.count).map(sourceRow))))));
   }
   function sourceRow({doc,count,element,hits}){
     return el("li",{key:doc.id},
       el("div",null,el(Link,{className:"text-link",href:linkTo(doc,element),onClick:remember},doc.name," ",icon("jump",13)),
         el("b",null,"× "+format(count))),
-      el("div",{className:"st-locations"},hits.map(({row,layer,count},i)=>{
-        const text=row.text||row.symbol||row.token;
+      el("div",{className:"st-locations"},hits.map(({row,layer})=>{
         const id=row.id?.match?.(/_refined_element_(\d+)$/)?.[1];
-        const position=row.supplement?t("Text only","Len text"):"#"+(Number(id)||row.number);
-        const context=[position,names[layer],text,count>1?"× "+format(count):null].filter(Boolean).join(" · ");
-        return el(Link,{key:i,href:linkTo(doc,row.id),className:"st-hit",onClick:remember,
+        const context=["#"+(Number(id)||row.number),names[layer],row.value,row.symbol!==row.value&&row.symbol].filter(Boolean).join(" · ");
+        return el(Link,{key:row.id,href:linkTo(doc,row.id),className:"st-hit",onClick:remember,
           "aria-label":doc.name+" · "+context,title:context},context,icon("next",13));
       })));
   }
@@ -255,25 +270,30 @@ function Frequencies({t,format,locale,kind,stats,classes,language,label,edit,nam
   }
   return el(Fragment,null,
     el("div",{className:"st-filters"},
-      searchBox(query,x=>{find(x);show(0)},t("Search results","Hľadať vo výsledkoch")),
-      el("select",{value:sort,"aria-label":t("Sort by","Zoradiť podľa"),onChange:e=>{order(e.target.value);show(0)}},
-        documents?["words","letters","digits","symbols","grams","flagged","missing"].map((k,i)=>option(k,columns[[1,3,4,5,6,7,8][i]]+" ↓")):
+      searchBox(query,x=>{find(x);show(0);expand(null)},documents?t("Search documents","Hľadať dokumenty"):t("Search elements","Hľadať prvky")),
+      el("select",{value:sort,"aria-label":t("Sort by","Zoradiť podľa"),onChange:e=>{order(e.target.value);show(0);expand(null)}},
+        documents?measures.map(k=>option(k,labels[k]+" ↓")):
           [option("count",t("Most frequent","Najčastejšie")),option("docs",t("Most documents","Najviac dokumentov"))],
         option("name",t("Alphabetical","Abecedne"))),
+      el("label",{className:"st-limit"},t("Rows","Riadky"),el("select",{value:perPage,"aria-label":t("Rows per page","Riadkov na stranu"),
+        onChange:e=>{resize(Number(e.target.value));show(0);expand(null)}},
+        [25,50,100,250,500].map(n=>option(n,format(n))),option(0,t("All","Všetky")))),
       button(t("Export CSV","Exportovať CSV"),report,"export",{disabled:!entries.length}),
       !documents&&button(t("Occurrences CSV","Výskyty CSV"),exportHits,"export",{disabled:!entries.length})),
     entries.length?el(Fragment,null,el("div",{className:"st-scroll"},el("table",{ref:list,className:documents?"st-docs":"st-ranks"},
       el("thead",null,el("tr",null,columns.map((col,i)=>el("th",{scope:"col",key:i},col)),el("th",{"aria-label":t("Details","Podrobnosti")}))),
       el("tbody",null,shown.map(documents?docRow:frequency)))),
       el("div",{className:"st-pagination"},el("span",null,format(page*limit+1)+"–"+format(page*limit+shown.length)+" / "+format(entries.length)),
-        last>0&&el("select",{"aria-label":t("Jump to page","Prejsť na stranu"),value:page,onChange:e=>go(Number(e.target.value))},
-          Array.from({length:last+1},(_,i)=>option(i,t("Page ","Strana ")+format(i+1)))),
-        button(t("Previous","Späť"),()=>go(page-1),"prev",{disabled:!page}),
-        button(t("Next","Ďalej"),()=>go(page+1),"next",{disabled:page===last}))):
-      el("p",{className:"st-empty"},query?t("No results for this search.","Žiadne výsledky vyhľadávania."):t("No occurrences in this selection. Try another category or text filter.","Vo výbere nie sú výskyty. Skúste inú kategóriu alebo filter textu.")));
+        last>0&&el(Fragment,null,
+          el("select",{"aria-label":t("Jump to page","Prejsť na stranu"),value:page,onChange:e=>go(Number(e.target.value))},
+            Array.from({length:last+1},(_,i)=>option(i,t("Page ","Strana ")+format(i+1)))),
+          button(t("Previous","Späť"),()=>go(page-1),"prev",{disabled:!page}),
+          button(t("Next","Ďalej"),()=>go(page+1),"next",{disabled:page===last})),
+        !last&&entries.length>25&&button(t("Back to top","Späť hore"),()=>go(0)))):
+      el("p",{className:"st-empty"},query?t("No results for this search.","Žiadne výsledky vyhľadávania."):t("No elements match these filters.","Týmto filtrom nezodpovedajú žiadne prvky.")));
 }
 
-function Overview({stats,names,keys,role,filter,t,format,locale}) {
+function Overview({stats,names,labels,roles,t,format,locale}) {
   const decimals=new Intl.NumberFormat(locale,{maximumFractionDigits:2});
   const avg=value=>value===null?"—":decimals.format(value);
   const k=stats.keys,m=stats.messages;
@@ -288,80 +308,100 @@ function Overview({stats,names,keys,role,filter,t,format,locale}) {
     [t("Elements","Prvky"),m.elements],[t("Lines / message","Riadky na správu"),mean(m.lines,m.documents)],
     [t("Tokens / line","Tokeny na riadok"),mean(m.tokens,m.lines)]
   ]]);
-  const columns=[t("Text layer","Vrstva textu"),t("Elements","Prvky"),t("Readings","Prepisy"),
-    keys.words,keys.letters,keys.digits,keys.symbols,t("Letters / word","Písmená na slovo")];
-  const rows=["plain","signs","nulls","other","all"].map(key=>{
-    const a=stats.layers[key];
-    return [key,a.elements,a.readings,a.words,a.letters,a.digits,a.symbols,mean(a.letters,a.words)];
+  const columns=[t("Text layer","Vrstva textu"),labels.elements,...forms.map(k=>labels[k])];
+  const rows=(roles.length===1?roles:[...layerKeys.filter(k=>!roles.length||roles.includes(k)),"all"]).map(key=>{
+    const a=key==="all"?stats.totals:stats.layers[key];
+    return [names[key],a.elements,...forms.map(k=>a[k])];
   });
-  const report=()=>download([columns,...rows.map(([key,...values])=>[names[key],...values]),[],
+  const report=()=>download([columns,...rows,[],
     [t("Document type","Typ dokumentu"),t("Measure","Ukazovateľ"),t("Value","Hodnota")],
     ...groups.flatMap(([label,count,items])=>[[label,t("Documents","Dokumenty"),count],...items.map(([name,value])=>[label,name,value])])],"overview");
   return el(Fragment,null,
-    el("section",{className:"st-panel st-results st-layers"},
+    el("div",{className:"st-layers"},
       el("div",{className:"st-heading"},
-        el("div",null,el("h2",null,t("Plaintext and ciphertext","Otvorený a šifrovaný text")),
-          el("p",null,t("Select a row to filter the totals above. Select a total to explore its frequencies.","Výber riadka filtruje horné súčty. Výber súčtu zobrazí frekvencie."))),
+        el("h2",null,t("Elements by layer","Prvky podľa vrstvy")),
         button(t("Export CSV","Exportovať CSV"),report,"export")),
       el("div",{className:"st-scroll"},el("table",null,
         el("thead",null,el("tr",null,columns.map((col,i)=>el("th",{key:i,scope:"col"},col)))),
-        el("tbody",null,rows.map(([key,...values])=>el("tr",{key,"data-layer":key,"data-selected":key===role,
-          onClick:()=>filter(role===key?"all":key)},
-          el("th",{scope:"row"},el("button",{type:"button","aria-pressed":key===role},names[key])),
-          values.map((value,i)=>el("td",{key:i,"data-label":columns[i+1]},i===values.length-1?avg(value):format(value))))))))),
+        el("tbody",null,rows.map(([name,...values])=>el("tr",{key:name},
+          el("th",{scope:"row"},name),
+          values.map((value,i)=>el("td",{key:i,"data-label":columns[i+1]},format(value))))))))),
     el("section",{className:"st-structure","aria-label":t("Document structure","Štruktúra dokumentov")},
+      el("p",null,t("Structure of the selected documents, before element filters","Štruktúra vybraných dokumentov pred filtrovaním prvkov")),
       groups.map(([title,count,items])=>el("div",{className:"st-panel",key:title},
         el("h3",null,title,el("span",null,format(count))),
         el("dl",null,items.map(([name,value])=>el("div",{key:name},
           el("dt",null,name),el("dd",null,avg(value)))))))));
 }
 
+// An empty selection means unrestricted. A first click isolates a category,
+// subsequent clicks add or remove categories, and All clears the group.
+function Choices({title,keys,labels,values,change,t}) {
+  function choose(key) {
+    const next=values.includes(key)?values.filter(k=>k!==key):[...values,key];
+    change(next.length===keys.length?[]:next);
+  }
+  return el("div",{className:"st-choices",role:"group","aria-label":title},
+    el("span",null,title),
+    el("div",null,button(t("All","Všetky"),()=>change([]),null,{className:"st-chip","aria-pressed":!values.length}),
+      keys.map(key=>button(labels[key],()=>choose(key),values.includes(key)?"check":null,
+        {key,className:"st-chip","aria-pressed":values.includes(key)}))));
+}
 
 function Analysis({inputs,classes,edit,t,locale,format,language,storageKey}) {
   const snapshot=useRef(history.state?.statsReturn);
-  const saved=snapshot.current?.storageKey===storageKey?snapshot.current:null;
-  const [kind,pick]=useState(saved?.kind||(new URLSearchParams(location.search).get("view")==="elements"?"elements":"overview")),[role,filter]=useState(saved?.role||"all");
-  const [exact,match]=useState(saved?.exact||false),[omit,exclude]=useState(saved?.omit||false);
-  const [unit,changeUnit]=useState(saved?.unit||"letters"),[size,setSize]=useState(saved?.size||2);
+  const saved=snapshot.current?.storageKey===storageKey&&snapshot.current.filters?snapshot.current:null;
+  const [kind,pick]=useState(saved?.kind||"elements"),[perPage,resize]=useState(saved?.perPage??25);
+  const defaults={roles:[],selected:[],exact:false,omit:false,gramLength:0,digitLength:0};
+  const [filters,setFilters]=useState(saved?.filters||defaults);
+  const {roles,selected,exact,omit,gramLength,digitLength}=filters;
+  const change=patch=>setFilters({...filters,...patch});
   useEffect(()=>{if(inputs.length) snapshot.current=null},[inputs]);
-  const stats=useMemo(()=>summarize(inputs,{role,exact,omit,unit,size}),[inputs,role,exact,omit,unit,size]);
+  const stats=useMemo(()=>summarize(inputs,filters),[inputs,filters]);
   if (!inputs.length) return null;
   const {frequencies,totals}=stats;
-  const keys={elements:t("Elements","Prvky"),words:t("Words","Slová"),letters:t("Letters","Písmená"),grams:t("N-grams","N-gramy"),digits:t("Digits","Číslice"),symbols:t("Symbols","Symboly")};
-  const labels={elements:t("Whole element","Celý prvok"),words:t("Word","Slovo"),letters:t("Letter","Písmeno"),grams:t("N-gram","N-gram"),digits:t("Digit","Číslica"),symbols:t("Symbol","Symbol")};
-  const docs=t("By document","Podľa dokumentu");
-  const names={all:t("All layers","Všetky vrstvy"),plain:t("Plaintext","Otvorený text"),signs:t("Ciphertext","Šifrovaný text"),
-    nulls:t("Null symbols","Nulové symboly"),other:t("Other elements","Ostatné prvky")};
-  const classCount=frequencies.symbols.size;
-  const classLabel=t(classCount===1?"class":"classes",classCount===1?"trieda":classCount>=2&&classCount<=4?"triedy":"tried");
+  const labels={elements:t("Elements","Prvky"),distinct:t("Distinct","Rôzne"),letters:t("Letters","Písmená"),grams:t("N-grams","N-gramy"),
+    phrases:t("Phrases","Frázy"),numbers:t("Numbers","Čísla"),symbols:t("Symbols","Symboly"),mixed:t("Mixed","Zmiešané"),
+    missing:t("Missing","Chýbajúce"),flagged:t("Flagged","Neisté")};
+  const names={all:t("Total","Spolu"),plain:t("Plaintext","Otvorený text"),signs:t("Ciphertext","Šifrovaný text"),
+    nulls:t("Null symbols","Nulové symboly"),other:t("Other","Ostatné")};
+  const modes={elements:[t("Frequencies","Frekvencie"),"list"],docs:[t("By document","Podľa dokumentu"),"docs"],overview:[t("Overview","Prehľad"),"chart"]};
+  function lengths(form,field,label) {
+    if (!selected.includes(form)) return null;
+    const sizes=new Set(stats.lengths[form]);
+    if (filters[field]) sizes.add(filters[field]);
+    return el("label",{className:"st-length"},label,
+      el("select",{value:filters[field],onChange:e=>change({[field]:Number(e.target.value)})},
+        option(0,t("Any","Ľubovoľná")),[...sizes].sort((a,b)=>a-b).map(n=>option(n,format(n)))));
+  }
+  const matches=stats.byDocument.filter(item=>item.counts.elements).length;
+  const plural=(n,one,few,many)=>n===1?one:n>=2&&n<=4?few:many;
+  const summary=[
+    [totals.elements,t(totals.elements===1?"occurrence":"occurrences",plural(totals.elements,"výskyt","výskyty","výskytov"))],
+    [frequencies.size,t("distinct",plural(frequencies.size,"rôzny prvok","rôzne prvky","rôznych"))],
+    [matches,t(matches===1?"document":"documents",plural(matches,"dokument","dokumenty","dokumentov"))]
+  ];
   return el(Fragment,null,
-    el("div",{className:"st-choice"},
-      el("label",null,t("Text layer","Vrstva textu"),el("select",{value:role,onChange:e=>filter(e.target.value)},
-        Object.entries(names).map(([key,name])=>option(key,name)))),
-      toggle(t("Case sensitive","Rozlišovať veľkosť písmen"),exact,match),
-      toggle(t("Exclude flagged readings","Vynechať neisté prepisy")+" ("+format(totals.flagged)+")",omit,exclude),
-      el("div",{className:"st-modes"},
-        button(t("Overview","Prehľad"),()=>pick("overview"),"chart",{"aria-pressed":kind==="overview"}),
-        button(docs,()=>pick("docs"),"docs",{"aria-pressed":kind==="docs"}))),
-    el("div",{className:"st-metrics",role:"group","aria-label":t("Frequency category","Kategória frekvencie")},
-      Object.entries(keys).map(([k,name])=>el("button",{key:k,type:"button","aria-pressed":kind===k,onClick:()=>pick(k)},
-        el("span",null,name, k==="grams"&&" · "+size),el("strong",null,format(k==="elements"?stats.indexed:totals[k])),
-        el("span",null,format(frequencies[k].size)+" "+(k==="symbols"?classLabel:t("distinct","rôznych")))))),
-    kind==="overview"?el(Overview,{stats,names,keys,role,filter,t,format,locale}):
+    el("section",{className:"st-panel st-refine","aria-label":t("Element filters","Filtre prvkov")},
+      el(Choices,{title:t("Text layers","Vrstvy textu"),keys:layerKeys,labels:names,values:roles,change:roles=>change({roles}),t}),
+      el(Choices,{title:t("Element types","Typy prvkov"),keys:forms,labels,values:selected,t,
+        change:selected=>change({selected,gramLength:selected.includes("grams")?gramLength:0,digitLength:selected.includes("numbers")?digitLength:0})}),
+      el("div",{className:"st-options"},
+        lengths("grams","gramLength",t("N-gram length","Dĺžka n-gramu")),
+        lengths("numbers","digitLength",t("Number of digits","Počet číslic")),
+        toggle(t("Case sensitive","Rozlišovať veľkosť písmen"),exact,exact=>change({exact})),
+        toggle(t("Exclude flagged","Vynechať neisté")+" ("+format(stats.flagged)+")",omit,omit=>change({omit})),
+        (!!roles.length||!!selected.length||exact||omit)&&button(t("Reset filters","Zrušiť filtre"),()=>setFilters(defaults),null,{className:"text-link"}))),
     el("section",{className:"st-panel st-results"},
-      el("div",{className:"st-heading"},
-        el("div",null,el("h2",null,kind==="docs"?docs:keys[kind]),
-          el("p",null,kind==="docs"?t("Open a document or edit its tags.","Otvorte dokument alebo upravte jeho štítky."):
-            kind==="elements"?t("Each reading stays together, from a single letter to a full phrase. Select a row, then a location to see it on the scan.","Prepis zostáva celý, od písmena až po frázu. Vyberte riadok a potom výskyt na snímke."):
-            kind==="grams"?(unit==="letters"?t("Overlapping letters within each word.","Prekrývajúce sa písmená v slove."):t("Overlapping words within each reading.","Prekrývajúce sa slová v jednom prepise.")):
-            kind==="symbols"?t("Assigned classes. Unassigned signs","Priradené triedy. Nezaradené znaky")+" · "+format(totals.unclassified):
-              t("Select a row to see its source documents.","Výberom riadka zobrazíte zdrojové dokumenty."))),
-        kind==="grams"&&el("div",{className:"st-gram"},
-          el("select",{value:unit,"aria-label":t("N-gram unit","Jednotka n-gramu"),onChange:e=>changeUnit(e.target.value)},option("letters",keys.letters),option("words",keys.words)),
-          el("select",{value:size,"aria-label":t("N-gram length","Dĺžka n-gramu"),onChange:e=>setSize(Number(e.target.value))},[2,3,4,5].map(n=>option(n,"n = "+n))))),
-      el(Frequencies,{key:[kind,role,exact,omit,unit,size].join("-"),stats,classes,language,kind,label:labels[kind],edit,t,format,locale,names,restore:saved,settings:{storageKey,kind,role,exact,omit,unit,size}})),
-    el("p",{className:"st-notes"},t("Readings counted","Započítané prepisy")+" · "+format(totals.readings),
-      !!totals.missing&&"   /   "+t("Missing readings","Chýbajúce prepisy")+" · "+format(totals.missing)));
+      el("div",{className:"st-result-head"},
+        el("div",{className:"st-modes",role:"group","aria-label":t("View","Zobrazenie")},
+          Object.entries(modes).map(([id,[label,symbol]])=>button(label,()=>pick(id),symbol,
+            {key:id,className:"st-mode","aria-pressed":kind===id}))),
+        el("div",{className:"st-summary",role:"status"},summary.map(([n,label])=>
+          el("span",{key:label},el("strong",null,format(n))," ",label)))),
+      kind==="overview"?el(Overview,{stats,names,labels,roles,t,format,locale}):
+        el(Frequencies,{key:kind,stats,classes,language,edit,t,format,locale,names,labels,resize,restore:saved,
+          settings:{storageKey,kind,filters,perPage}})));
 }
 
 function initialScope(search,storageKey) {
@@ -400,8 +440,6 @@ export default function Statistics({catalog,account,language,search}) {
     return [...counts].sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0],locale));
   },[docs,scope.tag,locale]);
   const selected=useMemo(()=>selectDocuments(docs,scope),[docs,scope]);
-  const selectedTags=new Map();
-  for (const doc of selected) for (const label of doc.labels) selectedTags.set(label,(selectedTags.get(label)||0)+1);
   const {inputs,done,failed}=useReadings(catalog?selected:stable,revision);
   const completed=ready&&done===selected.length;
   const close=()=>open(null);
@@ -420,7 +458,7 @@ export default function Statistics({catalog,account,language,search}) {
       params.set("selection","local");
       saved={key:storageKey,tag:next.tag,ids:next.ids?[...next.ids]:undefined};
     }
-    history.replaceState({...history.state,librarySelection:saved},"");
+    history.replaceState({...history.state,librarySelection:saved,statsReturn:undefined},"");
     setScope(next);
     navigate("#/library/statistics"+(params.size?"?"+params:""),{replace:true});
   }
@@ -439,7 +477,7 @@ export default function Statistics({catalog,account,language,search}) {
     el("header",{className:"st-banner library-feature"},
       el("div",null,el(Link,{className:"text-link",href:"#/library/documents"},t("← Documents","← Dokumenty")),
         el("h1",null,t("Statistics","Štatistiky")),
-        el("p",null,t("Select Elements to find whole readings and jump to their locations on the scans.","Vyberte Prvky, aby ste našli celé prepisy a ich polohu na snímkach."))),
+        el("p",null,t("Combine layers and types to count whole elements. Expand a row to find each occurrence on the scan.","Kombinujte vrstvy a typy celých prvkov. Rozbaľte riadok a nájdite každý výskyt na snímke."))),
       button(t("How counts work","Ako počítame"),()=>open("method"),"info")),
     catalog===null?el("div",{role:"alert",className:"st-warning"},t("Could not load the library.","Knižnicu sa nepodarilo načítať."),button(t("Reload","Obnoviť"),()=>window.location.reload())):
     !catalog?pending:
@@ -457,13 +495,7 @@ export default function Statistics({catalog,account,language,search}) {
         el("div",{className:"st-coverage"},
           el("b",null,format(selected.length)+" / "+format(docs.length)),el("span",null,t("documents selected","vybraných dokumentov")),
           !!(scope.ids||scope.tag)&&button(t("Reset","Obnoviť"),()=>apply({}),null,{className:"text-link"}),
-          el("span",{className:"st-notice",role:"status"},notice)),
-        el("div",{className:"st-tags"},tags.map(([label,count])=>{
-          const amount=selectedTags.get(label);
-          if (!amount) return null;
-          return button("#"+label+" · "+format(amount),()=>apply(scope.tag===label?{}:{tag:label}),null,
-            {key:label,className:"st-pill","aria-pressed":scope.tag===label,title:t("Select all documents with this tag","Vybrať všetky dokumenty s týmto štítkom")+" ("+format(count)+")"});
-        }))),
+          el("span",{className:"st-notice",role:"status"},notice))),
       workspace.failed&&el("div",{className:"st-warning",role:"alert"},t("Contributed documents could not be listed. Showing the catalog only.","Príspevky sa nepodarilo načítať. Zobrazuje sa len katalóg."),button(t("Retry","Skúsiť znova"),workspace.retry)),
       catalog.offlineReview&&el("p",{className:"st-warning",role:"alert"},t("Published corrections are unavailable. Using the archived release.","Zverejnené opravy sú nedostupné. Používame archivovanú verziu.")),
       ready&&scope.ids&&selected.length<scope.ids.size&&el("p",{role:"alert",className:"st-warning"},t("Some requested documents are unavailable.","Niektoré požadované dokumenty sú nedostupné.")),

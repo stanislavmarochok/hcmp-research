@@ -1,4 +1,4 @@
-import {r as React} from "./index-CWRCWwTA.js?rev=82e5d863ff9d";
+import {r as React} from "./index-CWRCWwTA.js?rev=1a3b26c08143";
 
 const labels = {
   elements:["Element detection","Detekcia prvkov"],
@@ -16,7 +16,7 @@ const stages = {
   symbol:["samples","geometry"]
 };
 const el=(...args)=>React.createElement(...args);
-const backend=()=>import("./workspace-client-D0rs_O04.js?rev=82e5d863ff9d");
+const backend=()=>import("./workspace-client-D0rs_O04.js?rev=1a3b26c08143");
 const revisions=new WeakMap();
 
 // Uploaded records are invalidated by database triggers. For published files,

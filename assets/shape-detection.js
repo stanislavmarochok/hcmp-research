@@ -1,4 +1,4 @@
-import {compose} from "./symbol-geometry.js?rev=82e5d863ff9d";
+import {compose} from "./symbol-geometry.js?rev=1a3b26c08143";
 
 const distance=([x,y],[u,v])=>Math.hypot(x-u,y-v);
 const compact=path=>path.filter((p,i)=>!i||distance(p,path[i-1])>.01);

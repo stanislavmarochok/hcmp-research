@@ -1,6 +1,6 @@
-import {decode,reviewBytes} from "./annotation-v1.js?rev=82e5d863ff9d";
-import {readingIssue} from "./key-readings.js?rev=82e5d863ff9d";
-import {objectsOf} from "./document-data.js?rev=82e5d863ff9d";
+import {decode,reviewBytes} from "./annotation-v1.js?rev=1a3b26c08143";
+import {readingIssue} from "./key-readings.js?rev=1a3b26c08143";
+import {objectsOf} from "./document-data.js?rev=1a3b26c08143";
 
 export function selectDocuments(docs,scope) {
   if (scope.ids) return docs.filter(d=>scope.ids.has(d.id));
@@ -8,27 +8,50 @@ export function selectDocuments(docs,scope) {
   return docs;
 }
 
-// Keep one row per element. A mark with two labels contributes to both
-// inventories, but never becomes two occurrences in the text.
+// Measure only whole readings. Combining marks stay with their base letter.
+function classify(text) {
+  if (/^\p{Nd}+$/u.test(text)) return {form:"numbers",length:[...text].length};
+  if (/\s/u.test(text)) return {form:"phrases"};
+  if (/^(?:\p{L}\p{M}*)+$/u.test(text)) {
+    const length=text.match(/\p{L}/gu).length;
+    return {form:length===1?"letters":"grams",length};
+  }
+  if (/^[\p{S}\p{P}\p{M}]+$/u.test(text)) return {form:"symbols"};
+  return {form:"mixed"};
+}
+
+function describe({text,symbol,variants,token,classified}) {
+  if (text) return {type:"text",value:text,...classify(text)};
+  if (symbol) return {type:"symbol",value:symbol,form:"symbols"};
+  if (variants?.length) return {type:"variants",value:variants.join(" / "),form:"mixed"};
+  if (token) return /^\p{Nd}+$/u.test(token)
+    ? {type:"text",value:token,...classify(token)}
+    : {type:"token",value:token,form:"mixed"};
+  return classified?{type:"unclassified",value:"",form:"symbols"}:{type:"missing",value:"",form:"missing"};
+}
+
+const reading=value=>typeof value==="string"||typeof value==="number"?String(value).trim():"";
+
+// Only annotated elements have known boundaries and a location on a scan.
 export function documentRows(record) {
   const rows=[];
   const message=record.kind==="ciphertext"||record.kind==="message";
   const lines=record.transcription?.lines||[];
   const objects=record.scanAnnotations || objectsOf(record,1,1);
-  const plain=record.transcription?.plaintext??record.plaintext;
   for (const [index,a] of objects.entries()) {
     if (a.kind!=="element") continue;
     const role=record.annotations?.[index]?.tokenKind==="null"?"null_symbol":
-      a.semantic_role||a.field||(message?"ciphertext":"unknown");
-    const symbol=a.symbol_id||a.symbolId||a.cipherToken?.symbolId||
-      (a.element_type==="symbol"&&a.variants?.length===1?a.variants[0]:null);
-    const text=a.transcription??a.reading;
-    const issue=readingIssue(record.scanAnnotations?{...a,symbol_id:symbol,transcription:text}:a);
+      a.semantic_role||a.role||a.field||(message?"ciphertext":"unknown");
+    const symbol=reading(a.symbol_id||a.symbolId||a.cipherToken?.symbolId||
+      (a.element_type==="symbol"&&a.variants?.length===1?a.variants[0]:null));
+    const text=reading(a.transcription??a.reading);
+    const issue=readingIssue({...a,symbol_id:symbol,transcription:text});
     const id=record.scanAnnotations?"scan-"+index:a.id;
-    const token=typeof a.cipherToken==="string"?a.cipherToken:null;
-    const variants=a.variants?.filter(Boolean);
-    rows.push({id,number:index+1,role,token,variants,text:typeof text==="string"?text.trim():"",symbol,
-      flagged:issue==="uncertain",missing:!text&&!symbol&&!a.cipherToken&&!a.variants?.length,classified:a.element_type==="symbol"||!!symbol});
+    const token=reading(a.cipherToken);
+    const variants=a.variants?.map(reading).filter(Boolean);
+    const classified=a.element_type==="symbol"||!!symbol;
+    const label=describe({text,symbol,variants,token,classified});
+    rows.push({id,number:index+1,role,text,symbol,flagged:issue==="uncertain",...label});
   }
   const elements=rows.length;
   const structure=message?{
@@ -39,19 +62,12 @@ export function documentRows(record) {
     // Each explicit mapping counts once, including a pair with several alternatives.
     pairs:record.mappings?.length??record.transcription?.pairs?.filter(p=>p.plaintext&&p.ciphertext?.length).length??0
   };
-  // Message lines are opaque token IDs. Count tokens separately and read
-  // only the human transcription fields, never row IDs, notes or filenames.
-  if (plain&&!rows.some(r=>r.role==="plaintext"&&r.text)) {
-    for (const text of Array.isArray(plain)?plain:String(plain).split(/\r?\n/)) {
-      if (text.trim()) rows.push({role:"plaintext",text:text.trim(),supplement:true});
-    }
-  }
   return {rows,message,structure};
 }
 
 export async function readDocument(doc,signal,workspaceReadings) {
   if (doc.workspace) {
-    const {workspaceClient,workspaceRequest}=await import("./workspace-client-D0rs_O04.js?rev=82e5d863ff9d");
+    const {workspaceClient,workspaceRequest}=await import("./workspace-client-D0rs_O04.js?rev=1a3b26c08143");
     const data=await workspaceRequest(workspaceClient.rpc("hcmp_document",{doc_id:doc.id}).abortSignal(signal));
     if (!data) throw Error("Unavailable document");
     return documentRows({kind:data.kind,...workspaceReadings(data)});
@@ -66,88 +82,73 @@ export async function readDocument(doc,signal,workspaceReadings) {
 
 const layer=role=>role==="plaintext"?"plain":role==="ciphertext"?"signs":role==="null_symbol"?"nulls":"other";
 export const mean=(sum,units)=>units?sum/units:null;
-const windowed=(sequence,n,separator,emit)=>{
-  for (let i=0;i+n<=sequence.length;i++) emit(sequence.slice(i,i+n).join(separator));
-};
-export function summarize(documents,{role="all",exact=false,omit=false,unit="letters",size=2}={}) {
-  const types=["elements","words","letters","grams","symbols","digits"];
-  const frequencies=Object.fromEntries(types.map(k=>[k,new Map()]));
-  const empty=()=>({elements:0,words:0,letters:0,grams:0,symbols:0,digits:0,readings:0,missing:0,flagged:0,unclassified:0});
-  const totals=empty(),byDocument=[];
-  const layers={plain:empty(),signs:empty(),nulls:empty(),other:empty(),all:empty()};
+export const layerKeys=["plain","signs","nulls","other"];
+export const forms=["letters","grams","phrases","numbers","symbols","mixed","missing"];
+
+// A box can carry both a transcription and a graphical class. Use the
+// complete reading when it matches, otherwise allow the symbol filter
+// to select the class. A union of filters still emits at most one hit.
+function match(row,selected,gramLength,digitLength) {
+  if (!selected.length) return row;
+  const length=row.form==="grams"?gramLength:row.form==="numbers"?digitLength:0;
+  const matches=selected.includes(row.form)&&(!length||row.length===length);
+  if (matches&&row.form!=="symbols") return row;
+  if (selected.includes("symbols")&&row.symbol) return {type:"symbol",form:"symbols",value:row.symbol};
+  if (matches) return row;
+}
+
+export function summarize(documents,{roles=[],selected=[],exact=false,omit=false,gramLength=0,digitLength=0}={}) {
+  const frequencies=new Map(),byDocument=[];
+  const empty=()=>({elements:0,...Object.fromEntries(forms.map(key=>[key,0])),flagged:0});
+  const totals=empty(), layers=Object.fromEntries(layerKeys.map(key=>[key,empty()]));
   const keys={documents:0,elements:0,sections:0,entries:0,pairs:0};
   const messages={documents:0,elements:0,lines:0,tokens:0};
+  const lengths={grams:new Set(),numbers:new Set()};
+  let flagged=0;
   for (const {doc,data} of documents) {
     const group=data.message?messages:keys;
     group.documents++;
     for (const [k,v] of Object.entries(data.structure)) group[k]+=v;
     const counts=empty();
-    const vocabulary=new Set();
+    const distinct=new Set();
     let firstMissing;
     for (const row of data.rows) {
-      const key=layer(row.role),included=role==="all"||key===role;
-      function increment(field) {
-        layers[key][field]++;
-        if (included) counts[field]++;
+      const key=layer(row.role);
+      if (roles.length&&!roles.includes(key)) continue;
+      lengths[row.form]?.add(row.length);
+      const label=match(row,selected,gramLength,digitLength);
+      if (!label) continue;
+      if (row.flagged) {
+        flagged++;
+        if (omit) continue;
       }
-      if (!row.supplement) increment("elements");
-      if (row.missing) { increment("missing"); if(included) firstMissing??=row.id; }
-      if (row.flagged&&row.text) increment("flagged");
-      if (row.classified&&!row.symbol) increment("unclassified");
-      function count(kind,value,type="text") {
-        // Structural element totals include boxes even when a reading is filtered out.
-        if (kind!=="elements") increment(kind);
-        if (!included) return;
-        const map=frequencies[kind];
-        const id=type==="text"?value:type+"\0"+value;
-        let item=map.get(id);
-        if (!item) {
-          item={id,type,value,count:0,documents:new Map()};
-          map.set(id,item);
-        }
-        item.count++;
-        let ref=item.documents.get(doc.id);
-        if (!ref) {
-          ref={doc,count:0,element:row.id,hits:[]};
-          item.documents.set(doc.id,ref);
-        }
-        ref.count++;
-        // Keep one link per source box, even for several matches in a single reading.
-        const last=ref.hits.at(-1);
-        if (last?.row===row) last.count++;
-        else ref.hits.push({row,layer:key,count:1});
+      const {form,type,value,length}=label;
+      const normalized=(!exact&&(type==="text"||type==="variants")?value.toLowerCase():value).normalize("NFC");
+      const id=type==="text"?normalized:type+"\0"+normalized;
+      distinct.add(id);
+      for (const counter of [totals,layers[key],counts]) {
+        counter.elements++;
+        counter[form]++;
+        if (row.flagged) counter.flagged++;
       }
-      const normalize=value=>(exact?value:value.toLowerCase()).normalize("NFC");
-      if (!row.supplement && !(omit&&row.flagged&&row.text)) {
-        if (row.text) count("elements",normalize(row.text));
-        else if (row.symbol) count("elements",row.symbol,"symbol");
-        else if (row.variants?.length) count("elements",normalize(row.variants.join(" / ")),"variants");
-        else if (row.token) count("elements",row.token,"token");
-        else count("elements","",row.classified?"unclassified":"missing");
+      if (form==="missing") firstMissing??=row.id;
+      let item=frequencies.get(id);
+      if (!item) {
+        item={id,type,value,form,length,count:0,documents:new Map()};
+        frequencies.set(id,item);
       }
-      if (row.symbol) count("symbols",row.symbol);
-      if (!row.text||omit&&row.flagged) continue;
-      increment("readings");
-      const text=normalize(row.text);
-      const words=text.match(/(?:\p{L}\p{M}*)+/gu)||[];
-      const gram=value=>count("grams",value);
-      if (unit==="words") windowed(words,size," ",gram);
-      for (const word of words) {
-        count("words",word);
-        if (included) vocabulary.add(word);
-        const letters=word.match(/\p{L}\p{M}*/gu);
-        for (const letter of letters) count("letters",letter);
-        if (unit==="letters") windowed(letters,size,"",gram);
+      item.count++;
+      let ref=item.documents.get(doc.id);
+      if (!ref) {
+        ref={doc,count:0,element:row.id,hits:[]};
+        item.documents.set(doc.id,ref);
       }
-      for (const digit of text.match(/\p{Nd}/gu)||[]) count("digits",digit);
+      ref.count++;
+      ref.hits.push({row,layer:key});
     }
-    for (const k in totals) totals[k]+=counts[k];
-    byDocument.push({doc,counts,firstMissing,structure:data.structure,distinct:vocabulary.size});
+    byDocument.push({doc,counts,firstMissing,structure:data.structure,distinct:distinct.size});
   }
-  for (const key of ["plain","signs","nulls","other"])
-    for (const field in totals) layers.all[field]+=layers[key][field];
-  const indexed=Array.from(frequencies.elements.values()).reduce((sum,item)=>sum+item.count,0);
-  return {totals,frequencies,byDocument,layers,keys,messages,indexed};
+  return {totals,frequencies,byDocument,layers,keys,messages,lengths,flagged};
 }
 
 export function toCSV(rows) {
