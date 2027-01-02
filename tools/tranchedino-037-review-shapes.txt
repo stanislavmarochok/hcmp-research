@@ -1,0 +1,9 @@
+1805|f with raised “a”|f s horným „a“
+1806|f with raised “o”|f s horným „o“
+1807|q with raised “a”|q s horným „a“
+1808|q with raised “e”|q s horným „e“
+1809|q with raised “i”|q s horným „i“
+1810|q with raised “o”|q s horným „o“
+1811|3 beside a ring with a right arm|3 vedľa krúžku s ramenom doprava
+1812|V with an inward bar on its right tip|V s priečkou smerujúcou doľava na pravom konci
+1813|L with a rising tooth on the foot|L so zúbkom na päte

@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import {readFile} from "node:fs/promises";
-import {editTags,tagsOf} from "../assets/document-tags.js";
+import {documentTags,editTags,setTags,tagsOf,uniqueTags} from "../assets/document-tags.js";
 import {mean,documentRows,readDocument,summarize,selectDocuments,toCSV} from "../assets/statistics-data.js";
 
 const a={id:"a",tags:["tranchedino"]},b={id:"b",tags:[]};
@@ -11,6 +11,16 @@ tags=editTags([a],tags,"TRANCHEDINO",true);
 assert.deepEqual(tagsOf({...a,tags:["tranchedino","new"]},tags),["new","twin leaves"]);
 assert.deepEqual(tagsOf(a,editTags([a],tags,"Tranchedino",false)),["tranchedino","twin leaves"]);
 assert.deepEqual(a.tags,["tranchedino"]);
+assert.deepEqual(uniqueTags(["  #Leaf  One","LEAF one",null,"","A\u0301","á"]),["leaf one","á"]);
+const changedTags=setTags(a,tags,["working"]);
+assert.deepEqual(tagsOf(a,changedTags),["working"]);
+assert.deepEqual(tagsOf({...a,tags:["tranchedino","shared"]},changedTags),["shared","working"]);
+assert.deepEqual(setTags(a,changedTags,a.tags),{b:tags.b});
+const directory=documentTags({documents:[a,b]},"tester",changedTags);
+assert.deepEqual(directory.options,["twin leaves","working"]);
+assert.deepEqual(directory.get({id:"a"}),["working"]);
+assert.deepEqual(directory.get({id:"b",tags:["new"]}),["new","twin leaves"]);
+assert.deepEqual(directory.get({id:"unlisted",tags:["#Archive"]}),["archive"]);
 assert.deepEqual(selectDocuments([a,b],{ids:new Set(["b"])}),[b]);
 assert.deepEqual(selectDocuments([a,b],{ids:new Set()}),[]);
 
@@ -87,7 +97,7 @@ assert.equal(corpus.totals.readings,6005);
 assert.equal(corpus.totals.missing,70);
 assert.equal(corpus.totals.symbols,3068);
 assert.equal(corpus.totals.unclassified,1);
-assert.equal(corpus.frequencies.symbols.size,1401);
+assert.equal(corpus.frequencies.symbols.size,1410);
 const leaf=sources.find(d=>d.pageId==="s125_R");
 const id="s125_R_refined_element_0154";
 const original=await readDocument(leaf);

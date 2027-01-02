@@ -1,5 +1,6 @@
-import {r as React} from "./index-CWRCWwTA.js?rev=4c054c4e4182";
-import {publishMessage} from "./library-review.js?rev=4c054c4e4182";
+import {TagField} from "./document-tag-controls.js?rev=1f8dd74cc9df";
+import {r as React} from "./index-CWRCWwTA.js?rev=1f8dd74cc9df";
+import {publishMessage} from "./library-review.js?rev=1f8dd74cc9df";
 const el=(...args)=>React.createElement(...args);
 
 // Retain the originally recorded row and ordering when a box has no explicit parent.
@@ -37,18 +38,21 @@ function messageFields(record,boxes,symbols){
   return {scanAnnotations,transcription:{...record.transcription,lines:tokens},reviewBoxes:boxes};
 }
 
-export function MessageReview({message:record,initial,account,language,symbols,Editor,copy,close}){
+export function MessageReview({message:record,initial,account,language,symbols,Editor,copy,close,catalog=[]}){
   const [baseline]=React.useState(()=>record.reviewBoxes||initial());
   const [boxes,set]=React.useState(baseline);
+  const [tags,update]=React.useState(record.tags||[]);
   const [busy,wait]=React.useState(false),[error,fail]=React.useState("");
   const sk=language==="sk";
   async function save(){
     wait(true);
-    try{await publishMessage(account,record.id,messageFields({...record,reviewBoxes:baseline},boxes,symbols))}
+    try{await publishMessage(account,record.id,messageFields({...record,reviewBoxes:baseline},boxes,symbols),tags)}
     catch(e){fail(e.message);wait(false)}
   }
   return el("section",{className:"document-surface contribution"},
     el("h1",null,record.title[language]),
+    el(TagField,{language,value:tags,onChange:update,disabled:busy,suggestions:catalog.flatMap(doc=>doc.tags||[]),
+      hint:sk?"Štítky sa zverejnia s dokumentom.":"These tags will be published with the document."}),
     el(Editor,{document:{kind:"message",title:record.title[language],image:record.image,annotations:boxes},
       copy,language,symbols,busy,onChange:set}),
     error&&el("p",{role:"alert"},error),

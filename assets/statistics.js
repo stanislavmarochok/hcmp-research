@@ -1,7 +1,7 @@
-import {r as React,S as Link,Z as useDocuments,n as navigate,workspaceReadings} from "./index-CWRCWwTA.js?rev=4c054c4e4182";
-import {isAdmin,publishTags} from "./library-review.js?rev=4c054c4e4182";
-import {tagName,tagsOf,editTags,loadTags,tagKey} from "./document-tags.js?rev=4c054c4e4182";
-import {selectDocuments,readDocument,summarize,mean,toCSV} from "./statistics-data.js?rev=4c054c4e4182";
+import {r as React,S as Link,Z as useDocuments,n as navigate,workspaceReadings} from "./index-CWRCWwTA.js?rev=1f8dd74cc9df";
+import {isAdmin,publishTags} from "./library-review.js?rev=1f8dd74cc9df";
+import {tagName,tagsOf,editTags,loadTags,tagKey,saveTags,watchTags} from "./document-tags.js?rev=1f8dd74cc9df";
+import {selectDocuments,readDocument,summarize,mean,toCSV} from "./statistics-data.js?rev=1f8dd74cc9df";
 
 const {createElement:el,useState,useMemo,useEffect,useRef,Fragment}=React;
 const paths={
@@ -318,11 +318,7 @@ export default function Statistics({catalog,account,language,search}) {
   const [changes,update]=useState(()=>loadTags(storageKey));
   const [scope,setScope]=useState(()=>initialScope(search,storageKey));
   useEffect(()=>setScope(initialScope(search,storageKey)),[search,storageKey]);
-  useEffect(()=>{
-    const sync=event=>{if (!event.key||event.key===storageKey) update(loadTags(storageKey))};
-    window.addEventListener("storage",sync);
-    return ()=>window.removeEventListener("storage",sync);
-  },[storageKey]);
+  useEffect(()=>watchTags(storageKey,update),[storageKey]);
   const [dialog,open]=useState(null), [notice,notify]=useState(""), [revision,retry]=useState(0);
   const workspace=useDocuments({enabled:!account.loading,symbols:false,userId:account.user?.id,required:Infinity,filterDocument:()=>true});
   const ready=!!catalog&&!account.loading&&workspace.complete;
@@ -365,8 +361,7 @@ export default function Statistics({catalog,account,language,search}) {
   function save(label,remove) {
     const records=dialog.records;
     const updated=editTags(records,loadTags(storageKey),label,remove);
-    localStorage.setItem(storageKey,JSON.stringify(updated));
-    update(updated);
+    saveTags(storageKey,updated);
     if (scope.tag===label&&remove&&records.length===selected.length) apply({ids:new Set(selected.map(doc=>doc.id))});
     close();
     notify((remove?t("Removed","Odobrané"):t("Added","Pridané"))+" #"+label);

@@ -1,9 +1,10 @@
-import {Verification} from "./verification.js?rev=4c054c4e4182";
-import {isAdmin,publishPage} from "./library-review.js?rev=4c054c4e4182";
-import {activeVersion,reviewBytes,releasePath,fetchBytes,url,decode,importV1} from "./annotation-v1.js?rev=4c054c4e4182";
-import {DocumentCredits} from "./research-credits.js?rev=4c054c4e4182";
-import {r as React, S as Link} from "./index-CWRCWwTA.js?rev=4c054c4e4182";
-import {DatasetExport} from "./dataset-export.js?rev=4c054c4e4182";
+import {DocumentTags} from "./document-tag-controls.js?rev=1f8dd74cc9df";
+import {Verification} from "./verification.js?rev=1f8dd74cc9df";
+import {isAdmin,publishPage} from "./library-review.js?rev=1f8dd74cc9df";
+import {activeVersion,reviewBytes,releasePath,fetchBytes,url,decode,importV1} from "./annotation-v1.js?rev=1f8dd74cc9df";
+import {DocumentCredits} from "./research-credits.js?rev=1f8dd74cc9df";
+import {r as React, S as Link} from "./index-CWRCWwTA.js?rev=1f8dd74cc9df";
+import {DatasetExport} from "./dataset-export.js?rev=1f8dd74cc9df";
 
 const el = React.createElement;
 const {useState,useMemo,useEffect} = React;
@@ -113,6 +114,7 @@ export function Tranchedino({account,record,catalog,language,tools,symbols,eleme
           record.metadata.folio?t("Folio ","Fólio ")+record.metadata.folio+" · ":"",record.metadata.sourceSize.join(" × ")," px · ",
           record.primary && t("Primary page · ","Hlavná strana · "),
           t("AI-assisted","S pomocou AI")),
+        !editing && el(DocumentTags,{record,language,userId:account?.user?.id,catalog}),
         !editing && el(Verification,{record,language,user:account?.user?.id})),
       el("div",{className:"contribution-actions"},
         fileLink(imagePath,"PNG"),action("JSON",()=>run(async()=>tools.download(await store.get(selected.layers[0].annotation),selected.pageId+".json")),!selected||!!busy),
@@ -158,7 +160,7 @@ export function Tranchedino({account,record,catalog,language,tools,symbols,eleme
       state.sources?.[0] && action(t("Export saved ZIP","Exportovať uložený ZIP"),()=>run(async()=>
         tools.download(await tools.exportSource(state,state.sources[0],store),"tranchedino-review.zip")),!!busy),
       !record && action(t("Close preview","Zavrieť náhľad"),()=>update(null),!!busy)),
-    selected && el(tools.Editor,{key:selected.id+(editing?mode.owner:""),page:record?{...selected,libraryShapes,
+    selected && el(tools.Editor,{key:selected.id+(editing?mode.owner:""),tagOptions:catalog?.flatMap(doc=>doc.tags||[]),page:record?{...selected,libraryShapes,tags:record.tags,
       initialElement:elementId?.startsWith(record.pageId+"_refined_element_")?elementId:null}:selected,language,store,editable:editing||(!record&&!!account?.user),busy:!!busy,symbols:symbols||[],
       save:async page=>{
         if(!account?.user||record&&!editing)throw Error("Sign in to save changes.");

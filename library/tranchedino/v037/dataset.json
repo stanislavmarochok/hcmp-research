@@ -1,0 +1,1114 @@
+{
+  "schema_version": "hcmp.dataset.v1",
+  "dataset_id": "tranchedino",
+  "dataset_version": "0.37",
+  "name": "Francesco Tranchedino Nomenclator Keys",
+  "visibility": "private",
+  "status": "ai_preliminary_not_human_verified",
+  "pages": [
+    {
+      "page_id": "s011_L",
+      "image": "images/s011_L.png",
+      "annotation": "annotations/s011_L.json",
+      "split": "train",
+      "primary": true,
+      "physical_key_id": null,
+      "source_spread": 11,
+      "counts": {
+        "sections": 7,
+        "entries": 75,
+        "elements": 158,
+        "mappings": 59,
+        "symbol_occurrences": 52
+      }
+    },
+    {
+      "page_id": "s039_R",
+      "image": "images/s039_R.png",
+      "annotation": "annotations/s039_R.json",
+      "split": "test",
+      "primary": true,
+      "physical_key_id": null,
+      "source_spread": 39,
+      "counts": {
+        "sections": 6,
+        "entries": 80,
+        "elements": 171,
+        "mappings": 65,
+        "symbol_occurrences": 39
+      }
+    },
+    {
+      "page_id": "s052_L",
+      "image": "images/s052_L.png",
+      "annotation": "annotations/s052_L.json",
+      "split": "train",
+      "primary": true,
+      "physical_key_id": null,
+      "source_spread": 52,
+      "counts": {
+        "sections": 7,
+        "entries": 65,
+        "elements": 171,
+        "mappings": 56,
+        "symbol_occurrences": 68
+      }
+    },
+    {
+      "page_id": "s064_R",
+      "image": "images/v029/s064_R.png",
+      "annotation": "annotations/s064_R.json",
+      "split": "val",
+      "primary": true,
+      "physical_key_id": null,
+      "source_spread": 64,
+      "counts": {
+        "sections": 6,
+        "entries": 60,
+        "elements": 119,
+        "mappings": 48,
+        "symbol_occurrences": 47
+      }
+    },
+    {
+      "page_id": "s076_L",
+      "image": "images/s076_L.png",
+      "annotation": "annotations/s076_L.json",
+      "split": "train",
+      "primary": true,
+      "physical_key_id": null,
+      "source_spread": 76,
+      "counts": {
+        "sections": 5,
+        "entries": 74,
+        "elements": 169,
+        "mappings": 71,
+        "symbol_occurrences": 45
+      }
+    },
+    {
+      "page_id": "s082_R",
+      "image": "images/v029/s082_R.png",
+      "annotation": "annotations/s082_R.json",
+      "split": "test",
+      "primary": true,
+      "physical_key_id": null,
+      "source_spread": 82,
+      "counts": {
+        "sections": 6,
+        "entries": 66,
+        "elements": 144,
+        "mappings": 55,
+        "symbol_occurrences": 56
+      }
+    },
+    {
+      "page_id": "s085_R",
+      "image": "images/v029/s085_R.png",
+      "annotation": "annotations/s085_R.json",
+      "split": "train",
+      "primary": true,
+      "physical_key_id": null,
+      "source_spread": 85,
+      "counts": {
+        "sections": 2,
+        "entries": 27,
+        "elements": 99,
+        "mappings": 25,
+        "symbol_occurrences": 34
+      }
+    },
+    {
+      "page_id": "s090_L",
+      "image": "images/s090_L.png",
+      "annotation": "annotations/s090_L.json",
+      "split": "val",
+      "primary": true,
+      "physical_key_id": null,
+      "source_spread": 90,
+      "counts": {
+        "sections": 5,
+        "entries": 52,
+        "elements": 104,
+        "mappings": 43,
+        "symbol_occurrences": 34
+      }
+    },
+    {
+      "page_id": "s096_R",
+      "image": "images/s096_R.png",
+      "annotation": "annotations/s096_R.json",
+      "split": "train",
+      "primary": true,
+      "physical_key_id": null,
+      "source_spread": 96,
+      "counts": {
+        "sections": 7,
+        "entries": 50,
+        "elements": 99,
+        "mappings": 37,
+        "symbol_occurrences": 28
+      }
+    },
+    {
+      "page_id": "s097_R",
+      "image": "images/s097_R.png",
+      "annotation": "annotations/s097_R.json",
+      "split": "train",
+      "primary": true,
+      "physical_key_id": null,
+      "source_spread": 97,
+      "counts": {
+        "sections": 8,
+        "entries": 65,
+        "elements": 124,
+        "mappings": 55,
+        "symbol_occurrences": 51
+      }
+    },
+    {
+      "page_id": "s101_L",
+      "image": "images/s101_L.png",
+      "annotation": "annotations/s101_L.json",
+      "split": "train",
+      "primary": true,
+      "physical_key_id": null,
+      "source_spread": 101,
+      "counts": {
+        "sections": 6,
+        "entries": 69,
+        "elements": 154,
+        "mappings": 61,
+        "symbol_occurrences": 64
+      }
+    },
+    {
+      "page_id": "s108_L",
+      "image": "images/s108_L.png",
+      "annotation": "annotations/s108_L.json",
+      "split": "train",
+      "primary": true,
+      "physical_key_id": null,
+      "source_spread": 108,
+      "counts": {
+        "sections": 6,
+        "entries": 68,
+        "elements": 149,
+        "mappings": 58,
+        "symbol_occurrences": 77
+      }
+    },
+    {
+      "page_id": "s121_R",
+      "image": "images/s121_R.png",
+      "annotation": "annotations/s121_R.json",
+      "split": "unassigned",
+      "primary": true,
+      "physical_key_id": null,
+      "source_spread": 121,
+      "counts": {
+        "sections": 1,
+        "entries": 22,
+        "elements": 44,
+        "mappings": 22,
+        "symbol_occurrences": 22
+      }
+    },
+    {
+      "page_id": "s159_R",
+      "image": "images/v029/s159_R.png",
+      "annotation": "annotations/s159_R.json",
+      "split": "unassigned",
+      "primary": true,
+      "physical_key_id": null,
+      "source_spread": 159,
+      "counts": {
+        "sections": 2,
+        "entries": 3,
+        "elements": 3,
+        "mappings": 0,
+        "symbol_occurrences": 0
+      }
+    },
+    {
+      "page_id": "s088_L",
+      "image": "images/s088_L.png",
+      "annotation": "annotations/s088_L.json",
+      "split": "unassigned",
+      "primary": true,
+      "source_spread": 88,
+      "physical_key_id": null,
+      "counts": {
+        "sections": 6,
+        "entries": 84,
+        "elements": 173,
+        "mappings": 63,
+        "symbol_occurrences": 49
+      }
+    },
+    {
+      "page_id": "s088_R",
+      "image": "images/s088_R.png",
+      "annotation": "annotations/s088_R.json",
+      "split": "unassigned",
+      "primary": true,
+      "source_spread": 88,
+      "physical_key_id": null,
+      "counts": {
+        "sections": 5,
+        "entries": 46,
+        "elements": 107,
+        "mappings": 33,
+        "symbol_occurrences": 40
+      }
+    },
+    {
+      "page_id": "s091_L",
+      "image": "images/s091_L.png",
+      "annotation": "annotations/s091_L.json",
+      "split": "unassigned",
+      "primary": true,
+      "source_spread": 91,
+      "physical_key_id": null,
+      "counts": {
+        "sections": 4,
+        "entries": 45,
+        "elements": 106,
+        "mappings": 36,
+        "symbol_occurrences": 30
+      }
+    },
+    {
+      "page_id": "s084_L",
+      "image": "images/s084_L.png",
+      "annotation": "annotations/s084_L.json",
+      "split": "unassigned",
+      "primary": true,
+      "source_spread": 84,
+      "physical_key_id": null,
+      "counts": {
+        "sections": 3,
+        "entries": 47,
+        "elements": 109,
+        "mappings": 41,
+        "symbol_occurrences": 44
+      }
+    },
+    {
+      "page_id": "s085_L",
+      "image": "images/s085_L.png",
+      "annotation": "annotations/s085_L.json",
+      "split": "unassigned",
+      "primary": true,
+      "source_spread": 85,
+      "physical_key_id": null,
+      "counts": {
+        "sections": 5,
+        "entries": 76,
+        "elements": 146,
+        "mappings": 65,
+        "symbol_occurrences": 58
+      }
+    },
+    {
+      "page_id": "s086_L",
+      "image": "images/s086_L.png",
+      "annotation": "annotations/s086_L.json",
+      "split": "unassigned",
+      "primary": true,
+      "source_spread": 86,
+      "physical_key_id": null,
+      "counts": {
+        "sections": 7,
+        "entries": 73,
+        "elements": 148,
+        "mappings": 52,
+        "symbol_occurrences": 52
+      }
+    },
+    {
+      "page_id": "s086_R",
+      "image": "images/s086_R.png",
+      "annotation": "annotations/s086_R.json",
+      "split": "unassigned",
+      "primary": true,
+      "source_spread": 86,
+      "physical_key_id": null,
+      "counts": {
+        "sections": 5,
+        "entries": 49,
+        "elements": 115,
+        "mappings": 32,
+        "symbol_occurrences": 38
+      }
+    },
+    {
+      "page_id": "s087_R",
+      "image": "images/s087_R.png",
+      "annotation": "annotations/s087_R.json",
+      "split": "unassigned",
+      "primary": true,
+      "source_spread": 87,
+      "physical_key_id": null,
+      "counts": {
+        "sections": 6,
+        "entries": 72,
+        "elements": 175,
+        "mappings": 55,
+        "symbol_occurrences": 50
+      }
+    },
+    {
+      "page_id": "s036_R",
+      "image": "images/v028/s036_R.png",
+      "annotation": "annotations/s036_R.json",
+      "split": "unassigned",
+      "primary": true,
+      "source_spread": 36,
+      "physical_key_id": null,
+      "counts": {
+        "sections": 6,
+        "entries": 77,
+        "elements": 135,
+        "mappings": 58,
+        "symbol_occurrences": 25
+      }
+    },
+    {
+      "page_id": "s053_L",
+      "image": "images/v028/s053_L.png",
+      "annotation": "annotations/s053_L.json",
+      "split": "unassigned",
+      "primary": true,
+      "source_spread": 53,
+      "physical_key_id": null,
+      "counts": {
+        "sections": 6,
+        "entries": 65,
+        "elements": 136,
+        "mappings": 50,
+        "symbol_occurrences": 36
+      }
+    },
+    {
+      "page_id": "s056_L",
+      "image": "images/v028/s056_L.png",
+      "annotation": "annotations/s056_L.json",
+      "split": "unassigned",
+      "primary": true,
+      "source_spread": 56,
+      "physical_key_id": null,
+      "counts": {
+        "sections": 5,
+        "entries": 74,
+        "elements": 151,
+        "mappings": 50,
+        "symbol_occurrences": 27
+      }
+    },
+    {
+      "page_id": "s057_L",
+      "image": "images/v028/s057_L.png",
+      "annotation": "annotations/s057_L.json",
+      "split": "unassigned",
+      "primary": true,
+      "source_spread": 57,
+      "physical_key_id": null,
+      "counts": {
+        "sections": 6,
+        "entries": 72,
+        "elements": 166,
+        "mappings": 49,
+        "symbol_occurrences": 47
+      }
+    },
+    {
+      "page_id": "s094_L",
+      "image": "images/v028/s094_L.png",
+      "annotation": "annotations/s094_L.json",
+      "split": "unassigned",
+      "primary": true,
+      "source_spread": 94,
+      "physical_key_id": null,
+      "counts": {
+        "sections": 5,
+        "entries": 60,
+        "elements": 102,
+        "mappings": 41,
+        "symbol_occurrences": 26
+      }
+    },
+    {
+      "page_id": "s100_R",
+      "image": "images/v028/s100_R.png",
+      "annotation": "annotations/s100_R.json",
+      "split": "unassigned",
+      "primary": true,
+      "source_spread": 100,
+      "physical_key_id": null,
+      "counts": {
+        "sections": 4,
+        "entries": 61,
+        "elements": 121,
+        "mappings": 55,
+        "symbol_occurrences": 49
+      }
+    },
+    {
+      "page_id": "s102_L",
+      "image": "images/v028/s102_L.png",
+      "annotation": "annotations/s102_L.json",
+      "split": "unassigned",
+      "primary": true,
+      "source_spread": 102,
+      "physical_key_id": null,
+      "counts": {
+        "sections": 8,
+        "entries": 72,
+        "elements": 131,
+        "mappings": 55,
+        "symbol_occurrences": 47
+      }
+    },
+    {
+      "page_id": "s124_L",
+      "image": "images/v028/s124_L.png",
+      "annotation": "annotations/s124_L.json",
+      "split": "unassigned",
+      "primary": true,
+      "source_spread": 124,
+      "physical_key_id": null,
+      "counts": {
+        "sections": 7,
+        "entries": 68,
+        "elements": 129,
+        "mappings": 56,
+        "symbol_occurrences": 25
+      }
+    },
+    {
+      "page_id": "s055_R",
+      "image": "images/v028/s055_R.png",
+      "annotation": "annotations/s055_R.json",
+      "split": "unassigned",
+      "primary": true,
+      "source_spread": 55,
+      "physical_key_id": null,
+      "counts": {
+        "sections": 7,
+        "entries": 94,
+        "elements": 193,
+        "mappings": 71,
+        "symbol_occurrences": 19
+      }
+    },
+    {
+      "page_id": "s072_R",
+      "image": "images/v028/s072_R.png",
+      "annotation": "annotations/s072_R.json",
+      "split": "unassigned",
+      "primary": true,
+      "source_spread": 72,
+      "physical_key_id": null,
+      "counts": {
+        "sections": 4,
+        "entries": 47,
+        "elements": 89,
+        "mappings": 42,
+        "symbol_occurrences": 12
+      }
+    },
+    {
+      "page_id": "s076_R",
+      "image": "images/v028/s076_R.png",
+      "annotation": "annotations/s076_R.json",
+      "split": "unassigned",
+      "primary": true,
+      "source_spread": 76,
+      "physical_key_id": null,
+      "counts": {
+        "sections": 5,
+        "entries": 60,
+        "elements": 126,
+        "mappings": 44,
+        "symbol_occurrences": 40
+      }
+    },
+    {
+      "page_id": "s078_L",
+      "image": "images/v028/s078_L.png",
+      "annotation": "annotations/s078_L.json",
+      "split": "unassigned",
+      "primary": true,
+      "source_spread": 78,
+      "physical_key_id": null,
+      "counts": {
+        "sections": 6,
+        "entries": 74,
+        "elements": 162,
+        "mappings": 63,
+        "symbol_occurrences": 49
+      }
+    },
+    {
+      "page_id": "s090_R",
+      "image": "images/v028/s090_R.png",
+      "annotation": "annotations/s090_R.json",
+      "split": "unassigned",
+      "primary": true,
+      "source_spread": 90,
+      "physical_key_id": null,
+      "counts": {
+        "sections": 5,
+        "entries": 52,
+        "elements": 117,
+        "mappings": 36,
+        "symbol_occurrences": 50
+      }
+    },
+    {
+      "page_id": "s101_R",
+      "image": "images/v028/s101_R.png",
+      "annotation": "annotations/s101_R.json",
+      "split": "unassigned",
+      "primary": true,
+      "source_spread": 101,
+      "physical_key_id": null,
+      "counts": {
+        "sections": 6,
+        "entries": 60,
+        "elements": 147,
+        "mappings": 55,
+        "symbol_occurrences": 36
+      }
+    },
+    {
+      "page_id": "s110_R",
+      "image": "images/v028/s110_R.png",
+      "annotation": "annotations/s110_R.json",
+      "split": "unassigned",
+      "primary": true,
+      "source_spread": 110,
+      "physical_key_id": null,
+      "counts": {
+        "sections": 6,
+        "entries": 65,
+        "elements": 120,
+        "mappings": 50,
+        "symbol_occurrences": 60
+      }
+    },
+    {
+      "page_id": "s114_R",
+      "image": "images/v028/s114_R.png",
+      "annotation": "annotations/s114_R.json",
+      "split": "unassigned",
+      "primary": true,
+      "source_spread": 114,
+      "physical_key_id": null,
+      "counts": {
+        "sections": 5,
+        "entries": 73,
+        "elements": 152,
+        "mappings": 52,
+        "symbol_occurrences": 44
+      }
+    },
+    {
+      "page_id": "s125_R",
+      "image": "images/v029/s125_R.png",
+      "annotation": "annotations/s125_R.json",
+      "split": "unassigned",
+      "primary": true,
+      "source_spread": 125,
+      "physical_key_id": null,
+      "counts": {
+        "sections": 6,
+        "entries": 74,
+        "elements": 138,
+        "mappings": 59,
+        "symbol_occurrences": 52
+      }
+    },
+    {
+      "page_id": "s126_L",
+      "image": "images/v028/s126_L.png",
+      "annotation": "annotations/s126_L.json",
+      "split": "unassigned",
+      "primary": true,
+      "source_spread": 126,
+      "physical_key_id": null,
+      "counts": {
+        "sections": 6,
+        "entries": 90,
+        "elements": 185,
+        "mappings": 68,
+        "symbol_occurrences": 83
+      }
+    },
+    {
+      "page_id": "s046_L",
+      "image": "images/s046_L.png",
+      "annotation": "annotations/s046_L.json",
+      "split": "unassigned",
+      "primary": true,
+      "source_spread": 46,
+      "physical_key_id": null,
+      "counts": {
+        "sections": 6,
+        "entries": 70,
+        "elements": 132,
+        "mappings": 51,
+        "symbol_occurrences": 65
+      }
+    },
+    {
+      "page_id": "s073_R",
+      "image": "images/s073_R.png",
+      "annotation": "annotations/s073_R.json",
+      "split": "unassigned",
+      "primary": true,
+      "source_spread": 73,
+      "physical_key_id": null,
+      "counts": {
+        "sections": 6,
+        "entries": 62,
+        "elements": 139,
+        "mappings": 47,
+        "symbol_occurrences": 72
+      }
+    },
+    {
+      "page_id": "s074_R",
+      "image": "images/s074_R.png",
+      "annotation": "annotations/s074_R.json",
+      "split": "unassigned",
+      "primary": true,
+      "source_spread": 74,
+      "physical_key_id": null,
+      "counts": {
+        "sections": 6,
+        "entries": 80,
+        "elements": 161,
+        "mappings": 55,
+        "symbol_occurrences": 44
+      }
+    },
+    {
+      "page_id": "s075_L",
+      "image": "images/s075_L.png",
+      "annotation": "annotations/s075_L.json",
+      "split": "unassigned",
+      "primary": true,
+      "source_spread": 75,
+      "physical_key_id": null,
+      "counts": {
+        "sections": 6,
+        "entries": 53,
+        "elements": 126,
+        "mappings": 35,
+        "symbol_occurrences": 4
+      }
+    },
+    {
+      "page_id": "s015_L",
+      "image": "images/s015_L.png",
+      "annotation": "annotations/s015_L.json",
+      "split": "unassigned",
+      "primary": true,
+      "source_spread": 15,
+      "physical_key_id": null,
+      "counts": {
+        "sections": 6,
+        "entries": 56,
+        "elements": 116,
+        "mappings": 33,
+        "symbol_occurrences": 39
+      }
+    },
+    {
+      "page_id": "s016_L",
+      "image": "images/s016_L.png",
+      "annotation": "annotations/s016_L.json",
+      "split": "unassigned",
+      "primary": true,
+      "source_spread": 16,
+      "physical_key_id": null,
+      "counts": {
+        "sections": 6,
+        "entries": 64,
+        "elements": 137,
+        "mappings": 46,
+        "symbol_occurrences": 67
+      }
+    },
+    {
+      "page_id": "s029_R",
+      "image": "images/s029_R.png",
+      "annotation": "annotations/s029_R.json",
+      "split": "unassigned",
+      "primary": true,
+      "source_spread": 29,
+      "physical_key_id": null,
+      "counts": {
+        "sections": 5,
+        "entries": 62,
+        "elements": 138,
+        "mappings": 51,
+        "symbol_occurrences": 63
+      }
+    },
+    {
+      "page_id": "s030_L",
+      "image": "images/s030_L.png",
+      "annotation": "annotations/s030_L.json",
+      "split": "unassigned",
+      "primary": true,
+      "source_spread": 30,
+      "physical_key_id": null,
+      "counts": {
+        "sections": 6,
+        "entries": 66,
+        "elements": 136,
+        "mappings": 46,
+        "symbol_occurrences": 80
+      }
+    },
+    {
+      "page_id": "s099_R",
+      "image": "images/s099_R.png",
+      "annotation": "annotations/s099_R.json",
+      "split": "unassigned",
+      "primary": true,
+      "source_spread": 99,
+      "physical_key_id": null,
+      "counts": {
+        "sections": 4,
+        "entries": 59,
+        "elements": 130,
+        "mappings": 43,
+        "symbol_occurrences": 57
+      }
+    },
+    {
+      "page_id": "s155_L",
+      "image": "images/s155_L.png",
+      "annotation": "annotations/s155_L.json",
+      "split": "unassigned",
+      "primary": true,
+      "source_spread": 155,
+      "physical_key_id": null,
+      "counts": {
+        "sections": 5,
+        "entries": 57,
+        "elements": 124,
+        "mappings": 41,
+        "symbol_occurrences": 34
+      }
+    },
+    {
+      "page_id": "s010_R",
+      "image": "images/s010_R.png",
+      "annotation": "annotations/s010_R.json",
+      "split": "unassigned",
+      "primary": true,
+      "source_spread": 10,
+      "physical_key_id": null,
+      "counts": {
+        "sections": 3,
+        "entries": 49,
+        "elements": 114,
+        "mappings": 23,
+        "symbol_occurrences": 42
+      }
+    },
+    {
+      "page_id": "s116_L",
+      "image": "images/s116_L.png",
+      "annotation": "annotations/s116_L.json",
+      "split": "unassigned",
+      "primary": true,
+      "source_spread": 116,
+      "physical_key_id": null,
+      "counts": {
+        "sections": 7,
+        "entries": 73,
+        "elements": 153,
+        "mappings": 53,
+        "symbol_occurrences": 60
+      }
+    },
+    {
+      "page_id": "s142_L",
+      "image": "images/s142_L.png",
+      "annotation": "annotations/s142_L.json",
+      "split": "unassigned",
+      "primary": true,
+      "source_spread": 142,
+      "physical_key_id": null,
+      "counts": {
+        "sections": 6,
+        "entries": 78,
+        "elements": 179,
+        "mappings": 57,
+        "symbol_occurrences": 63
+      }
+    },
+    {
+      "page_id": "s052_R",
+      "image": "images/s052_R.png",
+      "annotation": "annotations/s052_R.json",
+      "split": "unassigned",
+      "primary": true,
+      "source_spread": 52,
+      "physical_key_id": null,
+      "counts": {
+        "sections": 6,
+        "entries": 77,
+        "elements": 198,
+        "mappings": 71,
+        "symbol_occurrences": 47
+      }
+    },
+    {
+      "page_id": "s071_L",
+      "image": "images/s071_L.png",
+      "annotation": "annotations/s071_L.json",
+      "split": "unassigned",
+      "primary": true,
+      "source_spread": 71,
+      "physical_key_id": null,
+      "counts": {
+        "sections": 7,
+        "entries": 77,
+        "elements": 161,
+        "mappings": 57,
+        "symbol_occurrences": 77
+      }
+    },
+    {
+      "page_id": "s128_R",
+      "image": "images/s128_R.png",
+      "annotation": "annotations/s128_R.json",
+      "split": "unassigned",
+      "primary": true,
+      "source_spread": 128,
+      "physical_key_id": null,
+      "counts": {
+        "sections": 6,
+        "entries": 83,
+        "elements": 173,
+        "mappings": 63,
+        "symbol_occurrences": 57
+      }
+    },
+    {
+      "page_id": "s014_L",
+      "image": "images/s014_L.png",
+      "annotation": "annotations/s014_L.json",
+      "split": "unassigned",
+      "primary": true,
+      "source_spread": 14,
+      "physical_key_id": null,
+      "counts": {
+        "sections": 5,
+        "entries": 63,
+        "elements": 132,
+        "mappings": 41,
+        "symbol_occurrences": 54
+      }
+    },
+    {
+      "page_id": "s017_L",
+      "image": "images/s017_L.png",
+      "annotation": "annotations/s017_L.json",
+      "split": "unassigned",
+      "primary": true,
+      "source_spread": 17,
+      "physical_key_id": null,
+      "counts": {
+        "sections": 6,
+        "entries": 80,
+        "elements": 161,
+        "mappings": 53,
+        "symbol_occurrences": 46
+      }
+    },
+    {
+      "page_id": "s044_L",
+      "image": "images/s044_L.png",
+      "annotation": "annotations/s044_L.json",
+      "split": "unassigned",
+      "primary": true,
+      "source_spread": 44,
+      "physical_key_id": null,
+      "counts": {
+        "sections": 5,
+        "entries": 67,
+        "elements": 164,
+        "mappings": 44,
+        "symbol_occurrences": 99
+      }
+    },
+    {
+      "page_id": "s069_R",
+      "image": "images/s069_R.png",
+      "annotation": "annotations/s069_R.json",
+      "split": "unassigned",
+      "primary": true,
+      "source_spread": 69,
+      "physical_key_id": null,
+      "counts": {
+        "sections": 7,
+        "entries": 77,
+        "elements": 164,
+        "mappings": 59,
+        "symbol_occurrences": 84
+      }
+    },
+    {
+      "page_id": "s080_R",
+      "image": "images/s080_R.png",
+      "annotation": "annotations/s080_R.json",
+      "split": "unassigned",
+      "primary": true,
+      "source_spread": 80,
+      "physical_key_id": null,
+      "counts": {
+        "sections": 6,
+        "entries": 72,
+        "elements": 153,
+        "mappings": 53,
+        "symbol_occurrences": 70
+      }
+    },
+    {
+      "page_id": "s115_L",
+      "image": "images/s115_L.png",
+      "annotation": "annotations/s115_L.json",
+      "split": "unassigned",
+      "primary": true,
+      "source_spread": 115,
+      "physical_key_id": null,
+      "counts": {
+        "sections": 5,
+        "entries": 72,
+        "elements": 144,
+        "mappings": 43,
+        "symbol_occurrences": 69
+      }
+    },
+    {
+      "page_id": "s157_L",
+      "image": "images/s157_L.png",
+      "annotation": "annotations/s157_L.json",
+      "split": "unassigned",
+      "primary": true,
+      "source_spread": 157,
+      "physical_key_id": null,
+      "counts": {
+        "sections": 4,
+        "entries": 38,
+        "elements": 107,
+        "mappings": 24,
+        "symbol_occurrences": 46
+      }
+    },
+    {
+      "page_id": "s157_R",
+      "image": "images/s157_R.png",
+      "annotation": "annotations/s157_R.json",
+      "split": "unassigned",
+      "primary": true,
+      "source_spread": 157,
+      "physical_key_id": null,
+      "counts": {
+        "sections": 2,
+        "entries": 25,
+        "elements": 48,
+        "mappings": 23,
+        "symbol_occurrences": 10
+      }
+    },
+    {
+      "page_id": "s140_R",
+      "image": "images/s140_R.png",
+      "annotation": "annotations/s140_R.json",
+      "split": "unassigned",
+      "primary": true,
+      "source_spread": 140,
+      "physical_key_id": null,
+      "counts": {
+        "sections": 2,
+        "entries": 22,
+        "elements": 43,
+        "mappings": 21,
+        "symbol_occurrences": 0
+      }
+    },
+    {
+      "page_id": "s160_R",
+      "image": "images/s160_R.png",
+      "annotation": "annotations/s160_R.json",
+      "split": "unassigned",
+      "primary": true,
+      "source_spread": 160,
+      "physical_key_id": null,
+      "counts": {
+        "sections": 3,
+        "entries": 30,
+        "elements": 58,
+        "mappings": 28,
+        "symbol_occurrences": 12
+      }
+    },
+    {
+      "page_id": "s166_R",
+      "image": "images/s166_R.png",
+      "annotation": "annotations/s166_R.json",
+      "split": "unassigned",
+      "primary": true,
+      "source_spread": 166,
+      "physical_key_id": null,
+      "counts": {
+        "sections": 2,
+        "entries": 13,
+        "elements": 25,
+        "mappings": 12,
+        "symbol_occurrences": 0
+      }
+    },
+    {
+      "page_id": "s167_R",
+      "image": "images/s167_R.png",
+      "annotation": "annotations/s167_R.json",
+      "split": "unassigned",
+      "primary": true,
+      "source_spread": 167,
+      "physical_key_id": null,
+      "counts": {
+        "sections": 2,
+        "entries": 19,
+        "elements": 37,
+        "mappings": 18,
+        "symbol_occurrences": 3
+      }
+    }
+  ],
+  "symbol_library": "symbol_library.json",
+  "split_manifest": "splits.json",
+  "counts": {
+    "verified_element_crops": 8840,
+    "transcriptions": 6005,
+    "unresolved_symbol_occurrences": 1,
+    "assigned_symbol_occurrences": 3068,
+    "sections": 358,
+    "entries": 4150,
+    "elements": 8840,
+    "mappings": 3177,
+    "symbol_occurrences": 3069,
+    "symbol_classes": 1410,
+    "pages": 68
+  },
+  "source_archive": "tranchedino_v020_14_annotated_pages.zip"
+}

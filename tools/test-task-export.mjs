@@ -20,7 +20,7 @@ const files=await run(["types","symbols","htr","yolo","coco"]);
 const classes=decode(files["symbols/compositions.json"]).classes;
 assert(classes.some(s=>s.symbol_id==="SYM_0821"&&s.composition.characters.a===1));
 const manifest=decode(files["manifest.json"]);
-assert.equal(manifest.dataset_version,"0.36");
+assert.equal(manifest.dataset_version,"0.37");
 assert.equal(manifest.pages.filter(p=>p.split==="unassigned").length,56);
 assert(!files["supplementary.txt"]);
 assert.equal(new TextDecoder().decode(files["unassigned.txt"]).trim().split("\n").length,56);

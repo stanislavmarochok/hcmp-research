@@ -1,9 +1,9 @@
-import {r as React,S as Link} from "./index-CWRCWwTA.js?rev=4c054c4e4182";
-import {GridOptions,Pages} from "./library-pages.js?rev=4c054c4e4182";
-import {kinds,relations,ranked,matchesStructure,character,validValue,relationLabels,trace,compose} from "./symbol-geometry.js?rev=4c054c4e4182";
-import {Board,EditParts,SymbolPicker,Thumb} from "./shape-editor.js?rev=4c054c4e4182";
+import {r as React,S as Link} from "./index-CWRCWwTA.js?rev=1f8dd74cc9df";
+import {GridOptions,Pages} from "./library-pages.js?rev=1f8dd74cc9df";
+import {kinds,relations,ranked,matchesStructure,character,validValue,relationLabels,trace,compose} from "./symbol-geometry.js?rev=1f8dd74cc9df";
+import {Board,EditParts,SymbolPicker,Thumb} from "./shape-editor.js?rev=1f8dd74cc9df";
 export {label,glyph,diagram,comparisonRows};
-import {detect} from "./shape-detection.js?rev=4c054c4e4182";
+import {detect} from "./shape-detection.js?rev=1f8dd74cc9df";
 
 const el=(...args)=>React.createElement(...args);
 const tr=language=>(en,sk)=>language==="sk"?sk:en;

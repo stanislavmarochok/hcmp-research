@@ -1,12 +1,13 @@
+import {uniqueTags} from "./document-tags.js?rev=1f8dd74cc9df";
 // The archive trigger checks every asset path against auth.uid() before snapshotting.
 // Never infer the publisher from user-editable fields in the manifest.
-import {compose,components} from "./symbol-geometry.js?rev=4c054c4e4182";
-import {decode,fetchBytes,reviewBytes,releasePath} from "./annotation-v1.js?rev=4c054c4e4182";
+import {compose,components} from "./symbol-geometry.js?rev=1f8dd74cc9df";
+import {decode,fetchBytes,reviewBytes,releasePath} from "./annotation-v1.js?rev=1f8dd74cc9df";
 
 const curator="bd8cbb04-f247-4c3b-befd-315075d079f2";
 export const isAdmin=account=>account?.user?.id===curator;
 const marker=curator+"/catalog-review-v1.json";
-const backend=()=>import("./workspace-client-D0rs_O04.js?rev=4c054c4e4182");
+const backend=()=>import("./workspace-client-D0rs_O04.js?rev=1f8dd74cc9df");
 let current;
 
 async function latest(){
@@ -47,7 +48,7 @@ export async function reviewedCatalog(catalog){
     if(acquisition_project!=null)doc.metadata.acquisition_project=acquisition_project;
     if(acknowledgements!=null)doc.metadata.acknowledgements=acknowledgements;
   }
-  for(const doc of catalog.documents)if(Array.isArray(tags?.[doc.id]))doc.tags=tags[doc.id];
+  for(const doc of catalog.documents)if(Array.isArray(tags?.[doc.id]))doc.tags=uniqueTags(tags[doc.id]);
   for(const symbol of catalog.symbols){
     const changes=symbols[symbol.id];
     if(changes?.parts){
@@ -114,18 +115,26 @@ async function publish(account,change){
   }
 }
 
-export function publishMessage(account,id,message){
-  return publish(account,state=>{state.documents[id]={message}});
+// Editor tags and the corresponding transcription share one revision.
+function storeDocumentTags(state,id,tags) {
+  if(!Array.isArray(tags))return;
+  state.tags??={};
+  state.tags[id]=uniqueTags(tags);
+}
+export function publishMessage(account,id,message,tags){
+  return publish(account,state=>{
+    state.documents[id]={message};
+    storeDocumentTags(state,id,tags);
+  });
 }
 export function publishTags(account,docs,tag,remove){
   return publish(account,state=>{
-    state.tags??={};
     for (const doc of docs) {
       if (doc.workspace||!Array.isArray(doc.tags)) throw Error("Unsupported document");
       const tags=new Set(doc.tags);
       if (remove) tags.delete(tag);
       else tags.add(tag);
-      state.tags[doc.id]=[...tags].sort();
+      storeDocumentTags(state,doc.id,[...tags]);
     }
   });
 }
@@ -182,6 +191,10 @@ export async function publishPage(account,record,bytes,symbols){
         state.samples[item.id]={code:shape.code,sample};
       }
     }
-    if(after.metadata)edits.metadata=after.metadata;
+    if(after.metadata){
+      const {tags,...metadata}=after.metadata;
+      edits.metadata=metadata;
+      storeDocumentTags(state,record.id,tags);
+    }
   });
 }

@@ -18,7 +18,7 @@ const store = {async put(data) {
 }};
 const tools = {hash,thumbnail:()=>({bytes:Buffer.of(1)}),summary:()=>({})};
 const manifest=decode(await read(releasePath("dataset.json")));
-assert.equal(manifest.dataset_version,"0.36");
+assert.equal(manifest.dataset_version,"0.37");
 const index=decode(await read(releasePath("files.json")));
 const catalog=decode(await read("../catalog.json"));
 const pilot=decode(await read("v030/splits.json"));
@@ -28,7 +28,17 @@ const extension=decode(await read("v032/conversion_audit.json"));
 const visual=decode(await read("v033/conversion_audit.json"));
 const leaves=decode(await read("v034/conversion_audit.json"));
 const marks=decode(await read("v035/conversion_audit.json"));
-const additions=decode(await read(releasePath("conversion_audit.json")));
+const additions=decode(await read("v036/conversion_audit.json"));
+const edges=decode(await read(releasePath("conversion_audit.json")));
+assert.equal(edges.source_version,"0.36");
+assert.equal(edges.reviewed_pages,68);
+assert.equal(edges.reviewed_samples,3069);
+assert.equal(edges.reviewed_classes,1401);
+assert.equal(Object.keys(edges.adjusted_boxes).length,58);
+assert.equal(Object.keys(edges.reassignments).length,9);
+assert.equal(edges.new_review_classes.length,9);
+assert.deepEqual(edges.retired_codes,{});
+assert.deepEqual(edges.adjusted_readings,{});
 assert.equal(additions.source_version,"0.35");
 assert.deepEqual(additions.added_pages,["s140_R","s160_R","s166_R","s167_R"]);
 assert.deepEqual(additions.added_pages,manifest.pages.slice(64).map(p=>p.page_id));
@@ -194,7 +204,7 @@ assert.deepEqual(oldLibrary,{...decode(await read("v030/symbol_library.json")),d
 const baselineLibrary=decode(await read("v032/symbol_library.json"));
 const byId=new Map(baselineLibrary.classes.map(s=>[s.symbol_id,s]));
 for(const c of oldLibrary.classes)assert.deepEqual(byId.get(c.symbol_id).samples.slice(0,c.samples.length),c.samples);
-assert.equal(library.classes.length,1401);
+assert.equal(library.classes.length,1410);
 for(const prior of baselineLibrary.classes){
   for(const sample of prior.samples){
     const id=sample.element_id, move=visual.reassignments[id];
@@ -203,7 +213,7 @@ for(const prior of baselineLibrary.classes){
       assert.notEqual(move.previous,move.symbol_id);
       assert(move.reason.trim());
     }
-    assert.equal(shapes.get(id).code,marks.reassignments[id]?.symbol_id??move?.symbol_id??prior.symbol_id);
+    assert.equal(shapes.get(id).code,edges.reassignments[id]?.symbol_id??marks.reassignments[id]?.symbol_id??move?.symbol_id??prior.symbol_id);
     if(visual.retired_codes[prior.symbol_id])assert.equal(move.symbol_id,visual.retired_codes[prior.symbol_id]);
   }
 }
@@ -232,7 +242,7 @@ for(const [retired,canonical] of Object.entries(retiredCodes)){
   }
   assert(byCode.get(updated).aliases.includes("tranchedino-"+retired.toLowerCase().replace("_","-")));
 }
-for(const [id,code] of Object.entries({...full.reassignments,...latest.reassignments,...review.reassignments,...visual.reassignments,...marks.reassignments})){
+for(const [id,code] of Object.entries({...full.reassignments,...latest.reassignments,...review.reassignments,...visual.reassignments,...marks.reassignments,...edges.reassignments})){
   if(code.symbol_id===null)assert.equal(shapes.get(id).status,"unidentified");
   else assert.equal(shapes.get(id).code,code.symbol_id);
 }
@@ -358,6 +368,27 @@ for(const row of manifest.pages) {
   const png=await read(row.image);
   const prior=decode(raw),current=await read(releasePath(row.annotation));
   const page=decode(current);
+  const priorRelease=decode(await read("v036/"+row.annotation));
+  assert.deepEqual(page.image,priorRelease.image);
+  assert.deepEqual(page.mappings,priorRelease.mappings);
+  assert.equal(page.elements.length,priorRelease.elements.length);
+  for(const [i,e] of page.elements.entries()){
+    const old=priorRelease.elements[i],box=edges.adjusted_boxes[e.id],move=edges.reassignments[e.id];
+    assert.equal(e.id,old.id);
+    assert.equal(e.transcription,old.transcription);
+    assert.equal(e.symbol_id,move?.symbol_id??old.symbol_id);
+    assert.deepEqual(e.bbox_xyxy,box||old.bbox_xyxy);
+    if(box){
+      assert.equal(e.geometry_method,"reviewed_native_ink_extrema_v037");
+      assert(box.every((v,n)=>n<2?v>=old.bbox_xyxy[n]:v<=old.bbox_xyxy[n]),e.id);
+      assert.notEqual(e.crop_ref.pixel_sha256,old.crop_ref.pixel_sha256);
+    }else assert.equal(e.crop_ref.pixel_sha256,old.crop_ref.pixel_sha256);
+    if(move){
+      assert.equal(old.symbol_id,move.previous);
+      assert(move.reason.trim());
+      assert.equal(e.visual_symbol_review_v037.decision,"provisional_match");
+    }
+  }
   if(newColumn){
     const paired=page.elements.filter(e=>["plaintext","ciphertext"].includes(e.semantic_role));
     assert.equal(paired.length,page.mappings.length*2);
@@ -371,11 +402,11 @@ for(const row of manifest.pages) {
     }
   }else{
     const previousPage=decode(await read("v035/"+row.annotation));
-    assert.deepEqual(page,{...previousPage,dataset_version:"0.36"});
+    assert.deepEqual(priorRelease,{...previousPage,dataset_version:"0.36"});
   }
   const oldLeaf=newColumn?prior:decode(await read("v034/"+row.annotation));
   for (const [i,e] of oldLeaf.elements.entries()){
-    const currentElement=page.elements[i];
+    const currentElement=priorRelease.elements[i];
     const box=marks.adjusted_boxes[e.id],reading=marks.adjusted_readings[e.id],move=marks.reassignments[e.id];
     assert.equal(currentElement.id,e.id);
     assert.deepEqual(currentElement.bbox_xyxy,box||e.bbox_xyxy);
@@ -511,7 +542,7 @@ for(const row of manifest.pages) {
   }
   for(const previous of prior.elements) {
     const e=all.get(previous.id);
-    const change=marks.reassignments[e.id]||visual.reassignments[e.id]||review.reassignments[e.id]||latest.reassignments[e.id]||full.reassignments[e.id]||audit.reassignments[e.id];
+    const change=edges.reassignments[e.id]||marks.reassignments[e.id]||visual.reassignments[e.id]||review.reassignments[e.id]||latest.reassignments[e.id]||full.reassignments[e.id]||audit.reassignments[e.id];
     assert.equal(e.symbol_id,change?change.symbol_id??null:previous.symbol_id);
     assert.equal(e.element_type==="symbol",shapes.has(e.id));
     if(previous.transcription)assert.equal(beforeReview.elements.find(o=>o.id===e.id).transcription,previous.transcription);

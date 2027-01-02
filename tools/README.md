@@ -1,6 +1,14 @@
-# Tranchedino v0.36
+# Tranchedino v0.37
 
 Select **Complete dataset** for the current HCMP v1 release. The original ZIP button and CLI export still provide v0.20. Earlier releases remain available at their original paths.
+
+The [review record](../library/tranchedino/v037/conversion_audit.json) covers all 68 leaves. We [tightened 58 boxes](tranchedino-037-bounds.tsv) on 37 leaves, recomputed their parent bounds and replaced the affected crops with the corresponding scan pixels. The [nine reassigned marks](tranchedino-037-symbols.tsv) distinguish rings, crossbars and stroke direction. The [new classes](tranchedino-037-review-shapes.txt) and [revised names](tranchedino-037-titles.txt) bring the total to 1,410 provisional classes. All readings and pairs are unchanged.
+
+## Document tags
+
+On a document, select a tag to open statistics for the matching records. **Edit tags** on the viewer changes personal tags for the current browser and profile. **Reset to document tags** restores the shared labels when saved. To change tags for the document itself, open the editor, add or remove labels in **Tags** and save the document. These tags follow the document's access settings. Tags on a copy belong to that copy.
+
+## Tranchedino v0.36
 
 The [release record](../library/tranchedino/v036/conversion_audit.json) adds four full leaves with 79 mapped pairs, four folio numbers and one separately recorded cancelled sign. All 163 new elements have a transcription, a visual class or both. The collection now contains 68 primary pages, 3,177 pairs, 8,840 elements and 1,401 provisional classes. The 64 earlier annotations are unchanged apart from their release number. The new leaves belong to the unassigned split.
 
@@ -266,7 +274,7 @@ Run `python tools/tranchedino.py rebuild-symbols` to rebuild the public catalog 
 
 The public index covers every annotated symbol occurrence. The bilingual visual identifications live in `tools/tranchedino-shapes.tsv`. Each sample reference gives the source page and element number, e.g. `s052_L:0097`. Review the original ink, including orientation, loops, dots and crossings, before adding a sample to a group. Keep existing group codes stable. A distinctive shape may have one sample. Omitted occurrences appear individually as unidentified with a page reference. All groups are provisional and describe handwriting only.
 
-The public catalog records the source document, element, box and original ID for each crop. The v0.36 annotations, viewer, task exports and `library/catalog.json` share the same codes. Existing links to formerly unidentified symbols resolve to the corresponding shape.
+The public catalog records the source document, element, box and original ID for each crop. The v0.37 annotations, viewer, task exports and `library/catalog.json` share the same codes. Existing links to formerly unidentified symbols resolve to the corresponding shape.
 
 ## Source release
 
