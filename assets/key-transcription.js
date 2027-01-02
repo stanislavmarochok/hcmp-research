@@ -1,5 +1,5 @@
-import {r as React} from "./index-CWRCWwTA.js?rev=1f8dd74cc9df";
-import {readingSections,readingIssue} from "./key-readings.js?rev=1f8dd74cc9df";
+import {r as React} from "./index-CWRCWwTA.js?rev=82e5d863ff9d";
+import {readingSections,readingIssue} from "./key-readings.js?rev=82e5d863ff9d";
 
 const el = React.createElement;
 const labels = {

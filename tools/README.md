@@ -4,6 +4,14 @@ Select **Complete dataset** for the current HCMP v1 release. The original ZIP bu
 
 The [review record](../library/tranchedino/v037/conversion_audit.json) covers all 68 leaves. We [tightened 58 boxes](tranchedino-037-bounds.tsv) on 37 leaves, recomputed their parent bounds and replaced the affected crops with the corresponding scan pixels. The [nine reassigned marks](tranchedino-037-symbols.tsv) distinguish rings, crossbars and stroke direction. The [new classes](tranchedino-037-review-shapes.txt) and [revised names](tranchedino-037-titles.txt) bring the total to 1,410 provisional classes. All readings and pairs are unchanged.
 
+## Statistics and source locations
+
+**Elements** counts a whole annotated box once. For example, “Re ferrando” contributes one element and two words. Counts use NFC normalization. The case and review filters apply to textual readings. A symbol with both a class and a transcription is listed by its transcription under **Elements** and by its class under **Symbols**. Lines supplied without a box can contribute words but have no scan position.
+
+Expand a frequency row for document totals and links to the individual boxes. A multiplier on a box means that the same word, letter or sequence occurs more than once inside the reading. **Occurrences CSV** includes all matching source locations across all result pages. **Export CSV** gives the summary for each result.
+
+The web fonts in `assets/fonts` are the Latin and extended Latin variable files from Fontsource, Source Sans 3 (6.0.2) and Source Serif 4 (6.0.3). The licenses are included with the fonts.
+
 ## Document tags
 
 On a document, select a tag to open statistics for the matching records. **Edit tags** on the viewer changes personal tags for the current browser and profile. **Reset to document tags** restores the shared labels when saved. To change tags for the document itself, open the editor, add or remove labels in **Tags** and save the document. These tags follow the document's access settings. Tags on a copy belong to that copy.

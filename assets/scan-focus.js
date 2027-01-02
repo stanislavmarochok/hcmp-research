@@ -1,10 +1,23 @@
-import {r as React} from "./index-CWRCWwTA.js?rev=1f8dd74cc9df";
+import {r as React} from "./index-CWRCWwTA.js?rev=82e5d863ff9d";
 
 // The shared viewer owns the zoom controls. For an explicit selection, choose
 // the largest step that still fits the whole object and animate both axes.
 export function useScanFocus(viewRef, imageRef, box, autoZoom, steps, zoom, setZoom) {
   const pending=React.useRef(null);
   const motion=React.useRef(null);
+  const reveal=React.useRef(new URLSearchParams(location.search).has("element"));
+  React.useEffect(()=>{
+    if (!box || !autoZoom || !reveal.current) return;
+    const frame=requestAnimationFrame(()=>{
+      const view=viewRef.current;
+      if (!view) return;
+      reveal.current=false;
+      const rect=view.getBoundingClientRect();
+      if (rect.bottom>innerHeight || rect.top<70)
+        view.scrollIntoView({block:"center",behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"instant":"smooth"});
+    });
+    return ()=>cancelAnimationFrame(frame);
+  },[box,autoZoom]);
   React.useLayoutEffect(()=>{
     const view=viewRef.current, image=imageRef.current;
     if (!box || !view || !image) return;

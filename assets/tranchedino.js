@@ -1,10 +1,10 @@
-import {DocumentTags} from "./document-tag-controls.js?rev=1f8dd74cc9df";
-import {Verification} from "./verification.js?rev=1f8dd74cc9df";
-import {isAdmin,publishPage} from "./library-review.js?rev=1f8dd74cc9df";
-import {activeVersion,reviewBytes,releasePath,fetchBytes,url,decode,importV1} from "./annotation-v1.js?rev=1f8dd74cc9df";
-import {DocumentCredits} from "./research-credits.js?rev=1f8dd74cc9df";
-import {r as React, S as Link} from "./index-CWRCWwTA.js?rev=1f8dd74cc9df";
-import {DatasetExport} from "./dataset-export.js?rev=1f8dd74cc9df";
+import {DocumentTags} from "./document-tag-controls.js?rev=82e5d863ff9d";
+import {Verification} from "./verification.js?rev=82e5d863ff9d";
+import {isAdmin,publishPage} from "./library-review.js?rev=82e5d863ff9d";
+import {activeVersion,reviewBytes,releasePath,fetchBytes,url,decode,importV1} from "./annotation-v1.js?rev=82e5d863ff9d";
+import {DocumentCredits} from "./research-credits.js?rev=82e5d863ff9d";
+import {r as React, S as Link} from "./index-CWRCWwTA.js?rev=82e5d863ff9d";
+import {DatasetExport} from "./dataset-export.js?rev=82e5d863ff9d";
 
 const el = React.createElement;
 const {useState,useMemo,useEffect} = React;

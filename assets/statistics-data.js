@@ -1,6 +1,6 @@
-import {decode,reviewBytes} from "./annotation-v1.js?rev=1f8dd74cc9df";
-import {readingIssue} from "./key-readings.js?rev=1f8dd74cc9df";
-import {objectsOf} from "./document-data.js?rev=1f8dd74cc9df";
+import {decode,reviewBytes} from "./annotation-v1.js?rev=82e5d863ff9d";
+import {readingIssue} from "./key-readings.js?rev=82e5d863ff9d";
+import {objectsOf} from "./document-data.js?rev=82e5d863ff9d";
 
 export function selectDocuments(docs,scope) {
   if (scope.ids) return docs.filter(d=>scope.ids.has(d.id));
@@ -24,7 +24,10 @@ export function documentRows(record) {
       (a.element_type==="symbol"&&a.variants?.length===1?a.variants[0]:null);
     const text=a.transcription??a.reading;
     const issue=readingIssue(record.scanAnnotations?{...a,symbol_id:symbol,transcription:text}:a);
-    rows.push({id:a.id,role,text:typeof text==="string"?text.trim():"",symbol,
+    const id=record.scanAnnotations?"scan-"+index:a.id;
+    const token=typeof a.cipherToken==="string"?a.cipherToken:null;
+    const variants=a.variants?.filter(Boolean);
+    rows.push({id,number:index+1,role,token,variants,text:typeof text==="string"?text.trim():"",symbol,
       flagged:issue==="uncertain",missing:!text&&!symbol&&!a.cipherToken&&!a.variants?.length,classified:a.element_type==="symbol"||!!symbol});
   }
   const elements=rows.length;
@@ -48,7 +51,7 @@ export function documentRows(record) {
 
 export async function readDocument(doc,signal,workspaceReadings) {
   if (doc.workspace) {
-    const {workspaceClient,workspaceRequest}=await import("./workspace-client-D0rs_O04.js?rev=1f8dd74cc9df");
+    const {workspaceClient,workspaceRequest}=await import("./workspace-client-D0rs_O04.js?rev=82e5d863ff9d");
     const data=await workspaceRequest(workspaceClient.rpc("hcmp_document",{doc_id:doc.id}).abortSignal(signal));
     if (!data) throw Error("Unavailable document");
     return documentRows({kind:data.kind,...workspaceReadings(data)});
@@ -67,7 +70,7 @@ const windowed=(sequence,n,separator,emit)=>{
   for (let i=0;i+n<=sequence.length;i++) emit(sequence.slice(i,i+n).join(separator));
 };
 export function summarize(documents,{role="all",exact=false,omit=false,unit="letters",size=2}={}) {
-  const types=["words","letters","grams","symbols","digits"];
+  const types=["elements","words","letters","grams","symbols","digits"];
   const frequencies=Object.fromEntries(types.map(k=>[k,new Map()]));
   const empty=()=>({elements:0,words:0,letters:0,grams:0,symbols:0,digits:0,readings:0,missing:0,flagged:0,unclassified:0});
   const totals=empty(),byDocument=[];
@@ -91,27 +94,41 @@ export function summarize(documents,{role="all",exact=false,omit=false,unit="let
       if (row.missing) { increment("missing"); if(included) firstMissing??=row.id; }
       if (row.flagged&&row.text) increment("flagged");
       if (row.classified&&!row.symbol) increment("unclassified");
-      function count(kind,value) {
-        increment(kind);
+      function count(kind,value,type="text") {
+        // Structural element totals include boxes even when a reading is filtered out.
+        if (kind!=="elements") increment(kind);
         if (!included) return;
         const map=frequencies[kind];
-        let item=map.get(value);
+        const id=type==="text"?value:type+"\0"+value;
+        let item=map.get(id);
         if (!item) {
-          item={value,count:0,documents:new Map()};
-          map.set(value,item);
+          item={id,type,value,count:0,documents:new Map()};
+          map.set(id,item);
         }
         item.count++;
         let ref=item.documents.get(doc.id);
         if (!ref) {
-          ref={doc,count:0,element:row.id,text:row.text};
+          ref={doc,count:0,element:row.id,hits:[]};
           item.documents.set(doc.id,ref);
         }
         ref.count++;
+        // Keep one link per source box, even for several matches in a single reading.
+        const last=ref.hits.at(-1);
+        if (last?.row===row) last.count++;
+        else ref.hits.push({row,layer:key,count:1});
+      }
+      const normalize=value=>(exact?value:value.toLowerCase()).normalize("NFC");
+      if (!row.supplement && !(omit&&row.flagged&&row.text)) {
+        if (row.text) count("elements",normalize(row.text));
+        else if (row.symbol) count("elements",row.symbol,"symbol");
+        else if (row.variants?.length) count("elements",normalize(row.variants.join(" / ")),"variants");
+        else if (row.token) count("elements",row.token,"token");
+        else count("elements","",row.classified?"unclassified":"missing");
       }
       if (row.symbol) count("symbols",row.symbol);
       if (!row.text||omit&&row.flagged) continue;
       increment("readings");
-      const text=(exact?row.text:row.text.toLowerCase()).normalize("NFC");
+      const text=normalize(row.text);
       const words=text.match(/(?:\p{L}\p{M}*)+/gu)||[];
       const gram=value=>count("grams",value);
       if (unit==="words") windowed(words,size," ",gram);
@@ -129,7 +146,8 @@ export function summarize(documents,{role="all",exact=false,omit=false,unit="let
   }
   for (const key of ["plain","signs","nulls","other"])
     for (const field in totals) layers.all[field]+=layers[key][field];
-  return {totals,frequencies,byDocument,layers,keys,messages};
+  const indexed=Array.from(frequencies.elements.values()).reduce((sum,item)=>sum+item.count,0);
+  return {totals,frequencies,byDocument,layers,keys,messages,indexed};
 }
 
 export function toCSV(rows) {

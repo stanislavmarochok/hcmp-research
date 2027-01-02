@@ -24,6 +24,22 @@ assert.deepEqual(directory.get({id:"unlisted",tags:["#Archive"]}),["archive"]);
 assert.deepEqual(selectDocuments([a,b],{ids:new Set(["b"])}),[b]);
 assert.deepEqual(selectDocuments([a,b],{ids:new Set()}),[]);
 
+// Preserve punctuation and multiword phrases. Keep repeats on the same scan.
+const fixture=(doc,readings)=>({doc,data:documentRows({annotations:readings.map((transcription,i)=>({
+  id:doc.id+i,type:"element",role:i===1?"ciphertext":"plaintext",transcription
+}))})});
+const set=[fixture(a,["Dux, II","DUX, II","a","aa","New New York"]),fixture(b,["Dux, II","abc","42"])];
+const combinedText=summarize(set);
+const dux=combinedText.frequencies.elements.get("dux, ii");
+assert.equal(combinedText.indexed,8);
+assert.equal(dux.count,3);
+assert.equal(dux.documents.size,2);
+assert.deepEqual(dux.documents.get("a").hits.map(h=>h.row.id),["a0","a1"]);
+assert.deepEqual(dux.documents.get("a").hits.map(h=>h.layer),["plain","signs"]);
+assert.equal(combinedText.frequencies.words.get("new").documents.get("a").hits[0].count,2);
+assert.equal(summarize(set,{exact:true}).frequencies.elements.get("Dux, II").count,2);
+assert.equal(summarize(set,{role:"signs"}).frequencies.elements.get("dux, ii").count,1);
+for (const value of ["a","aa","abc","42","new new york"])assert.equal(combinedText.frequencies.elements.get(value).count,1);
 const records=[{doc:a,data:documentRows({annotations:[
   {type:"element",role:"plaintext",transcription:"Anna, á a\u0301 a\u0304\u0301 127"},
   {type:"element",role:"plaintext",transcription:"ANNA!"},
@@ -93,6 +109,9 @@ assert.equal(summarize(additions,{omit:true}).totals.readings,122);
 assert.equal(mean(columns.keys.pairs,columns.keys.documents),19.75);
 assert.equal(columns.frequencies.words.get("xᵒₒ").count,1);
 assert.equal(columns.frequencies.symbols.get("SYM_1802").count,1);
+assert.equal(corpus.indexed,8840);
+assert.equal(corpus.frequencies.elements.get("re ferrando").count,15);
+assert.equal(corpus.frequencies.elements.get("sunt").documents.size,1);
 assert.equal(corpus.totals.readings,6005);
 assert.equal(corpus.totals.missing,70);
 assert.equal(corpus.totals.symbols,3068);
@@ -106,6 +125,19 @@ assert.equal(original.rows.find(r=>r.id===id).text,"Dᵒ");
 assert.equal(changed.rows.find(r=>r.id===id).text,"updated reading");
 const example=selectDocuments(all,{tag:"examples"}).map(doc=>({doc,data:documentRows(doc)}));
 const combined=summarize([...input,...example]);
+assert.equal(combined.indexed,11166);
+const locations=new Set();
+for(const item of combined.frequencies.elements.values()){
+  for(const {doc,count,hits} of item.documents.values()){
+    assert.equal(hits.length,count);
+    for(const {row} of hits){
+      assert(row.id);
+      if (doc.kind==="ciphertext")assert.equal(doc.scanAnnotations[Number(row.id.slice(5))].kind,"element");
+      locations.add(doc.id+"/"+row.id);
+    }
+  }
+}
+assert.equal(locations.size,combined.indexed);
 assert.equal(combined.totals.words,corpus.totals.words+summarize(example).totals.words);
 for(const [key,map] of Object.entries(combined.frequencies)){
   assert.equal(combined.totals[key],[...map.values()].reduce((s,item)=>s+item.count,0));
